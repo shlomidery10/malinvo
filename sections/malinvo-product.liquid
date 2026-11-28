@@ -170,6 +170,7 @@
 #mlv #BU-action-button{min-height:56px;border-radius:999px!important;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 200ms ease}
 #mlv #BU-action-button:active{transform:scale(.97)}
 #mlv .bu-payment-icons{--bu-payment-icon-height:24px!important;flex-wrap:wrap;max-width:100%;margin-top:10px;justify-content:flex-start!important}
+@media(min-width:901px){#mlv .bu-payment-icons{justify-content:center!important}}
 #mlv #bundle-up .bu-savings{background:#fbf3ec!important;border-color:#ecd9c8!important;color:var(--teal-d)!important}
 #mlv #bundle-up .bu-savings *{color:var(--teal-d)!important}
 /* Colour choices: 44px tap targets, at least 8px apart (also between the #1 and #2 rows of the pair card) */
@@ -676,11 +677,6 @@
           <div class="product-form__buttons"><button type="submit" name="add" class="btn"{% unless cur.available %} disabled{% endunless %}>להוספה לעגלה</button></div>
         </form>
         <script>(function(b){b.classList.add('bu-wait');var done=function(){b.classList.remove('bu-wait')};document.addEventListener('DOMContentLoaded',function(){if(!document.getElementById('bundle-data'))done()});window.addEventListener('load',function(){setTimeout(done,8000)});if('MutationObserver' in window){var mo=new MutationObserver(function(){if(b.querySelector('#bundle-up')){done();mo.disconnect()}});mo.observe(b,{childList:true})}})(document.currentScript.parentNode)</script>
-        <a class="mlv-vouch-badge is-cta" href="#mlv-reviews" data-vouch-badge data-vouch-pending aria-hidden="true" tabindex="-1">
-          <span class="mlv-vouch-stars" aria-hidden="true"><span class="mlv-vouch-fill">★★★★★</span>★★★★★</span>
-          <b class="mlv-vouch-avg"></b>
-          <span class="mlv-vouch-count"></span>
-        </a>
         <p class="buy-note"><strong>30 יום להחליט, גם אחרי שהתקנתם והתקלחתם.</strong> לא מתאים? מחזירים. <a href="/pages/refund-policy">התנאים המלאים</a></p>
         {%- comment -%} Risk-reversal near CTA. The 30-day line lives once, in .buy-note right under the button (#32: no extra repeat here). {%- endcomment -%}
         <ul class="reass">
