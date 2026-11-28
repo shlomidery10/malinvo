@@ -476,6 +476,9 @@
   #mlv h1.mlv-h1{gap:8px}
   #mlv .mlv-tag{font-size:clamp(1.35rem,5.6vw,2rem)}
 }
+#mlv .mlv-sold{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;min-height:44px;margin-block:-8px;text-decoration:none;color:var(--ink);font-size:.95rem;line-height:1;-webkit-tap-highlight-color:transparent}
+#mlv .mlv-sold__stars{color:#f5b301;font-size:1.05rem;letter-spacing:1px}
+#mlv .mlv-sold b{font-weight:700;border-bottom:1px solid rgba(13,27,30,.25);padding-bottom:2px}
 #mlv .mlv-vouch-badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;margin:0;text-decoration:none;color:var(--ink2);font-size:.85rem;line-height:1;-webkit-tap-highlight-color:transparent}
 /* 44px tap target around the 16px line; the negative margin (= the buy box gap) keeps the layout and stops the padding from reaching the order button above the second badge */
 #mlv .mlv-vouch-badge{min-height:44px;padding-block:14px;margin-block:-12px}
@@ -651,10 +654,10 @@
           {%- if launch -%}<span class="mlv-price__save" data-launch-hide>חוסכים <bdi>₪{{ from_v.compare_at_price | minus: from_v.price | money_without_currency }}</bdi></span><span class="mlv-price__note" data-launch-note data-reg="₪{{ from_v.compare_at_price | money_without_currency }}">מחיר השקה עד 31.12.2026</span>{%- endif -%}
         </p>
         <p class="mlv-sub">החול והחלודה מהצנרת נשארים בפילטר, לא במים שעליכם.</p>
-        <a class="mlv-vouch-badge" href="#mlv-reviews" data-vouch-badge hidden>
-          <span class="mlv-vouch-stars" aria-hidden="true"><span class="mlv-vouch-fill">★★★★★</span>★★★★★</span>
-          <b class="mlv-vouch-avg"></b>
-          <span class="mlv-vouch-count"></span>
+        {%- comment -%} Sold line (owner request 28.11.2026): replaces the top star badge; the figure follows the supplier listing's "1,000+ sold". Click jumps to the reviews. {%- endcomment -%}
+        <a class="mlv-sold" href="#mlv-reviews" data-sold-jump>
+          <span class="mlv-sold__stars" aria-hidden="true">★★★★★</span>
+          <b>נמכרו מעל 1,000 יחידות</b>
         </a>
         {%- comment -%} Phones see three short chips (aria-hidden: they repeat the list); the full list stays in the DOM in the same place, visually hidden on phones so screen readers still get every line. {%- endcomment -%}
         <ul class="mlv-chips" aria-hidden="true"><li>מפחית כלור שיורי</li><li>תופס חול וחלודה</li><li>התקנה בדקה, בלי אינסטלטור</li></ul>
@@ -1117,6 +1120,7 @@
     var stop=function(){clearInterval(iv);window.removeEventListener('wheel',stop);window.removeEventListener('touchstart',stop)};
     window.addEventListener('wheel',stop,{passive:true});window.addEventListener('touchstart',stop,{passive:true});
   };
+  [].slice.call(root.querySelectorAll('[data-sold-jump]')).forEach(function(a){a.addEventListener('click',rvJump)});
   /* Vouch star-rating badges (top of the buy box + under the order button): mirror the real Vouch widget data, auto-update, hide when there are no reviews. Review content is never touched. */
   (function(){
     var badges=[].slice.call(root.querySelectorAll('[data-vouch-badge]'));if(!badges.length)return;
