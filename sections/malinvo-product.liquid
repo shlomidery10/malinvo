@@ -83,8 +83,52 @@
 #mlv .buy.bu-wait #mlv-form{min-height:622px}
 @media(min-width:901px) and (max-width:1000px),(max-width:420px){#mlv .buy.bu-wait #mlv-form{min-height:645px}}
 @media(max-width:370px){#mlv .buy.bu-wait #mlv-form{min-height:715px}}
-/* Vouch Review Widget section at the page bottom: kept only as the data source for the star badge; the visible reviews are the carousel in #mlv-reviews */
-[id$="__17948660484d5ed3da"]{display:none!important}
+/* Vouch full review widget (app-block section at the page bottom): placement, layout and brand styling only. Review content is never touched. The section is outside #mlv, so the brand tokens are repeated here. */
+@property --review-grid-min-width{syntax:"<length>";inherits:true;initial-value:160px}
+[id$="__17948660484d5ed3da"]{--ink:#0d1b1e;--ink2:#2a3a3e;--muted:#6b625a;--line:#ebe2d6;--mist:#f7f2eb;--teal:#b87a55;--teal-d:#8f5434;--disp:"Rubik","Heebo",system-ui,sans-serif;--body:"Heebo","Rubik",system-ui,Arial,sans-serif;--rv-cols:2;padding-block:clamp(44px,8vw,96px);background:var(--mist);direction:rtl;scroll-margin-top:60px}
+[id$="__17948660484d5ed3da"] .section-background{background:transparent}
+[id$="__17948660484d5ed3da"] .review-widget{--review-bg-color:#fff;--review-text-color:var(--ink2);--review-text-secondary:var(--muted);--review-border-color:var(--line);--review-radius:16px;--review-primary-color:var(--ink);--review-button-bg:var(--ink);--review-item-star-size:13px;max-width:1180px;margin-inline:auto;padding:0;font-family:var(--body);color:var(--ink);text-align:start}
+[id$="__17948660484d5ed3da"] .mlv-rv-h{max-width:1180px;margin:0 auto 18px;font:800 clamp(1.45rem,4.6vw,2.1rem)/1.1 var(--disp);letter-spacing:-.02em;color:var(--ink);text-align:start;text-wrap:balance}
+[id$="__17948660484d5ed3da"] .mlv-rv-h::before{content:"";display:block;width:34px;height:3px;margin-block-end:14px;border-radius:3px;background:var(--teal)}
+/* summary row */
+[id$="__17948660484d5ed3da"] .review-header-clean{margin-block-end:22px}
+[id$="__17948660484d5ed3da"] .clean-summary{flex-wrap:wrap;min-height:44px;padding:8px 0;font-family:var(--disp);font-weight:700;color:var(--ink)}
+[id$="__17948660484d5ed3da"] .clean-summary:hover{background-color:transparent}
+[id$="__17948660484d5ed3da"] .summary-text{color:var(--ink)}
+[id$="__17948660484d5ed3da"] .write-review-btn{min-height:44px;border-radius:999px;font-family:var(--body);font-weight:700}
+[id$="__17948660484d5ed3da"] .clean-dropdown{max-width:100%;border-radius:16px}
+/* masonry: 2 columns on phones, 3 on tablets, 4 on desktop. Vouch derives the column count from these two variables; the minimum is set to one column's share of the widget's own width (container units), so the count is exact at every width. */
+[id$="__17948660484d5ed3da"] .review-grid-style .reviews-grid-container{--review-grid-gap:10px;--review-grid-min-width:calc((100cqw - (var(--rv-cols) - 1) * var(--review-grid-gap)) / var(--rv-cols) - .5px)}
+@media(min-width:600px){[id$="__17948660484d5ed3da"]{--rv-cols:3}[id$="__17948660484d5ed3da"] .review-grid-style .reviews-grid-container{--review-grid-gap:14px}}
+@media(min-width:990px){[id$="__17948660484d5ed3da"]{--rv-cols:4}[id$="__17948660484d5ed3da"] .review-grid-style .reviews-grid-container{--review-grid-gap:16px}}
+/* card */
+[id$="__17948660484d5ed3da"] .review-grid-style .review-item{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 26px -20px rgba(13,27,30,.45);text-align:start}
+[id$="__17948660484d5ed3da"] .review-grid-style .review-item-clickable:hover{transform:none;box-shadow:0 12px 26px -20px rgba(13,27,30,.45)}
+@media(hover:hover) and (pointer:fine){[id$="__17948660484d5ed3da"] .review-grid-style .review-item-clickable:hover{transform:translateY(-2px);box-shadow:0 18px 30px -20px rgba(13,27,30,.55)}}
+[id$="__17948660484d5ed3da"] .review-grid-style .review-item-clickable:focus-visible{outline:3px solid var(--teal-d);outline-offset:2px}
+[id$="__17948660484d5ed3da"] .review-grid-style .review-image-container{margin-bottom:0;border-radius:0;background:var(--mist)}
+[id$="__17948660484d5ed3da"] .review-grid-style .review-image-count{right:auto;inset-inline-end:8px}
+[id$="__17948660484d5ed3da"] .review-grid-style .review-content-wrapper{padding:12px}
+[id$="__17948660484d5ed3da"] .review-grid-style .review-header{margin-block-end:8px}
+[id$="__17948660484d5ed3da"] .review-grid-style .review-author{font-family:var(--disp);font-weight:700;color:var(--ink)}
+[id$="__17948660484d5ed3da"] .review-grid-style .review-date{margin-bottom:0;color:var(--muted)}
+[id$="__17948660484d5ed3da"] .review-grid-style .review-title{font-family:var(--disp);color:var(--ink)}
+[id$="__17948660484d5ed3da"] .review-grid-style .review-content{line-height:1.55;color:var(--ink2);overflow-wrap:anywhere}
+/* long texts: shown up to 6 lines with a "קרא עוד" toggle. Display only - the full text stays in the page. */
+[id$="__17948660484d5ed3da"] .review-content.mlv-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
+[id$="__17948660484d5ed3da"] .mlv-more{display:inline-flex;align-items:center;min-height:44px;margin-block-end:-10px;padding:0;border:0;background:none;color:var(--teal-d);font:700 .875rem/1 var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[id$="__17948660484d5ed3da"] .mlv-more[hidden]{display:none}
+[id$="__17948660484d5ed3da"] .mlv-more:focus-visible,[id$="__17948660484d5ed3da"] #load-more-reviews:focus-visible{outline:3px solid var(--teal-d);outline-offset:3px}
+/* "הצג עוד ביקורות": same look as the page's .btn */
+[id$="__17948660484d5ed3da"] #load-more-reviews{display:block;min-height:56px;margin:28px auto 0;padding:0 30px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:800 1.05rem/1 var(--body);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 200ms ease}
+[id$="__17948660484d5ed3da"] #load-more-reviews:active{transform:scale(.97)}
+[id$="__17948660484d5ed3da"] #load-more-reviews:disabled{opacity:.6;cursor:default}
+@media(hover:hover) and (pointer:fine){[id$="__17948660484d5ed3da"] #load-more-reviews:hover{background:#26363a}}
+@media(max-width:599px){[id$="__17948660484d5ed3da"] #load-more-reviews{width:100%}}
+@media(prefers-reduced-motion:reduce){[id$="__17948660484d5ed3da"] .review-grid-style .review-item,[id$="__17948660484d5ed3da"] #load-more-reviews{transition:none}}
+/* text link under the small carousel that jumps to the full list */
+#mlv .mlv-rv-all{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:44px;margin:14px auto 0;color:var(--ink);font:700 1rem/1 var(--disp);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;text-decoration-color:var(--teal)}
+#mlv .mlv-rv-all[hidden]{display:none}
 #mlv #bundle-up,#mlv #bundle-up *{font-family:var(--body)}
 #mlv #bundle-up .bundle-name{justify-content:flex-start;margin:0 0 10px}
 #mlv #bundle-up .bundle-name p{margin:0}
@@ -672,6 +716,7 @@
     </div>
     <div class="w">
       {%- for block in section.blocks -%}{%- if block.type == '@app' -%}<div {{ block.shopify_attributes }}>{% render block %}</div>{%- endif -%}{%- endfor -%}
+      <a class="mlv-rv-all" href="#shopify-section-{{ section.id | split: '__' | first }}__17948660484d5ed3da" data-rv-all hidden>לכל חוות הדעת</a>
     </div>
   </section>
   {%- endif -%}
@@ -1058,12 +1103,25 @@
     };
   })();
 
+  /* Jump to the full review list at the page bottom (star badges + the link under the small carousel). Sections above it open while the page scrolls past them, so once the scroll settles the position is checked and corrected once; a touch or wheel from the visitor cancels the correction. */
+  var rvJump=function(ev){
+    if(ev)ev.preventDefault();
+    var t=document.querySelector('[id$="__17948660484d5ed3da"]')||document.querySelector('.review-widget')||document.getElementById('mlv-reviews');if(!t)return;
+    t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    var n=0,last=null,iv=setInterval(function(){
+      var y=window.pageYOffset;
+      if(y===last||++n>50){stop();if(Math.abs(t.getBoundingClientRect().top-60)>24)t.scrollIntoView({behavior:'instant',block:'start'})}
+      last=y;
+    },120);
+    var stop=function(){clearInterval(iv);window.removeEventListener('wheel',stop);window.removeEventListener('touchstart',stop)};
+    window.addEventListener('wheel',stop,{passive:true});window.addEventListener('touchstart',stop,{passive:true});
+  };
   /* Vouch star-rating badges (top of the buy box + under the order button): mirror the real Vouch widget data, auto-update, hide when there are no reviews. Review content is never touched. */
   (function(){
     var badges=[].slice.call(root.querySelectorAll('[data-vouch-badge]'));if(!badges.length)return;
     var tries=0,done=false;
     var num=function(s){var m=String(s||'').replace(/[^\d.]/g,'');return m?parseFloat(m):NaN};
-    var go=function(ev){ev.preventDefault();var t=document.getElementById('mlv-reviews')||document.querySelector('.review-widget');if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+    var go=rvJump;
     var off=function(){badges.forEach(function(b){b.hidden=true;b.removeAttribute('data-vouch-pending')})};
     function fillBadge(){
       var w=document.querySelector('.review-widget');if(!w)return false;
@@ -1088,6 +1146,45 @@
     }
     if(!fillBadge()){var iv2=setInterval(function(){if(fillBadge())clearInterval(iv2);else if(++tries>80){clearInterval(iv2);off()}},250)}
   })();
+  /* Vouch full review widget (page bottom): section heading, "קרא עוד" on long texts, and the jump links to it. Display only - review text, names, ratings, dates and photos are never edited, hidden or reordered. */
+  /* The widget section comes later in the page than this script, so it starts once the document is parsed. */
+  (function(){var init=function(){
+    var w=document.querySelector('[id$="__17948660484d5ed3da"] .review-widget');if(!w)return;
+    var sec=w.closest('[id$="__17948660484d5ed3da"]'),box=w.querySelector('#reviews-container');
+    if(!w.parentNode.querySelector('.mlv-rv-h')){var h=document.createElement('h2');h.className='mlv-rv-h';h.textContent='מה אומרים הלקוחות';w.parentNode.insertBefore(h,w)}
+    /* jump links: the text link under the small carousel (the star badges use the same target) */
+    [].slice.call(document.querySelectorAll('[data-rv-all]')).forEach(function(a){
+      a.hidden=false;
+      a.addEventListener('click',rvJump);
+    });
+    if(!box)return;
+    /* the toggle lives inside the card (.review-content-wrapper), never as a direct child of #reviews-container: Vouch counts those children for load-more and for the masonry */
+    function dress(item){
+      var c=item.querySelector('.review-content');if(!c)return;
+      var b=item.querySelector('.mlv-more'),open=!!b&&b.getAttribute('aria-expanded')==='true';
+      if(open)return;
+      c.classList.add('mlv-clamp');
+      var over=c.scrollHeight>c.clientHeight+2;
+      if(!over){c.classList.remove('mlv-clamp');if(b)b.hidden=true;return}
+      if(b){b.hidden=false;return}
+      b=document.createElement('button');b.type='button';b.className='mlv-more';b.textContent='קרא עוד';b.setAttribute('aria-expanded','false');
+      /* the card itself opens the photo modal on click and on Enter/Space, so neither may bubble from the toggle */
+      b.addEventListener('click',function(ev){
+        ev.stopPropagation();
+        var isOpen=b.getAttribute('aria-expanded')!=='true';
+        c.classList.toggle('mlv-clamp',!isOpen);
+        b.textContent=isOpen?'הצג פחות':'קרא עוד';b.setAttribute('aria-expanded',isOpen?'true':'false');
+      });
+      b.addEventListener('keydown',function(ev){ev.stopPropagation()});
+      c.insertAdjacentElement('afterend',b);
+    }
+    var run=function(){[].slice.call(box.querySelectorAll('.review-item')).forEach(dress)};
+    var t,later=function(){clearTimeout(t);t=setTimeout(run,80)};
+    run();
+    if('MutationObserver' in window)new MutationObserver(later).observe(box,{childList:true});
+    window.addEventListener('resize',later);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+  };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 
   /* Launch price countdown: whole days left until the end of 31.12.2026 (Israel time, UTC+2 in December). Computed from the visitor's clock on every load, so it never restarts; after the date every launch line hides itself. */
   (function(){
