@@ -12,12 +12,12 @@
 {%- assign fb = '/cdn/shop/files/' -%}
 
 <style>
-#mlv{--ink:#0d1b1e;--ink2:#2a3a3e;--muted:#6b625a;--line:#ebe2d6;--mist:#f7f2eb;--sand:#f3ede4;--teal:#b87a55;--teal-d:#8f5434;--rose:#d9a27a;--rose-s:#fbf3ec;--disp:"Rubik","Heebo",system-ui,sans-serif;--body:"Heebo","Rubik",system-ui,Arial,sans-serif;--ease:cubic-bezier(.23,1,.32,1);--ease-out:cubic-bezier(.23,1,.32,1);--r:22px;direction:rtl;text-align:right;color:var(--ink);font-family:var(--body);line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+#mlv{--ink:#0d1b1e;--ink2:#2a3a3e;--muted:#6b625a;--line:#ebe2d6;--mist:#f7f2eb;--sand:#f3ede4;--teal:#b87a55;--teal-d:#8f5434;--rose:#d9a27a;--rose-s:#fbf3ec;--disp:"Rubik","Heebo",system-ui,sans-serif;--body:"Heebo","Rubik",system-ui,Arial,sans-serif;--ease:cubic-bezier(.23,1,.32,1);--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--r:22px;direction:rtl;text-align:right;color:var(--ink);font-family:var(--body);line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
 #mlv *{box-sizing:border-box}
 #mlv h1,#mlv h2,#mlv h3,#mlv p,#mlv ul,#mlv ol,#mlv figure{margin:0;padding:0}
 #mlv li{list-style:none}
 #mlv h1,#mlv h2,#mlv h3{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;color:var(--ink)}
-#mlv h2{font-size:clamp(1.7rem,5.2vw,2.6rem)}
+#mlv h2{font-size:clamp(1.45rem,4.6vw,2.1rem)}
 #mlv h3{font-size:1.15rem;line-height:1.3}
 #mlv p{text-wrap:pretty}
 #mlv .w{max-width:1180px;margin-inline:auto;padding-inline:16px}
@@ -27,6 +27,7 @@
 #mlv .kick{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--teal-d)}
 #mlv .kick::before{content:"";width:18px;height:2px;background:var(--teal);border-radius:2px}
 #mlv .kick+h2{margin-top:14px}
+#mlv .kick+.journey-h{margin-top:12px}
 #mlv h2+.lead{margin-top:16px}
 #mlv h1.mlv-name{font-family:var(--body);font-size:.9rem;font-weight:700;letter-spacing:.04em;line-height:1.5;text-wrap:initial}
 #mlv .mlv-tag{display:block;font-family:var(--disp);font-size:clamp(1.55rem,6.4vw,2.4rem);font-weight:900;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;color:var(--ink)}
@@ -34,6 +35,8 @@
 #mlv .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--ink);color:#fff;font:800 1.05rem/1 var(--body);text-decoration:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 200ms ease}
 #mlv .btn:active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){#mlv .btn:hover{background:#26363a}}
+#mlv .btn[data-to-buy]::after{content:"";flex:none;width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform 200ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){#mlv .btn[data-to-buy]:hover::after{transform:translateX(-3px) rotate(45deg)}}
 #mlv .btn:focus-visible,#mlv a:focus-visible,#mlv summary:focus-visible,#mlv .th:focus-visible{outline:3px solid var(--teal-d);outline-offset:3px}
 #mlv .hero{padding-block:clamp(12px,3vw,48px) clamp(40px,7vw,88px)}
 #mlv .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:start}
@@ -51,11 +54,14 @@
 #mlv .dots{display:none;justify-content:center;gap:0;padding-top:4px}
 #mlv .dot{display:grid;place-items:center;inline-size:24px;block-size:24px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #mlv .dot:focus-visible{outline:3px solid var(--teal-d);outline-offset:-2px;border-radius:50%}
-#mlv .dot i{width:7px;height:7px;border-radius:50%;background:#d8cbbd;transition:transform 200ms var(--ease-out),background-color 200ms ease}
-#mlv .dot.on i{background:var(--ink);transform:scale(1.35)}
+#mlv .dot i{position:relative;width:7px;height:7px;border-radius:50%;background:#d8cbbd}
+#mlv .dot i::after{content:"";position:absolute;inset-block:0;inset-inline:-5.5px;border-radius:4px;background:var(--ink);opacity:0;transform:scaleX(.4);transition:transform 200ms var(--ease-out),opacity 200ms ease}
+#mlv .dot.on i::after{opacity:1;transform:none}
 #mlv .thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
-#mlv .th{flex:0 0 64px;height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#f3ece5;padding:0;cursor:pointer;opacity:.6;transition:opacity 200ms ease,border-color 200ms ease}
+#mlv .th{flex:0 0 64px;height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#f3ece5;padding:0;cursor:pointer;opacity:.6;transition:opacity 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
 #mlv .th[aria-current="true"]{border-color:var(--ink);opacity:1}
+#mlv .th:active{transform:scale(.95)}
+@media(hover:hover) and (pointer:fine){#mlv .th:hover{opacity:1}}
 #mlv .th img{width:100%;height:100%;object-fit:cover;display:block}
 #mlv .buy{display:flex;flex-direction:column;gap:14px;scroll-margin-top:90px;min-width:0}
 #mlv .price{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
@@ -185,7 +191,7 @@
 @media(min-width:750px){#mlv .big-fig{--fw:min(calc(100vw - 64px),960px)}}
 #mlv .big-fig img{display:block;width:100%;height:auto}
 #mlv .big-fig figcaption{position:absolute;bottom:10px;inset-inline-start:12px;margin:0;padding:2px 10px;border-radius:999px;background:rgba(21,35,43,.85);color:#fff;font-size:13px;line-height:1.6}
-#mlv .journey-h{margin:0 0 14px;font:800 clamp(1.3rem,4vw,1.7rem)/1.3 var(--disp);color:var(--ink);text-wrap:balance}
+#mlv .journey-h{margin:0 0 22px;font:900 clamp(2rem,7.4vw,3.4rem)/1.08 var(--disp);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 #mlv .journey-e{margin:16px 0 4px;font-weight:700;color:var(--ink);line-height:1.5}
 #mlv .need-brand{display:inline-flex;align-items:baseline;gap:.3em;white-space:nowrap}
 #mlv .need-logo{display:block;block-size:1.05em;inline-size:auto}
@@ -214,9 +220,22 @@
 #mlv .pipe-m.is-ph{aspect-ratio:1/1}
 #mlv .pipe-m img{width:100%;height:auto;display:block}
 #mlv .pipe-m.is-ph img{object-fit:cover}
-#mlv .nums{display:grid;gap:10px;counter-reset:n}
-#mlv .nums li{counter-increment:n;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid #ecdfd0}
-#mlv .nums li::before{content:counter(n);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--teal-d);color:#fff;font:800 .95rem/1 var(--disp)}
+/* Pipe stations: a timeline on the section background, no cards. .nums-l is the track and its <i> the copper line. Each number is drawn twice: grey (::before, resting) and copper (::after, lit). Without JS, and with reduced motion, everything shows lit. The last station's background hides the track below its number. */
+#mlv .nums-w{position:relative}
+#mlv .nums-l{position:absolute;inset-block:16px 0;inset-inline-start:15px;width:2px;border-radius:2px;background:#e3d5c5;overflow:hidden}
+#mlv .nums-l i{display:block;width:100%;height:100%;background:var(--teal);transform-origin:top}
+#mlv .nums{display:grid;gap:0;counter-reset:n}
+#mlv .nums li{counter-increment:n;position:relative;z-index:1;display:flex;gap:14px;align-items:flex-start;padding-block-end:24px}
+#mlv .nums li:last-child{padding-block-end:0;background:linear-gradient(var(--sand),var(--sand)) 0 16px/100% 100% no-repeat}
+#mlv .nums li::before,#mlv .nums li::after{content:counter(n);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 .95rem/1 var(--disp)}
+#mlv .nums li::before{background:#cbbdae}
+#mlv .nums li::after{position:absolute;inset-block-start:0;inset-inline-start:0;background:var(--teal-d)}
+#mlv .nums li>div{padding-block-start:4px;min-width:0}
+#mlv.js .nums-l i{transform:scaleY(0)}
+#mlv.js .nums li::after{opacity:0;transform:scale(.7);transition:opacity 320ms var(--ease-out),transform 320ms var(--ease-out)}
+#mlv.js .nums li.on::after{opacity:1;transform:none}
+#mlv.js .nums li>div{opacity:.4;transition:opacity 260ms ease}
+#mlv.js .nums li.on>div{opacity:1}
 #mlv .nums b{display:block;font-size:1rem;line-height:1.4}
 #mlv .nums span{display:block;font-size:.95rem;line-height:1.5;color:var(--ink2)}
 #mlv .tlink{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:800;color:var(--teal-d);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
@@ -233,10 +252,10 @@
 #mlv .bens b{display:block;font-size:1.02rem;line-height:1.4}
 #mlv .bens span{display:block;font-size:.95rem;line-height:1.5;color:var(--ink2)}
 #mlv .bens-f{margin-top:18px;font-size:.95rem;color:var(--muted)}
-#mlv .inst__lead{text-align:center;margin-inline:auto}
+#mlv #mlv-steps .w>h2,#mlv .inst__lead{max-width:560px;margin-inline:auto}
 #mlv .inst{max-width:560px;margin:24px auto 0;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line)}
 #mlv .inst img{display:block;width:100%;height:auto}
-#mlv .inst__note{max-width:560px;margin:14px auto 0;text-align:center;color:var(--ink2);font-size:.95rem}
+#mlv .inst__note{max-width:560px;margin:14px auto 0;color:var(--ink2);font-size:.95rem}
 #mlv .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;counter-reset:s}
 #mlv .step{counter-increment:s;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 #mlv .step figure{position:relative;aspect-ratio:1/1;background:#f3ece5}
@@ -255,7 +274,8 @@
 #mlv .cmp-y{display:inline-block;width:22px;height:22px;vertical-align:middle;fill:none;stroke:var(--teal-d);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #mlv .faq{margin-top:28px;border-top:1px solid var(--line)}
 #mlv .faq details{border-bottom:1px solid var(--line)}
-#mlv .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:16px 0;font-weight:700;font-size:1.02rem;-webkit-tap-highlight-color:transparent}
+#mlv .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:16px 0;font-weight:700;font-size:1.02rem;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out)}
+#mlv .faq summary:active{transform:scale(.99)}
 #mlv .faq summary::-webkit-details-marker{display:none}
 #mlv .faq summary::after{content:"";flex:none;width:11px;height:11px;margin-inline-end:5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform 240ms var(--ease-out)}
 #mlv .faq details.is-open summary::after,#mlv:not(.js) .faq details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
@@ -263,17 +283,23 @@
 #mlv.js .acc{grid-template-rows:0fr;transition:grid-template-rows 240ms var(--ease-out)}
 #mlv.js details.is-open .acc{grid-template-rows:1fr}
 #mlv .acc>div{overflow:hidden;min-height:0}
+#mlv.js .faq .acc>*{opacity:0;transition:opacity 120ms ease}
+#mlv.js .faq details.is-open .acc>*{opacity:1;transition:opacity 200ms ease 60ms}
 #mlv .ans{padding:0 0 20px;color:var(--ink2);font-size:.97rem}
 #mlv .ans a{color:var(--teal-d);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere;padding-block:11px}
 #mlv .mlv-guides{display:grid;gap:10px;margin-top:22px}
 #mlv .mlv-guides li{min-width:0;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
-#mlv .mlv-guides a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--teal-d);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;overflow-wrap:anywhere}
+#mlv .mlv-guides a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--teal-d);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;overflow-wrap:anywhere;transition:transform 160ms var(--ease-out)}
+#mlv .mlv-guides a:active{transform:scale(.98)}
 #mlv .mlv-guides p{margin-top:2px;font-size:.95rem;line-height:1.5;color:var(--ink2)}
-#mlv .final{text-align:center;background:var(--sand)}
-#mlv .final-m{max-width:520px;margin:0 auto 28px;border-radius:var(--r);overflow:hidden;background:#f3ece5}
+#mlv .final{background:var(--sand)}
+#mlv .final-m{max-width:520px;margin:0 0 28px;border-radius:var(--r);overflow:hidden;background:#f3ece5}
 #mlv .final-m img{display:block;width:100%;height:auto}
 #mlv .final p{margin-top:14px}
-#mlv .trio{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:18px;font-size:.9rem;font-weight:700;color:var(--ink2)}
+#mlv .final .final-left{margin-top:10px;font-size:1rem;font-weight:700;color:var(--teal-d)}
+#mlv .final-left[hidden]{display:none}
+#mlv .final-left b{display:inline-block;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+#mlv .trio{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px 18px;margin-top:18px;font-size:.9rem;font-weight:700;color:var(--ink2)}
 #mlv .final .btn{margin-top:26px}
 .mlv-sticky{display:none}
 @media(min-width:901px){
@@ -304,8 +330,8 @@
 }
 /* Sticky buy bar: phones and tablets (<=900px), and desktop from 990px (centered pill), same markup and script */
 @media(max-width:900px),(min-width:990px){
-  .mlv-sticky{display:flex;position:fixed;z-index:40;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:60px;padding-block:0;padding-inline:20px 8px;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(246,239,232,.14);border-radius:999px;background:rgba(13,27,30,.94);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);color:#fff;font:700 1rem/1 Heebo,Rubik,system-ui,sans-serif;direction:rtl;cursor:pointer;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent;transform:translateY(calc(100% + 24px));transition:transform 220ms cubic-bezier(.32,.72,0,1)}
-  .mlv-sticky.on{transform:none;transition-duration:380ms}
+  .mlv-sticky{display:flex;position:fixed;z-index:40;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:60px;padding-block:0;padding-inline:20px 8px;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(246,239,232,.14);border-radius:999px;background:rgba(13,27,30,.94);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);color:#fff;font:700 1rem/1 Heebo,Rubik,system-ui,sans-serif;direction:rtl;cursor:pointer;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent;transform:translateY(calc(100% + 24px));opacity:0;transition:transform 220ms cubic-bezier(.32,.72,0,1),opacity 160ms ease}
+  .mlv-sticky.on{transform:none;opacity:1;transition:transform 380ms cubic-bezier(.32,.72,0,1),opacity 200ms ease}
   .mlv-sticky:active .mlv-sticky__c{transform:scale(.97)}
   .mlv-sticky__p{font-family:Rubik,Heebo,sans-serif;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap}
   .mlv-sticky__b{display:inline-flex;align-items:baseline;gap:8px;min-width:0;line-height:1;position:relative;top:-3px}
@@ -354,7 +380,18 @@
 #mlv .pipe-g.has-img .pipe-m{background:#f6efe8}
 #mlv .pipe-g.has-img .lead{margin-bottom:18px}
 @media(min-width:750px){#mlv .pipe-g.has-img .pipe-m{aspect-ratio:16/9;width:100%;max-width:920px;margin-inline:auto}}
-@media(min-width:901px){#mlv .pipe-g.has-img{grid-template-columns:1fr;grid-template-areas:"h" "m" "p";row-gap:20px}#mlv .pipe-g.has-img .pipe-p,#mlv .pipe-g.has-img .pipe-h{max-width:920px;width:100%;margin-inline:auto}#mlv .pipe-g.has-img .nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:901px){#mlv .pipe-g.has-img{grid-template-columns:1fr;grid-template-areas:"m" "p";row-gap:28px}#mlv .pipe-g.has-img .pipe-p{max-width:920px;width:100%;margin-inline:auto}
+  /* desktop: the five stations sit in one row on a horizontal line that draws from the right */
+  #mlv .pipe-g.has-img .nums{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 20px}
+  #mlv .pipe-g.has-img .nums li{flex-direction:column;gap:12px;padding-block-end:0}
+  #mlv .pipe-g.has-img .nums li:last-child{background:linear-gradient(var(--sand),var(--sand)) left top/calc(100% - 16px) 32px no-repeat}
+  #mlv .pipe-g.has-img .nums li>div{padding-block-start:0}
+  #mlv .pipe-g.has-img .nums span{font-size:.9rem}
+  #mlv .pipe-g.has-img .nums-l{inset-block:15px auto;inset-inline:16px 0;width:auto;height:2px}
+  #mlv .pipe-g.has-img .nums-l i{transform-origin:right}
+  #mlv.js .pipe-g.has-img .nums-l i{transform:scaleX(0)}
+  #mlv .pipe-g.has-img .journey-e{margin-top:26px}
+}
 /* The pipe illustration is a square with its own headline: show it whole at every width */
 #mlv .pipe-g.has-img .pipe-m{position:relative;aspect-ratio:auto;max-width:640px;margin-inline:auto}
 @media(min-width:750px){#mlv .pipe-g.has-img .pipe-m{aspect-ratio:auto;max-width:920px}}
@@ -362,6 +399,8 @@
   #mlv *,#mlv *::after{transition-duration:0ms!important;scroll-behavior:auto!important}
   #mlv.js [data-stagger]>*{transform:none!important}
   #mlv.js [data-stagger].in>*{transition:opacity 200ms ease!important;transition-delay:0ms!important}
+  #mlv.js [data-rv],#mlv.js .cmp[data-rv] td.us svg{transform:none!important}
+  #mlv.js [data-rv].in,#mlv.js .cmp[data-rv].in td.us svg{transition:opacity 200ms ease!important;transition-delay:0ms!important}
   .mlv-sticky{transform:none;opacity:0;pointer-events:none;transition:opacity 200ms ease!important}
   .mlv-sticky.on{opacity:1;pointer-events:auto}
 }
@@ -400,28 +439,45 @@
 #mlv .mlv-vouch-fill{position:absolute;inset-block:0;inset-inline-start:0;overflow:hidden;white-space:nowrap;color:#FFC043;width:0}
 #mlv .mlv-vouch-avg{font-family:var(--disp);font-weight:800;color:var(--ink);font-size:.85rem;line-height:1}
 #mlv .mlv-vouch-count{color:var(--muted);font-size:.85rem;line-height:1;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-#mlv .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:880px;margin:26px auto 0}
-/* v22: quiet scroll reveals, CSS only */
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
-  @keyframes mlv-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  #mlv .sec h2,#mlv .sec .lead,#mlv .big-n,#mlv .big-t,#mlv-ing .ing__row{animation:mlv-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-}}
+#mlv .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:728px;margin:26px auto 0}
+/* Motion. Headlines and copy never animate. Visual blocks ([data-rv]) rise in once when they enter the screen; every hidden state needs #mlv.js, so without JS all of it is simply there. */
+#mlv.js [data-rv]{opacity:0;transform:translateY(16px)}
+#mlv.js [data-rv].in{opacity:1;transform:none;transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out);transition-delay:var(--t,0ms)}
+#mlv .vs-c.is-new[data-rv]{--t:70ms}
+/* compare table: the table itself stays put, only the MALINVO ticks land, row after row */
+#mlv.js .cmp[data-rv]{opacity:1;transform:none}
+#mlv.js .cmp[data-rv] td.us svg{opacity:0;transform:scale(.6)}
+#mlv.js .cmp[data-rv].in td.us svg{opacity:1;transform:none;transition:opacity 240ms ease,transform 240ms var(--ease-out);transition-delay:var(--td,120ms)}
+#mlv .cmp tbody tr:nth-child(2){--td:190ms}#mlv .cmp tbody tr:nth-child(3){--td:250ms}#mlv .cmp tbody tr:nth-child(4){--td:300ms}
+@media print{#mlv.js [data-rv],#mlv.js .cmp[data-rv] td.us svg,#mlv.js .nums li>div,#mlv.js .nums li::after{opacity:1!important;transform:none!important}}
+#mlv [data-mlvn]{display:inline-block;min-width:1ch;font-variant-numeric:tabular-nums}
+#mlv [data-mlvn="10"]{min-width:2ch}
+@media(prefers-reduced-motion:no-preference){
+  /* hero on load: the first photo settles inside its frame (no opacity, the LCP is untouched), thumbs rise after it */
+  @keyframes mlv-settle{from{transform:scale(1.04)}}
+  @keyframes mlv-up{from{opacity:0;transform:translateY(8px)}}
+  #mlv .slide:first-child img{animation:mlv-settle 700ms var(--ease-out)}
+  #mlv .th{animation:mlv-up 400ms var(--ease-out) backwards;animation-delay:var(--thd,350ms)}
+  #mlv .th:nth-child(1){--thd:200ms}#mlv .th:nth-child(2){--thd:250ms}#mlv .th:nth-child(3){--thd:290ms}#mlv .th:nth-child(4){--thd:320ms}#mlv .th:nth-child(5){--thd:340ms}
+  /* phones, once per visit: the first two slides lean toward the next photo and return */
+  @keyframes mlv-nudge{50%{transform:translateX(22px)}}
+  #mlv .track.nudge .slide:nth-child(-n+2){animation:mlv-nudge 700ms var(--ease-in-out)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #mlv .slide img{transition:transform 600ms var(--ease-out),opacity 180ms ease}
+  #mlv .slide:hover img{transform:scale(1.03)}
+}
 #mlv .vs-c{min-width:0;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);text-align:start}
 #mlv .vs-c.is-new{border-color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.1)}
 #mlv .vs-c figure{position:relative;margin:0}
 #mlv .vs-c figure img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 #mlv .vs-c.is-old figure img{filter:saturate(.75)}
 #mlv .vs-c figcaption{position:absolute;bottom:8px;inset-inline-start:8px;margin:0;padding:1px 8px;border-radius:999px;background:rgba(21,35,43,.85);color:#fff;font-size:12px;line-height:1.6}
-#mlv .vs-c h3{margin:14px 14px 8px;font:800 clamp(1rem,3.4vw,1.25rem)/1.2 var(--disp);color:var(--ink);text-align:start}
+#mlv .vs-c h3{margin:14px 14px 16px;font:800 clamp(1rem,3.4vw,1.25rem)/1.2 var(--disp);color:var(--ink);text-align:start}
 #mlv .vs-c.is-old h3{color:var(--muted)}
 #mlv .vs-c.is-new h3{text-align:right}
 #mlv .vs-c h3 .vs-logo{display:inline-block;height:.72em;width:auto;vertical-align:baseline;margin-inline-end:.3em}
-#mlv .vs-c ul{display:grid;gap:8px;margin:0;padding:0 14px 16px;list-style:none;font-size:clamp(.84rem,2.6vw,.98rem);line-height:1.4;color:var(--ink2)}
-#mlv .vs-c li{display:grid;grid-template-columns:18px 1fr;gap:6px;align-items:start}
-#mlv .vs-c li::before{content:"✕";font-weight:800;color:#b3402e;line-height:1.4}
-#mlv .vs-c.is-new li::before{content:"✓";color:var(--teal-d)}
-#mlv .vs-c.is-new li{color:var(--ink);font-weight:600}
-@media(min-width:750px){#mlv .vs{gap:22px}#mlv .vs-c h3{margin:18px 20px 10px}#mlv .vs-c ul{padding:0 20px 22px}}
+@media(min-width:750px){#mlv .vs{gap:22px}#mlv .vs-c h3{margin:18px 20px 20px}}
 #mlv .mlv-stream-fig{margin:24px auto 0;max-width:560px;border-radius:var(--r);overflow:hidden;background:#f3ece5}
 #mlv .mlv-stream-fig img{display:block;width:100%;height:auto}
 @media(hover:hover) and (pointer:fine){#mlv .mlv-vouch-badge:hover .mlv-vouch-count{color:var(--ink2)}}
@@ -442,6 +498,8 @@
 /* Stream video: visible pause/play control (WCAG 2.2.2) */
 #mlv .vs-vid{position:relative}
 #mlv .vs-vid__btn{position:absolute;top:10px;inset-inline-end:10px;z-index:2;display:grid;place-items:center;inline-size:44px;block-size:44px;padding:0;border:0;border-radius:50%;background:rgba(13,27,30,.78);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mlv .vs-vid__btn{transition:transform 160ms var(--ease-out)}
+#mlv .vs-vid__btn:active{transform:scale(.95)}
 #mlv .vs-vid__btn svg{inline-size:18px;block-size:18px;fill:currentColor}
 #mlv .vs-vid__btn .i-play,#mlv .vs-vid__btn[aria-pressed="true"] .i-pause{display:none}
 #mlv .vs-vid__btn[aria-pressed="true"] .i-play{display:block}
@@ -601,7 +659,7 @@
   {%- assign real_img = null -%}
   {%- if section.settings.show_strip_results -%}{%- assign real_img = section.settings.strip_image -%}{%- endif -%}
   {% render 'mlv-pipe', img_m: section.settings.pipe_image_m, img_d: section.settings.pipe_image_d, real_img: real_img, real_cap: section.settings.strip_result, cta_button: true, claims: show_claims %}
-  {% render 'mlv-steps', diagram: true, diagram_image: section.settings.install_image, kick: 'התקנה' %}
+  {% render 'mlv-steps', diagram: true, diagram_image: section.settings.install_image %}
   {%- comment -%} Before/after sliders (#mlv-need): off by default at the owner's request. Turn on the section setting show_need to restore. {%- endcomment -%}
   {%- if section.settings.show_need -%}{% render 'mlv-need', claims: show_claims %}{%- endif -%}
 
@@ -609,8 +667,7 @@
   {%- if section.blocks.size > 0 -%}
   <section class="sec" id="mlv-reviews">
     <script>document.currentScript.parentNode.classList.add('is-wait')</script>
-    <div class="n" style="text-align:center;margin-bottom:28px">
-      <span class="kick">ביקורות</span>
+    <div class="w" style="margin-bottom:28px">
       <h2>מה אומרים אחרי המקלחת הראשונה</h2>
     </div>
     <div class="w">
@@ -623,15 +680,14 @@
   <section class="big" id="mlv-study">
     {%- if show_claims -%}
     <div class="big-p"><div class="n">
-        <span class="kick">ומה שלא רואים בעין</span>
-        <p class="big-n">10<small>דקות במקלחת</small></p>
+        <p class="big-n"><span data-mlvn="10">10</span><small>דקות במקלחת</small></p>
         <h2 class="big-t">מספיקות כדי שבדם יימדדו <mark>יותר תוצרי לוואי של כלור</mark> מאשר אחרי שתיית ליטר שלם של מי ברז.</h2>
         <p class="big-by">מחקר של חוקרי ה-CDC בארה״ב, בדיקות דם למבוגרים.</p>
         <p class="big-inf">המחקר נעשה על מבוגרים. את המסקנה לגבי גוף קטן תסיקו בעצמכם.</p>
     </div></div>
     {%- endif -%}
     <div class="big-s"><div class="n">
-        <p class="big-n">4<small>שכבות</small></p>
+        <p class="big-n"><span data-mlvn="4" data-from="1">4</span><small>שכבות</small></p>
         <p class="big-t">בתוך פילטר אחד. המים עוברים דרך כולן, ו<mark>החול, החלודה והמשקעים נשארים בפילטר</mark>. הכלור מופחת.</p>
         {%- assign layers_m = images['malinvo_nova_layers_v2_m.jpg'] -%}
         {%- assign layers_d = images['malinvo_nova_layers_v2_d.jpg'] -%}
@@ -644,37 +700,25 @@
         </figure>
         {%- endif -%}
         <p class="big-by">את המים לשתייה כבר סידרתם. הגיע תור המקלחת.</p>
-        <a class="btn" href="#bundle-up" data-to-buy>לבחירת חבילה</a>
     </div></div>
   </section>
 
-  {%- comment -%} Stream comparison: two illustrations (labelled as such) with live text, old head against Nova. {%- endcomment -%}
+  {%- comment -%} Stream comparison: two illustrations, old head against Nova, then the stream video. The feature-by-feature comparison lives once, in the table (#mlv-compare). {%- endcomment -%}
   {%- assign vs_logo = images['malinvo_logo_dark.png'] -%}
   <section class="sec mist" id="mlv-stream">
-    <div class="n" style="text-align:center">
-      <span class="kick">הזרם</span>
+    <div class="n">
       <h2>כך נראה זרם מלא וצפוף</h2>
       <p class="lead">חורים זעירים מרכזים את המים. הלחץ בבית נשאר כמו שהוא.</p>
     </div>
     <div class="w">
       <div class="vs">
-        <article class="vs-c is-old">
+        <article class="vs-c is-old" data-rv>
           <figure><img src="{{ 'malinvo-stream-old.jpg' | asset_img_url: '800x' }}" srcset="{{ 'malinvo-stream-old.jpg' | asset_img_url: '400x' }} 400w, {{ 'malinvo-stream-old.jpg' | asset_img_url: '800x' }} 800w, {{ 'malinvo-stream-old.jpg' | asset_img_url: '1200x' }} 1200w" sizes="(min-width:900px) 420px, 46vw" width="1200" height="1200" loading="lazy" decoding="async" alt="ראש מקלחת ישן עם זרם דליל ומפוזר"></figure>
           <h3>הראש הישן</h3>
-          <ul>
-            <li>בלי שום פילטר</li>
-            <li>מה שעובר בצנרת מגיע ישר אליכם</li>
-            <li>זרם שנחלש ומתפזר עם השנים</li>
-          </ul>
         </article>
-        <article class="vs-c is-new">
+        <article class="vs-c is-new" data-rv>
           <figure><img src="{{ 'malinvo-stream-nova.jpg' | asset_img_url: '800x' }}" srcset="{{ 'malinvo-stream-nova.jpg' | asset_img_url: '400x' }} 400w, {{ 'malinvo-stream-nova.jpg' | asset_img_url: '800x' }} 800w, {{ 'malinvo-stream-nova.jpg' | asset_img_url: '1200x' }} 1200w" sizes="(min-width:900px) 420px, 46vw" width="1200" height="1200" loading="lazy" decoding="async" alt="ראש המקלחת MALINVO Nova הלבן עם זרם מלא וצפוף"></figure>
           <h3 dir="ltr">{%- if vs_logo -%}<img class="vs-logo" src="{{ vs_logo | image_url: height: 60 }}" srcset="{{ vs_logo | image_url: height: 60 }} 1x, {{ vs_logo | image_url: height: 120 }} 2x" width="{{ vs_logo.width }}" height="{{ vs_logo.height }}" alt="MALINVO" loading="lazy" decoding="async">{%- else -%}MALINVO{%- endif %} Nova</h3>
-          <ul>
-            <li>פילטר 4 שכבות בתוך הידית</li>
-            <li>החול והחלודה נשארים בפילטר, הכלור מופחת</li>
-            <li>זרם מלא וצפוף</li>
-          </ul>
         </article>
       </div>
       {%- assign nova_vid = product.media | where: 'media_type', 'video' | first -%}
@@ -711,14 +755,12 @@
         <figcaption>הזרם של Nova</figcaption>
       </figure>
       {%- endif -%}
-      <p style="text-align:center;margin:26px 0 0"><a class="btn" href="#bundle-up" data-to-buy>לבחירת חבילה</a></p>
     </div>
   </section>
 
   {%- if show_claims -%}
   <section class="sec" id="mlv-adults">
-    <div class="n" style="text-align:center">
-      <span class="kick">העור והשיער שלכם</span>
+    <div class="n">
       <h2>קונים קרם, מרכך ושמן לשיער. ואז מתקלחים בכלור.</h2>
       <p class="lead">כולנו מכירים את הרגע אחרי הבריכה: העור מתוח, השיער קשה, והריח נשאר גם אחרי שטיפה. בבית זה קורה בשקט, כל בוקר וכל ערב. עשר דקות ביום הן כ-60 שעות בשנה מתחת למים האלה.</p>
       <p class="lead" style="margin-block-start:14px"><strong>אותה מקלחת, אותו זמן. עם פחות כלור, ובלי מה שהצנרת מוסיפה.</strong></p>
@@ -729,8 +771,8 @@
   </section>
   {%- endif -%}
 
-  {% render 'mlv-benefits', img: section.settings.benefits_image, kick: 'מה בפנים' %}
-  {% render 'mlv-compare', kick: 'השוואה', price: from_price, claims: show_claims %}
+  {% render 'mlv-benefits', img: section.settings.benefits_image %}
+  {% render 'mlv-compare', price: from_price, claims: show_claims %}
 
   {%- comment -%} Real parent reviews and real customer photos. Both sections stay hidden until the merchant fills them in the theme editor; nothing here is placeholder content. {%- endcomment -%}
   {%- capture rv_html -%}
@@ -773,7 +815,6 @@
 
   <section class="sec" id="mlv-faq">
     <div class="n">
-      <span class="kick">שאלות</span>
       <h2>שאלות נפוצות</h2>
       {%- comment -%} One source for the visible FAQ and its FAQPage markup, so they cannot drift apart. Entry: question::answer, entries separated by ;; The dry-skin entry is a skin claim: it renders (visible and in FAQPage) only with show_claims. {%- endcomment -%}
       {%- capture faq_raw -%}
@@ -826,7 +867,7 @@
   <section class="final sec" id="mlv-final">
     <div class="n">
       {%- assign fimg = section.settings.final_image -%}
-      <figure class="final-m">
+      <figure class="final-m" data-rv>
         {%- if fimg -%}
           <img src="{{ fimg | image_url: width: 1040 }}" srcset="{{ fimg | image_url: width: 520 }} 520w, {{ fimg | image_url: width: 720 }} 720w, {{ fimg | image_url: width: 840 }} 840w, {{ fimg | image_url: width: 1040 }} 1040w" sizes="(min-width:560px) 520px, (min-resolution: 3dppx) 60vw, (min-resolution: 2.5dppx) 72vw, 92vw" width="{{ fimg.width }}" height="{{ fimg.height }}" loading="lazy" decoding="async" alt="{{ fimg.alt | default: 'MALINVO: משלוח חינם, מעקב במייל ו-30 יום להחליט' | escape }}">
         {%- else -%}
@@ -836,6 +877,8 @@
       </figure>
       <h2>30 יום להחליט, אצלכם בבית</h2>
       <p class="lead">תתקינו, תתקלחו, ותסתכלו על הפילטר. אם זה לא זה, מחזירים.{%- if cur.compare_at_price > cur.price %} <span data-launch-hide>ב-1.1.2027 המחיר עולה ל-<bdi>₪{{ cur.compare_at_price | money_without_currency }}</bdi>.</span>{%- endif -%}</p>
+      {%- comment -%} Days left at the launch price: filled by the launch countdown script (real date, visitor's clock); stays hidden without JS and after 31.12.2026. {%- endcomment -%}
+      {%- if cur.compare_at_price > cur.price -%}<p class="final-left" data-launch-left hidden></p>{%- endif -%}
       <ul class="trio"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>משלוח חינם</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>מעקב במייל</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>תשלום מאובטח</li></ul>
       {%- if cur.compare_at_price > cur.price -%}
       <a href="#bundle-up" class="btn" data-to-buy data-launch-swap="לבחירת חבילה">לבחירת חבילה במחיר השקה</a>
@@ -867,8 +910,8 @@
     var showRv=function(){rvs.classList.remove('is-wait')};
     if('IntersectionObserver' in window){var rio=new IntersectionObserver(function(es){if(es[0].isIntersecting){showRv();rio.disconnect()}},{rootMargin:'700px 0px'});rio.observe(rvs)}else{showRv()}
   }
-  /* staggered lists, run once */
-  var once=[].slice.call(root.querySelectorAll('[data-stagger]'));
+  /* staggered lists and visual blocks ([data-rv]), run once */
+  var once=[].slice.call(root.querySelectorAll('[data-stagger],[data-rv]'));
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.12});
     once.forEach(function(el){io.observe(el)});
@@ -1024,10 +1067,15 @@
     var off=function(){badges.forEach(function(b){b.hidden=true;b.removeAttribute('data-vouch-pending')})};
     function fillBadge(){
       var w=document.querySelector('.review-widget');if(!w)return false;
-      var an=w.querySelector('.dropdown-rating-large span'),cn=w.querySelector('.summary-text');
-      var avg=an?num(an.textContent):NaN;
-      var ct=cn?cn.textContent:((w.querySelector('.review-header-clean')||{}).textContent||'');
-      var cnt=num((String(ct).match(/\d[\d,]*/)||[])[0]);
+      /* Source of truth: the stats JSON that Vouch prints with every layout and header style (#review-widget-data: stats.average, stats.total). The header selectors below exist only in the "clean" header and stay as a fallback. */
+      var avg=NaN,cnt=NaN,dj=document.getElementById('review-widget-data');
+      if(dj){try{var st=JSON.parse(dj.textContent).stats;if(st){avg=parseFloat(st.average);cnt=parseInt(st.total,10)}}catch(e){}}
+      if(isNaN(cnt)){
+        var an=w.querySelector('.dropdown-rating-large span'),cn=w.querySelector('.summary-text');
+        avg=an?num(an.textContent):NaN;
+        var ct=cn?cn.textContent:((w.querySelector('.review-header-clean')||{}).textContent||'');
+        cnt=num((String(ct).match(/\d[\d,]*/)||[])[0]);
+      }
       if(!cnt||cnt<1){off();return true}
       badges.forEach(function(badge){
         var fill=badge.querySelector('.mlv-vouch-fill'),avgEl=badge.querySelector('.mlv-vouch-avg'),cntEl=badge.querySelector('.mlv-vouch-count');
@@ -1057,6 +1105,13 @@
       var reg=el.getAttribute('data-reg')||'';
       el.textContent=d>7?'מחיר השקה עד 31.12 - '+left:d>1?'מחיר השקה - '+left+'. מ-1.1 המחיר '+reg:'היום זה היום האחרון במחיר השקה';
     });
+    /* Closing section only: "נשארו X ימים במחיר ההשקה". The number is a [data-mlvn] that counts down from X+10 once, when the line enters the screen (see "count-up" below). The buy box line above stays static. */
+    q('[data-launch-left]').forEach(function(el){
+      el.textContent='';
+      if(d>2){var b=document.createElement('b');b.setAttribute('data-mlvn',d);b.setAttribute('data-from',d+10);b.setAttribute('data-ms','700');b.textContent=d;el.appendChild(document.createTextNode('נשארו '));el.appendChild(b);el.appendChild(document.createTextNode(' ימים במחיר ההשקה.'))}
+      else{el.textContent=d===2?'נשארו יומיים במחיר ההשקה.':'היום זה היום האחרון במחיר ההשקה.'}
+      el.hidden=false;
+    });
     /* Sticky bar: only the launch part (its own span, hidden below 390px) changes; the "מ-₪..." price stays as rendered */
     if(d<=7)q('[data-launch-sticky] .mlv-sticky__l').forEach(function(el){el.textContent=' · '+(d>1?left:'יום אחרון')});
   })();
@@ -1079,6 +1134,61 @@
     document.addEventListener('change',function(ev){if(ev.target.closest&&ev.target.closest('#bundle-up'))setTimeout(sync,60)});
     document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('#bundle-up'))setTimeout(sync,120)});
     if('MutationObserver' in window){var buyEl=document.getElementById('mlv-buy');if(buyEl)new MutationObserver(function(){sync()}).observe(buyEl,{childList:true,subtree:true,characterData:true})}
+  })();
+
+  /* Pipe journey: the copper line follows the scroll. Phones: it runs down to a reading line at 72% of the screen. Desktop: the row draws from the right while it crosses the screen. A station lights up when the line reaches its number. Forward only; the scroll listener exists only while the list is on screen and is dropped for good once the line is complete. */
+  (function(){
+    var ol=root.querySelector('#mlv-pipe .nums'),tr=root.querySelector('#mlv-pipe .nums-l'),ln=tr&&tr.firstElementChild;
+    if(!ol||!ln)return;
+    var lis=[].slice.call(ol.children),best=0,tick=false,live=false,io=null;
+    var full=function(){ln.style.transform='none';lis.forEach(function(li){li.classList.add('on')})};
+    if(reduce||!('IntersectionObserver' in window)||!window.requestAnimationFrame){full();return}
+    var run=function(){
+      tick=false;
+      var r=tr.getBoundingClientRect(),hz=r.width>r.height,L=hz?r.width:r.height,vh=window.innerHeight;if(!L)return;
+      var at=lis.map(function(li){var b=li.getBoundingClientRect();return hz?(r.right-b.right+16)/L:(b.top+16-r.top)/L});
+      var p=hz?(vh*.82-r.top)/(vh*.38):(vh*.72-r.top)/L;
+      p=Math.max(best,Math.min(1,p));best=p;
+      if(p>=1){full();listen(false);if(io)io.disconnect();return}
+      ln.style.transform=(hz?'scaleX(':'scaleY(')+p.toFixed(4)+')';
+      if(p>0)lis.forEach(function(li,i){if(p>=at[i]-.004)li.classList.add('on')});
+    };
+    var sc=function(){if(!tick){tick=true;requestAnimationFrame(run)}};
+    var listen=function(on){if(on===live)return;live=on;var f=on?'addEventListener':'removeEventListener';window[f]('scroll',sc,{passive:true});window[f]('resize',sc)};
+    io=new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;listen(on);if(on)sc()});
+    io.observe(ol);
+  })();
+
+  /* Count-up, once, when the number enters the screen: "4 שכבות" steps 1-2-3-4, the days-left number in the closing section counts down. The server-rendered number is the final one, so nothing depends on this running. */
+  (function(){
+    var els=[].slice.call(root.querySelectorAll('[data-mlvn]'));
+    if(!els.length||reduce||!('IntersectionObserver' in window)||!window.requestAnimationFrame)return;
+    var play=function(el){
+      var to=+el.getAttribute('data-mlvn'),from=+(el.getAttribute('data-from')||0),span=Math.abs(to-from);if(!span||isNaN(span))return;
+      var step=span<6,ms=+el.getAttribute('data-ms')||(step?span*160:900),t0=performance.now(),last=null;
+      (function f(t){
+        var k=Math.max(0,Math.min(1,(t-t0)/ms)),v=step?(k>=1?to:from+(to>from?1:-1)*Math.floor(k*span)):Math.round(from+(to-from)*(1-Math.pow(1-k,3)));
+        if(v!==last){last=v;el.textContent=v}
+        if(k<1)requestAnimationFrame(f);
+      })(t0);
+    };
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cio.unobserve(e.target);play(e.target)}})},{threshold:.6});
+    els.forEach(function(el){cio.observe(el)});
+  })();
+
+  /* Gallery swipe hint (phones, once per visit): 1.5s after load, if the gallery is still on its first photo and on screen, the first two slides lean toward the next one and return. */
+  (function(){
+    if(!track||reduce||track.children.length<2||!window.matchMedia('(max-width:900px)').matches)return;
+    try{if(sessionStorage.getItem('mlvNudge'))return}catch(e){return}
+    var moved=false;track.addEventListener('scroll',function(){moved=true},{passive:true,once:true});
+    var go=function(){setTimeout(function(){
+      if(moved||document.hidden||Math.abs(track.scrollLeft)>1)return;
+      var r=track.getBoundingClientRect();if(r.bottom<80||r.top>window.innerHeight)return;
+      try{sessionStorage.setItem('mlvNudge','1')}catch(e){}
+      track.classList.add('nudge');
+      track.addEventListener('animationend',function(ev){if(ev.animationName==='mlv-nudge')track.classList.remove('nudge')});
+    },1500)};
+    if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});
   })();
 })();
 </script>

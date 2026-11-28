@@ -2,7 +2,7 @@
   MALINVO announcement bar: a slow, continuous marquee on every page. Pure CSS (transform only), fixed height, no layout shift.
   The group of items is printed 6 times in one track and the track moves by exactly one group, so the loop has no seam.
   Only the first group is read by screen readers. RTL: the line moves to the right, so each item enters from its first word.
-  Pauses on hover/focus. prefers-reduced-motion: one static centered line (short wording on narrow screens).
+  Pauses on hover/focus, on a long press, and while the tab is hidden. prefers-reduced-motion: one static centered line (short wording on narrow screens).
   "מחיר השקה עד 31.12" is dropped after 31.12.2026 (Israel time): by Liquid at render and by the small script for cached pages.
 {%- endcomment -%}
 {%- assign ann_now = 'now' | date: '%s' | plus: 0 -%}
@@ -20,6 +20,8 @@
     {%- for i in (1..5) -%}<p class="mlv-ann__grp mlv-ann__dup" aria-hidden="true">{{ ann_grp }}</p>{%- endfor -%}
   </div>
 </div>
+{%- comment -%} The line stops while the tab is in the background (battery), and resumes with the tab. {%- endcomment -%}
+<script>document.addEventListener('visibilitychange',function(){var t=document.querySelector('.mlv-ann__track');if(t)t.style.animationPlayState=document.hidden?'paused':''});</script>
 {%- if ann_launch -%}
 <script>(function(){if(Date.now()>=Date.parse('2027-01-01T00:00:00+02:00'))[].slice.call(document.querySelectorAll('[data-ann-launch]')).forEach(function(e){e.remove()})})();</script>
 {%- endif -%}
@@ -27,7 +29,7 @@
 <style>
   .mlv-ann{display:flex;align-items:center;height:36px;background:#0e1d21;color:#f6efe8;font-family:var(--font-body--family);font-size:14px;font-weight:400;letter-spacing:.01em;line-height:1;overflow:hidden;direction:rtl;border-block-end:1px solid rgba(217,162,122,.22)}
   .mlv-ann__track{display:flex;flex:none;width:max-content;will-change:transform;animation:mlv-ann-run 28s linear infinite}
-  .mlv-ann:hover .mlv-ann__track,.mlv-ann:focus-within .mlv-ann__track{animation-play-state:paused}
+  .mlv-ann:hover .mlv-ann__track,.mlv-ann:active .mlv-ann__track,.mlv-ann:focus-within .mlv-ann__track{animation-play-state:paused}
   .mlv-ann__grp{flex:none;margin:0;white-space:nowrap;display:flex;align-items:center}
   .mlv-ann__it{display:inline-flex;align-items:center;gap:7px}
   .mlv-ann__ic{flex:none;display:block;height:15px;width:auto}
