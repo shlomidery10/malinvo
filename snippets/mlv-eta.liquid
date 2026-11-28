@@ -24,27 +24,5 @@
 -%}
 <li class="mlv-eta" data-eta data-min="{{ eta_min }}" data-max="{{ eta_max }}">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
-  <span>משלוח חינם · <span data-eta-text>יוצא תוך {{ eta_h_min }}-{{ eta_h_max }} ימי עסקים, משלוח עד {{ eta_t_max }} ימי עסקים</span>, עם מספר מעקב</span>
+  <span>משלוח חינם לכל הארץ · מעקב בכל שלב</span>
 </li>
-<script>
-  (function () {
-    var li = document.currentScript.previousElementSibling;
-    if (!li || !li.hasAttribute('data-eta') || !window.Intl) return;
-    var out = li.querySelector('[data-eta-text]');
-    try {
-      /* Today's calendar date in Israel, then count business days (Sun-Thu) on a UTC date so DST never shifts it */
-      var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-      var get = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return +parts[i].value; return NaN; };
-      var base = Date.UTC(get('year'), get('month') - 1, get('day'));
-      if (isNaN(base)) return;
-      var addBiz = function (n) {
-        var d = new Date(base);
-        while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); var w = d.getUTCDay(); if (w !== 5 && w !== 6) n--; }
-        return d;
-      };
-      var fmt = function (d) { return d.getUTCDate() + '.' + (d.getUTCMonth() + 1); };
-      var a = addBiz(+li.getAttribute('data-min')), b = addBiz(+li.getAttribute('data-max'));
-      out.innerHTML = 'הגעה משוערת: <bdi dir="ltr">' + fmt(a) + '–' + fmt(b) + '</bdi>';
-    } catch (e) {}
-  })();
-</script>
