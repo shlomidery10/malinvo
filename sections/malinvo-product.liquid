@@ -360,7 +360,8 @@
   #mlv .track{border-radius:0;gap:0}
   #mlv .slide{border-radius:0}
   /* First screen: a full-width square took ~59% of a phone screen, so the price sat below the fold. Cap the slide height; images keep object-fit:contain (whole slide, side bands in the slide colour), so no gallery content is cropped. */
-  #mlv .slide{aspect-ratio:auto;height:min(100vw,48vh);height:min(100vw,48svh)}
+  /* Owner request 28.11.2026: phones show the gallery as a full-width 4:5 frame so the 4:5 hero fills the screen edge to edge; square images sit centred with thin bands in the slide colour. */
+  #mlv .slide{aspect-ratio:4/5;height:auto}
   #mlv .thumbs{display:none}
   #mlv .dots{display:flex}
   #mlv .buy{gap:12px}
