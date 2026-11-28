@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "malinvo-track",
+      "settings": {
+        "email": "support.malinvo@gmail.com"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
