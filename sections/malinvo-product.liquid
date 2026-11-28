@@ -43,7 +43,9 @@
 #mlv .gal{position:sticky;top:90px;min-width:0}
 #mlv .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:10px;border-radius:var(--r);scrollbar-width:none}
 #mlv .track::-webkit-scrollbar{display:none}
-#mlv .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1;background:#f3ece5;border-radius:var(--r);overflow:hidden}
+/* Gallery frame is 4:5 everywhere (owner request 29.11.2026): all gallery images are 1600x2000. On desktop the column is capped so the whole frame plus thumbnails fits the screen height. */
+#mlv .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;background:#f3ece5;border-radius:var(--r);overflow:hidden}
+@media(min-width:901px){#mlv .gal{width:100%;max-width:max(360px,calc((100vh - 220px) * .8));max-width:max(360px,calc((100svh - 220px) * .8));justify-self:center}}
 #mlv .slide img{width:100%;height:100%;object-fit:contain;display:block}
 #mlv .slide video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 #mlv .th.is-vid{position:relative}
