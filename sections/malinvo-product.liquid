@@ -896,7 +896,8 @@
 
   {%- comment -%} Guides: internal links to the blog's latest 3 articles (merchant-picked blog, else "news"). Hidden when the blog has no articles. {%- endcomment -%}
   {%- assign g_blog = section.settings.guides_blog | default: blogs.news -%}
-  {%- if g_blog and g_blog.articles_count > 0 -%}
+  {%- comment -%} Off at the owner's request (28.11.2026); turn on with the "show_guides" setting. {%- endcomment -%}
+  {%- if section.settings.show_guides and g_blog and g_blog.articles_count > 0 -%}
   <section class="sec mist" id="mlv-guides" aria-labelledby="mlv-guides-h">
     <div class="n">
       <h2 id="mlv-guides-h">{{ section.settings.guides_heading | default: 'מדריכים' | escape }}</h2>
@@ -1334,6 +1335,7 @@
     { "type": "text", "id": "bulk_link_label", "label": "טקסט הקישור", "default": "כתבו לנו" },
     { "type": "url", "id": "bulk_link", "label": "קישור", "info": "ריק = עמוד צור קשר." },
     { "type": "header", "content": "מדריכים (מוסתר כשאין כתבות)" },
+    { "type": "checkbox", "id": "show_guides", "label": "להציג סקשן מדריכים", "default": false },
     { "type": "text", "id": "guides_heading", "label": "כותרת", "default": "מדריכים" },
     { "type": "blog", "id": "guides_blog", "label": "בלוג", "info": "ריק = הבלוג news. מוצגות 3 הכתבות האחרונות." },
     { "type": "header", "content": "סקשן 7: 30 יום להחליט" },
