@@ -21,6 +21,7 @@
   dialog#mlv-op::before,dialog#mlv-op::after{content:"";position:fixed;left:50%;top:50%;pointer-events:none;border-radius:50%;translate:-50% -50%;rotate:-18deg}
   dialog#mlv-op::before{width:min(150vw,1040px);aspect-ratio:1/.66;border:clamp(34px,7vw,74px) solid rgba(184,122,85,.085);animation:mlvop-ring 900ms var(--ease) backwards}
   dialog#mlv-op::after{width:min(190vw,1380px);aspect-ratio:1/.66;border:1.5px solid rgba(184,122,85,.22);animation:mlvop-ring 1100ms var(--ease) 80ms backwards}
+  #mlv-op .mlv-op__fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
   html.mlv-op-lock{overflow:hidden;scrollbar-gutter:stable}
   #mlv-op *{box-sizing:border-box}
   #mlv-op .mlv-op__stage{position:relative;z-index:1;margin:auto;width:100%;max-width:760px;padding:max(72px,calc(env(safe-area-inset-top) + 56px)) 20px max(40px,calc(env(safe-area-inset-bottom) + 28px))}
@@ -104,6 +105,7 @@
   <button type="button" class="mlv-op__x" data-op-close aria-label="סגירה">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
   </button>
+  <canvas class="mlv-op__fx" aria-hidden="true" data-op-fx></canvas>
   <div class="mlv-op__stage" data-op-stage>
 
     <section class="mlv-op__step" data-s="1">
@@ -189,9 +191,11 @@
     root.classList.add('mlv-op-lock');
     if(!qa)sess(true);
     setStep(n||1,true);
+    setTimeout(confetti,(n||1)===1?420:260);
   }
   function close(){if(d.open)d.close()}
   d.addEventListener('close',function(){
+    cancelAnimationFrame(fxRaf);
     root.classList.remove('mlv-op-lock');
     if(!done&&!qa)snooze();
     if(lastFocus&&document.contains(lastFocus))try{lastFocus.focus({preventScroll:true})}catch(e){}
@@ -201,6 +205,35 @@
     if(t.closest('[data-op-close]'))close();
     else if(t.closest('[data-op-next]'))swap(2);
   });
+
+  /* Confetti burst in brand colours: two cannons from the lower corners plus a pop behind the icon. Canvas only, no library. */
+  var fx=d.querySelector('[data-op-fx]'),fxRaf=0;
+  function confetti(){
+    if(!fx||!fx.getContext||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var c=fx.getContext('2d'),r=Math.min(devicePixelRatio||1,2),W=fx.clientWidth,H=fx.clientHeight;
+    if(!W||!H)return;
+    fx.width=W*r;fx.height=H*r;c.setTransform(r,0,0,r,0,0);
+    var col=['#b87a55','#8f5434','#e3b594','#d9a441','#0d1b1e','#f0cbb0','#c9935f'],P=[],sc=Math.max(.75,Math.min(W/900,1.35));
+    function gun(x,y,ang,spread,n,pow){for(var i=0;i<n;i++){var a=ang+(Math.random()-.5)*spread,v=pow*(.45+Math.random()*.75);
+      P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:(6+Math.random()*7)*sc,h:(9+Math.random()*9)*sc,rot:Math.random()*6.3,vr:(Math.random()-.5)*.36,
+        tilt:Math.random()*6.3,vt:.08+Math.random()*.14,k:Math.random()<.22?1:(Math.random()<.2?2:0),c:col[(Math.random()*col.length)|0],life:0,max:150+Math.random()*90})}}
+    var n=W<600?44:74,pw=(W<600?15:21)*Math.sqrt(H/800);
+    gun(-10,H*.74,-1.02,.75,n,pw);gun(W+10,H*.74,-2.12,.75,n,pw);
+    gun(W/2,H*.34,-1.57,6.28,W<600?26:40,pw*.42);
+    cancelAnimationFrame(fxRaf);
+    (function tick(){
+      c.clearRect(0,0,W,H);var alive=0;
+      for(var i=0;i<P.length;i++){var p=P[i];if(p.life>p.max)continue;alive++;
+        p.life++;p.vx*=.985;p.vy=p.vy*.985+.34;p.x+=p.vx+Math.sin(p.tilt)*.9;p.y+=p.vy;p.rot+=p.vr;p.tilt+=p.vt;
+        var o=p.life>p.max-40?(p.max-p.life)/40:1;if(o<0)o=0;
+        c.save();c.globalAlpha=o;c.translate(p.x,p.y);c.rotate(p.rot);c.fillStyle=p.c;
+        if(p.k===1){c.beginPath();c.arc(0,0,p.w*.5,0,6.3);c.fill()}
+        else if(p.k===2){c.strokeStyle=p.c;c.lineWidth=2.4*sc;c.lineCap='round';c.beginPath();c.moveTo(-p.h*.7,0);c.quadraticCurveTo(0,Math.sin(p.tilt)*p.h*.9,p.h*.7,0);c.stroke()}
+        else{c.scale(1,Math.cos(p.tilt));c.fillRect(-p.w/2,-p.h/2,p.w,p.h)}
+        c.restore();if(p.y>H+40)p.life=p.max+1}
+      if(alive)fxRaf=requestAnimationFrame(tick);else c.clearRect(0,0,W,H);
+    })();
+  }
 
   function setErr(msg){err.textContent=msg||'';if(msg){mail.setAttribute('aria-invalid','true')}else mail.removeAttribute('aria-invalid')}
   function busyOn(on){busy=on;btn.classList.toggle('is-loading',on);if(on)btn.setAttribute('aria-busy','true');else btn.removeAttribute('aria-busy')}
