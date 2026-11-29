@@ -2182,4 +2182,62 @@
       }
     ]
   }
+  ,
+  {
+    "name": "MALINVO - פופאפ הצעה במייל",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "פופאפ הרשמה בשני שלבים. קוד ההנחה נשלח במייל על ידי אוטומציה ב-Shopify. אין להקליד קוד בשום שדה כאן. לתצוגה מקדימה: הוסיפו ?mlv_offer=1 לכתובת כל עמוד."
+      },
+      { "type": "checkbox", "id": "mlv_op_enable", "label": "הפעלת הפופאפ (מתג ראשי)", "default": false },
+      {
+        "type": "select", "id": "mlv_op_trigger", "label": "מתי להציג",
+        "options": [
+          { "value": "either", "label": "מה שקורה ראשון: השהיה או גלילה" },
+          { "value": "delay", "label": "השהיה בלבד" },
+          { "value": "scroll", "label": "גלילה בלבד" }
+        ],
+        "default": "either"
+      },
+      { "type": "range", "id": "mlv_op_delay", "min": 3, "max": 60, "step": 1, "unit": "sec", "label": "השהיה בשניות", "default": 25 },
+      { "type": "range", "id": "mlv_op_scroll", "min": 10, "max": 90, "step": 5, "unit": "%", "label": "אחוז גלילה", "default": 45 },
+      { "type": "checkbox", "id": "mlv_op_exit", "label": "הצגה גם כשהעכבר יוצא מהדף (מחשב בלבד, אחרי 15 שניות)", "default": true },
+      { "type": "range", "id": "mlv_op_days", "min": 1, "max": 60, "step": 1, "unit": "d", "label": "ימים עד שנציג שוב למי שסגר", "default": 14 },
+      {
+        "type": "select", "id": "mlv_op_pages", "label": "באילו עמודים",
+        "options": [
+          { "value": "all", "label": "כל העמודים (חוץ מעגלה, חשבון ומדיניות)" },
+          { "value": "not_product", "label": "הכל חוץ מעמוד מוצר" }
+        ],
+        "default": "all"
+      },
+      { "type": "checkbox", "id": "mlv_op_consent_checkbox", "label": "תיבת אישור חובה (לא מסומנת מראש) ליד טקסט ההסכמה", "default": false },
+      { "type": "color", "id": "mlv_op_accent", "label": "צבע הדגשה (שורה שנייה בכותרת)", "default": "#8f5434" },
+      { "type": "color", "id": "mlv_op_bg", "label": "צבע רקע", "default": "#fbf6ef" },
+      { "type": "header", "content": "שלב 1" },
+      { "type": "text", "id": "mlv_op_s1_l1", "label": "כותרת, שורה 1", "default": "מחכה לכם הטבה" },
+      { "type": "text", "id": "mlv_op_s1_l2", "label": "כותרת, שורה 2 (בצבע הדגשה)", "default": "למקלחת הבאה" },
+      { "type": "text", "id": "mlv_op_s1_q", "label": "שאלה", "default": "רוצים לגלות מה זה?" },
+      { "type": "text", "id": "mlv_op_s1_yes", "label": "כפתור אישור", "default": "כן, מגלים!" },
+      { "type": "text", "id": "mlv_op_s1_no", "label": "קישור דחייה", "default": "לא תודה, אוותר על ההטבה" },
+      { "type": "header", "content": "שלב 2" },
+      { "type": "text", "id": "mlv_op_s2_l1", "label": "כותרת, שורה 1", "default": "10% הנחה" },
+      { "type": "text", "id": "mlv_op_s2_l2", "label": "כותרת, שורה 2 (בצבע הדגשה)", "default": "על Nova" },
+      { "type": "text", "id": "mlv_op_s2_sub", "label": "טקסט מעל השדה", "default": "הקוד נשלח אליכם למייל. מזינים אותו בקופה." },
+      { "type": "text", "id": "mlv_op_s2_ph", "label": "טקסט בתוך שדה המייל", "default": "המייל שלכם" },
+      { "type": "text", "id": "mlv_op_s2_btn", "label": "כפתור שליחה", "default": "לקבלת ההנחה" },
+      { "type": "textarea", "id": "mlv_op_s2_consent", "label": "טקסט הסכמה", "default": "בהשארת המייל אתם מאשרים קבלת עדכונים והצעות מ-MALINVO במייל. אפשר להסיר את עצמכם בכל רגע." },
+      { "type": "text", "id": "mlv_op_s2_no", "label": "קישור דחייה", "default": "לא תודה, אוותר על ההטבה" },
+      { "type": "header", "content": "שלב 3 - הצלחה" },
+      { "type": "text", "id": "mlv_op_s3_h", "label": "כותרת", "default": "הקוד בדרך אליכם" },
+      { "type": "textarea", "id": "mlv_op_s3_body", "label": "טקסט", "default": "שלחנו אותו למייל. אם הוא לא בתיבה הראשית, שווה להציץ בספאם או בקידומים." },
+      { "type": "text", "id": "mlv_op_s3_btn", "label": "כפתור סגירה", "default": "ממשיכים לקנות" },
+      { "type": "text", "id": "mlv_op_dup", "label": "טקסט כשהמייל כבר רשום", "default": "המייל הזה כבר רשום אצלנו. הקוד נשלח אליו - כדאי לחפש בתיבה, גם בספאם." },
+      { "type": "header", "content": "הודעות שגיאה" },
+      { "type": "text", "id": "mlv_op_err_email", "label": "מייל לא תקין", "default": "נראה שיש טעות בכתובת. אפשר לבדוק שוב?" },
+      { "type": "text", "id": "mlv_op_err_gen", "label": "שגיאה כללית", "default": "משהו השתבש. אפשר לנסות שוב?" },
+      { "type": "text", "id": "mlv_op_err_consent", "label": "לא סומנה תיבת האישור", "default": "כדי להמשיך צריך לסמן את תיבת האישור." }
+    ]
+  }
 ]
