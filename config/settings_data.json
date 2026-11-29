@@ -141,6 +141,6 @@
       "color2": "#DFDFDF"
     },
     "empty_cart_button_link": "shopify://products/malinvo-nova",
-    "mlv_op_enable": false
+    "mlv_op_enable": true
   }
 }
