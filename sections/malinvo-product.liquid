@@ -760,6 +760,8 @@
     </div></div>
   </section>
 
+  {%- comment -%} Stream section off at the owner's request (29.11.2026); the video already sits in the gallery. Turn on with the "show_stream" setting. {%- endcomment -%}
+  {%- if section.settings.show_stream -%}
   {%- comment -%} Stream comparison: two illustrations, old head against Nova, then the stream video. The feature-by-feature comparison lives once, in the table (#mlv-compare). {%- endcomment -%}
   {%- assign vs_logo = images['malinvo_logo_dark.png'] -%}
   <section class="sec mist" id="mlv-stream">
@@ -814,6 +816,7 @@
       {%- endif -%}
     </div>
   </section>
+  {%- endif -%}
 
   {%- if show_claims -%}
   <section class="sec" id="mlv-adults">
@@ -1349,6 +1352,7 @@
     { "type": "text", "id": "bulk_link_label", "label": "טקסט הקישור", "default": "כתבו לנו" },
     { "type": "url", "id": "bulk_link", "label": "קישור", "info": "ריק = עמוד צור קשר." },
     { "type": "header", "content": "מדריכים (מוסתר כשאין כתבות)" },
+    { "type": "checkbox", "id": "show_stream", "label": "להציג סקשן זרם (לפני/אחרי + סרטון)", "default": false },
     { "type": "checkbox", "id": "show_compare", "label": "להציג טבלת השוואה מול ראש מקלחת רגיל", "default": false },
     { "type": "checkbox", "id": "show_guides", "label": "להציג סקשן מדריכים", "default": false },
     { "type": "text", "id": "guides_heading", "label": "כותרת", "default": "מדריכים" },
