@@ -825,7 +825,8 @@
   {%- endif -%}
 
   {% render 'mlv-benefits', img: section.settings.benefits_image %}
-  {% render 'mlv-compare', price: from_price, claims: show_claims %}
+  {%- comment -%} Comparison table off at the owner's request (29.11.2026); turn on with the "show_compare" setting. {%- endcomment -%}
+  {%- if section.settings.show_compare -%}{% render 'mlv-compare', price: from_price, claims: show_claims %}{%- endif -%}
 
   {%- comment -%} Real parent reviews and real customer photos. Both sections stay hidden until the merchant fills them in the theme editor; nothing here is placeholder content. {%- endcomment -%}
   {%- capture rv_html -%}
@@ -1344,6 +1345,7 @@
     { "type": "text", "id": "bulk_link_label", "label": "טקסט הקישור", "default": "כתבו לנו" },
     { "type": "url", "id": "bulk_link", "label": "קישור", "info": "ריק = עמוד צור קשר." },
     { "type": "header", "content": "מדריכים (מוסתר כשאין כתבות)" },
+    { "type": "checkbox", "id": "show_compare", "label": "להציג טבלת השוואה מול ראש מקלחת רגיל", "default": false },
     { "type": "checkbox", "id": "show_guides", "label": "להציג סקשן מדריכים", "default": false },
     { "type": "text", "id": "guides_heading", "label": "כותרת", "default": "מדריכים" },
     { "type": "blog", "id": "guides_blog", "label": "בלוג", "info": "ריק = הבלוג news. מוצגות 3 הכתבות האחרונות." },
