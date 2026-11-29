@@ -243,6 +243,8 @@
 @media(min-width:560px){#mlv .big-fig{border-radius:var(--r)}}
 @media(min-width:750px){#mlv .big-fig{--fw:min(calc(100vw - 64px),960px)}}
 #mlv .big-fig img{display:block;width:100%;height:auto}
+#mlv .big-cta{margin-top:22px;text-align:center}
+#mlv .big-cta .btn{min-width:min(100%,320px)}
 #mlv .big-fig figcaption{position:absolute;bottom:10px;inset-inline-start:12px;margin:0;padding:2px 10px;border-radius:999px;background:rgba(21,35,43,.85);color:#fff;font-size:13px;line-height:1.6}
 #mlv .journey-h{margin:0 0 22px;font:900 clamp(2rem,7.4vw,3.4rem)/1.08 var(--disp);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 #mlv .journey-e{margin:16px 0 4px;font-weight:700;color:var(--ink);line-height:1.5}
@@ -753,6 +755,8 @@
         </figure>
         {%- endif -%}
         <p class="big-by">את המים לשתייה כבר סידרתם. הגיע תור המקלחת.</p>
+        {%- comment -%} Owner request 29.11.2026: a button under the 4-layers image that jumps back up to the bundle picker. {%- endcomment -%}
+        <p class="big-cta"><a href="#bundle-up" class="btn" data-to-buy>לבחירת חבילה ורכישה</a></p>
     </div></div>
   </section>
 
