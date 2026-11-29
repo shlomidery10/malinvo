@@ -243,6 +243,21 @@
 @media(min-width:560px){#mlv .big-fig{border-radius:var(--r)}}
 @media(min-width:750px){#mlv .big-fig{--fw:min(calc(100vw - 64px),960px)}}
 #mlv .big-fig img{display:block;width:100%;height:auto}
+/* 4 layers block, redesigned 29.11.2026: cream ground that matches the layers image, centred copper numeral, copper underline instead of black marker. */
+#mlv .big-s.lay{background:var(--sand);text-align:center;padding-block:clamp(44px,7vw,88px) clamp(44px,6vw,72px)}
+#mlv .lay .n{display:flex;flex-direction:column;align-items:center}
+#mlv .lay-eye{margin:0;display:inline-flex;align-items:center;gap:10px;font:700 .8rem/1 var(--disp);letter-spacing:.14em;color:var(--teal-d)}
+#mlv .lay-eye::before,#mlv .lay-eye::after{content:"";width:28px;height:1px;background:currentColor;opacity:.55}
+#mlv .lay-n{margin:18px 0 0;display:flex;align-items:center;justify-content:center;gap:14px;direction:rtl}
+#mlv .lay-n__d{font:900 clamp(6rem,24vw,9.5rem)/.82 var(--disp);color:var(--teal);background:linear-gradient(160deg,#d29a72 0%,var(--teal) 45%,var(--teal-d) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#mlv .lay-n__w{font:800 clamp(1.35rem,4.6vw,1.9rem)/1.08 var(--disp);color:var(--ink);text-align:start;padding-inline-start:14px;border-inline-start:2px solid rgba(184,122,85,.45)}
+#mlv .lay-t{margin:20px auto 0;max-width:34ch;font:500 clamp(1.05rem,3.6vw,1.3rem)/1.65 var(--body);color:var(--ink2);text-wrap:pretty}
+#mlv .lay-t em{font-style:normal;font-weight:800;color:var(--ink);background:linear-gradient(transparent 62%,rgba(217,162,122,.42) 62%,rgba(217,162,122,.42) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em}
+#mlv .lay .big-fig{margin-block:clamp(18px,3vw,30px) 4px;border-radius:0;box-shadow:none}
+@media(min-width:560px){#mlv .lay .big-fig{border-radius:var(--r);box-shadow:0 30px 60px -40px rgba(80,45,20,.35)}}
+#mlv .lay-by{margin:clamp(18px,3vw,26px) 0 0;font-size:1rem;color:var(--muted)}
+#mlv .lay-by b{color:var(--ink);font-weight:800}
+#mlv .lay .big-cta{margin-top:20px}
 #mlv .big-cta{margin-top:22px;text-align:center}
 #mlv .big-cta .btn{min-width:min(100%,320px)}
 #mlv .big-fig figcaption{position:absolute;bottom:10px;inset-inline-start:12px;margin:0;padding:2px 10px;border-radius:999px;background:rgba(21,35,43,.85);color:#fff;font-size:13px;line-height:1.6}
@@ -741,9 +756,10 @@
         <p class="big-inf">המחקר נעשה על מבוגרים. את המסקנה לגבי גוף קטן תסיקו בעצמכם.</p>
     </div></div>
     {%- endif -%}
-    <div class="big-s"><div class="n">
-        <p class="big-n"><span data-mlvn="4" data-from="1">4</span><small>שכבות</small></p>
-        <p class="big-t">בתוך פילטר אחד. המים עוברים דרך כולן, ו<mark>החול, החלודה והמשקעים נשארים בפילטר</mark>. הכלור מופחת.</p>
+    <div class="big-s lay"><div class="n">
+        <p class="lay-eye">מה יש בתוך הידית</p>
+        <p class="lay-n"><span class="lay-n__d" data-mlvn="4" data-from="1">4</span><span class="lay-n__w">שכבות<br>סינון</span></p>
+        <p class="lay-t">בתוך פילטר אחד. המים עוברים דרך כולן, <em>והחול, החלודה והמשקעים נשארים בפילטר</em>. הכלור מופחת.</p>
         {%- assign layers_m = images['malinvo_nova_layers_v2_m.jpg'] -%}
         {%- assign layers_d = images['malinvo_nova_layers_v2_d.jpg'] -%}
         {%- if layers_m and layers_d -%}
@@ -754,7 +770,7 @@
           </picture>
         </figure>
         {%- endif -%}
-        <p class="big-by">את המים לשתייה כבר סידרתם. הגיע תור המקלחת.</p>
+        <p class="lay-by">את המים לשתייה כבר סידרתם. <b>הגיע תור המקלחת.</b></p>
         {%- comment -%} Owner request 29.11.2026: a button under the 4-layers image that jumps back up to the bundle picker. {%- endcomment -%}
         <p class="big-cta"><a href="#bundle-up" class="btn" data-to-buy>לבחירת חבילה ורכישה</a></p>
     </div></div>
