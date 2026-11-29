@@ -132,7 +132,7 @@
         {%- endif -%}
         {%- if form.id == 'mlv-op-form' -%}
           {%- capture op_errs -%}{{ form.errors | default_errors }}{%- endcapture -%}
-          <i hidden data-mlv-op-result="{% if form.posted_successfully? %}ok{% elsif form.errors %}{% if op_errs contains 'already' or op_errs contains 'taken' %}dup{% else %}err{% endif %}{% endif %}"></i>
+          <i hidden data-mlv-op-result="{% if form.posted_successfully? %}ok{% elsif form.errors %}{% if op_errs contains 'already' or op_errs contains 'taken' or op_errs contains 'כבר' %}dup{% else %}err{% endif %}{% endif %}" data-msg="{{ op_errs | strip_html | strip | escape }}"></i>
         {%- endif -%}
       {%- endform -%}
       <button type="button" class="mlv-op__no mlv-op__r" style="--i:4" data-op-close>{{ settings.mlv_op_s2_no | escape }}</button>
@@ -203,31 +203,35 @@
   });
 
   function setErr(msg){err.textContent=msg||'';if(msg){mail.setAttribute('aria-invalid','true')}else mail.removeAttribute('aria-invalid')}
-  function busyOn(on){busy=on;btn.disabled=on;btn.classList.toggle('is-loading',on);if(on)btn.setAttribute('aria-busy','true');else btn.removeAttribute('aria-busy')}
+  function busyOn(on){busy=on;btn.classList.toggle('is-loading',on);if(on)btn.setAttribute('aria-busy','true');else btn.removeAttribute('aria-busy')}
   function success(dup){
     busyOn(false);done=true;signed();
     if(dup)d.querySelector('[data-op-body]').textContent=ds.dup;
-    d.classList.remove('is-posted');
     setStep(3,true);d.scrollTop=0;
   }
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(busy)return;
+  /* Shopify protects customer forms with hCaptcha: its script takes the submit, fetches a token and posts the form
+     natively. So we only validate on the button click, then let the native submit run; the page comes back to
+     return_to with ?customer_posted=true and the block below opens step 3. */
+  function challengeUp(){
+    var f=document.querySelectorAll('iframe[src*="hcaptcha"]');
+    for(var i=0;i<f.length;i++){var b=f[i].getBoundingClientRect();
+      if(b.width>200&&b.height>200&&getComputedStyle(f[i].parentNode).visibility!=='hidden'&&getComputedStyle(f[i]).visibility!=='hidden')return true}
+    return false;
+  }
+  btn.addEventListener('click',function(e){
+    if(busy){e.preventDefault();e.stopPropagation();return}
     var v=mail.value.trim();
-    if(hp&&hp.value){success(false);return}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){setErr(ds.eEmail);mail.focus();return}
-    if(cons&&!cons.checked){setErr(ds.eConsent||ds.eGen);cons.focus();return}
-    setErr('');busyOn(true);
-    fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'text/html'},credentials:'same-origin',redirect:'follow'})
-    .then(function(r){
-      if(r.redirected&&/\/challenge/.test(r.url)){HTMLFormElement.prototype.submit.call(form);return}
-      return r.text().then(function(t){
-        var m=new DOMParser().parseFromString(t,'text/html').querySelector('[data-mlv-op-result]');
-        var res=m?m.getAttribute('data-mlv-op-result'):(/customer_posted=true/.test(r.url)?'ok':'err');
-        if(res==='ok')success(false);else if(res==='dup')success(true);else{busyOn(false);setErr(ds.eGen)}
-      });
-    }).catch(function(){busyOn(false);setErr(ds.eGen)});
-  });
+    if(hp&&hp.value){e.preventDefault();e.stopPropagation();success(false);return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){e.preventDefault();e.stopPropagation();setErr(ds.eEmail);mail.focus();return}
+    if(cons&&!cons.checked){e.preventDefault();e.stopPropagation();setErr(ds.eConsent||ds.eGen);cons.focus();return}
+    setErr('');
+    setTimeout(function(){busyOn(true)},0);
+    var n=0,iv=setInterval(function(){
+      /* a visible captcha challenge lives under the modal top layer: step aside so it can be solved */
+      if(challengeUp()){clearInterval(iv);done=true;close();done=false;return}
+      if(++n>60){clearInterval(iv);busyOn(false);setErr(ds.eGen)}
+    },500);
+  },true);
   mail.addEventListener('input',function(){if(err.textContent)setErr('')});
 
   document.addEventListener('click',function(e){
@@ -250,12 +254,14 @@
   }
   function go(){if(armed)return;armed=true;attempt()}
 
-  /* Return from a /challenge round trip or a normal posted page: show success. */
-  var posted=d.querySelector('[data-mlv-op-result="ok"]');
-  if(posted||/[?&]customer_posted=true/.test(location.search)){
+  /* Back from the native post: success, already-registered, or a server-side error. */
+  var mk=d.querySelector('[data-mlv-op-result]'),res=mk?mk.getAttribute('data-mlv-op-result'):'';
+  if(res==='ok'||/[?&]customer_posted=true/.test(location.search)){
     try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])customer_posted=true&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
-    shown=false;success(false);open(3);return;
+    success(false);open(3);return;
   }
+  if(res==='dup'){success(true);open(3);return}
+  if(res==='err'){open(2);setErr(mk.getAttribute('data-msg')||ds.eGen);return}
   if(qa){open(1);return}
   if(ds.enable!=='true'||ds.design==='true'||ds.skipProduct==='true')return;
   var o=get();
