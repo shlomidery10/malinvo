@@ -27,6 +27,9 @@
 {%- endif -%}
 
 <style>
+  /* The running bar stays pinned at the top while scrolling (owner request 29.11.2026); the sticky header sits right under it. */
+  .shopify-section.mlv-announce-section{position:sticky;top:0;z-index:calc(var(--layer-menu-drawer, 30) + 1)}
+  .header-section:has(> #header-component[sticky='always']){top:35px}
   .mlv-ann{display:flex;align-items:center;height:36px;background:#0e1d21;color:#f6efe8;font-family:var(--font-body--family);font-size:14px;font-weight:400;letter-spacing:.01em;line-height:1;overflow:hidden;direction:rtl;border-block-end:1px solid rgba(217,162,122,.22)}
   .mlv-ann__track{display:flex;flex:none;width:max-content;will-change:transform;animation:mlv-ann-run 28s linear infinite}
   .mlv-ann:hover .mlv-ann__track,.mlv-ann:active .mlv-ann__track,.mlv-ann:focus-within .mlv-ann__track{animation-play-state:paused}
