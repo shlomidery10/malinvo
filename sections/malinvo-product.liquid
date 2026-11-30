@@ -954,29 +954,7 @@
   </section>
   {%- endif -%}
 
-  <section class="final sec" id="mlv-final">
-    <div class="n">
-      {%- assign fimg = section.settings.final_image -%}
-      <figure class="final-m" data-rv>
-        {%- if fimg -%}
-          <img src="{{ fimg | image_url: width: 1040 }}" srcset="{{ fimg | image_url: width: 520 }} 520w, {{ fimg | image_url: width: 720 }} 720w, {{ fimg | image_url: width: 840 }} 840w, {{ fimg | image_url: width: 1040 }} 1040w" sizes="(min-width:560px) 520px, (min-resolution: 3dppx) 60vw, (min-resolution: 2.5dppx) 72vw, 92vw" width="{{ fimg.width }}" height="{{ fimg.height }}" loading="lazy" decoding="async" alt="{{ fimg.alt | default: 'MALINVO: משלוח חינם, מעקב במייל ו-30 יום להחליט' | escape }}">
-        {%- else -%}
-          {%- assign fph = images['malinvo_black_01_hero.png'] -%}
-          <img src="{{ fph | image_url: width: 1040 }}" srcset="{{ fph | image_url: width: 520 }} 520w, {{ fph | image_url: width: 720 }} 720w, {{ fph | image_url: width: 840 }} 840w, {{ fph | image_url: width: 1040 }} 1040w" sizes="(min-width:560px) 520px, (min-resolution: 3dppx) 60vw, (min-resolution: 2.5dppx) 72vw, 92vw" width="{{ fph.width }}" height="{{ fph.height }}" loading="lazy" decoding="async" alt="MALINVO Nova: משלוח חינם, מעקב במייל ו-30 יום להחליט">
-        {%- endif -%}
-      </figure>
-      <h2>30 יום להחליט, אצלכם בבית</h2>
-      <p class="lead">תתקינו, תתקלחו, ותסתכלו על הפילטר. אם זה לא זה, מחזירים.{%- if cur.compare_at_price > cur.price %} <span data-launch-hide>ב-1.1.2027 המחיר עולה ל-<bdi>₪{{ cur.compare_at_price | money_without_currency }}</bdi>.</span>{%- endif -%}</p>
-      {%- comment -%} Days left at the launch price: filled by the launch countdown script (real date, visitor's clock); stays hidden without JS and after 31.12.2026. {%- endcomment -%}
-      {%- if cur.compare_at_price > cur.price -%}<p class="final-left" data-launch-left hidden></p>{%- endif -%}
-      <ul class="trio"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>משלוח חינם</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>מעקב במייל</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>תשלום מאובטח</li></ul>
-      {%- if cur.compare_at_price > cur.price -%}
-      <a href="#bundle-up" class="btn" data-to-buy data-launch-swap="לבחירת חבילה">לבחירת חבילה במחיר השקה</a>
-      {%- else -%}
-      <a href="#bundle-up" class="btn" data-to-buy>לבחירת חבילה</a>
-      {%- endif -%}
-    </div>
-  </section>
+  {%- comment -%} The closing "30 יום להחליט, אצלכם בבית" section was removed at the owner's request. The 30-day promise still appears in the buy box, the announcement bar and the FAQ. {%- endcomment -%}
 </div>
 {% render 'mlv-img-loader' %}
 {%- assign st_launch = false -%}{%- if from_v.compare_at_price > from_v.price -%}{%- assign st_launch = true -%}{%- endif -%}
