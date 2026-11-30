@@ -17,6 +17,7 @@
       {%- if img -%}
       <img src="{{ img | image_url: width: 800 }}" srcset="{{ img | image_url: width: 400 }} 400w, {{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 800 }} 800w, {{ img | image_url: width: 1200 }} 1200w" sizes="(min-width:901px) 520px, calc(100vw - 32px)" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async" alt="{{ inst_alt }}">
       {%- else -%}
+      {%- comment -%} asset_img_url cannot resize .webp theme assets (it returns a placeholder), so this one is served as is. {%- endcomment -%}
       <img src="{{ 'mlv-install-steps.webp' | asset_url }}" width="1200" height="1600" loading="lazy" decoding="async" alt="{{ inst_alt }}">
       {%- endif -%}
     </figure>

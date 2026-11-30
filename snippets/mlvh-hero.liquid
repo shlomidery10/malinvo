@@ -15,13 +15,17 @@
 {%- enddoc -%}
 {%- assign scene_m = img_m | default: img_d -%}
 {%- assign scene_d = img_d | default: img_m -%}
-{%- assign asset_src = 'mlv-offer-1set.png' | asset_url -%}
+{%- comment -%} The hero asset is a 1000px PNG shown at about 320px on phones: phones get a 640px copy, large screens the full file. {%- endcomment -%}
+{%- assign asset_src = 'mlv-offer-1set.png' | asset_img_url: '640x640' -%}
+{%- assign asset_src_l = 'mlv-offer-1set.png' | asset_url -%}
+{%- capture asset_set -%}{{ asset_src }} 640w, {{ asset_src_l }} 1000w{%- endcapture -%}
+{%- assign asset_sizes = '(min-width:901px) 560px, 320px' -%}
 <!--mlv-preload-->
 {%- if use_scene and scene_m -%}
 {%- if scene_d != scene_m -%}<link rel="preload" as="image" fetchpriority="high" media="(min-width:901px)" imagesrcset="{{ scene_d | image_url: width: 900 }} 900w, {{ scene_d | image_url: width: 1400 }} 1400w" imagesizes="50vw">{%- endif -%}
 <link rel="preload" as="image" fetchpriority="high"{% if scene_d != scene_m %} media="(max-width:900.98px)"{% endif %} imagesrcset="{{ scene_m | image_url: width: 360 }} 360w, {{ scene_m | image_url: width: 480 }} 480w, {{ scene_m | image_url: width: 640 }} 640w" imagesizes="(min-width:901px) 50vw, 100vw">
 {%- else -%}
-<link rel="preload" as="image" fetchpriority="high" href="{{ asset_src }}">
+<link rel="preload" as="image" fetchpriority="high" href="{{ asset_src }}" imagesrcset="{{ asset_set }}" imagesizes="{{ asset_sizes }}">
 {%- endif -%}
 <!--mlv-preload-->
 <section class="hero" id="mlvh-hero" aria-labelledby="mlvh-h1">
@@ -39,7 +43,7 @@
     </div>
     {%- else -%}
     <div class="hero-m">
-      <img src="{{ asset_src }}" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async" alt="ראש מקלחת MALINVO Nova שחור עומד, והפילטר המתחלף לידו">
+      <img src="{{ asset_src }}" srcset="{{ asset_set }}" sizes="{{ asset_sizes }}" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async" alt="ראש מקלחת MALINVO Nova שחור עומד, והפילטר המתחלף לידו">
     </div>
     {%- endif -%}
     <div class="hero-b">
