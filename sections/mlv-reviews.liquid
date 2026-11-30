@@ -1,0 +1,290 @@
+{%- comment -%}
+  Customer reviews: ink band + photo carousel + one-at-a-time quote carousel (CSS scroll-snap, small vanilla JS).
+  Data: "review" blocks today. Each card is rendered by snippets/mlv-review-card.liquid from plain values, so the
+  loop below can later be swapped for reviews-app data without touching markup, CSS or JS.
+  CONTENT INTEGRITY: review text, names and ratings are printed exactly as entered. sample_mode (default ON) marks the
+  whole section as sample content, hides every "verified" icon and ignores the sub line setting. The sample_asset
+  fallback photos are used ONLY while sample_mode is on; they can never appear as real customer photos.
+{%- endcomment -%}
+{%- liquid
+  assign sample = section.settings.sample_mode
+  assign uid = 'mlvr-' | append: section.id
+  assign max_quotes = 8
+  assign photo_total = 0
+  assign quote_total = 0
+  for block in section.blocks
+    if block.settings.photo != blank
+      assign photo_total = photo_total | plus: 1
+    elsif sample and block.settings.sample_asset != blank
+      assign photo_total = photo_total | plus: 1
+    endif
+    if block.settings.text != blank and quote_total < max_quotes
+      assign quote_total = quote_total | plus: 1
+    endif
+  endfor
+  assign show_photos = false
+  if photo_total >= 4
+    assign show_photos = true
+  endif
+  assign sub = section.settings.subheading
+  if sample
+    assign sub = 'חוויות מהמקלחת, במילים של הלקוחות'
+  endif
+-%}
+<style>
+.mlvr{--rv-band-bg:#0d1b1e;--rv-band-text:#fbf6ef;--rv-band-star:#d9a27a;--rv-bg:#fbf6ef;--rv-skeleton:#f3ede4;--rv-skeleton-hi:#ebe3d7;--rv-ink:#0d1b1e;--rv-quote-star:#b87a55;--rv-link:#8f5434;--rv-dot-inactive:rgba(13,27,30,.5);--rv-card-radius:32px;--rv-card-ratio:3 / 4;--rv-card-w:clamp(200px,59vw,260px);--rv-card-w-tablet:220px;--rv-track-max:1100px;--rv-gap:12px;--rv-gutter:16px;--rv-band-pad:40px;--rv-part-gap:32px;--rv-band-star-size:32px;--rv-card-star-size:14px;--rv-quote-star-size:20px;--rv-quote-size:20px;--rv-quote-lh:1.5;--rv-quote-lines:4;--rv-arrow-size:44px;--rv-dot-size:8px;--rv-dot-hit:24px;--rv-dot-active-w:20px;--rv-ease:cubic-bezier(.2,.7,.2,1);--rv-dur:320ms;
+  --rv-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 18.1l-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z'/%3E%3C/svg%3E");
+  display:block;direction:rtl;text-align:center;background:var(--rv-bg);color:var(--rv-ink);font-family:"Heebo","Rubik",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.mlvr *,.mlvr *::before,.mlvr *::after{box-sizing:border-box}
+.mlvr .mlvr__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mlvr button{appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mlvr :focus-visible{outline:2px solid var(--rv-ink);outline-offset:3px}
+/* stars: one element, 5 masked tiles, filled from the right (RTL) up to --n */
+.mlvr .mlvr__stars{--s:var(--rv-card-star-size);--g:2px;--on:#fff;--off:rgba(255,255,255,.35);display:block;flex:none;width:calc(var(--s)*5 + var(--g)*4);height:var(--s);background:linear-gradient(to left,var(--on) calc(var(--n,5)*(var(--s) + var(--g))),var(--off) 0);-webkit-mask:var(--rv-star) 0 0/var(--s) var(--s) space no-repeat;mask:var(--rv-star) 0 0/var(--s) var(--s) space no-repeat}
+.mlvr .mlvr__ok{display:inline-block;width:14px;height:14px;margin-inline-start:4px;vertical-align:-2px}
+/* sample marker */
+.mlvr .mlvr__ribbon{margin:0;padding:9px 16px;background:var(--rv-link);color:#fff;font:700 13px/1.4 "Heebo",system-ui,sans-serif}
+.mlvr .mlvr__pill{display:block;width:fit-content;margin:0 auto 12px;padding:3px 12px;border-radius:999px;background:#f3ede4;color:var(--rv-link);font:600 12px/18px "Heebo",system-ui,sans-serif}
+/* 1. band */
+.mlvr .mlvr__band{display:flex;flex-direction:column;align-items:center;padding:var(--rv-band-pad) 20px;background:var(--rv-band-bg);color:var(--rv-band-text)}
+.mlvr .mlvr__band :focus-visible{outline-color:var(--rv-band-star)}
+.mlvr .mlvr__band .mlvr__stars{--s:var(--rv-band-star-size);--g:4px;--on:var(--rv-band-star)}
+.mlvr h2.mlvr__h{margin:16px 0 0;padding:0;font:700 28px/1.2 "Rubik","Heebo",system-ui,sans-serif;letter-spacing:-.01em;color:var(--rv-band-text);text-align:center;text-wrap:balance}
+.mlvr .mlvr__sub{margin:8px 0 0;font:400 16px/1.5 "Heebo",system-ui,sans-serif;color:var(--rv-band-text);opacity:.8;text-wrap:balance}
+/* 2. photo carousel */
+.mlvr .mlvr__photos{padding-top:var(--rv-part-gap)}
+.mlvr .mlvr__rail{position:relative}
+.mlvr .mlvr__body > :last-child{padding-bottom:40px}
+.mlvr .mlvr__track{display:flex;gap:var(--rv-gap);margin:0;padding:0 var(--rv-gutter);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--rv-gutter);overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mlvr .mlvr__track::-webkit-scrollbar{display:none}
+.mlvr .mlvr__track:focus-visible{outline-offset:-2px}
+.mlvr .mlvr__card{flex:0 0 var(--rv-card-w);scroll-snap-align:start}
+.mlvr .mlvr__card:first-child{margin-inline-start:auto}
+.mlvr .mlvr__card:last-child{margin-inline-end:auto}
+.mlvr .mlvr__ph{position:relative;display:block;width:100%;aspect-ratio:var(--rv-card-ratio);border-radius:var(--rv-card-radius);overflow:hidden;background:linear-gradient(100deg,var(--rv-skeleton) 30%,var(--rv-skeleton-hi) 50%,var(--rv-skeleton) 70%) 0 0/300% 100%;animation:mlvr-shimmer 1.2s linear infinite;text-align:center}
+.mlvr .mlvr__ph.is-loaded{animation:none}
+@keyframes mlvr-shimmer{from{background-position:100% 0}to{background-position:0 0}}
+.mlvr .mlvr__img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0}
+.mlvr .mlvr__ph::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(to top,rgba(13,27,30,.85) 0%,rgba(13,27,30,.70) 24%,rgba(13,27,30,.25) 42%,rgba(13,27,30,0) 56%)}
+.mlvr .mlvr__cap{position:absolute;z-index:1;inset-inline:12px;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}
+.mlvr .mlvr__name{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 15px/20px "Heebo",system-ui,sans-serif;color:#fff}
+.mlvr button.mlvr__ph{transition:transform var(--rv-dur) var(--rv-ease)}
+.mlvr button.mlvr__ph:active{transform:scale(.98)}
+.mlvr button.mlvr__ph[aria-current="true"]::before{content:"";position:absolute;z-index:2;inset:0;border:2px solid var(--rv-band-star);border-radius:inherit;pointer-events:none}
+.mlvr button.mlvr__ph:focus-visible{outline:none}
+.mlvr button.mlvr__ph:focus-visible::before{content:"";position:absolute;z-index:2;inset:0;border:2px solid var(--rv-ink);border-radius:inherit;box-shadow:inset 0 0 0 2px #fff;pointer-events:none}
+.mlvr .mlvr__arrow{position:absolute;z-index:2;top:calc(50% - var(--rv-arrow-size)/2);display:none;align-items:center;justify-content:center;width:var(--rv-arrow-size);height:var(--rv-arrow-size);border-radius:50%;background:#fff;color:var(--rv-ink);box-shadow:0 2px 10px rgba(13,27,30,.12);transition:transform var(--rv-dur) var(--rv-ease)}
+.mlvr .mlvr__arrow--prev{inset-inline-start:-22px}
+.mlvr .mlvr__arrow--next{inset-inline-end:-22px}
+.mlvr .mlvr__arrow svg,.mlvr .mlvr__qa svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mlvr .mlvr__arrow:active{transform:scale(.94)}
+.mlvr .mlvr__arrow[aria-disabled="true"]{visibility:hidden}
+/* 3. quote carousel */
+.mlvr .mlvr__quotes{position:relative;padding-top:var(--rv-part-gap)}
+.mlvr .mlvr__qtrack{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.mlvr .mlvr__qtrack::-webkit-scrollbar{display:none}
+.mlvr .mlvr__q{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;padding-inline:20px;scroll-snap-align:center;scroll-snap-stop:always}
+.mlvr .mlvr__bq{display:flex;align-items:center;justify-content:center;width:100%;max-width:640px;min-height:calc(var(--rv-quote-size)*var(--rv-quote-lh)*var(--rv-quote-lines));margin:0;padding:0;border:0;quotes:none}
+.mlvr .mlvr__qt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--rv-quote-lines);overflow:hidden;margin:0;font:400 var(--rv-quote-size)/var(--rv-quote-lh) "Heebo",system-ui,sans-serif;color:var(--rv-ink);text-align:center;text-wrap:pretty;overflow-wrap:anywhere}
+.mlvr .mlvr__q.is-open .mlvr__qt{display:block;overflow:visible}
+.mlvr .mlvr__more{display:inline-flex;align-items:center;min-height:44px;margin-block:-2px -14px;padding-inline:12px;color:var(--rv-link);font:600 15px/1 "Heebo",system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.mlvr .mlvr__more[hidden]{display:none}
+.mlvr .mlvr__qs{display:flex;justify-content:center;min-height:var(--rv-quote-star-size);margin-top:16px}
+.mlvr .mlvr__qs .mlvr__stars{--s:var(--rv-quote-star-size);--g:3px;--on:var(--rv-quote-star);--off:rgba(13,27,30,.16)}
+.mlvr .mlvr__qn{margin:8px 0 0;font:500 15px/20px "Heebo",system-ui,sans-serif;color:var(--rv-ink)}
+.mlvr .mlvr__ctl{display:none;align-items:center;justify-content:center;gap:4px;margin-top:0}
+.mlvr.is-js .mlvr__ctl{display:flex}
+.mlvr .mlvr__qa{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--rv-arrow-size);height:var(--rv-arrow-size);border-radius:50%;color:var(--rv-ink);transition:opacity 160ms ease}
+.mlvr .mlvr__qa svg{width:24px;height:24px;stroke-width:1.5}
+.mlvr .mlvr__qa[aria-disabled="true"]{opacity:.28;cursor:default}
+.mlvr .mlvr__dots{display:flex;align-items:center;justify-content:center}
+.mlvr .mlvr__dot{display:inline-flex;align-items:center;justify-content:center;min-width:var(--rv-dot-hit);height:var(--rv-dot-hit);padding-inline:calc((var(--rv-dot-hit) - var(--rv-dot-size))/2)}
+.mlvr .mlvr__dot::before{content:"";width:var(--rv-dot-size);height:var(--rv-dot-size);border-radius:999px;background:var(--rv-dot-inactive);transition:width var(--rv-dur) var(--rv-ease),background-color var(--rv-dur) var(--rv-ease)}
+.mlvr .mlvr__dot[aria-current="true"]::before{width:var(--rv-dot-active-w);background:var(--rv-ink)}
+@media(hover:hover) and (pointer:fine){.mlvr .mlvr__arrow:hover{transform:scale(1.06)}.mlvr .mlvr__qa:not([aria-disabled="true"]):hover{background:rgba(13,27,30,.06)}.mlvr .mlvr__dot:hover::before{background:var(--rv-ink)}}
+@media(min-width:750px){
+  .mlvr{--rv-gap:16px;--rv-gutter:32px;--rv-card-w:var(--rv-card-w-tablet)}
+  .mlvr.is-js .mlvr__rail.is-scrollable .mlvr__arrow{display:inline-flex}
+  .mlvr .mlvr__arrow--prev{inset-inline-start:10px}
+  .mlvr .mlvr__arrow--next{inset-inline-end:10px}
+}
+@media(min-width:990px){
+  .mlvr{--rv-band-pad:56px;--rv-band-star-size:36px;--rv-quote-size:24px;--rv-quote-lh:1.45;--rv-quote-lines:3;--rv-gutter:0px;--rv-card-w:calc((100% - var(--rv-gap)*4)/5)}
+  .mlvr h2.mlvr__h{font-size:36px}
+  .mlvr .mlvr__photos,.mlvr .mlvr__quotes{width:min(var(--rv-track-max),100% - 96px);margin-inline:auto}
+  .mlvr .mlvr__track{padding-inline:0}
+  .mlvr .mlvr__arrow--prev{inset-inline-start:-22px}
+  .mlvr .mlvr__arrow--next{inset-inline-end:-22px}
+  .mlvr .mlvr__ctl{margin-top:12px}
+  .mlvr .mlvr__qa{position:absolute;top:calc(var(--rv-part-gap) + (var(--rv-quote-size)*var(--rv-quote-lh)*var(--rv-quote-lines) - var(--rv-arrow-size))/2)}
+  .mlvr .mlvr__qa--prev{inset-inline-start:0}
+  .mlvr .mlvr__qa--next{inset-inline-end:0}
+  .mlvr .mlvr__qa svg{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){.mlvr .mlvr__ph{animation:none}.mlvr .mlvr__ph,.mlvr .mlvr__arrow,.mlvr .mlvr__dot::before,.mlvr .mlvr__qa{transition:none}}
+</style>
+
+<section class="mlvr" id="{{ uid }}" dir="rtl" aria-labelledby="{{ uid }}-h" data-mlvr>
+  {%- if sample -%}<p class="mlvr__ribbon">תצוגת בדיקה - תוכן לדוגמה, לא ביקורות אמיתיות</p>{%- endif -%}
+  <div class="mlvr__band">
+    {%- if section.settings.show_header_stars -%}<span class="mlvr__stars" style="--n:5" aria-hidden="true"></span>{%- endif -%}
+    <h2 class="mlvr__h" id="{{ uid }}-h">{{ section.settings.heading | default: 'מה הלקוחות אומרים' | escape }}</h2>
+    {%- if sub != blank -%}<p class="mlvr__sub">{{ sub | escape }}</p>{%- endif -%}
+  </div>
+
+  <div class="mlvr__body">
+  {%- if show_photos -%}
+    <div class="mlvr__photos" role="region" aria-roledescription="קרוסלה" aria-label="תמונות של לקוחות" data-mlvr-photos>
+      {%- if sample -%}<p class="mlvr__pill">תוכן לדוגמה - לא ביקורות אמיתיות</p>{%- endif -%}
+      <div class="mlvr__rail" data-mlvr-rail>
+      <button type="button" class="mlvr__arrow mlvr__arrow--prev" aria-label="הקודם" aria-disabled="true" data-mlvr-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="mlvr__track" tabindex="0" data-mlvr-track>
+        {%- liquid
+          assign pi = 0
+          assign qi = 0
+          for block in section.blocks
+            assign bs = block.settings
+            assign q_idx = false
+            if bs.text != blank and qi < max_quotes
+              assign qi = qi | plus: 1
+              assign q_idx = qi
+            endif
+            assign src = ''
+            if bs.photo == blank and sample and bs.sample_asset != blank
+              assign src = bs.sample_asset | asset_url
+            endif
+            if bs.photo != blank or src != blank
+              assign pi = pi | plus: 1
+              render 'mlv-review-card', kind: 'photo', uid: uid, index: pi, total: photo_total, name: bs.name, rating: bs.rating, verified: bs.verified, sample: sample, image: bs.photo, image_src: src, position: bs.sample_position, quote_index: q_idx
+            endif
+          endfor
+        -%}
+      </div>
+      <button type="button" class="mlvr__arrow mlvr__arrow--next" aria-label="הבא" data-mlvr-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if quote_total > 0 -%}
+    <div class="mlvr__quotes" role="region" aria-roledescription="קרוסלה" aria-label="חוות דעת של לקוחות" data-mlvr-quotes>
+      <div class="mlvr__qtrack" aria-live="polite" data-mlvr-qtrack>
+        {%- liquid
+          assign qi = 0
+          for block in section.blocks
+            assign bs = block.settings
+            if bs.text != blank and qi < max_quotes
+              assign qi = qi | plus: 1
+              render 'mlv-review-card', kind: 'quote', uid: uid, index: qi, total: quote_total, name: bs.name, text: bs.text, rating: bs.rating, verified: bs.verified, sample: sample
+            endif
+          endfor
+        -%}
+      </div>
+      {%- if quote_total > 1 -%}
+        <div class="mlvr__ctl">
+          <button type="button" class="mlvr__qa mlvr__qa--prev" aria-label="הקודם" aria-disabled="true" data-mlvr-qprev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="mlvr__dots">
+            {%- for i in (1..quote_total) -%}
+              <button type="button" class="mlvr__dot" aria-label="מעבר לחוות דעת {{ i }} מתוך {{ quote_total }}"{% if i == 1 %} aria-current="true"{% endif %} data-mlvr-dot></button>
+            {%- endfor -%}
+          </div>
+          <button type="button" class="mlvr__qa mlvr__qa--next" aria-label="הבא" data-mlvr-qnext><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  </div>
+</section>
+
+<script>
+(function(){
+  function init(root){
+    if(!root||root.__mlvr)return;root.__mlvr=true;root.classList.add('is-js');
+    var rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+    var sign=getComputedStyle(root).direction==='rtl'?-1:1;
+    var pos=function(t){return Math.abs(t.scrollLeft)},max=function(t){return Math.max(0,t.scrollWidth-t.clientWidth)};
+    var go=function(t,x){t.scrollTo({left:sign*Math.max(0,Math.min(x,max(t))),behavior:rm.matches?'auto':'smooth'})};
+    var watch=function(t,fn){var q=0,run=function(){if(q)return;q=requestAnimationFrame(function(){q=0;fn()})};t.addEventListener('scroll',run,{passive:true});window.addEventListener('resize',run);fn()};
+    var off=function(b,v){if(!b)return;if(v&&document.activeElement===b&&b.classList.contains('mlvr__arrow')){var o=b.parentNode.querySelector('button:not([aria-disabled="true"])');if(o&&o!==b)o.focus({preventScroll:true})}b.setAttribute('aria-disabled',v?'true':'false')};
+    /* RTL: ArrowLeft = next, ArrowRight = previous */
+    var keys=function(el,t,prev,next){el.addEventListener('keydown',function(e){var k=e.key;if(k==='Home'){e.preventDefault();go(t,0)}else if(k==='End'){e.preventDefault();go(t,max(t))}else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();((k==='ArrowLeft')===(sign<0)?next:prev)()}})};
+
+    /* photo carousel */
+    var ph=root.querySelector('[data-mlvr-photos]'),setQuote=function(){};
+    if(ph){
+      var tr=ph.querySelector('[data-mlvr-track]'),pp=ph.querySelector('[data-mlvr-prev]'),pn=ph.querySelector('[data-mlvr-next]');
+      var step=function(){var c=tr.querySelector('.mlvr__card');if(!c)return tr.clientWidth;var w=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(tr).columnGap)||0);return Math.max(1,Math.floor((tr.clientWidth+1)/w))*w};
+      var pPrev=function(){go(tr,pos(tr)-step())},pNext=function(){go(tr,pos(tr)+step())};
+      pp.addEventListener('click',function(){if(pp.getAttribute('aria-disabled')!=='true')pPrev()});
+      pn.addEventListener('click',function(){if(pn.getAttribute('aria-disabled')!=='true')pNext()});
+      keys(ph,tr,pPrev,pNext);
+      watch(tr,function(){var m=max(tr),p=pos(tr);pp.parentNode.classList.toggle('is-scrollable',m>1);off(pp,p<2);off(pn,p>m-2)});
+      [].forEach.call(tr.querySelectorAll('.mlvr__img'),function(im){var done=function(){im.parentNode.classList.add('is-loaded')};if(im.complete)done();else{im.addEventListener('load',done);im.addEventListener('error',done)}});
+      tr.addEventListener('click',function(e){var b=e.target.closest('[data-mlvr-go]');if(b)setQuote(parseInt(b.getAttribute('data-mlvr-go'),10)-1)});
+    }
+
+    /* quote carousel */
+    var qr=root.querySelector('[data-mlvr-quotes]');
+    if(qr){
+      var qt=qr.querySelector('[data-mlvr-qtrack]'),slides=[].slice.call(qt.querySelectorAll('[data-mlvr-slide]')),dots=[].slice.call(qr.querySelectorAll('[data-mlvr-dot]'));
+      var qp=qr.querySelector('[data-mlvr-qprev]'),qn=qr.querySelector('[data-mlvr-qnext]'),links=[].slice.call(root.querySelectorAll('[data-mlvr-go]')),cur=-1;
+      var index=function(){return qt.clientWidth?Math.max(0,Math.min(slides.length-1,Math.round(pos(qt)/qt.clientWidth))):0};
+      var close=function(s){var b=s.querySelector('[data-mlvr-more]');s.classList.remove('is-open');if(b){b.setAttribute('aria-expanded','false');b.textContent='קראו עוד'}};
+      setQuote=function(i){go(qt,Math.max(0,Math.min(slides.length-1,i))*qt.clientWidth)};
+      var qPrev=function(){setQuote(index()-1)},qNext=function(){setQuote(index()+1)};
+      var measure=function(){slides.forEach(function(s){var p=s.querySelector('[data-mlvr-text]'),b=s.querySelector('[data-mlvr-more]');if(!p||!b||s.classList.contains('is-open'))return;b.hidden=p.scrollHeight<=p.clientHeight+1})};
+      var update=function(){
+        var i=index();if(i===cur)return;cur=i;
+        slides.forEach(function(s,n){if(n===i)s.removeAttribute('aria-hidden');else{s.setAttribute('aria-hidden','true');close(s)}var b=s.querySelector('[data-mlvr-more]');if(b)b.tabIndex=n===i?0:-1});
+        dots.forEach(function(d,n){if(n===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});
+        links.forEach(function(b){if(parseInt(b.getAttribute('data-mlvr-go'),10)-1===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+        off(qp,i===0);off(qn,i===slides.length-1);
+      };
+      if(qp)qp.addEventListener('click',function(){if(qp.getAttribute('aria-disabled')!=='true')qPrev()});
+      if(qn)qn.addEventListener('click',function(){if(qn.getAttribute('aria-disabled')!=='true')qNext()});
+      dots.forEach(function(d,n){d.addEventListener('click',function(){setQuote(n)})});
+      qt.addEventListener('click',function(e){var b=e.target.closest('[data-mlvr-more]');if(!b)return;var s=b.closest('[data-mlvr-slide]'),open=!s.classList.contains('is-open');if(open){s.classList.add('is-open');b.setAttribute('aria-expanded','true');b.textContent='הצגה מקוצרת'}else close(s)});
+      keys(qr,qt,qPrev,qNext);
+      watch(qt,update);
+      /* keep the same slide after a resize, then re-check which quotes are clamped */
+      var rz=0;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){qt.scrollTo({left:sign*cur*qt.clientWidth,behavior:'auto'});measure()},120)});
+      measure();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+    }
+  }
+  var boot=function(){[].forEach.call(document.querySelectorAll('[data-mlvr]'),init)};
+  boot();
+  if(!window.__mlvrBound){window.__mlvrBound=true;document.addEventListener('DOMContentLoaded',boot);document.addEventListener('shopify:section:load',boot)}
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ביקורות לקוחות",
+  "tag": "div",
+  "class": "mlvr-section",
+  "max_blocks": 24,
+  "settings": [
+    { "type": "checkbox", "id": "sample_mode", "label": "מצב תצוגת בדיקה (תוכן לדוגמה)", "default": true, "info": "דלוק: מוצג סימון 'תוכן לדוגמה', תמונות הדוגמה מוצגות ואין סימון רכישה מאומתת. לכבות רק כשכל הבלוקים מכילים ביקורות אמיתיות, מילה במילה." },
+    { "type": "text", "id": "heading", "label": "כותרת", "default": "מה הלקוחות אומרים" },
+    { "type": "text", "id": "subheading", "label": "שורת משנה", "info": "ריק = לא מוצגת. מספר ביקורות נכתב כאן רק כשהוא אמיתי ומעודכן. במצב תצוגת בדיקה מוצגת שורה קבועה בלי מספר." },
+    { "type": "checkbox", "id": "show_header_stars", "label": "חמישה כוכבים מעל הכותרת", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "ביקורת",
+      "settings": [
+        { "type": "image_picker", "id": "photo", "label": "תמונה ששיתף הלקוח", "info": "בלי תמונה הביקורת לא מופיעה בשורת התמונות. השורה מוצגת מ-4 תמונות ומעלה." },
+        { "type": "text", "id": "sample_asset", "label": "קובץ תמונה לדוגמה (assets)", "info": "לשימוש במצב תצוגת בדיקה בלבד. מתעלמים ממנו כשהמצב כבוי." },
+        { "type": "text", "id": "sample_position", "label": "מיקוד תמונת הדוגמה (object-position)", "info": "לדוגמה 50% 35%. לתמונה אמיתית נקבע המיקוד בקובץ עצמו." },
+        { "type": "text", "id": "name", "label": "שם הלקוח", "info": "כפי שנמסר." },
+        { "type": "textarea", "id": "text", "label": "טקסט הביקורת", "info": "מילה במילה. בלי טקסט הביקורת לא מופיעה בקרוסלת הציטוטים (עד 8 ציטוטים)." },
+        { "type": "range", "id": "rating", "label": "דירוג", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "checkbox", "id": "verified", "label": "רכישה מאומתת", "default": false, "info": "לסמן רק כשאפליקציית הביקורות אימתה את הרכישה. לא מוצג במצב תצוגת בדיקה." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "ביקורות לקוחות" }
+  ]
+}
+{% endschema %}
