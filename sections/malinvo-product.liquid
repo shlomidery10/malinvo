@@ -1255,7 +1255,15 @@
       var r=document.querySelector('#bundle-up .bu-offer-radio:checked'),card=r?r.closest('.card-offer-wrapper'):null;
       var pe=card?card.querySelector('.offer-price'):null,m=pe?pe.textContent.replace(/\s+/g,'').match(/[\d.,]+/):null;
       if(!m)return;
-      var want=LABEL+' · ₪'+m[0];
+      /* Switched-on add-ons (spare filter) are added to the shown total; the amount comes from the chosen option of the add-on's own select, else from the toggle. */
+      var price=m[0],extra=0;
+      [].slice.call(document.querySelectorAll('#bundle-up .bu-addon-item')).forEach(function(it){
+        var tg=it.querySelector('.bu-addon-toggle');if(!tg||!tg.checked)return;
+        var sel=it.querySelector('.bu-addon-variant'),op=sel&&sel.selectedIndex>-1?sel.options[sel.selectedIndex]:null;
+        var c=parseInt((op&&op.getAttribute('data-cents'))||tg.getAttribute('data-cents'),10);if(c>0)extra+=c;
+      });
+      if(extra){var base=Math.round(parseFloat(price.replace(/,/g,''))*100);if(base>0)price=((base+extra)/100).toFixed(2)}
+      var want=LABEL+' · ₪'+price;
       if(btn.textContent.trim()===want)return;
       var t=btn.textContent;if(t.indexOf('👈')<0&&t.indexOf(LABEL)<0)return; /* leave BundleUp's loading/added states alone */
       if(++writes>40)return; /* safety: never fight BundleUp in a loop */
