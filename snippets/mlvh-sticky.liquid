@@ -6,7 +6,7 @@
   @example
   {% render 'mlvh-sticky', buy_url: buy_url, from_price: from_price %}
 {%- enddoc -%}
-<a href="{{ buy_url }}" class="mlvh-sticky" id="mlvh-sticky" tabindex="-1" aria-hidden="true"><span class="mlvh-sticky__p">החל מ-<bdi>{{ from_price }}</bdi></span><span class="mlvh-sticky__c">לבחירת חבילה</span></a>
+<a href="{{ buy_url }}" class="mlvh-sticky" id="mlvh-sticky" tabindex="-1" aria-hidden="true"><span class="mlvh-sticky__p"><bdi>{{ from_price }}</bdi></span><span class="mlvh-sticky__c">לראש המקלחת Nova</span></a>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var s=document.getElementById('mlvh-sticky');

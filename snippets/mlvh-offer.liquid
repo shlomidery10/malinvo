@@ -1,43 +1,32 @@
 {%- doc -%}
-  MALINVO home offer: the set photo, what is in the box, and the three bundles exactly as the product page picker
-  names them. The rows are display only. One button leads to the picker.
-  @param {string} buy_url - Product page bundle picker URL
-  @param {string} from_price - Formatted price of the first bundle
-  @param {image} [img] - Set photo, 4:3
-  @param {string} [n1] - Bundle 1 name
-  @param {string} [n2] - Bundle 2 name
-  @param {string} [p2] - Bundle 2 price
-  @param {string} [t2] - Bundle 2 tag
-  @param {string} [n3] - Bundle 3 name
-  @param {string} [p3] - Bundle 3 price
+  MALINVO home packs teaser (sand): three cards, no pack prices. Each whole card links to the bundle picker on the product page.
+  Theme assets mlv-offer-1set.png / mlv-offer-2sets.png / mlv-offer-3sets.png (1000x1000).
+  @param {string} url - Product page URL
+  @param {string} [price] - Formatted lowest price, shown as "החל מ-"
   @example
-  {% render 'mlvh-offer', buy_url: buy_url, from_price: from_price, img: section.settings.set_image %}
+  {% render 'mlvh-offer', url: purl, price: price_s %}
 {%- enddoc -%}
-{%- assign img = img | default: images['malinvo_oval_whiteset_01.webp'] -%}
-<section class="offer cream sec" id="mlvh-offer">
-  <div class="w offer-g">
-    {%- if img -%}
-      <figure class="offer-m">
-        <img src="{{ img | image_url: width: 720 }}" srcset="{{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 720 }} 720w, {{ img | image_url: width: 840 }} 840w, {{ img | image_url: width: 960 }} 960w, {{ img | image_url: width: 1200 }} 1200w" sizes="(min-width:901px) 45vw, (min-resolution: 3dppx) 60vw, (min-resolution: 2.5dppx) 72vw, 92vw" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async" alt="MALINVO Nova: ראש מקלחת אובאלי עם פילטר">
-      </figure>
-    {%- endif -%}
-    <div>
-      <span class="kick">בקופסה</span>
-      <h2>ראש מקלחת ופילטר, מוכנים להתקנה</h2>
-      <p class="lead">מבריגים לצינור המקלחת הקיים, בדקה ובלי כלים. החל מ-<bdi>{{ from_price }}</bdi>.</p>
-      <ul class="inbox" aria-label="בקופסה">
-        <li>ראש מקלחת אובאלי</li><li>פילטר אחד כלול</li>
-      </ul>
-      <h3>שלוש חבילות לבחירה, לכל חדר רחצה בבית</h3>
-      <div data-cta>
-      <ul class="packs">
-        {%- if n1 != blank -%}<li class="pack"><span class="pack-n">{{ n1 | escape }}</span><bdi class="pack-p">{{ from_price }}</bdi></li>{%- endif -%}
-        {%- if n2 != blank and p2 != blank -%}<li class="pack is-reco">{%- if t2 != blank -%}<span class="pack-t">{{ t2 | escape }}</span>{%- endif -%}<span class="pack-n">{{ n2 | escape }}</span><bdi class="pack-p">{{ p2 | escape }}</bdi></li>{%- endif -%}
-        {%- if n3 != blank and p3 != blank -%}<li class="pack"><span class="pack-n">{{ n3 | escape }}</span><bdi class="pack-p">{{ p3 | escape }}</bdi></li>{%- endif -%}
-      </ul>
-      <a href="{{ buy_url }}" class="btn">לבחירת חבילה</a>
-      </div>
-      <p class="offer-f">הבחירה והתשלום בעמוד הבא, בכרטיס אשראי או ב-PayPal.</p>
+<section class="packs sand sec" id="mlvh-offer" aria-labelledby="mlvh-offer-h">
+  <div class="w">
+    <h2 id="mlvh-offer-h" data-rv>כמה מקלחות יש אצלכם בבית?</h2>
+    <div class="pk-g">
+      <a class="pk" href="{{ url }}#bundle-up" data-rv>
+        <span class="pk-i"><img src="{{ 'mlv-offer-1set.png' | asset_url }}" width="1000" height="1000" loading="lazy" decoding="async" alt=""></span>
+        <div><b>Nova אחד</b><span>למקלחת הראשית</span></div>
+      </a>
+      <a class="pk is-pop" href="{{ url }}#bundle-up" data-rv style="--d:80ms">
+        <span class="pk-t">הכי פופולרי</span>
+        <span class="pk-i"><img src="{{ 'mlv-offer-2sets.png' | asset_url }}" width="1000" height="1000" loading="lazy" decoding="async" alt=""></span>
+        <div><b>זוג Nova</b><span>להורים ולילדים, במחיר מוזל</span></div>
+      </a>
+      <a class="pk" href="{{ url }}#bundle-up" data-rv style="--d:160ms">
+        <span class="pk-i"><img src="{{ 'mlv-offer-3sets.png' | asset_url }}" width="1000" height="1000" loading="lazy" decoding="async" alt=""></span>
+        <div><b>שלישיית Nova</b><span>לכל המקלחות בבית, הכי משתלם</span></div>
+      </a>
+    </div>
+    <div class="pk-f" data-rv>
+      {%- if price != blank -%}<p class="pk-p">החל מ-<bdi>{{ price }}</bdi></p>{%- endif -%}
+      <a href="{{ url }}#bundle-up" class="btn" data-cta>לבחירת חבילה</a>
     </div>
   </div>
 </section>

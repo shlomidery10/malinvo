@@ -1,0 +1,24 @@
+{%- doc -%}
+  MALINVO home install section (cream, id mlvh-steps): the four-step install diagram (theme asset mlv-install-steps.webp, 1200x1600).
+  @param {string} url - Product page URL
+  @param {image} [img] - Optional override from the section settings
+  @example
+  {% render 'mlvh-install', url: purl, img: section.settings.install_image %}
+{%- enddoc -%}
+{%- capture inst_alt -%}ארבעה שלבי התקנה: פותחים את הידית, מכניסים את הפילטר לידית, סוגרים את הידית, מחברים לצינור המקלחת{%- endcapture -%}
+<section class="inst cream sec" id="mlvh-steps" aria-labelledby="mlvh-steps-h">
+  <div class="w inst-g">
+    <div class="inst-t" data-rv>
+      <h2 id="mlvh-steps-h">מתקינים בדקה, בלי אינסטלטור</h2>
+      <p class="lead">פותחים את הידית, מכניסים את הפילטר, סוגרים ומחברים לצינור הקיים. מתאים גם לדירה שכורה.</p>
+      <a href="{{ url }}" class="btn" data-cta>לראש המקלחת Nova</a>
+    </div>
+    <figure class="inst-m" data-rv style="--d:80ms">
+      {%- if img -%}
+      <img src="{{ img | image_url: width: 800 }}" srcset="{{ img | image_url: width: 400 }} 400w, {{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 800 }} 800w, {{ img | image_url: width: 1200 }} 1200w" sizes="(min-width:901px) 520px, calc(100vw - 32px)" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async" alt="{{ inst_alt }}">
+      {%- else -%}
+      <img src="{{ 'mlv-install-steps.webp' | asset_url }}" width="1200" height="1600" loading="lazy" decoding="async" alt="{{ inst_alt }}">
+      {%- endif -%}
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+{%- doc -%}
+  MALINVO home video section (dark): the first video in the product media. Renders nothing when the product has no video.
+  Never autoplays under prefers-reduced-motion; otherwise plays muted while at least half visible and pauses when it leaves.
+  @param {string} url - Product page URL
+  @param {object} [product] - The product
+  @example
+  {% render 'mlvh-media', url: purl, product: p %}
+{%- enddoc -%}
+{%- assign vid = product.media | where: 'media_type', 'video' | first -%}
+{%- if vid -%}
+<section class="vid dk sec" id="mlvh-video" aria-labelledby="mlvh-video-h">
+  <div class="w vid-g">
+    <div class="vid-v" data-rv>
+      {{ vid | video_tag: image_size: '900x', controls: true, muted: true, loop: true, playsinline: true, preload: 'none' }}
+    </div>
+    <div class="vid-t" data-rv style="--d:80ms">
+      <h2 id="mlvh-video-h">ראו אותו בפעולה</h2>
+      <p class="lead">הזרם יוצא מהטבעת האובאלית. ככה זה נראה במקלחת אמיתית.</p>
+      <a href="{{ url }}" class="btn" data-cta>לפרטים על Nova</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var v=document.querySelector('#mlvh-video video');
+  if(!v||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var mine=false,held=false;
+  v.addEventListener('pause',function(){if(!mine&&!v.ended&&v.dataset.on==='1')held=true});
+  new IntersectionObserver(function(es){
+    var e=es[es.length-1];
+    if(e.isIntersecting&&e.intersectionRatio>=.5){v.dataset.on='1';if(!held){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+    else{v.dataset.on='';if(!v.paused){mine=true;v.pause();mine=false}}
+  },{threshold:[0,.5]}).observe(v);
+})();
+</script>
+{%- endif -%}

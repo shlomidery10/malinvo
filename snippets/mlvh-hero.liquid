@@ -1,36 +1,54 @@
 {%- doc -%}
-  MALINVO home hero: headline, one line naming the product, one button to the product page, one product photo (the LCP element).
-  No price here: the price lives on the product page only.
+  MALINVO home hero: H1, sub, product image (LCP), price, one button, reassurance line.
+  Default image is the theme asset mlv-offer-1set.png (transparent PNG, 1000x1000) on a soft copper circle.
+  With use_scene on, the photos picked in the section settings replace it.
   @param {string} url - Product page URL
-  @param {image} [img_m] - Mobile photo (up to 900px)
-  @param {image} [img_d] - Desktop photo
-  @param {string} [fit] - contain (default) | cover
-  @param {boolean} [blend] - Multiply the photo onto the cream background (for photos on a white backdrop)
+  @param {string} [price] - Formatted price, for example ₪289.90
+  @param {string} [was] - Formatted compare-at price (struck through), empty when there is no discount
+  @param {boolean} [use_scene] - Show img_m / img_d instead of the asset
+  @param {image} [img_m] - Mobile photo (scene mode)
+  @param {image} [img_d] - Desktop photo (scene mode)
+  @param {string} [fit] - Unused, kept for compatibility
+  @param {boolean} [blend] - Scene mode: multiply the photo onto the cream background
   @example
-  {% render 'mlvh-hero', url: product_url, img_m: section.settings.hero_image_m %}
+  {% render 'mlvh-hero', url: purl, price: price_s, was: was_s %}
 {%- enddoc -%}
-{%- assign him = img_m | default: img_d | default: images['malinvo_black_06_grip_scale.png'] -%}
-{%- assign hid = img_d | default: img_m | default: images['malinvo_black_06_grip_scale.png'] -%}
-{%- if him -%}
+{%- assign scene_m = img_m | default: img_d -%}
+{%- assign scene_d = img_d | default: img_m -%}
+{%- assign asset_src = 'mlv-offer-1set.png' | asset_url -%}
 <!--mlv-preload-->
-{%- if hid != him -%}<link rel="preload" as="image" fetchpriority="high" media="(min-width:901px)" imagesrcset="{{ hid | image_url: width: 900 }} 900w, {{ hid | image_url: width: 1400 }} 1400w" imagesizes="50vw">{%- endif -%}
-<link rel="preload" as="image" fetchpriority="high"{% if hid != him %} media="(max-width:900.98px)"{% endif %} imagesrcset="{{ him | image_url: width: 360 }} 360w, {{ him | image_url: width: 480 }} 480w, {{ him | image_url: width: 640 }} 640w" imagesizes="(min-width:901px) 50vw, 100vw">
-<!--mlv-preload-->
+{%- if use_scene and scene_m -%}
+{%- if scene_d != scene_m -%}<link rel="preload" as="image" fetchpriority="high" media="(min-width:901px)" imagesrcset="{{ scene_d | image_url: width: 900 }} 900w, {{ scene_d | image_url: width: 1400 }} 1400w" imagesizes="50vw">{%- endif -%}
+<link rel="preload" as="image" fetchpriority="high"{% if scene_d != scene_m %} media="(max-width:900.98px)"{% endif %} imagesrcset="{{ scene_m | image_url: width: 360 }} 360w, {{ scene_m | image_url: width: 480 }} 480w, {{ scene_m | image_url: width: 640 }} 640w" imagesizes="(min-width:901px) 50vw, 100vw">
+{%- else -%}
+<link rel="preload" as="image" fetchpriority="high" href="{{ asset_src }}">
 {%- endif -%}
+<!--mlv-preload-->
 <section class="hero" id="mlvh-hero" aria-labelledby="mlvh-h1">
   <div class="hero-in">
     <div class="hero-t">
-      <h1 id="mlvh-h1">ראש מקלחת עם פילטר לכל הבית.</h1>
-      <p class="hsub">החול והחלודה מהצנרת נשארים בפילטר, לא במים שעליכם.</p>
-      <a href="{{ url }}" class="btn" data-cta>לצפייה ב-MALINVO Nova</a>
+      <h1 id="mlvh-h1">ראש מקלחת עם פילטר, למשפחה שכבר סידרה את המים במטבח</h1>
+      <p class="hsub">החול והחלודה מהצנרת נתפסים בפילטר שבתוך הידית, לפני שהם מגיעים אליכם ואל הילדים.</p>
     </div>
-    {%- if him -%}
-      <div class="hero-m{% if fit == 'cover' %} is-cover{% endif %}{% if blend %} is-blend{% endif %}">
-        <picture>
-          {%- if hid != him -%}<source media="(min-width:901px)" srcset="{{ hid | image_url: width: 900 }} 900w, {{ hid | image_url: width: 1400 }} 1400w" sizes="50vw" width="{{ hid.width }}" height="{{ hid.height }}">{%- endif -%}
-          <img src="{{ him | image_url: width: 640 }}" srcset="{{ him | image_url: width: 360 }} 360w, {{ him | image_url: width: 480 }} 480w, {{ him | image_url: width: 640 }} 640w" sizes="(min-width:901px) 50vw, 100vw" width="{{ him.width }}" height="{{ him.height }}" loading="eager" fetchpriority="high" decoding="async" alt="{{ him.alt | default: 'ראש המקלחת MALINVO Nova השחור והפילטר המתחלף שלו' | escape }}">
-        </picture>
-      </div>
+    {%- if use_scene and scene_m -%}
+    <div class="hero-m is-scene{% if blend %} is-blend{% endif %}">
+      <picture>
+        {%- if scene_d != scene_m -%}<source media="(min-width:901px)" srcset="{{ scene_d | image_url: width: 900 }} 900w, {{ scene_d | image_url: width: 1400 }} 1400w" sizes="50vw" width="{{ scene_d.width }}" height="{{ scene_d.height }}">{%- endif -%}
+        <img src="{{ scene_m | image_url: width: 640 }}" srcset="{{ scene_m | image_url: width: 360 }} 360w, {{ scene_m | image_url: width: 480 }} 480w, {{ scene_m | image_url: width: 640 }} 640w" sizes="(min-width:901px) 50vw, 100vw" width="{{ scene_m.width }}" height="{{ scene_m.height }}" loading="eager" fetchpriority="high" decoding="async" alt="{{ scene_m.alt | default: 'ראש המקלחת MALINVO Nova והפילטר המתחלף שלו' | escape }}">
+      </picture>
+    </div>
+    {%- else -%}
+    <div class="hero-m">
+      <img src="{{ asset_src }}" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async" alt="ראש מקלחת MALINVO Nova שחור עומד, והפילטר המתחלף לידו">
+    </div>
     {%- endif -%}
+    <div class="hero-b">
+      {%- if price != blank -%}
+      <p class="hprice">{%- if was != blank -%}<s><span class="vh">מחיר רגיל: </span><bdi>{{ was }}</bdi></s>{%- endif -%}<b><bdi>{{ price }}</bdi></b></p>
+      {%- endif -%}
+      <a href="{{ url }}" class="btn" data-cta>לראש המקלחת Nova</a>
+      <p class="hproof">משלוח חינם · 30 יום להחליט · נמכרו מעל 1,300 יחידות</p>
+      <a class="tlink" href="#mlvh-steps">איך זה עובד</a>
+    </div>
   </div>
 </section>

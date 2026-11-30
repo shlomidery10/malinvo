@@ -1,0 +1,29 @@
+{%- doc -%}
+  MALINVO home colours section (sand): the product gallery image that shows both heads side by side.
+  Picks the first image whose alt contains "לבן ושחור", else the second image of the product, unless img is given.
+  @param {string} url - Product page URL
+  @param {object} [product] - The product
+  @param {image} [img] - Optional override from the section settings
+  @example
+  {% render 'mlvh-colors', url: purl, product: p, img: section.settings.colors_image %}
+{%- enddoc -%}
+{%- assign cimg = img -%}
+{%- unless cimg -%}
+  {%- assign pics = product.media | where: 'media_type', 'image' -%}
+  {%- for m in pics -%}{%- if cimg == blank and m.alt contains 'לבן ושחור' -%}{%- assign cimg = m.preview_image -%}{%- endif -%}{%- endfor -%}
+  {%- if cimg == blank -%}{%- assign cimg = pics[1].preview_image -%}{%- endif -%}
+{%- endunless -%}
+<section class="col sand sec" id="mlvh-colors" aria-labelledby="mlvh-colors-h">
+  <div class="w col-g">
+    {%- if cimg -%}
+    <figure class="col-m" data-rv>
+      <img src="{{ cimg | image_url: width: 900 }}" srcset="{{ cimg | image_url: width: 500 }} 500w, {{ cimg | image_url: width: 750 }} 750w, {{ cimg | image_url: width: 1000 }} 1000w" sizes="(min-width:901px) 520px, calc(100vw - 32px)" width="{{ cimg.width }}" height="{{ cimg.height }}" loading="lazy" decoding="async" alt="{{ cimg.alt | default: 'שני ראשי מקלחת MALINVO Nova זה לצד זה, בשחור ובלבן' | escape }}">
+    </figure>
+    {%- endif -%}
+    <div class="col-t" data-rv style="--d:80ms">
+      <h2 id="mlvh-colors-h">שחור או לבן, בגימור מט</h2>
+      <p class="lead">בוחרים צבע בעמוד המוצר. בזוג ובשלישייה אפשר לבחור צבע שונה לכל ראש.</p>
+      <a href="{{ url }}#bundle-up" class="btn" data-cta>לבחירת צבע</a>
+    </div>
+  </div>
+</section>

@@ -1,25 +1,21 @@
 {%- doc -%}
-  MALINVO home closing section: the only dark section on the page.
+  MALINVO home closing band (dark ink): logo, headline, one button, then one compact trust row and the returns link.
+  Logo is the theme asset mlv-logo-light.png (about 1200x212).
   @param {string} url - Product page URL
-  @param {image} [img_m] - Mobile photo
-  @param {image} [img_d] - Desktop photo
   @example
-  {% render 'mlvh-final', url: product_url, img_m: section.settings.final_image_m %}
+  {% render 'mlvh-final', url: purl %}
 {%- enddoc -%}
-{%- assign fim = img_m | default: img_d -%}
-{%- assign fid = img_d | default: img_m -%}
-<section class="final{% unless fim %} no-img{% endunless %}" id="mlvh-final">
-  {%- if fim -%}
-    <figure class="final-m">
-      <picture>
-        {%- if fid != fim -%}<source media="(min-width:901px)" srcset="{{ fid | image_url: width: 1280 }} 1280w, {{ fid | image_url: width: 1920 }} 1920w" sizes="100vw" width="{{ fid.width }}" height="{{ fid.height }}">{%- endif -%}
-        <img src="{{ fim | image_url: width: 800 }}" srcset="{{ fim | image_url: width: 420 }} 420w, {{ fim | image_url: width: 800 }} 800w, {{ fim | image_url: width: 1080 }} 1080w" sizes="100vw" width="{{ fim.width }}" height="{{ fim.height }}" loading="lazy" decoding="async" alt="{{ fim.alt | default: 'ראש המקלחת MALINVO Nova' | escape }}">
-      </picture>
-    </figure>
-  {%- endif -%}
-  <div class="n">
-    <h2>הגיע תור המקלחת.</h2>
-    <p class="lead">את המים לשתייה כבר סידרתם. ראש מקלחת עם פילטר מתחלף, שמתקינים בדקה על הצינור הקיים.</p>
-    <a href="{{ url }}#bundle-up" class="btn" data-cta>לבחירת חבילה</a>
+<section class="final dk" id="mlvh-final" aria-labelledby="mlvh-final-h">
+  <div class="n" data-rv>
+    <img class="final-logo" src="{{ 'mlv-logo-light.png' | asset_url }}" width="1200" height="212" loading="lazy" decoding="async" alt="MALINVO">
+    <h2 id="mlvh-final-h">המטבח כבר מסונן. הגיע תור המקלחת.</h2>
+    <p class="lead">ראש מקלחת עם פילטר מתחלף, שמתקינים בדקה על הצינור הקיים. משלוח חינם ו-30 יום להחליט.</p>
+    <a href="{{ url }}#bundle-up" class="btn" data-cta>לבחירת Nova</a>
+    <ul class="trow" aria-label="משלוח, החזרה ותשלום">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>משלוח חינם, עד 15 ימי עסקים</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>30 יום להחליט</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>תשלום מאובטח</li>
+    </ul>
+    <a class="tlink" href="/pages/refund-policy">מדיניות ההחזרות</a>
   </div>
 </section>

@@ -1,15 +1,16 @@
 {%- doc -%}
-  MALINVO home feature strip: four product facts, 2x2 on mobile, one row on desktop.
+  MALINVO home benefit cards: four product facts, 2x2 on mobile, one row on desktop. No button.
   @example
   {% render 'mlvh-strip' %}
 {%- enddoc -%}
-<section class="strip" id="mlvh-strip" aria-label="תכונות המוצר">
-  <div class="w">
-    <ul>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24c5-8 12-12 20-12s15 4 20 12c-5 8-12 12-20 12S9 32 4 24z"/><circle cx="24" cy="24" r="6"/></svg><div><b>תופס חול וחלודה</b><span>מהצנרת, לפני שהם מגיעים אליכם</span></div></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="6" width="14" height="36" rx="4"/><path d="M17 13h14M17 35h14M21 19h6M21 24h6M21 29h6"/></svg><div><b>מפחית כלור שיורי</b><span>4 שכבות סינון בתוך הידית</span></div></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M20 17v14M28 17v14"/></svg><div><b>מתקינים בדקה</b><span>על הצינור הקיים, מחליפים רק פילטר</span></div></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7s-9 12-9 19a9 9 0 0 0 18 0c0-7-9-19-9-19z"/><path d="M9 28s-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8zM39 28s-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8z"/></svg><div><b>עיצוב מט נקי</b><span>בשחור או בלבן, לכל חדר רחצה</span></div></li>
+<section class="bene cream sec" id="mlvh-strip" aria-labelledby="mlvh-bene-h">
+  <div class="w" data-rv>
+    <h2 id="mlvh-bene-h" class="vh">מה יש בראש המקלחת Nova</h2>
+    <ul class="bene-g">
+      <li class="bene-c"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24c5-8 12-12 20-12s15 4 20 12c-5 8-12 12-20 12S9 32 4 24z"/><circle cx="24" cy="24" r="6"/></svg><h3>חול וחלודה נתפסים</h3><p>מה שהצנרת מביאה נשאר בפילטר, לפני שהוא מגיע אליכם.</p></li>
+      <li class="bene-c"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l18 9-18 9-18-9z"/><path d="M6 24l18 9 18-9M6 33l18 9 18-9"/></svg><h3>4 שכבות סינון</h3><p>שכבת כסף, בד סינון כפול, פחם פעיל ושכבת ליטוש. מפחיתות גם כלור שיורי.</p></li>
+      <li class="bene-c"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 13v11l7 5"/></svg><h3>התקנה בדקה</h3><p>על הצינור הקיים, ביד, בלי כלים ובלי אינסטלטור.</p></li>
+      <li class="bene-c"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 20a14 14 0 0 0-25-5M10 28a14 14 0 0 0 25 5"/><path d="M36 8v9h-9M12 40v-9h9"/></svg><h3>פילטר שמחליפים</h3><p>מומלץ כל 2-3 חודשים. הראש נשאר, רק הפילטר מתחלף.</p></li>
     </ul>
   </div>
 </section>
