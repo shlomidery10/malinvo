@@ -2224,7 +2224,7 @@
       { "type": "header", "content": "שלב 2" },
       { "type": "text", "id": "mlv_op_s2_l1", "label": "כותרת, שורה 1", "default": "10% הנחה" },
       { "type": "text", "id": "mlv_op_s2_l2", "label": "כותרת, שורה 2 (בצבע הדגשה)", "default": "על Nova" },
-      { "type": "text", "id": "mlv_op_s2_sub", "label": "טקסט מעל השדה", "default": "הקוד נשלח אליכם למייל. מזינים אותו בקופה." },
+      { "type": "text", "id": "mlv_op_s2_sub", "label": "טקסט מעל השדה", "default": "הקוד נשלח אליכם למייל. מזינים אותו בקופה. ההנחה חלה על Nova אחד. לזוג ולשלישייה כבר יש מחיר מוזל משלהם." },
       { "type": "text", "id": "mlv_op_s2_ph", "label": "טקסט בתוך שדה המייל", "default": "המייל שלכם" },
       { "type": "text", "id": "mlv_op_s2_btn", "label": "כפתור שליחה", "default": "לקבלת ההנחה" },
       { "type": "textarea", "id": "mlv_op_s2_consent", "label": "טקסט הסכמה", "default": "בהשארת המייל אתם מאשרים קבלת עדכונים והצעות מ-MALINVO במייל. אפשר להסיר את עצמכם בכל רגע." },
