@@ -225,8 +225,7 @@
 }
 #mlv .reass{display:grid;gap:8px;font-size:.95rem;font-weight:600;line-height:1.4}
 #mlv .reass li{display:flex;align-items:center;gap:11px;background:#faf5ef;border:1px solid #ecdccb;border-radius:12px;padding:11px 14px}
-#mlv .reass svg,#mlv .trio svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--teal-d);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-#mlv .trio li{display:inline-flex;align-items:center;gap:6px}
+#mlv .reass svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--teal-d);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 #mlv .track:focus-visible{outline:3px solid var(--teal-d);outline-offset:-3px}
 .mlv-sticky:focus-visible{outline:3px solid #d9a27a;outline-offset:3px}
 #mlv .big :where(p){margin:0}
@@ -372,15 +371,6 @@
 #mlv .mlv-guides a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--teal-d);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;overflow-wrap:anywhere;transition:transform 160ms var(--ease-out)}
 #mlv .mlv-guides a:active{transform:scale(.98)}
 #mlv .mlv-guides p{margin-top:2px;font-size:.95rem;line-height:1.5;color:var(--ink2)}
-#mlv .final{background:var(--sand)}
-#mlv .final-m{max-width:520px;margin:0 0 28px;border-radius:var(--r);overflow:hidden;background:#f3ece5}
-#mlv .final-m img{display:block;width:100%;height:auto}
-#mlv .final p{margin-top:14px}
-#mlv .final .final-left{margin-top:10px;font-size:1rem;font-weight:700;color:var(--teal-d)}
-#mlv .final-left[hidden]{display:none}
-#mlv .final-left b{display:inline-block;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
-#mlv .trio{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px 18px;margin-top:18px;font-size:.9rem;font-weight:700;color:var(--ink2)}
-#mlv .final .btn{margin-top:26px}
 .mlv-sticky{display:none}
 @media(min-width:901px){
   #mlv .pipe-g{grid-template-columns:1fr 1fr;grid-template-areas:"h m" "p m";column-gap:clamp(28px,6vw,88px);row-gap:28px;align-items:start}
@@ -407,7 +397,6 @@
   #mlv .step{flex-direction:row;border-radius:18px}
   #mlv .step figure{flex:0 0 104px;aspect-ratio:auto;min-height:104px}
   #mlv .step>div{padding:14px 16px;min-width:0}
-  #mlv .final{padding-bottom:120px}
 }
 /* Sticky buy bar: phones and tablets (<=900px), and desktop from 990px (centered pill), same markup and script */
 @media(max-width:900px),(min-width:990px){
@@ -431,7 +420,6 @@
   .mlv-sticky__c{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#f6efe8;color:#0d1b1e;font-weight:800;white-space:nowrap;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 }
 @media(min-width:990px){
-  #mlv .final{padding-bottom:120px}
   html{scroll-padding-bottom:90px}
   .mlv-sticky{left:0;right:0;width:min(560px,calc(100% - 48px));margin-inline:auto;bottom:20px}
   .mlv-sticky__logo{height:20px}
