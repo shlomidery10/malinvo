@@ -6,6 +6,10 @@
   {% render 'text', fallback_text: product_title, block: block %}
 {% else %}
   {% assign product_title = '<p role="heading" aria-level="3">' | append: closest.product.title | append: '</p>' %}
+  {%- comment -%} MALINVO: on the product's own page the title is the page heading (h1); in cards it stays a level-3 heading. {%- endcomment -%}
+  {% if request.page_type == 'product' and product and closest.product.id == product.id %}
+    {% assign product_title = '<h1 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit">' | append: closest.product.title | append: '</h1>' %}
+  {% endif %}
   <a
     class="contents user-select-text"
     ref="productTitleLink"

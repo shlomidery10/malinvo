@@ -14,9 +14,14 @@
       "url": {{ shop.url | append: product.url | json }},
       "image": [{%- assign mv_first = true -%}{%- for m in product.media limit: 6 -%}{%- if m.media_type == 'image' -%}{%- unless mv_first -%},{%- endunless -%}{{ m | image_url: width: 1200 | prepend: 'https:' | json }}{%- assign mv_first = false -%}{%- endif -%}{%- endfor -%}],
       "brand": { "@type": "Brand", "name": "MALINVO" },
+      {%- comment -%} Colour, material and the launch-price deadline describe the Nova head only; other products (filters) get their own product type as category. {%- endcomment -%}
+      {%- if product.handle == 'malinvo-nova' %}
       "category": "ראש מקלחת עם פילטר",
       "color": {{ v.title | append: ' מט' | json }},
       "material": "ABS",
+      {%- elsif product.type != blank %}
+      "category": {{ product.type | json }},
+      {%- endif %}
       "offers": [
         {%- assign today_num = 'now' | date: '%Y%m%d' | plus: 0 -%}
         {%- for ov in product.variants -%}
@@ -29,7 +34,7 @@
           "priceCurrency": "ILS",
           "price": {{ ov.price | divided_by: 100.0 | json }},
           {%- comment -%} Launch price is valid until 31.12.2026 (published deadline); omitted once that date has passed. {%- endcomment -%}
-          {%- if ov.compare_at_price > ov.price and today_num < 20270101 %}
+          {%- if product.handle == 'malinvo-nova' and ov.compare_at_price > ov.price and today_num < 20270101 %}
           "priceValidUntil": "2026-12-31",
           {%- endif %}
           "availability": "https://schema.org/{% if ov.available %}InStock{% else %}OutOfStock{% endif %}",

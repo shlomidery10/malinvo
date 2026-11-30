@@ -23,6 +23,10 @@
 
   # MALINVO: cards, search results and the search modal never show a compare-at strike. The product page has its own section.
   assign show_compare_price = false
+  # Exception: the replacement-filter page (product.refill template) shows the pack saving for the product being viewed.
+  if template.name == 'product' and template.suffix == 'refill' and product and product_resource.id == product.id and compare_at_price > price
+    assign show_compare_price = true
+  endif
 
   if product_resource == blank
     assign price = 1999
