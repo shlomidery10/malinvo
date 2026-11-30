@@ -189,12 +189,22 @@
 /* Narrow phones: a smaller offer image leaves the text column room, and the price drops under the title block when the two cannot share a row, so titles no longer break one word per line and the pill never touches the price */
 @media(max-width:400px){
   #mlv #bundle-up .header-wrapper{gap:8px}
-  #mlv #bundle-up .offer-thumbnail{flex:none;width:56px}
-  #mlv #bundle-up .offer-thumbnail img{width:56px;height:56px;object-fit:contain}
   #mlv #bundle-up .offer-header{flex-wrap:wrap;align-items:flex-end;row-gap:6px}
   #mlv #bundle-up .offer-start-section{flex:1 1 150px}
   #mlv #bundle-up .offer-price-wrapper{margin-inline-start:auto}
   #mlv #bundle-up .offer-title p,#mlv #bundle-up .offer-sub-title p{overflow-wrap:normal;word-break:normal;hyphens:none}
+}
+/* Pack thumbnails (30.11.2026): transparent cut-outs (set in BundleUp, 280px files) on a sand tile; the tile's radius crops the handles so the oval rings read large. 72px on phones, 60px on very narrow phones, 88px on desktop. */
+#mlv #bundle-up .offer-thumbnail{flex:none;width:72px;align-self:center;line-height:0}
+#mlv #bundle-up .offer-thumbnail img{display:block;box-sizing:border-box;width:72px;height:72px;object-fit:cover;border-radius:12px;border:1px solid transparent;background:linear-gradient(180deg,#f7f1e8 0%,#e8decf 100%)}
+#mlv #bundle-up .bundle-offer-card:has(.bu-offer-radio:checked) .offer-thumbnail img{border-color:rgba(184,122,85,.55)}
+@media(max-width:340px){
+  #mlv #bundle-up .offer-thumbnail{width:60px}
+  #mlv #bundle-up .offer-thumbnail img{width:60px;height:60px;border-radius:10px}
+}
+@media(min-width:901px){
+  #mlv #bundle-up .offer-thumbnail{width:88px}
+  #mlv #bundle-up .offer-thumbnail img{width:88px;height:88px;border-radius:14px}
 }
 /* Amounts never split from their "₪" sign, and "#1"/"#2" stay whole */
 #mlv #bundle-up .bu-savings strong,#mlv #bundle-up .mlv-unit,#mlv #bundle-up .item-index{white-space:nowrap}
