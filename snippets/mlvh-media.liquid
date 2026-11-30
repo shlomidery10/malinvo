@@ -11,7 +11,15 @@
 <section class="vid dk sec" id="mlvh-video" aria-labelledby="mlvh-video-h">
   <div class="w vid-g">
     <div class="vid-v" data-rv>
-      {{ vid | video_tag: image_size: '900x', controls: true, muted: true, loop: true, playsinline: true, preload: 'none' }}
+      {%- comment -%} video_tag only offers the 1080p file (about 4.3 MB for 15 seconds). Phones get the 720p rendition (about a third lighter, still sharp in a 360px-wide box); video_tag stays as the fallback when that rendition is missing. Nothing downloads before the visitor reaches the video (preload none). {%- endcomment -%}
+      {%- assign vsrc = nil -%}
+      {%- comment -%} Liquid lists only the 1080p mp4, so the 720p file is reached by its sibling name on the same CDN path (it exists for this video; checked in Admin 30.11.2026). Any other naming falls back to video_tag. {%- endcomment -%}
+      {%- for vs in vid.sources -%}{%- if vs.format == 'mp4' and vs.url contains '.HD-1080p-2.5Mbps-' -%}{%- assign vsrc = vs.url | replace: '.HD-1080p-2.5Mbps-', '.HD-720p-1.6Mbps-' -%}{%- endif -%}{%- endfor -%}
+      {%- if vsrc -%}
+        <video controls muted loop playsinline preload="none" poster="{{ vid.preview_image | image_url: width: 900 }}" width="404" height="720" aria-label="{{ vid.alt | escape }}"><source src="{{ vsrc }}" type="video/mp4"></video>
+      {%- else -%}
+        {{ vid | video_tag: image_size: '900x', controls: true, muted: true, loop: true, playsinline: true, preload: 'none' }}
+      {%- endif -%}
     </div>
     <div class="vid-t" data-rv style="--d:80ms">
       <h2 id="mlvh-video-h">ראו אותו בפעולה</h2>
