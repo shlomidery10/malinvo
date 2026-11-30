@@ -9,6 +9,7 @@
   App blocks (Vouch reviews) and the before/after sliders (#mlv-need) are left to native lazy loading.
   4. A photo below the first screen that still arrives while it is on screen fades in over the cream placeholder.
   5. The payment icons that the bundle app adds are requested at the size they are shown (same files, same CDN).
+  6. A video poster frame marked data-poster is fetched once the hero photo has arrived (videos need this script for their poster).
   Steps 1 to 3 are skipped when the visitor asked the browser to save data.
   @example
   {% render 'mlv-img-loader' %}
@@ -46,6 +47,13 @@ img.mlv-fade{transition:opacity 180ms ease}
   if(buy&&'MutationObserver' in window){
     var fix=function(){arr(buy.querySelectorAll('img.bu-payment-icons__image')).forEach(function(i){var s=i.getAttribute('src')||'';if(s.indexOf('/extensions/')>0&&s.indexOf('width=')<0)i.setAttribute('src',s+(s.indexOf('?')<0?'?':'&')+'width=120')})};
     fix();new MutationObserver(fix).observe(buy,{childList:true,subtree:true});
+  }
+  /* 6. poster frame of a video below the first screen or on a later gallery slide (data-poster): fetched after the hero photo, so it does not take bandwidth from the hero and the stylesheet */
+  var vids=arr(root.querySelectorAll('video[data-poster]'));
+  if(vids.length){
+    var posters=function(){vids.forEach(function(v){var p=v.getAttribute('data-poster');if(p){v.removeAttribute('data-poster');v.poster=p}})};
+    var hero0=slides[0]||root.querySelector('.hero img');
+    if(hero0)settle(hero0,6000,posters);else posters();
   }
   if(save)return;
 

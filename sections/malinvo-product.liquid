@@ -638,7 +638,7 @@
                 {%- assign gm = product.media | where: 'id', gnum | first -%}
                 {%- assign galt = gm.alt | default: 'ראש מקלחת MALINVO עם פילטר מתחלף' -%}
                 {%- if gm.media_type == 'video' -%}
-                  {{ gm | video_tag: controls: true, muted: true, loop: true, playsinline: true, preload: 'none', image_size: '900x' }}
+                  {%- capture gvid -%}{{ gm | video_tag: controls: true, muted: true, loop: true, playsinline: true, preload: 'none', image_size: '900x' }}{%- endcapture -%}{%- unless forloop.first -%}{%- assign gvid = gvid | replace: ' poster="', ' data-poster="' | replace: '<img ', '<img loading="lazy" ' -%}{%- endunless -%}{{ gvid }}
                 {%- elsif forloop.first -%}
                   {{ gm.preview_image | image_url: width: 1200 | image_tag: widths: '600,750,900,1000,1200', sizes: gsizes, fetchpriority: 'high', loading: 'eager', alt: galt }}
                 {%- else -%}
