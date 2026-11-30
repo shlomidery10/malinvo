@@ -24,7 +24,8 @@
         assign title = settings.empty_state_collection.title | default: default_title
       %}
       {% paginate collection.products by 4 %}
-        {% assign products = collection.products %}
+        {%- comment -%} MALINVO: the spare-filter add-on is sold only inside the Nova buy box, so it is not listed here. {%- endcomment -%}
+        {% assign products = collection.products | reject: 'handle', 'malinvo-nova-spare-filter' %}
         {% comment %} Only show products section if there are products to display {% endcomment %}
         {% if products.size > 0 %}
           {% render 'predictive-search-products-list',
