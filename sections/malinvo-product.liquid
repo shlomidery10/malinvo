@@ -496,8 +496,10 @@
 #mlv .buy.bu-wait .mlv-price__save,#mlv .buy:has(#bundle-up .bundle-offer-card) .mlv-price__save{display:none}
 #mlv .mlv-unit{display:block;margin-top:2px;font-size:12px;font-weight:600;line-height:1.25;color:var(--teal-d);white-space:nowrap;direction:rtl}
 @media(max-width:900px){
-  #mlv .mlv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
-  #mlv .mlv-chips li{min-width:0;padding:5px 11px;border-radius:999px;background:#faf5ef;border:1px solid #ecdccb;font-size:.85rem;font-weight:600;line-height:1.35;color:var(--ink)}
+  /* Three equal chips in one row (owner request 30.11.2026): no wrapping to a second row. Text stays on one line at 360px and up; below 340px the type drops a step and may wrap inside the chip, all three keeping the same height. */
+  #mlv .mlv-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+  #mlv .mlv-chips li{min-width:0;display:flex;align-items:center;justify-content:center;padding:6px 4px;border-radius:999px;background:#faf5ef;border:1px solid #ecdccb;font-size:.8rem;font-weight:600;line-height:1.2;text-align:center;color:var(--ink)}
+  @media(max-width:340px){#mlv .mlv-chips li{font-size:.74rem;border-radius:12px}}
   #mlv .mlv-usp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
   #mlv .mlv-lockup{--lk:20px}
   #mlv h1.mlv-h1{gap:8px}
@@ -687,7 +689,7 @@
           <b>נמכרו מעל 1,300 יחידות</b>
         </a>
         {%- comment -%} Phones see three short chips (aria-hidden: they repeat the list); the full list stays in the DOM in the same place, visually hidden on phones so screen readers still get every line. {%- endcomment -%}
-        <ul class="mlv-chips" aria-hidden="true"><li>מפחית כלור שיורי</li><li>תופס חול וחלודה</li><li>התקנה בדקה, בלי אינסטלטור</li></ul>
+        <ul class="mlv-chips" aria-hidden="true"><li>זרם מלא וצפוף</li><li>מתקינים בדקה</li><li>30 יום להחליט</li></ul>
         <ul class="mlv-usp">
           <li><div><b>תופס את מה שהצנרת מוסיפה.</b> חול, חלודה ומשקעים נתפסים בפילטר, והכלור השיורי מופחת.</div></li>
           <li><div><b>עיצוב נקי בגימור מט.</b> קווים נקיים, בשחור או בלבן, שמתאימים לכל חדר רחצה.</div></li>
