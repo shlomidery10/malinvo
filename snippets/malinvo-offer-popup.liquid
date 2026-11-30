@@ -363,6 +363,8 @@
   }
   if(res==='dup'){success(true);open(3);return}
   if(res==='err'){open(2);setErr(mk.getAttribute('data-msg')||ds.eGen);return}
+  /* contact form "message sent" dialog (blocks/contact-form.liquid) owns this page view */
+  if(root.hasAttribute('data-mlv-cf'))return;
   if(qa){open(1);return}
   if(ds.enable!=='true'||ds.design==='true'||ds.skipProduct==='true')return;
   var o=get();
