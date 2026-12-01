@@ -1285,6 +1285,18 @@ dialog.mlv-fvid .mlv-fvid__x{position:absolute;top:8px;left:8px;z-index:2;width:
         var it=s.closest('.bu-addon-item'),im=it?it.querySelector('img'):null,src3='https://cdn.shopify.com/s/files/1/0859/9620/8293/files/malinvo-nova-3-filters.png?v=1796134818&width=200';
         if(im&&im.getAttribute('src')!==src3){im.removeAttribute('srcset');im.setAttribute('src',src3);im.setAttribute('alt','3 פילטרים להחלפה ל-MALINVO Nova')}
       });
+      /* The spare-filter product now has only the 3-pack (1 and 2 were deleted 2026-12-01). BundleUp's cached config can still
+         point at a deleted variant (422 on add) and render no dropdown, so pin the toggle to the 3-pack and fill the card. */
+      [].forEach.call(document.querySelectorAll('#bundle-up .bu-addon-toggle[data-product-id="10936560287909"]'),function(t){
+        if(t.dataset.variantId!=='51363569205413'){t.dataset.variantId='51363569205413';t.dataset.variantTitle='3 פילטרים';t.dataset.cents='17990';t.dataset.compareCents='19990';t.dataset.available='true'}
+        var it=t.closest('.bu-addon-item');if(!it)return;
+        var am=it.querySelector('.bu-addon-amount');if(am&&!am.textContent.trim()){am.innerHTML='₪179.90<s style="display:block;opacity:.6;font-weight:400;font-size:.85em">₪199.90</s>'}
+        var tx=it.querySelector('.bu-addon-text');
+        if(tx&&!it.querySelector('.mlv-3f')){var l=document.createElement('span');l.className='mlv-3f';l.textContent='3 פילטרים';l.style.cssText='display:block;font-weight:700;font-size:14px;margin-top:4px';tx.appendChild(l)}
+        if(tx&&!it.querySelector('.mlv-fvid-link')){var a=document.createElement('button');a.type='button';a.className='mlv-fvid-link';a.setAttribute('data-mlv-fvid','');a.textContent='▶ איך מחליפים?';tx.appendChild(a)}
+        var im=it.querySelector('img'),src3='https://cdn.shopify.com/s/files/1/0859/9620/8293/files/malinvo-nova-3-filters.png?v=1796134818&width=200';
+        if(im&&im.getAttribute('src')!==src3){im.removeAttribute('srcset');im.setAttribute('src',src3);im.setAttribute('alt','3 פילטרים להחלפה ל-MALINVO Nova')}
+      });
     }
     var tries=0,iv=setInterval(function(){prune();if(++tries>60)clearInterval(iv)},250);
     if('MutationObserver' in window){var b=document.getElementById('mlv-buy');if(b)new MutationObserver(prune).observe(b,{childList:true,subtree:true})}
