@@ -1314,6 +1314,8 @@ dialog.mlv-fvid .mlv-fvid__x{position:absolute;top:8px;left:8px;z-index:2;width:
         if(t.dataset.variantId!=='51363569205413'){t.dataset.variantId='51363569205413';t.dataset.variantTitle='3 פילטרים';t.dataset.cents='17990';t.dataset.compareCents='19990';t.dataset.available='true'}
         var it=t.closest('.bu-addon-item');if(!it)return;
         var am=it.querySelector('.bu-addon-amount');if(am&&!am.textContent.trim()){am.innerHTML='₪179.90<s style="display:block;opacity:.6;font-weight:400;font-size:.85em">₪199.90</s>'}
+        /* Per-filter price under the add-on price, same style as "ליחידה" on the bundle cards (₪179.90 / 3) */
+        var pr=it.querySelector('.bu-addon-price');if(pr&&!pr.querySelector('.mlv-unit')){var u=document.createElement('span');u.className='mlv-unit';u.textContent='₪59.97 לפילטר';u.style.cssText='display:block;margin-top:3px;white-space:nowrap';pr.appendChild(u)}
         var tx=it.querySelector('.bu-addon-text');
         if(tx&&!it.querySelector('.mlv-3f')){var l=document.createElement('span');l.className='mlv-3f';l.textContent='3 פילטרים';l.style.cssText='display:block;font-weight:700;font-size:14px;margin-top:4px';tx.appendChild(l)}
         if(tx&&!it.querySelector('.mlv-fvid-link')){var a=document.createElement('button');a.type='button';a.className='mlv-fvid-link';a.setAttribute('data-mlv-fvid','');a.textContent='▶ איך מחליפים?';tx.appendChild(a)}
