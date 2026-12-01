@@ -176,6 +176,8 @@
 #mlv #BU-action-button{min-height:56px;border-radius:999px!important;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 200ms ease}
 #mlv #BU-action-button:active{transform:scale(.97)}
 #mlv .bu-payment-icons{--bu-payment-icon-height:24px!important;flex-wrap:wrap;max-width:100%;margin-top:10px;justify-content:center!important}
+/* Phones: under the buy note keep only the fit line and the bulk line; the other beige boxes are hidden (owner request) */
+@media(max-width:900px){#mlv .buy .reass>li:not(.mlv-fit):not(.mlv-bulk),#mlv .buy .mlv-accs{display:none!important}}
 #mlv #bundle-up .bu-savings{background:#fbf3ec!important;border-color:#ecd9c8!important;color:var(--teal-d)!important}
 #mlv #bundle-up .bu-savings *{color:var(--teal-d)!important}
 /* Colour choices: 44px tap targets, at least 8px apart (also between the #1 and #2 rows of the pair card) */
