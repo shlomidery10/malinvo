@@ -82,6 +82,16 @@
 #mlv .mlv-price__was{font-size:1.05rem;color:var(--muted);text-decoration-thickness:1.5px}
 #mlv .mlv-price__note{font-size:.95rem;color:var(--teal-d);font-weight:600}
 #mlv .mlv-price__note{flex-basis:100%}
+/* Countdown to 1.1 (price change): dark tiles, copper digits; the seconds tile ticks */
+#mlv .mlv-cd{flex-basis:100%;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px}
+#mlv .mlv-cd[hidden]{display:none}
+#mlv .mlv-cd__h{font-size:.9rem;font-weight:700;color:var(--ink);margin-inline-end:2px}
+#mlv .mlv-cd__u{display:inline-flex;flex-direction:column;align-items:center;min-width:46px;padding:7px 4px 6px;border-radius:10px;background:#0d1b1e;color:#faf5ef;line-height:1;overflow:hidden}
+#mlv .mlv-cd__u b{font-family:var(--disp);font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums;color:#e7b98a}
+#mlv .mlv-cd__u i{font-style:normal;font-size:10px;font-weight:500;margin-top:4px;opacity:.85}
+#mlv .mlv-cd__u b.t{animation:mlvcd .35s ease-out}
+@keyframes mlvcd{from{transform:translateY(-35%);opacity:.25}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#mlv .mlv-cd__u b.t{animation:none}}
 #mlv .mlv-price__save{align-self:center;padding:3px 8px;border-radius:6px;background:#fbf3ec;border:1px solid #ecd9c8;color:var(--teal-d);font-weight:700;font-size:.85rem;line-height:1.2;white-space:nowrap}
 #mlv .mlv-price__save[hidden],#mlv [data-launch-hide][hidden]{display:none}
 #mlv .mlv-vouch-badge.is-cta{align-self:center}
@@ -424,7 +434,7 @@ dialog.mlv-fvid .mlv-fvid__x{position:absolute;top:8px;left:8px;z-index:2;width:
   .mlv-sticky__sep{flex:none;width:1.5px;height:14px;background:#b87a55}
   .mlv-sticky__n{font-family:Heebo,sans-serif;font-weight:500;font-size:13px;letter-spacing:.24em;margin-inline-end:-.24em;text-transform:uppercase;color:#f6efe8}
   @media(max-width:389px){.mlv-sticky__sep,.mlv-sticky__n{display:none}}
-  /* Narrow phones: the launch note ("· מחיר השקה עד 31.12" / "· נשארו X ימים") ran under the button. Below 390px the line keeps only the price; the button's aria-label still carries the launch date. */
+  /* Narrow phones: the launch note ("· מ-1.1 ₪349.90" / "· נשארו X ימים") ran under the button. Below 390px the line keeps only the price; the button's aria-label still carries the launch date. */
   .mlv-sticky__d{overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .mlv-sticky__l[hidden]{display:none}
   @media(max-width:389px){.mlv-sticky__l{display:none}}
@@ -692,8 +702,11 @@ dialog.mlv-fvid .mlv-fvid__x{position:absolute;top:8px;left:8px;z-index:2;width:
         {%- assign launch = false -%}{%- if from_v.compare_at_price > from_v.price -%}{%- assign launch = true -%}{%- endif -%}
         <p class="mlv-price">
           {%- if launch -%}<s class="mlv-price__was"><span class="vh">מחיר רגיל: </span><bdi>₪{{ from_v.compare_at_price | money_without_currency }}</bdi></s>{%- endif -%}
-          <b class="mlv-price__now">{%- if launch -%}<span class="vh">מחיר השקה: </span>{%- endif -%}מ-<bdi>{{ from_price }}</bdi></b>
-          {%- if launch -%}<span class="mlv-price__save" data-launch-hide>חוסכים <bdi>₪{{ from_v.compare_at_price | minus: from_v.price | money_without_currency }}</bdi></span><span class="mlv-price__note" data-launch-note data-reg="₪{{ from_v.compare_at_price | money_without_currency }}">מחיר השקה עד 31.12.2026</span>{%- endif -%}
+          <b class="mlv-price__now">{%- if launch -%}<span class="vh">מחיר עד 31.12: </span>{%- endif -%}מ-<bdi>{{ from_price }}</bdi></b>
+          {%- if launch -%}<span class="mlv-price__save" data-launch-hide>חוסכים <bdi>₪{{ from_v.compare_at_price | minus: from_v.price | money_without_currency }}</bdi></span><span class="mlv-price__note" data-launch-note><bdi>{{ from_price }}</bdi> עד 31.12 · מ-1.1 <bdi>₪{{ from_v.compare_at_price | money_without_currency }}</bdi></span>
+          {%- comment -%} Live countdown to the real price change (end of 31.12.2026, Israel time). Placeholders until the script fills them; the whole row hides itself after the date. {%- endcomment -%}
+          <span class="mlv-cd" data-launch-cd role="timer" aria-label="הזמן שנשאר עד שהמחיר עולה ב-1.1"><span class="mlv-cd__h">המחיר עולה בעוד</span><span class="mlv-cd__u"><b data-cd="d">-</b><i data-cd-l="d">ימים</i></span><span class="mlv-cd__u"><b data-cd="h">--</b><i>שעות</i></span><span class="mlv-cd__u"><b data-cd="m">--</b><i>דקות</i></span><span class="mlv-cd__u"><b data-cd="s">--</b><i>שניות</i></span></span>
+          {%- endif -%}
         </p>
         <p class="mlv-sub">החול והחלודה מהצנרת נשארים בפילטר, לא במים שעליכם.</p>
         {%- comment -%} Sold line (owner request 28.11.2026): replaces the top star badge; figure given by the owner (29.11.2026). Click jumps to the reviews. {%- endcomment -%}
@@ -961,7 +974,7 @@ dialog.mlv-fvid .mlv-fvid__x{position:absolute;top:8px;left:8px;z-index:2;width:
 </div>
 {% render 'mlv-img-loader' %}
 {%- assign st_launch = false -%}{%- if from_v.compare_at_price > from_v.price -%}{%- assign st_launch = true -%}{%- endif -%}
-<button type="button" class="mlv-sticky" id="mlv-sticky" aria-hidden="true" tabindex="-1" aria-controls="bundle-up" aria-label="לבחירת חבילה של MALINVO Nova, מ-{{ from_price }}{% if st_launch %}, מחיר השקה עד 31.12.2026{% endif %}"><span class="mlv-sticky__t"><span class="mlv-sticky__b" dir="ltr">{%- assign st_logo = images['malinvo_logo_light.png'] -%}{%- if st_logo -%}<img class="mlv-sticky__logo" src="{{ st_logo | image_url: height: 60 }}" srcset="{{ st_logo | image_url: height: 60 }} 1x, {{ st_logo | image_url: height: 120 }} 2x, {{ st_logo | image_url: height: 180 }} 3x" width="{{ st_logo.width }}" height="{{ st_logo.height }}" alt="MALINVO" loading="lazy" decoding="async">{%- else -%}<span class="mlv-sticky__p">MALINVO</span>{%- endif -%}<span class="mlv-sticky__sep" aria-hidden="true"></span><span class="mlv-sticky__n">Nova</span></span><span class="mlv-sticky__d"{% if st_launch %} data-launch-sticky{% endif %}>מ-<bdi>{{ from_price }}</bdi>{% if st_launch %}<span class="mlv-sticky__l"> · מחיר השקה עד 31.12</span>{% endif %}</span></span><span class="mlv-sticky__c">לבחירת חבילה</span></button>
+<button type="button" class="mlv-sticky" id="mlv-sticky" aria-hidden="true" tabindex="-1" aria-controls="bundle-up" aria-label="לבחירת חבילה של MALINVO Nova, מ-{{ from_price }}{% if st_launch %}, המחיר עד 31.12, מ-1.1 ₪{{ from_v.compare_at_price | money_without_currency }}{% endif %}"><span class="mlv-sticky__t"><span class="mlv-sticky__b" dir="ltr">{%- assign st_logo = images['malinvo_logo_light.png'] -%}{%- if st_logo -%}<img class="mlv-sticky__logo" src="{{ st_logo | image_url: height: 60 }}" srcset="{{ st_logo | image_url: height: 60 }} 1x, {{ st_logo | image_url: height: 120 }} 2x, {{ st_logo | image_url: height: 180 }} 3x" width="{{ st_logo.width }}" height="{{ st_logo.height }}" alt="MALINVO" loading="lazy" decoding="async">{%- else -%}<span class="mlv-sticky__p">MALINVO</span>{%- endif -%}<span class="mlv-sticky__sep" aria-hidden="true"></span><span class="mlv-sticky__n">Nova</span></span><span class="mlv-sticky__d"{% if st_launch %} data-launch-sticky{% endif %}>מ-<bdi>{{ from_price }}</bdi>{% if st_launch %}<span class="mlv-sticky__l"> · מ-1.1 ₪{{ from_v.compare_at_price | money_without_currency }}</span>{% endif %}</span></span><span class="mlv-sticky__c">לבחירת חבילה</span></button>
 
 <script>
 (function(){
@@ -1217,23 +1230,32 @@ dialog.mlv-fvid .mlv-fvid__x{position:absolute;top:8px;left:8px;z-index:2;width:
   (function(){
     var END=Date.parse('2027-01-01T00:00:00+02:00'),ms=END-Date.now();
     var q=function(s){return [].slice.call(document.querySelectorAll(s))};
-    if(ms<=0){
-      q('[data-launch-hide],[data-launch-note]').forEach(function(el){el.hidden=true});
+    var endAll=function(){
+      q('[data-launch-hide],[data-launch-note],[data-launch-cd]').forEach(function(el){el.hidden=true});
       q('[data-launch-sticky] .mlv-sticky__l').forEach(function(el){el.hidden=true});
-      var sb=document.getElementById('mlv-sticky');if(sb)sb.setAttribute('aria-label',sb.getAttribute('aria-label').replace(/, מחיר השקה[^,]*$/,''));
+      var sb=document.getElementById('mlv-sticky');if(sb)sb.setAttribute('aria-label',sb.getAttribute('aria-label').replace(/, המחיר עד 31\.12.*$/,''));
       q('[data-launch-swap]').forEach(function(el){el.textContent=el.getAttribute('data-launch-swap')});
-      return;
-    }
+    };
+    if(ms<=0){endAll();return}
     var d=Math.ceil(ms/864e5),left=d===2?'נשארו יומיים':'נשארו '+d+' ימים';
-    q('[data-launch-note]').forEach(function(el){
-      var reg=el.getAttribute('data-reg')||'';
-      el.textContent=d>7?'מחיר השקה עד 31.12 - '+left:d>1?'מחיר השקה - '+left+'. מ-1.1 המחיר '+reg:'היום זה היום האחרון במחיר השקה';
-    });
-    /* Closing section only: "נשארו X ימים במחיר ההשקה". The number is a [data-mlvn] that counts down from X+10 once, when the line enters the screen (see "count-up" below). The buy box line above stays static. */
+    /* Live countdown tiles (days / hours / minutes / seconds); a changed tile gets a short tick animation */
+    var cds=q('[data-launch-cd]');
+    if(cds.length){
+      var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var pad=function(n){return n<10?'0'+n:''+n};
+      var put=function(c,k,v){var el=c.querySelector('[data-cd="'+k+'"]');if(!el||el.textContent===v)return;el.textContent=v;if(!still){el.classList.remove('t');void el.offsetWidth;el.classList.add('t')}};
+      var tick=function(){
+        var r=END-Date.now();if(r<=0){clearInterval(cdT);endAll();return}
+        var s=Math.floor(r/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;
+        cds.forEach(function(c){put(c,'d',''+dd);put(c,'h',pad(hh));put(c,'m',pad(mm));put(c,'s',pad(ss));var l=c.querySelector('[data-cd-l="d"]');if(l)l.textContent=dd===1?'יום':'ימים'});
+      };
+      var cdT=setInterval(tick,1000);tick();
+    }
+    /* Closing section only: "נשארו X ימים במחיר הזה". The number is a [data-mlvn] that counts down from X+10 once, when the line enters the screen (see "count-up" below). */
     q('[data-launch-left]').forEach(function(el){
       el.textContent='';
-      if(d>2){var b=document.createElement('b');b.setAttribute('data-mlvn',d);b.setAttribute('data-from',d+10);b.setAttribute('data-ms','700');b.textContent=d;el.appendChild(document.createTextNode('נשארו '));el.appendChild(b);el.appendChild(document.createTextNode(' ימים במחיר ההשקה.'))}
-      else{el.textContent=d===2?'נשארו יומיים במחיר ההשקה.':'היום זה היום האחרון במחיר ההשקה.'}
+      if(d>2){var b=document.createElement('b');b.setAttribute('data-mlvn',d);b.setAttribute('data-from',d+10);b.setAttribute('data-ms','700');b.textContent=d;el.appendChild(document.createTextNode('נשארו '));el.appendChild(b);el.appendChild(document.createTextNode(' ימים במחיר הזה.'))}
+      else{el.textContent=d===2?'נשארו יומיים במחיר הזה.':'היום זה היום האחרון במחיר הזה.'}
       el.hidden=false;
     });
     /* Sticky bar: only the launch part (its own span, hidden below 390px) changes; the "מ-₪..." price stays as rendered */
