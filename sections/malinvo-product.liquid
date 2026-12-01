@@ -1269,6 +1269,9 @@
         if(s.style.display!=='none')s.style.display='none';
         if(!s.parentNode.querySelector('.mlv-3f')){var l=document.createElement('span');l.className='mlv-3f';l.textContent='3 פילטרים';l.style.cssText='display:block;font-weight:700;font-size:14px;margin-top:4px';s.parentNode.insertBefore(l,s)}
         if(changed)s.dispatchEvent(new Event('change',{bubbles:true}));
+        /* BundleUp caches the old single-filter photo; show the 3-filter image instead */
+        var it=s.closest('.bu-addon-item'),im=it?it.querySelector('img'):null,src3='https://cdn.shopify.com/s/files/1/0859/9620/8293/files/malinvo-nova-3-filters.png?v=1796134818&width=200';
+        if(im&&im.getAttribute('src')!==src3){im.removeAttribute('srcset');im.setAttribute('src',src3);im.setAttribute('alt','3 פילטרים להחלפה ל-MALINVO Nova')}
       });
     }
     var tries=0,iv=setInterval(function(){prune();if(++tries>60)clearInterval(iv)},250);
