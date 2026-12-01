@@ -1,5 +1,6 @@
 {%- comment -%}
   Customer reviews: ink band + photo carousel + one-at-a-time quote carousel (CSS scroll-snap, small vanilla JS).
+  A click on a photo opens that review in a native <dialog> popup (photo, name, stars, verified, text if it has any).
   Data: "review" blocks today. Each card is rendered by snippets/mlv-review-card.liquid from plain values, so the
   loop below can later be swapped for reviews-app data without touching markup, CSS or JS.
   CONTENT INTEGRITY: review text, names and ratings are printed exactly as entered. sample_mode (default ON) marks the
@@ -32,7 +33,7 @@
   endif
 -%}
 <style>
-.mlvr{--rv-band-bg:#0d1b1e;--rv-band-text:#fbf6ef;--rv-band-star:#d9a27a;--rv-bg:#fbf6ef;--rv-skeleton:#f3ede4;--rv-skeleton-hi:#ebe3d7;--rv-ink:#0d1b1e;--rv-quote-star:#b87a55;--rv-link:#8f5434;--rv-dot-inactive:rgba(13,27,30,.5);--rv-card-radius:32px;--rv-card-ratio:3 / 4;--rv-card-w:clamp(200px,59vw,260px);--rv-card-w-tablet:220px;--rv-track-max:1100px;--rv-gap:12px;--rv-gutter:16px;--rv-band-pad:40px;--rv-part-gap:32px;--rv-band-star-size:32px;--rv-card-star-size:14px;--rv-quote-star-size:20px;--rv-quote-size:20px;--rv-quote-lh:1.5;--rv-quote-lines:4;--rv-arrow-size:44px;--rv-dot-size:8px;--rv-dot-hit:24px;--rv-dot-active-w:20px;--rv-ease:cubic-bezier(.2,.7,.2,1);--rv-dur:320ms;
+.mlvr{--rv-band-bg:#0d1b1e;--rv-band-text:#fbf6ef;--rv-band-star:#ffffff;--rv-bg:#fbf6ef;--rv-skeleton:#f3ede4;--rv-skeleton-hi:#ebe3d7;--rv-ink:#0d1b1e;--rv-quote-star:#f5b400;--rv-link:#8f5434;--rv-dot-inactive:rgba(13,27,30,.5);--rv-card-radius:32px;--rv-card-ratio:3 / 4;--rv-card-w:clamp(200px,59vw,260px);--rv-card-w-tablet:220px;--rv-track-max:1100px;--rv-gap:12px;--rv-gutter:16px;--rv-band-pad:40px;--rv-part-gap:32px;--rv-band-star-size:32px;--rv-card-star-size:14px;--rv-quote-star-size:20px;--rv-quote-size:20px;--rv-quote-lh:1.5;--rv-quote-lines:4;--rv-arrow-size:44px;--rv-dot-size:8px;--rv-dot-hit:24px;--rv-dot-active-w:20px;--rv-ease:cubic-bezier(.2,.7,.2,1);--rv-dur:320ms;
   --rv-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 18.1l-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z'/%3E%3C/svg%3E");
   display:block;direction:rtl;text-align:center;background:var(--rv-bg);color:var(--rv-ink);font-family:"Heebo","Rubik",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .mlvr *,.mlvr *::before,.mlvr *::after{box-sizing:border-box}
@@ -70,7 +71,6 @@
 .mlvr .mlvr__name{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 15px/20px "Heebo",system-ui,sans-serif;color:#fff}
 .mlvr button.mlvr__ph{transition:transform var(--rv-dur) var(--rv-ease)}
 .mlvr button.mlvr__ph:active{transform:scale(.98)}
-.mlvr button.mlvr__ph[aria-current="true"]::before{content:"";position:absolute;z-index:2;inset:0;border:2px solid var(--rv-band-star);border-radius:inherit;pointer-events:none}
 .mlvr button.mlvr__ph:focus-visible{outline:none}
 .mlvr button.mlvr__ph:focus-visible::before{content:"";position:absolute;z-index:2;inset:0;border:2px solid var(--rv-ink);border-radius:inherit;box-shadow:inset 0 0 0 2px #fff;pointer-events:none}
 .mlvr .mlvr__arrow{position:absolute;z-index:2;top:calc(50% - var(--rv-arrow-size)/2);display:none;align-items:center;justify-content:center;width:var(--rv-arrow-size);height:var(--rv-arrow-size);border-radius:50%;background:#fff;color:var(--rv-ink);box-shadow:0 2px 10px rgba(13,27,30,.12);transition:transform var(--rv-dur) var(--rv-ease)}
@@ -101,12 +101,32 @@
 .mlvr .mlvr__dot{display:inline-flex;align-items:center;justify-content:center;min-width:var(--rv-dot-hit);height:var(--rv-dot-hit);padding-inline:calc((var(--rv-dot-hit) - var(--rv-dot-size))/2)}
 .mlvr .mlvr__dot::before{content:"";width:var(--rv-dot-size);height:var(--rv-dot-size);border-radius:999px;background:var(--rv-dot-inactive);transition:width var(--rv-dur) var(--rv-ease),background-color var(--rv-dur) var(--rv-ease)}
 .mlvr .mlvr__dot[aria-current="true"]::before{width:var(--rv-dot-active-w);background:var(--rv-ink)}
+/* 4. review popup (native dialog, filled from the clicked card) */
+.mlvr .mlvr__dlg{position:fixed;inset:0;width:min(420px,100vw - 32px);height:fit-content;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:var(--rv-ink);overflow:visible;text-align:start}
+.mlvr .mlvr__dlg::backdrop{background:rgba(13,27,30,.72)}
+.mlvr .mlvr__dlg[open]{animation:mlvr-pop var(--rv-dur) var(--rv-ease)}
+@keyframes mlvr-pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.mlvr .mlvr__dbox{position:relative;display:flex;flex-direction:column;max-height:calc(100dvh - 32px);border-radius:24px;overflow:hidden;background:var(--rv-bg)}
+.mlvr .mlvr__dph{position:relative;flex:none;width:100%;aspect-ratio:3 / 4;max-height:62dvh;background:var(--rv-skeleton) center/cover no-repeat}
+.mlvr .mlvr__dimg{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0}
+.mlvr .mlvr__dinfo{flex:1 1 auto;min-height:0;padding:16px 20px 20px;overflow-y:auto;overscroll-behavior:contain}
+.mlvr .mlvr__dn{margin:0;font:600 17px/24px "Heebo",system-ui,sans-serif;color:var(--rv-ink)}
+.mlvr .mlvr__ds{margin-top:6px}
+.mlvr .mlvr__ds .mlvr__stars{--s:var(--rv-quote-star-size);--g:3px;--on:var(--rv-quote-star);--off:rgba(13,27,30,.16)}
+.mlvr .mlvr__dt{margin:12px 0 0;font:400 16px/1.6 "Heebo",system-ui,sans-serif;color:var(--rv-ink);white-space:pre-line;overflow-wrap:anywhere}
+.mlvr .mlvr__dx{position:absolute;z-index:1;top:12px;inset-inline-end:12px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(13,27,30,.6);color:#fff}
+.mlvr .mlvr__dx svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mlvr .mlvr__dx:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(hover:hover) and (pointer:fine){.mlvr .mlvr__arrow:hover{transform:scale(1.06)}.mlvr .mlvr__qa:not([aria-disabled="true"]):hover{background:rgba(13,27,30,.06)}.mlvr .mlvr__dot:hover::before{background:var(--rv-ink)}}
 @media(min-width:750px){
   .mlvr{--rv-gap:16px;--rv-gutter:32px;--rv-card-w:var(--rv-card-w-tablet)}
   .mlvr.is-js .mlvr__rail.is-scrollable .mlvr__arrow{display:inline-flex}
   .mlvr .mlvr__arrow--prev{inset-inline-start:10px}
   .mlvr .mlvr__arrow--next{inset-inline-end:10px}
+  .mlvr .mlvr__dlg{width:min(820px,100vw - 64px)}
+  .mlvr .mlvr__dbox{flex-direction:row;height:min(600px,100dvh - 64px);max-height:none}
+  .mlvr .mlvr__dph{order:2;flex:0 0 56%;width:auto;height:100%;aspect-ratio:auto;max-height:none}
+  .mlvr .mlvr__dinfo{flex:1 1 0;align-self:center;max-height:100%;padding:32px}
 }
 @media(min-width:990px){
   .mlvr{--rv-band-pad:56px;--rv-band-star-size:36px;--rv-quote-size:24px;--rv-quote-lh:1.45;--rv-quote-lines:3;--rv-gutter:0px;--rv-card-w:calc((100% - var(--rv-gap)*4)/5)}
@@ -121,7 +141,7 @@
   .mlvr .mlvr__qa--next{inset-inline-end:0}
   .mlvr .mlvr__qa svg{width:32px;height:32px}
 }
-@media(prefers-reduced-motion:reduce){.mlvr .mlvr__ph{animation:none}.mlvr .mlvr__ph,.mlvr .mlvr__arrow,.mlvr .mlvr__dot::before,.mlvr .mlvr__qa{transition:none}}
+@media(prefers-reduced-motion:reduce){.mlvr .mlvr__ph,.mlvr .mlvr__dlg[open]{animation:none}.mlvr .mlvr__ph,.mlvr .mlvr__arrow,.mlvr .mlvr__dot::before,.mlvr .mlvr__qa{transition:none}}
 </style>
 
 <section class="mlvr" id="{{ uid }}" dir="rtl" aria-labelledby="{{ uid }}-h" data-mlvr>
@@ -141,21 +161,15 @@
       <div class="mlvr__track" tabindex="0" data-mlvr-track>
         {%- liquid
           assign pi = 0
-          assign qi = 0
           for block in section.blocks
             assign bs = block.settings
-            assign q_idx = false
-            if bs.text != blank and qi < max_quotes
-              assign qi = qi | plus: 1
-              assign q_idx = qi
-            endif
             assign src = ''
             if bs.photo == blank and sample and bs.sample_asset != blank
               assign src = bs.sample_asset | asset_url
             endif
             if bs.photo != blank or src != blank
               assign pi = pi | plus: 1
-              render 'mlv-review-card', kind: 'photo', uid: uid, index: pi, total: photo_total, name: bs.name, rating: bs.rating, verified: bs.verified, sample: sample, image: bs.photo, image_src: src, position: bs.sample_position, quote_index: q_idx
+              render 'mlv-review-card', kind: 'photo', uid: uid, index: pi, total: photo_total, name: bs.name, rating: bs.rating, verified: bs.verified, sample: sample, text: bs.text, image: bs.photo, image_src: src, position: bs.sample_position
             endif
           endfor
         -%}
@@ -193,6 +207,15 @@
     </div>
   {%- endif -%}
   </div>
+  {%- if show_photos -%}
+    <dialog class="mlvr__dlg" aria-label="חוות דעת של לקוח" data-mlvr-dlg>
+      <div class="mlvr__dbox">
+        <button type="button" class="mlvr__dx" aria-label="סגירה" data-mlvr-dx><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="mlvr__dph"><img class="mlvr__dimg" alt="" width="900" height="1200" decoding="async" data-mlvr-dimg></div>
+        <div class="mlvr__dinfo" data-mlvr-dinfo></div>
+      </div>
+    </dialog>
+  {%- endif -%}
 </section>
 
 <script>
@@ -209,7 +232,7 @@
     var keys=function(el,t,prev,next){el.addEventListener('keydown',function(e){var k=e.key;if(k==='Home'){e.preventDefault();go(t,0)}else if(k==='End'){e.preventDefault();go(t,max(t))}else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();((k==='ArrowLeft')===(sign<0)?next:prev)()}})};
 
     /* photo carousel */
-    var ph=root.querySelector('[data-mlvr-photos]'),setQuote=function(){};
+    var ph=root.querySelector('[data-mlvr-photos]');
     if(ph){
       var tr=ph.querySelector('[data-mlvr-track]'),pp=ph.querySelector('[data-mlvr-prev]'),pn=ph.querySelector('[data-mlvr-next]');
       var step=function(){var c=tr.querySelector('.mlvr__card');if(!c)return tr.clientWidth;var w=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(tr).columnGap)||0);return Math.max(1,Math.floor((tr.clientWidth+1)/w))*w};
@@ -219,24 +242,39 @@
       keys(ph,tr,pPrev,pNext);
       watch(tr,function(){var m=max(tr),p=pos(tr);pp.parentNode.classList.toggle('is-scrollable',m>1);off(pp,p<2);off(pn,p>m-2)});
       [].forEach.call(tr.querySelectorAll('.mlvr__img'),function(im){var done=function(){im.parentNode.classList.add('is-loaded')};if(im.complete)done();else{im.addEventListener('load',done);im.addEventListener('error',done)}});
-      tr.addEventListener('click',function(e){var b=e.target.closest('[data-mlvr-go]');if(b)setQuote(parseInt(b.getAttribute('data-mlvr-go'),10)-1)});
+      /* review popup: a photo card opens its review in the dialog; Esc, the close button and the backdrop close it */
+      var dlg=root.querySelector('[data-mlvr-dlg]');
+      if(dlg&&dlg.showModal){
+        var dimg=dlg.querySelector('[data-mlvr-dimg]'),dinfo=dlg.querySelector('[data-mlvr-dinfo]'),html=document.documentElement,opener=null,down=null;
+        tr.addEventListener('click',function(e){
+          var b=e.target.closest('[data-mlvr-open]');if(!b||dlg.open)return;
+          var im=b.querySelector('.mlvr__img'),tp=b.querySelector('template'),small=im?im.currentSrc||im.src:'';
+          opener=b;dinfo.textContent='';if(tp)dinfo.appendChild(tp.content.cloneNode(true));
+          dimg.parentNode.style.backgroundImage=small?'url("'+small+'")':'';dimg.parentNode.style.backgroundPosition=dimg.style.objectPosition=im?im.style.objectPosition:'';
+          dimg.alt=im?im.alt:'';dimg.src=b.getAttribute('data-mlvr-full')||small;
+          if(window.innerWidth>html.clientWidth)html.style.scrollbarGutter='stable';html.style.overflow='hidden';
+          dlg.showModal();
+        });
+        dlg.addEventListener('pointerdown',function(e){down=e.target});
+        dlg.addEventListener('click',function(e){if((e.target===dlg&&down===dlg)||e.target.closest('[data-mlvr-dx]'))dlg.close()});
+        dlg.addEventListener('close',function(){html.style.overflow='';html.style.scrollbarGutter='';dimg.removeAttribute('src');dimg.alt='';if(opener)opener.focus({preventScroll:true});opener=null});
+      }
     }
 
     /* quote carousel */
     var qr=root.querySelector('[data-mlvr-quotes]');
     if(qr){
       var qt=qr.querySelector('[data-mlvr-qtrack]'),slides=[].slice.call(qt.querySelectorAll('[data-mlvr-slide]')),dots=[].slice.call(qr.querySelectorAll('[data-mlvr-dot]'));
-      var qp=qr.querySelector('[data-mlvr-qprev]'),qn=qr.querySelector('[data-mlvr-qnext]'),links=[].slice.call(root.querySelectorAll('[data-mlvr-go]')),cur=-1;
+      var qp=qr.querySelector('[data-mlvr-qprev]'),qn=qr.querySelector('[data-mlvr-qnext]'),cur=-1;
       var index=function(){return qt.clientWidth?Math.max(0,Math.min(slides.length-1,Math.round(pos(qt)/qt.clientWidth))):0};
       var close=function(s){var b=s.querySelector('[data-mlvr-more]');s.classList.remove('is-open');if(b){b.setAttribute('aria-expanded','false');b.textContent='קראו עוד'}};
-      setQuote=function(i){go(qt,Math.max(0,Math.min(slides.length-1,i))*qt.clientWidth)};
+      var setQuote=function(i){go(qt,Math.max(0,Math.min(slides.length-1,i))*qt.clientWidth)};
       var qPrev=function(){setQuote(index()-1)},qNext=function(){setQuote(index()+1)};
       var measure=function(){slides.forEach(function(s){var p=s.querySelector('[data-mlvr-text]'),b=s.querySelector('[data-mlvr-more]');if(!p||!b||s.classList.contains('is-open'))return;b.hidden=p.scrollHeight<=p.clientHeight+1})};
       var update=function(){
         var i=index();if(i===cur)return;cur=i;
         slides.forEach(function(s,n){if(n===i)s.removeAttribute('aria-hidden');else{s.setAttribute('aria-hidden','true');close(s)}var b=s.querySelector('[data-mlvr-more]');if(b)b.tabIndex=n===i?0:-1});
         dots.forEach(function(d,n){if(n===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});
-        links.forEach(function(b){if(parseInt(b.getAttribute('data-mlvr-go'),10)-1===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
         off(qp,i===0);off(qn,i===slides.length-1);
       };
       if(qp)qp.addEventListener('click',function(){if(qp.getAttribute('aria-disabled')!=='true')qPrev()});

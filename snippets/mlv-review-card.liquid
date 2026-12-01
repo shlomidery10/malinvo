@@ -6,13 +6,15 @@
   uid          id prefix of the section instance
   index/total  1-based position inside its carousel
   name         reviewer display name, shown exactly as given
-  text         review text, shown exactly as given (quote only; the clamp is visual, the full text stays in the DOM)
+  text         review text, shown exactly as given (the quote clamp is visual, the full text stays in the DOM).
+               photo: printed in the popup only when the review has text; a photo-only review gets no text at all
   rating       1-5; blank = no stars
   verified     true only for a purchase the reviews app verified; never shown in sample mode
   sample       true = prototype content: sample alt text, no verified icon
   image        image object (photo only)      image_src  plain URL fallback (photo only, 720x960)
   position     CSS object-position for image_src; an image object uses its own focal point
-  quote_index  photo only: 1-based slide of the same reviewer's quote; makes the photo a button that shows it
+  A photo card is always a button: it opens the review popup (the <dialog> in the section), which is filled
+  from the card's <template>.
 {%- endcomment -%}
 {%- liquid
   assign r = rating | default: 0 | plus: 0
@@ -49,13 +51,13 @@
       assign pos = image.presentation.focal_point | default: '50% 50%'
     endif
     assign pos_style = 'object-position:' | append: pos
-    assign tag = 'div'
-    if quote_index
-      assign tag = 'button'
+    assign full = ''
+    if image != blank
+      assign full = image | image_url: width: 1200
     endif
   -%}
   <div class="mlvr__card" role="group" aria-roledescription="שקופית" aria-label="שקופית {{ index }} מתוך {{ total }}">
-    <{{ tag }} class="mlvr__ph"{% if quote_index %} type="button" data-mlvr-go="{{ quote_index }}"{% endif %}>
+    <button type="button" class="mlvr__ph" aria-haspopup="dialog" data-mlvr-open{% if full != blank %} data-mlvr-full="{{ full }}"{% endif %}>
       {%- if image != blank -%}
         {{ image | image_url: width: 720 | image_tag: widths: '240,360,480,720', sizes: '(min-width:990px) 208px, 59vw', loading: 'lazy', decoding: 'async', alt: alt, class: 'mlvr__img', style: pos_style }}
       {%- elsif image_src != blank -%}
@@ -65,8 +67,13 @@
         {%- if name != blank -%}<span class="mlvr__name">{{ who }}</span>{%- endif -%}
         {{ stars }}
       </span>
-      {%- if quote_index -%}<span class="mlvr__sr">, הצגת חוות הדעת</span>{%- endif -%}
-    </{{ tag }}>
+      <span class="mlvr__sr">, הצגת חוות הדעת</span>
+      <template>
+        {%- if name != blank -%}<p class="mlvr__dn">{{ who }}</p>{%- endif -%}
+        {%- if r > 0 -%}<div class="mlvr__ds">{{ stars }}</div>{%- endif -%}
+        {%- if text != blank -%}<p class="mlvr__dt">{{ text | escape }}</p>{%- endif -%}
+      </template>
+    </button>
   </div>
 {%- else -%}
   <div class="mlvr__q" role="group" aria-roledescription="שקופית" aria-label="שקופית {{ index }} מתוך {{ total }}" data-mlvr-slide>
