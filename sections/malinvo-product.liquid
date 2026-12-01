@@ -83,9 +83,10 @@
 #mlv .mlv-price__note{font-size:.95rem;color:var(--teal-d);font-weight:600}
 #mlv .mlv-price__note{flex-basis:100%}
 /* Countdown to 1.1 (price change): dark tiles, copper digits; the seconds tile ticks */
-#mlv .mlv-cd{flex-basis:100%;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px}
+/* Tiles read like a clock, days on the left (owner request); the heading stays on the right */
+#mlv .mlv-cd{flex-basis:100%;display:flex;direction:ltr;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px}
 #mlv .mlv-cd[hidden]{display:none}
-#mlv .mlv-cd__h{font-size:.9rem;font-weight:700;color:var(--ink);margin-inline-end:2px}
+#mlv .mlv-cd__h{order:5;direction:rtl;font-size:.9rem;font-weight:700;color:var(--ink);margin-left:2px}
 #mlv .mlv-cd__u{display:inline-flex;flex-direction:column;align-items:center;min-width:46px;padding:7px 4px 6px;border-radius:10px;background:#0d1b1e;color:#faf5ef;line-height:1;overflow:hidden}
 #mlv .mlv-cd__u b{font-family:var(--disp);font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums;color:#e7b98a}
 #mlv .mlv-cd__u i{font-style:normal;font-size:10px;font-weight:500;margin-top:4px;opacity:.85}
