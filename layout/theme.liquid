@@ -148,5 +148,21 @@
     {% render 'malinvo-whatsapp' %}
     {% render 'malinvo-cookie-banner' %}
     {% render 'malinvo-offer-popup' %}
+    <script>
+      /* Cartify cart upsell: offer only the 3-filter pack (owner request). Other pack sizes are removed from its dropdown, and the dropdown is hidden once a single choice is left. */
+      (function(){
+        function prune(){
+          document.querySelectorAll('select.cartify-upsell__variant').forEach(function(s){
+            var keep=-1;for(var i=0;i<s.options.length;i++){if(s.options[i].text.indexOf('3 פילטרים')>-1){keep=i;break}}
+            if(keep<0)return;
+            for(var j=s.options.length-1;j>=0;j--){if(j!==keep)s.remove(j)}
+            if(s.selectedIndex!==0){s.selectedIndex=0;s.dispatchEvent(new Event('change',{bubbles:true}))}
+            if(s.style.display!=='none'){s.style.display='none';s.dispatchEvent(new Event('change',{bubbles:true}))}
+          });
+        }
+        if('MutationObserver' in window)new MutationObserver(prune).observe(document.documentElement,{childList:true,subtree:true});
+        document.addEventListener('DOMContentLoaded',prune);
+      })();
+    </script>
   </body>
 </html>
