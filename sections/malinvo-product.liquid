@@ -197,8 +197,10 @@
 #mlv #bundle-up .offer-thumbnail{flex:none;width:72px;align-self:center;line-height:0}
 #mlv #bundle-up .offer-thumbnail img{display:block;box-sizing:border-box;width:72px;height:72px;object-fit:cover;border-radius:12px;border:1px solid transparent;background:linear-gradient(180deg,#f7f1e8 0%,#e8decf 100%)}
 #mlv #bundle-up .bundle-offer-card:has(.bu-offer-radio:checked) .offer-thumbnail img{border-color:rgba(184,122,85,.55)}
+/* A little air between the image and the card text (owner 01.12.2026): inline-end = the text side in RTL */
+#mlv #bundle-up .offer-thumbnail{margin-inline-end:8px}
 @media(max-width:340px){
-  #mlv #bundle-up .offer-thumbnail{width:60px}
+  #mlv #bundle-up .offer-thumbnail{width:60px;margin-inline-end:4px}
   #mlv #bundle-up .offer-thumbnail img{width:60px;height:60px;border-radius:10px}
 }
 @media(min-width:901px){
