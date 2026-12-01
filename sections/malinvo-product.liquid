@@ -177,6 +177,17 @@
 #mlv #BU-action-button:active{transform:scale(.97)}
 #mlv .bu-payment-icons{--bu-payment-icon-height:24px!important;flex-wrap:wrap;max-width:100%;margin-top:18px;margin-bottom:14px;gap:9px!important;justify-content:center!important}
 @media(max-width:370px){#mlv .bu-payment-icons{gap:6px!important}}
+/* Filter-change clip inline in the 4-layers section */
+#mlv .mlv-fchg{margin:20px auto 0;max-width:260px;text-align:center}
+#mlv .mlv-fchg__t{font-family:var(--disp);font-weight:800;font-size:1.05rem;line-height:1.3;color:var(--ink);margin:0 0 12px}
+#mlv .mlv-fchg__v{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#0d1b1e;object-fit:cover}
+/* Filter-change clip: link in the add-on card + dialog */
+#mlv .mlv-fvid-link{display:block;margin-top:4px;padding:2px 0;background:none;border:0;font:inherit;font-size:13px;font-weight:600;color:#9a5b2e;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:start}
+dialog.mlv-fvid{padding:0;border:0;border-radius:18px;background:#0d1b1e;width:min(92vw,380px);max-height:92vh;overflow:hidden}
+dialog.mlv-fvid::backdrop{background:rgba(13,27,30,.72)}
+dialog.mlv-fvid video{display:block;width:100%;height:auto;max-height:calc(92vh - 48px);aspect-ratio:9/16;object-fit:cover;background:#0d1b1e}
+dialog.mlv-fvid .mlv-fvid__c{margin:0;padding:12px 16px;color:#faf5ef;font-size:14px;text-align:center;direction:rtl}
+dialog.mlv-fvid .mlv-fvid__x{position:absolute;top:8px;left:8px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:rgba(250,245,239,.92);color:#0d1b1e;font-size:24px;line-height:1;cursor:pointer}
 /* Phones: under the buy note keep only the fit line and the bulk line; the other beige boxes are hidden (owner request) */
 @media(max-width:900px){#mlv .buy .reass>li:not(.mlv-fit):not(.mlv-bulk),#mlv .buy .mlv-accs{display:none!important}}
 #mlv #bundle-up .bu-savings{background:#fbf3ec!important;border-color:#ecd9c8!important;color:var(--teal-d)!important}
@@ -908,7 +919,7 @@
 {%- if show_claims %}
 ;;זה יעזור לעור יבש?::הפילטר משנה את מה שמגיע לעור: פחות כלור שיורי ופחות חלקיקים. את התחושה תבדקו בעצמכם כבר במקלחות הראשונות. אם לא הרגשתם הבדל, יש 30 יום להחזרה.
 {%- endif %}
-;;כל כמה זמן מחליפים את הפילטר?::מומלץ להחליף כל 2-3 חודשים. הקצב משתנה לפי המים ולפי כמות המקלחות בבית, אז מציצים מדי פעם: כשהפילטר מתכהה ונראה משומש - מחליפים. הברגה אחת, הראש נשאר. <a href="/products/malinvo-nova-replacement-filter">להזמנת פילטרים להחלפה</a>.
+;;כל כמה זמן מחליפים את הפילטר?::מומלץ להחליף כל 2-3 חודשים. הקצב משתנה לפי המים ולפי כמות המקלחות בבית, אז מציצים מדי פעם: כשהפילטר מתכהה ונראה משומש - מחליפים. הברגה אחת, הראש נשאר. <a href="#" data-mlv-fvid>לראות איך מחליפים (13 שניות)</a> · <a href="/products/malinvo-nova-replacement-filter">להזמנת פילטרים להחלפה</a>.
 ;;כמה זמן לוקח המשלוח?::המשלוח חינם. מכינים את ההזמנה תוך 1-3 ימי עסקים, והמשלוח עצמו לוקח עד 15 ימי עסקים, עם מספר מעקב שנשלח במייל. ימי עסקים הם ימים א׳-ה׳, לא כולל חגים. אם יהיה עיכוב חריג, נעדכן אתכם במייל.
 ;;מה אם לא מתאים לי? אפשר להחזיר?::<strong>30 יום להתלבט. אם זה לא זה, מחזירים.</strong> אחרי שהמוצר חוזר ונבדק, מזכים אתכם באמצעי התשלום המקורי. לפרטי ההחזרה המלאים - <a href="/pages/refund-policy">מדיניות ההחזרות</a>.
 ;;זה יתאים למקלחת שלי?::הראש מתברג לצינור המקלחת הרגיל ומתאים לרוב המקלחות בישראל. יש שאלה על הברז שלכם? שלחו תמונה ל-<a href="mailto:support.malinvo@gmail.com">support.malinvo@gmail.com</a> ונענה לפני ההזמנה.
@@ -1268,6 +1279,7 @@
         if(s.selectedIndex!==0){s.selectedIndex=0;changed=true}
         if(s.style.display!=='none')s.style.display='none';
         if(!s.parentNode.querySelector('.mlv-3f')){var l=document.createElement('span');l.className='mlv-3f';l.textContent='3 פילטרים';l.style.cssText='display:block;font-weight:700;font-size:14px;margin-top:4px';s.parentNode.insertBefore(l,s)}
+        if(!s.parentNode.querySelector('.mlv-fvid-link')){var a=document.createElement('button');a.type='button';a.className='mlv-fvid-link';a.setAttribute('data-mlv-fvid','');a.textContent='▶ איך מחליפים?';s.parentNode.insertBefore(a,s)}
         if(changed)s.dispatchEvent(new Event('change',{bubbles:true}));
         /* BundleUp caches the old single-filter photo; show the 3-filter image instead */
         var it=s.closest('.bu-addon-item'),im=it?it.querySelector('img'):null,src3='https://cdn.shopify.com/s/files/1/0859/9620/8293/files/malinvo-nova-3-filters.png?v=1796134818&width=200';
@@ -1276,6 +1288,42 @@
     }
     var tries=0,iv=setInterval(function(){prune();if(++tries>60)clearInterval(iv)},250);
     if('MutationObserver' in window){var b=document.getElementById('mlv-buy');if(b)new MutationObserver(prune).observe(b,{childList:true,subtree:true})}
+  })();
+
+  /* Inline filter-change clip: set src and play only while on screen (skipped on Save-Data / reduced motion: poster stays) */
+  (function(){
+    var v=document.querySelector('#mlv .mlv-fchg__v');if(!v)return;
+    var saveData=navigator.connection&&navigator.connection.saveData;
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(saveData||still||!('IntersectionObserver' in window))return;
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){if(!v.getAttribute('src'))v.setAttribute('src',v.getAttribute('data-src'));var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      else{try{v.pause()}catch(x){}}
+    })},{rootMargin:'120px 0px',threshold:.25}).observe(v);
+  })();
+
+  /* Filter-change clip (13s, muted): opens in a dialog from the buy-box add-on and from the FAQ. The video is fetched only when the dialog opens. */
+  (function(){
+    var dlg=null;
+    function build(){
+      dlg=document.createElement('dialog');dlg.className='mlv-fvid';dlg.setAttribute('aria-label','איך מחליפים פילטר ב-Nova');
+      dlg.innerHTML='<button type="button" class="mlv-fvid__x" aria-label="סגירה">×</button><video muted playsinline loop preload="none" poster="{{ 'mlv-filter-change-poster.jpg' | asset_url }}" width="540" height="960"></video><p class="mlv-fvid__c">איך מחליפים פילטר ב-Nova. הברגה אחת, בלי כלים.</p>';
+      document.body.appendChild(dlg);
+      var v=dlg.querySelector('video');
+      function close(){try{v.pause()}catch(e){}dlg.close()}
+      dlg.querySelector('.mlv-fvid__x').addEventListener('click',close);
+      dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+      dlg.addEventListener('close',function(){try{v.pause()}catch(e){}});
+    }
+    document.addEventListener('click',function(e){
+      var t=e.target.closest&&e.target.closest('[data-mlv-fvid]');if(!t)return;
+      e.preventDefault();e.stopPropagation();
+      if(!dlg)build();
+      var v=dlg.querySelector('video');
+      if(!v.getAttribute('src'))v.setAttribute('src','{{ 'mlv-filter-change.mp4' | asset_url }}');
+      if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+    },true);
   })();
 
   /* Pipe journey: the copper line follows the scroll. Phones: it runs down to a reading line at 72% of the screen. Desktop: the row draws from the right while it crosses the screen. A station lights up when the line reaches its number. Forward only; the scroll listener exists only while the list is on screen and is dropped for good once the line is complete. */

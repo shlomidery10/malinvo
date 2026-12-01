@@ -30,6 +30,11 @@
       {%- endif -%}
     </figure>
     <p class="inst__note">כשהפילטר מתכהה ונראה משומש, מחליפים רק אותו. הראש נשאר.</p>
+    {%- comment -%} Filter-change clip (13s, muted). Loads and plays only while on screen (script in sections/malinvo-product.liquid); poster only until then. {%- endcomment -%}
+    <figure class="mlv-fchg">
+      <figcaption class="mlv-fchg__t">ככה מחליפים פילטר</figcaption>
+      <video class="mlv-fchg__v" muted loop playsinline preload="none" width="540" height="960" poster="{{ 'mlv-filter-change-poster.jpg' | asset_url }}" data-src="{{ 'mlv-filter-change.mp4' | asset_url }}" aria-label="סרטון קצר בלי קול: איך מחליפים את הפילטר בתוך הידית של MALINVO Nova"></video>
+    </figure>
     {%- else -%}
     <ol class="steps" data-stagger>
       <li class="step">
