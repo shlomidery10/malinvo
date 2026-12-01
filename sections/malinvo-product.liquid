@@ -1257,16 +1257,22 @@
     if('MutationObserver' in window){var buyEl=document.getElementById('mlv-buy');if(buyEl)new MutationObserver(function(){sync()}).observe(buyEl,{childList:true,subtree:true,characterData:true})}
   })();
 
-  /* Spare-filter add-on in the buy box: preselect the 3-filter pack (₪179.90) in its dropdown, once per select. The toggle itself stays off - nothing is added unless the shopper switches it on. */
+  /* Spare-filter add-on in the buy box: offer only the 3-filter pack (₪179.90, owner request). Other pack sizes are removed and the dropdown is hidden. The toggle itself stays off - nothing is added unless the shopper switches it on. */
   (function(){
-    var tries=0,iv=setInterval(function(){
-      var sels=document.querySelectorAll('#bundle-up .bu-addon-variant:not([data-mlv3])');
-      [].forEach.call(sels,function(s){
-        s.setAttribute('data-mlv3','1');
-        for(var i=0;i<s.options.length;i++){if(s.options[i].text.indexOf('3 פילטרים')>-1){if(s.selectedIndex!==i){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}))}break}}
+    function prune(){
+      [].forEach.call(document.querySelectorAll('#bundle-up .bu-addon-variant'),function(s){
+        var keep=-1;for(var i=0;i<s.options.length;i++){if(s.options[i].text.indexOf('3 פילטרים')>-1){keep=i;break}}
+        if(keep<0)return;
+        var changed=false;
+        for(var j=s.options.length-1;j>=0;j--){if(j!==keep){s.remove(j);changed=true}}
+        if(s.selectedIndex!==0){s.selectedIndex=0;changed=true}
+        if(s.style.display!=='none')s.style.display='none';
+        if(!s.parentNode.querySelector('.mlv-3f')){var l=document.createElement('span');l.className='mlv-3f';l.textContent='3 פילטרים';l.style.cssText='display:block;font-weight:700;font-size:14px;margin-top:4px';s.parentNode.insertBefore(l,s)}
+        if(changed)s.dispatchEvent(new Event('change',{bubbles:true}));
       });
-      if(++tries>60)clearInterval(iv);
-    },250);
+    }
+    var tries=0,iv=setInterval(function(){prune();if(++tries>60)clearInterval(iv)},250);
+    if('MutationObserver' in window){var b=document.getElementById('mlv-buy');if(b)new MutationObserver(prune).observe(b,{childList:true,subtree:true})}
   })();
 
   /* Pipe journey: the copper line follows the scroll. Phones: it runs down to a reading line at 72% of the screen. Desktop: the row draws from the right while it crosses the screen. A station lights up when the line reaches its number. Forward only; the scroll listener exists only while the list is on screen and is dropped for good once the line is complete. */

@@ -158,6 +158,7 @@
             for(var j=s.options.length-1;j>=0;j--){if(j!==keep)s.remove(j)}
             if(s.selectedIndex!==0){s.selectedIndex=0;s.dispatchEvent(new Event('change',{bubbles:true}))}
             if(s.style.display!=='none'){s.style.display='none';s.dispatchEvent(new Event('change',{bubbles:true}))}
+            if(!s.parentNode.querySelector('.mlv-3f')){var l=document.createElement('span');l.className='mlv-3f';l.textContent='3 פילטרים';l.style.cssText='display:block;font-weight:700;font-size:13px';s.parentNode.insertBefore(l,s)}
           });
         }
         if('MutationObserver' in window)new MutationObserver(prune).observe(document.documentElement,{childList:true,subtree:true});
