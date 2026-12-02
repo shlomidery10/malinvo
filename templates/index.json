@@ -10,12 +10,10 @@
 {
   "sections": {
     "main": {
-      "type": "malinvo-home",
+      "type": "malinvo-home-v2",
       "settings": {
-        "hero_image_m": "shopify://shop_images/malinvo_nova_filter_scene.jpg",
-        "hero_image_d": "shopify://shop_images/malinvo_nova_filter_scene.jpg",
-        "hero_fit": "cover",
-        "hero_blend": false
+        "pack2_price": "499.90",
+        "pack3_price": "699.90"
       }
     }
   },
