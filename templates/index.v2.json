@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "malinvo-home-v2",
+      "settings": {
+        "pack2_price": "499.90",
+        "pack3_price": "699.90"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,88 @@
+{%- doc -%}
+  MALINVO home buy box: pick 1, 2 or 3 heads, a colour per head, and add to cart without leaving the home page.
+  Pack prices for 2 and 3 are set by BundleUp at checkout (automatic discount by quantity), so they are typed here as
+  section settings: keep them identical to BundleUp. The struck price is n x the real regular price (compare-at), and
+  disappears by itself when compare-at is removed. Add to cart posts to /cart/add.js, which Cartify watches to open its
+  cart drawer (Shopify.actions.updateCart does not open it); if no drawer opens, the visitor goes to the cart page.
+  @param {object} product - The head product
+  @param {string} p2 - Pair price, for example "499.90"
+  @param {string} p3 - Triple price, for example "699.90"
+  @param {boolean} launch - Before 1.1.2027: show the price-rise line
+  @example
+  {% render 'mlvh-buy', product: p, p2: s.pack2_price, p3: s.pack3_price, launch: launch %}
+{%- enddoc -%}
+{%- assign fv = product.selected_or_first_available_variant -%}
+{%- assign c1 = fv.price -%}
+{%- assign c2 = p2 | default: '499.90' | times: 100 | round -%}
+{%- assign c3 = p3 | default: '699.90' | times: 100 | round -%}
+{%- assign reg = 0 -%}
+{%- if fv.compare_at_price > fv.price -%}{%- assign reg = fv.compare_at_price -%}{%- endif -%}
+<section class="sand sec" id="mlvh-buy" aria-labelledby="mlvh-buy-h">
+  <div class="n">
+    <h2 id="mlvh-buy-h">כמה מקלחות יש אצלכם בבית?</h2>
+    <p class="lead bx-lead">בכל ראש מקלחת יש פילטר אחד. בזוג ובשלישייה כל ראש יוצא זול יותר.</p>
+    <form class="bx" id="mlvh-bx" data-product="{{ product.id }}" novalidate>
+      <fieldset class="bx-packs">
+        <legend class="vh">כמות</legend>
+        {%- for n in (1..3) -%}
+          {%- case n -%}
+            {%- when 1 -%}{%- assign c = c1 -%}{%- assign t = 'ראש מקלחת אחד' -%}{%- assign sub = 'למקלחת הראשית' -%}{%- assign im = 'mlv-offer-1set.png' -%}
+            {%- when 2 -%}{%- assign c = c2 -%}{%- assign t = 'זוג' -%}{%- assign sub = 'להורים ולילדים' -%}{%- assign im = 'mlv-offer-2sets.png' -%}
+            {%- else -%}{%- assign c = c3 -%}{%- assign t = 'שלישייה' -%}{%- assign sub = 'לכל המקלחות בבית' -%}{%- assign im = 'mlv-offer-3sets.png' -%}
+          {%- endcase -%}
+          {%- assign unit = c | divided_by: n -%}
+          {%- assign full = reg | times: n -%}
+          <label class="bx-p{% if n == 2 %} is-pop{% endif %}">
+            <input type="radio" name="n" value="{{ n }}" data-cents="{{ c }}"{% if n == 2 %} checked{% endif %}>
+            {%- if n == 2 -%}<span class="bx-tag">הכי פופולרי</span>{%- endif -%}
+            <span class="bx-img"><img src="{{ im | asset_img_url: '200x200' }}" width="1000" height="1000" loading="lazy" decoding="async" alt=""></span>
+            <span class="bx-t"><b>{{ t }}</b><span>{{ sub }}</span>{%- if n > 1 -%}<span class="bx-u"><bdi>₪{{ unit | money_without_currency }}</bdi> לראש</span>{%- endif -%}</span>
+            <span class="bx-pr"><b><bdi>₪{{ c | money_without_currency }}</bdi></b>{%- if reg > 0 and full > c -%}<s><span class="vh">מחיר רגיל: </span><bdi>₪{{ full | money_without_currency }}</bdi></s>{%- endif -%}</span>
+          </label>
+        {%- endfor -%}
+      </fieldset>
+      <fieldset class="bx-cols">
+        <legend>צבע</legend>
+        {%- for n in (1..3) -%}
+        <div class="bx-c" data-row="{{ n }}"{% if n > 2 %} hidden{% endif %}>
+          <span class="bx-cl">ראש {{ n }}</span>
+          {%- for v in product.variants -%}
+          <label class="bx-sw"><input type="radio" name="c{{ n }}" value="{{ v.id }}"{% if forloop.first %} checked{% endif %}{% unless v.available %} disabled{% endunless %}><span class="bx-dot{% if v.title contains 'לבן' %} is-w{% endif %}" aria-hidden="true"></span><span>{{ v.title }}</span></label>
+          {%- endfor -%}
+        </div>
+        {%- endfor -%}
+      </fieldset>
+      <button type="submit" class="btn bx-go" data-cta><span>הוספה לעגלה</span><span class="bx-sep" aria-hidden="true">·</span><bdi class="bx-total">₪{{ c2 | money_without_currency }}</bdi></button>
+      <p class="bx-err" role="alert" hidden>משהו השתבש. אפשר לנסות שוב, או לבחור בעמוד המוצר.</p>
+      {%- if launch -%}<p class="bx-launch" data-launch-hide>המחיר ליחידה עולה ל-<bdi>₪{{ reg | money_without_currency }}</bdi> ב-1.1</p>{%- endif -%}
+      <ul class="bx-trust" aria-label="משלוח, החזרה ותשלום">
+        <li>משלוח חינם</li><li>30 יום להחליט</li><li>תשלום מאובטח</li>
+      </ul>
+    </form>
+    <a class="tlink bx-more" href="{{ product.url }}">כל הפרטים על ראש המקלחת</a>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('mlvh-bx');if(!f)return;
+  var tot=f.querySelector('.bx-total'),err=f.querySelector('.bx-err'),go=f.querySelector('.bx-go');
+  function n(){var r=f.querySelector('input[name=n]:checked');return r?+r.value:1}
+  function fmt(c){return '₪'+(c/100).toFixed(2)}
+  function sync(){var k=n(),r=f.querySelector('input[name=n]:checked');[].forEach.call(f.querySelectorAll('.bx-c'),function(row){row.hidden=+row.dataset.row>k});if(r)tot.textContent=fmt(+r.dataset.cents)}
+  f.addEventListener('change',sync);sync();
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    var k=n(),q={};
+    for(var i=1;i<=k;i++){var c=f.querySelector('input[name=c'+i+']:checked');if(c)q[c.value]=(q[c.value]||0)+1}
+    var ids=Object.keys(q);if(!ids.length)return;
+    go.disabled=true;go.setAttribute('aria-busy','true');
+    var done=function(){go.disabled=false;go.removeAttribute('aria-busy')};
+    var fail=function(){done();err.hidden=false};
+    fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:ids.map(function(id){return{id:+id,quantity:q[id]}})})}).then(function(r){
+      if(!r.ok)throw 0;done();
+      /* Cartify opens its drawer when it sees /cart/add; if no drawer shows up, go to the cart page. */
+      setTimeout(function(){if(!document.querySelector('dialog.cartify-drawer[open]'))location.href='/cart'},1500);
+    }).catch(fail);
+  });
+})();
+</script>
