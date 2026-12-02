@@ -13,7 +13,8 @@
   {{ block.shopify_attributes }}
 >
   <span class="footer-utilities__text">
-    <bdi>&copy; {{ 'now' | date: '%Y' }}
+    {%- comment -%} MALINVO exists since 2017 (owner, 2.12.2026): the range runs from 2017 to the current year. {%- endcomment -%}
+    <bdi>&copy; 2017-{{ 'now' | date: '%Y' }}
     {{ shop.name | link_to: routes.root_url -}}</bdi>
     {%- if block_settings.show_powered_by -%}
       , {{ powered_by_link }}
