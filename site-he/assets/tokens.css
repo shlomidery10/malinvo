@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Design tokens — single source of truth. Owned by: foundation agent.
+   Page agents READ these variables; they never redefine them.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Heebo";
+  src: url("fonts/heebo-hebrew-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Heebo";
+  src: url("fonts/heebo-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Color — BRIEF v2 (binding) */
+  --c-bg: #ffffff;
+  --c-paper: #f5f4f1;        /* product / media card background */
+  --c-paper-2: #ecebe7;      /* slightly deeper card (hover, nested) */
+  --c-ink: #1d1d1f;          /* text, primary buttons, announcement, footer */
+  --c-ink-2: #505050;        /* secondary text */
+  --c-muted: #737373;        /* captions, meta (AA 4.7:1 on white) */
+  --c-line: #e6e4df;         /* hairlines, borders */
+  --c-accent: #d9ffd7;       /* mint — selected states, badges (sparingly) */
+  --c-accent-ink: #1f4d2a;   /* text on accent */
+  --c-sale: #b3333a;         /* only if needed */
+  --c-focus: #2f6fde;
+  --c-dark: #1d1d1f;         /* announcement bg */
+  --c-footer: #000000;       /* footer bg (pure black, as in reference) */
+  --c-on-dark: #ffffff;
+  --c-on-dark-2: #a8a8a8;    /* secondary text on dark */
+  --c-dark-line: #3a3a3c;
+  --c-placeholder: #f5f4f1;  /* image placeholders = card bg */
+  --c-placeholder-2: #e9e7e2;
+
+  /* Type — light elegant headings, never bold */
+  --font: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --fw-light: 300;
+  --fw-reg: 400;
+  --fw-med: 500;
+  --fw-bold: 600;
+  --fw-heading: 400;
+  --fs-xs: 0.75rem;   /* 12 */
+  --fs-sm: 0.875rem;  /* 14 */
+  --fs-md: 1rem;      /* 16 */
+  --fs-lg: 1.125rem;  /* 18 */
+  --fs-xl: 1.25rem;   /* 20 */
+  --fs-h3: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);      /* 20-24 */
+  --fs-h2: clamp(1.5rem, 1.2rem + 1vw, 2rem);          /* section titles 24-32 */
+  --fs-h1: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);        /* hero 32-56 */
+  --lh-tight: 1.2;
+  --lh-body: 1.55;
+
+  /* Space (4px grid) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section-y: clamp(48px, 2.5rem + 3vw, 96px);
+  --container: 1400px;
+  --gutter: clamp(16px, 2.5vw, 40px);
+
+  /* Shape */
+  --r-sm: 8px;
+  --r-md: 12px;   /* selector cards */
+  --r-lg: 20px;   /* media / hero cards */
+  --r-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .05);
+  --shadow-md: 0 8px 30px rgb(0 0 0 / .08);
+
+  /* Chrome sizes */
+  --announce-h: 30px;
+  --header-h: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --t-fast: 160ms;
+  --t-med: 260ms;
+  --t-slow: 420ms;
+
+  /* Layers */
+  --z-header: 50;
+  --z-chat: 80;
+  --z-overlay: 90;
+  --z-drawer: 100;
+  --z-toast: 120;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; }
+}

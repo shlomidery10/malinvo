@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>כל המוצרים | MEYLI</title>
+  <meta name="description" content="ראש מקלחת מסנן, ערכת פילטרים לשנה, ובקרוב טיפוח לשיער ולגוף ואביזרים.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23d9ffd7%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="collection">
+  <div data-site-header></div>
+
+  <main id="main">
+    <section class="coll" aria-labelledby="coll-title">
+      <div class="container container--wide">
+        <h1 class="coll__title" id="coll-title" data-coll-title>כל המוצרים</h1>
+
+        <div class="coll__bar">
+          <div class="tabs" role="group" aria-label="סינון לפי קטגוריה" data-tabs>
+            <button type="button" class="tabs__btn" data-cat="all" aria-pressed="true">כל המוצרים</button>
+            <button type="button" class="tabs__btn" data-cat="filters" aria-pressed="false">פילטרים</button>
+            <button type="button" class="tabs__btn" data-cat="hair" aria-pressed="false">שיער</button>
+            <button type="button" class="tabs__btn" data-cat="body" aria-pressed="false">גוף</button>
+            <button type="button" class="tabs__btn" data-cat="accessories" aria-pressed="false">אביזרים</button>
+          </div>
+        </div>
+        <div class="coll__tools">
+          <label class="sort">
+            <span class="visually-hidden">מיון</span>
+            <select data-sort>
+              <option value="featured">מיון: מומלצים</option>
+              <option value="price-asc">מחיר: מהנמוך לגבוה</option>
+              <option value="price-desc">מחיר: מהגבוה לנמוך</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="coll__q" data-q-note hidden>תוצאות עבור ״<span data-q></span>״ <button type="button" class="link" data-q-clear>לניקוי החיפוש</button></p>
+        <p class="visually-hidden" aria-live="polite" data-count></p>
+
+        <ul class="pgrid" role="list" data-grid></ul>
+
+        <div class="empty" data-empty hidden>
+          <p class="h3">לא מצאנו מוצרים מתאימים</p>
+          <p>נסו קטגוריה אחרת או חזרו לכל המוצרים.</p>
+          <button type="button" class="btn btn--primary" data-reset>לכל המוצרים</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-site-footer></div>
+  <script type="module" src="assets/layout.js"></script>
+  <script type="module" src="assets/pages.js"></script>
+</body>
+</html>

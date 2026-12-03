@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שאלון התאמה | MEYLI</title>
+  <meta name="description" content="כמה שאלות קצרות, והמלצה כמה ראשי מקלחת להזמין והאם להוסיף ערכת שנה.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23d9ffd7%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="quiz">
+  <div data-site-header></div>
+
+  <main id="main" class="quiz-page">
+    <section class="quiz" aria-labelledby="quiz-title">
+      <div class="quiz__backdrop" aria-hidden="true"></div>
+      <div class="quiz__panel">
+        <h1 class="visually-hidden" id="quiz-title">שאלון התאמה</h1>
+        <div class="quiz__top">
+          <p class="quiz__progress" data-progress><span data-pct>0%</span> הושלם <i aria-hidden="true"></i></p>
+          <p class="quiz__stage" data-stage hidden></p>
+          <a class="quiz__close" href="index.html" aria-label="יציאה מהשאלון">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="quiz__log" data-log role="log" aria-live="polite" aria-label="שיחת השאלון"></div>
+        <div class="quiz__input" data-input></div>
+        <noscript><p class="quiz__noscript">השאלון דורש JavaScript. אפשר לעבור ישירות <a href="collection.html">לכל המוצרים</a>.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+  <script type="module" src="assets/layout.js"></script>
+  <script type="module" src="assets/pages.js"></script>
+</body>
+</html>

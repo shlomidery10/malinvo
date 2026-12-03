@@ -1,5 +1,26 @@
-.shopify/
-*.log
-.DS_Store
-Thumbs.db
+reference/**/*.mp4
 node_modules/
+.env
+
+# local secrets / per-machine config
+.mcp.json
+.claude/settings.local.json
+
+# third-party reference material (another brand's assets and screenshots) - never commit
+reference/
+docs/build/hk_ref/
+docs/build/shots/
+
+# tooling noise
+.playwright-mcp/
+.agents/
+.claude/
+.swarm/
+.claude-flow/
+__pycache__/
+
+# build output - regenerate with: python scripts/build_theme.py
+theme-he/
+
+# old English skeleton, superseded by site-he/
+site/
