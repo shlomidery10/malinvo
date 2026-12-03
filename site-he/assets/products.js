@@ -28,24 +28,25 @@ export const BUNDLE_PRICES = [
 export const MAX_HEADS = 3;
 
 /* Step 3 add-on: extra filters PER HEAD (add-on line quantity = heads), same box.
-   id = filters per head. Default is 0 (none). */
+   id = filters per head. Default is 0 (none). The +1 filter (₪49) was retired on 2026-12-03:
+   only "none" or the year pack (+3, ₪119) remain. */
 export const ADDONS = [
   { id: 0, filters: 0, price: 0,   title: "ללא",                  short: "",          note: "פילטר אחד, כבר בתוך הידית" },
-  { id: 1, filters: 1, price: 49,  title: "פילטר נוסף",            short: "פילטר נוסף", note: "פילטר נוסף לכל ראש, באותה קופסה" },
   { id: 3, filters: 3, price: 119, title: "ערכת שנה: 3 פילטרים",  short: "ערכת שנה", note: "3 פילטרים נוספים לכל ראש, באותה קופסה" },
 ];
 /** Kept for old imports: the 3-filter add-on. */
-export const YEAR_PACK = { title: ADDONS[2].short, note: ADDONS[2].note };
+export const YEAR_PACK = { title: ADDONS[1].short, note: ADDONS[1].note };
 export const BEST_VALUE = { qty: 2, addon: 3, yearPack: true, badge: "הכי משתלם" };
 
-/** normAddon(v) -> 0 | 1 | 3. Accepts the add-on id, or a legacy boolean (true = year pack = 3). */
+/** normAddon(v) -> 0 | 3. Accepts the add-on id, or a legacy boolean (true = year pack = 3).
+    The retired +1 filter (id 1, e.g. old links ?addon=1 or saved carts) maps to 0 (none): we never
+    silently swap a shopper into the dearer ₪119 pack; step 3 still offers it one tap away. */
 export function normAddon(v) {
   if (v === true) return 3;
-  const n = Number(v);
-  return n === 1 || n === 3 ? n : 0;
+  return Number(v) === 3 ? 3 : 0;
 }
 export function getAddon(v) { const id = normAddon(v); return ADDONS.find((a) => a.id === id) || ADDONS[0]; }
-/** Add-on from a URL: ?addon=0|1|3, or legacy ?year=1 (= 3 filters). */
+/** Add-on from a URL: ?addon=0|3 (legacy ?addon=1 -> 0), or legacy ?year=1 (= 3 filters). */
 export function addonFromQuery(q) {
   if (q.has("addon")) return normAddon(q.get("addon"));
   return q.get("year") === "1" ? 3 : 0;
@@ -53,7 +54,7 @@ export function addonFromQuery(q) {
 
 /** priceFor(qty, addon) -> { price, save, perHead, addonTotal } for the `head` bundle (qty clamped 1-3).
     perHead can have agorot (599 / 2 = 299.5): never display it unless Number.isInteger(perHead).
-    addon: 0 | 1 | 3 (or legacy boolean, true = 3). */
+    addon: 0 | 3 (or legacy boolean, true = 3). */
 export function priceFor(qty = 1, addon = 0) {
   const n = Math.min(MAX_HEADS, Math.max(1, Math.round(Number(qty) || 1)));
   const row = BUNDLE_PRICES[n - 1];
@@ -102,7 +103,7 @@ export const SHOPIFY_IDS = {
   head: { black: 51241994158245, white: 51241994387621 },
   "filters-3": 51363569205413,                          /* 3 filters, ₪149 */
   kit: { 3: 51363569205413, 6: 51393086521509 },        /* filters-3 variants: ₪149 / ₪259 */
-  addon: { 1: 51393086488741, 3: 51390781522085 },      /* year-pack-addon: +1 ₪49 / +3 ₪119, quantity = heads */
+  addon: { 3: 51390781522085 },                         /* year-pack-addon: +3 ₪119, quantity = heads (+1 ₪49 variant 51393086488741 retired) */
 };
 export const SHOPIFY_HANDLES = { head: "shower-head", "filters-3": "filters-3", addon: "year-pack-addon" };
 export const SHOPIFY_URLS = { head: "/products/shower-head", "filters-3": "/products/filters-3" };

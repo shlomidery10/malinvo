@@ -485,3 +485,8 @@ body[data-page="quiz"] .chat { display: none; }
 .pay-trust--icons { justify-items: start; margin-block-start: 4px; }
 .pay-trust--icons .pay-trust__icons { justify-content: flex-start; }
 .pay-trust--icons .pay-icon { inline-size: 38px; block-size: 24px; }
+
+/* Cartify upsell: the year-pack add-on has a retired, unavailable variant (+1 filter, 2026-12-03).
+   Hide the variant dropdown whenever fewer than two variants can be bought, so the card shows
+   only the ₪119 year pack (the select still holds that value for Cartify's add button). */
+select.cartify-upsell__variant:not(:has(option:enabled ~ option:enabled)) { display: none !important; }

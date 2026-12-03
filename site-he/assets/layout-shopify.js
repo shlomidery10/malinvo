@@ -92,7 +92,7 @@ export function openShopifyCart() {
 
 /* ---------- Add ---------- */
 /* BundleUp reads the line property `_BU_main` (= the head's PRODUCT id) to apply
-   the 2/3-head bundle price. Every head line must carry it; the add-on (+1 / +3 filters)
+   the 2/3-head bundle price. Every head line must carry it; the add-on (+3 filters)
    and filter-kit lines must not. */
 export const BU_MAIN = "10904722702501";
 
@@ -102,7 +102,7 @@ export const BU_MAIN = "10904722702501";
  * cartLinesFor({ id: "head", variant: "black"|"שחור מט", qty: 2, addon: 3 })
  *   -> [{ id: 51241994158245, quantity: 2, properties: { _BU_main: "10904722702501" } },
  *       { id: 51390781522085, quantity: 2 }]
- * addon: 0 | 1 | 3 filters per head (legacy yearPack: true = 3).
+ * addon: 0 | 3 filters per head (legacy yearPack: true = 3; retired 1 -> 0).
  * cartLinesFor({ id: "filters-3", kit: 6 }) -> [{ id: 51393086521509, quantity: 1 }]
  */
 export function cartLinesFor({ id, variant = "", qty = 1, addon, yearPack = false, kit } = {}) {

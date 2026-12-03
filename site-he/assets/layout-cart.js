@@ -1,7 +1,7 @@
 /* ==========================================================================
    Cart drawer, toast, and the window.Store API. Owned by: foundation agent.
    Cart persists in localStorage ("store.cart.v3"). `head` lines are bundles:
-   qty = heads (1-3), addon 0|1|3 filters per head, price from priceFor() in products.js.
+   qty = heads (1-3), addon 0|3 filters per head, price from priceFor() in products.js.
    `filters-3` lines carry kit 3|6 (filters per kit).
    ========================================================================== */
 import { ICONS } from "./icons.js";
@@ -181,7 +181,7 @@ function render() {
 }
 
 /* ---------- Mutations ---------- */
-/* add({ id, variant, qty, addon (0|1|3), kit (3|6), title?, price?, image? }) - price is optional;
+/* add({ id, variant, qty, addon (0|3), kit (3|6), title?, price?, image? }) - price is optional;
    for `head` it always comes from the bundle table. */
 function add(input = {}, { open = true } = {}) {
   const p = getProduct(input.id);

@@ -6,9 +6,9 @@ import * as Catalog from "./products.js";
 import { icon } from "./icons.js";
 
 /* v3 offer: prices come from products.js (priceFor). FALLBACK is used only if that export is missing. */
-/* addon = extra filters per head: 0 | 1 (+₪49) | 3 (+₪119). */
+/* addon = extra filters per head: 0 | 3 (+₪119). */
 const FALLBACK = { 1: [349, 0], 2: [599, 99], 3: [849, 198] };
-const ADDON_PRICE = { 0: 0, 1: 49, 3: 119 };
+const ADDON_PRICE = { 0: 0, 3: 119 };
 const priceFor = (n, addon = 0) => {
   if (Catalog.priceFor) { const r = Catalog.priceFor(n, addon); return { price: r.price, save: r.save || 0 }; }
   const row = FALLBACK[n];
@@ -171,13 +171,13 @@ const STEPS = [
     options: [["1", "חדר רחצה אחד"], ["2", "2 חדרי רחצה"], ["3", "3 או יותר"]] },
   { id: "water", stage: "המים שלכם", bot: ["מה מוכר לכם מהמקלחת בבית? אפשר לבחור יותר מתשובה אחת."], type: "multi",
     options: [["chlorine", "ריח של כלור"], ["pipes", "צנרת ישנה בבניין"], ["rust", "מים עם חלודה אחרי הפסקת מים"], ["fine", "שום דבר מיוחד"]] },
-  { id: "year", stage: "הפילטרים", bot: ["שאלה אחרונה: להוסיף פילטרים כבר עכשיו?", "בכל ראש יש פילטר אחד. אפשר להוסיף לכל ראש פילטר אחד, או ערכת שנה של 3 פילטרים, באותה קופסה."], type: "single",
-    options: [["yes", "ערכת שנה: 3 פילטרים לכל ראש"], ["one", "פילטר אחד נוסף לכל ראש"], ["no", "לא, רק ראש המקלחת"], ["unsure", "עוד לא בטוחים"]] },
+  { id: "year", stage: "הפילטרים", bot: ["שאלה אחרונה: להוסיף פילטרים כבר עכשיו?", "בכל ראש יש פילטר אחד. אפשר להוסיף לכל ראש ערכת שנה של 3 פילטרים, באותה קופסה."], type: "single",
+    options: [["yes", "ערכת שנה: 3 פילטרים לכל ראש"], ["no", "לא, רק ראש המקלחת"], ["unsure", "עוד לא בטוחים"]] },
 ];
 
 function recommend(s) {
   const qty = Math.min(3, Math.max(1, Number(s.rooms) || 1));
-  const addon = s.year === "no" ? 0 : s.year === "one" ? 1 : 3;
+  const addon = s.year === "no" ? 0 : 3;
   const water = s.water || [];
   const why = [];
   why.push(qty === 1 ? "ראש אחד לחדר הרחצה שלכם" : `ראש לכל אחד מ־${qty} חדרי הרחצה`);
@@ -303,10 +303,10 @@ function initQuiz() {
         <div class="rec__body">
           <p class="eyebrow">ההמלצה שלכם</p>
           <h2 class="rec__title">${n === 1 ? "ראש המקלחת" : `${n} ראשי מקלחת`}</h2>
-          <p class="rec__sub">${a === 3 ? "עם ערכת שנה, הכול באותה קופסה" : a === 1 ? "עם פילטר נוסף לכל ראש, הכול באותה קופסה" : "בלי פילטרים נוספים. אפשר להזמין בהמשך"}</p>
+          <p class="rec__sub">${a === 3 ? "עם ערכת שנה, הכול באותה קופסה" : "בלי פילטרים נוספים. אפשר להזמין בהמשך"}</p>
           <ul class="rec__incl">
             <li>${n === 1 ? "ראש מקלחת, צינור, מתלה ופילטר אחד" : `${n} ראשי מקלחת, ולכל אחד צינור, מתלה ופילטר`}</li>
-            ${a === 3 ? `<li>ערכת שנה: עוד 3 פילטרים לכל ראש (${3 * n} בסך הכול)</li>` : a === 1 ? `<li>עוד פילטר אחד לכל ראש${n > 1 ? ` (${n} בסך הכול)` : ""}</li>` : ""}
+            ${a === 3 ? `<li>ערכת שנה: עוד 3 פילטרים לכל ראש (${3 * n} בסך הכול)</li>` : ""}
           </ul>
           ${r.why.length ? `<ul class="rec__why">${r.why.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
           <p class="rec__price"><bdi>${money(price)}</bdi>${save ? ` <span class="badge badge--accent">חוסכים <bdi>${money(save)}</bdi></span>` : ""}</p>

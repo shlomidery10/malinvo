@@ -1,4 +1,4 @@
-/* Product page (PDP) - offer: color → number of heads → extra filters per head (none / +1 / +3).
+/* Product page (PDP) - offer: color → number of heads → extra filters per head (none / +3 year pack).
    Owned by: product agent. Data: products.js (foundation). Cart: window.Store (layout.js). */
 import { PRODUCTS, COLORS, SINGLE_PRICE, BEST_VALUE, ADDONS, KITS, priceFor, bundleLabel, getProduct, getColor, getAddon, getKit, normAddon, addonFromQuery } from './products.js';
 import { initGallery, gallerySet } from './product-gallery.js';
@@ -36,7 +36,6 @@ const offerSave = (n, a) => priceFor(n, a).save;
 /* Step 3 card copy (ids match ADDONS in products.js: filters per head). */
 const ADDON_COPY = {
   0: { name: 'ללא', sub: 'הפילטר שבידית' },
-  1: { name: '<bdi dir="ltr">+1</bdi> פילטר', sub: 'פילטר נוסף לכל ראש' },
   3: { name: 'ערכת שנה', sub: '<bdi dir="ltr">+3</bdi> פילטרים לכל ראש' },
 };
 
@@ -50,7 +49,7 @@ const onShopify = () => {
 const SHOP = onShopify();
 const HANDLE_TO_ID = { 'shower-head': 'head', 'filters-3': 'filters-3' };
 /* Variant IDs from docs/build/SHOPIFY-INTEGRATION.md, used only when products.js has no SHOPIFY_IDS yet. */
-const FALLBACK_IDS = { head: { black: '51241994158245', white: '51241994387621' }, 'filters-3': '51363569205413', kit: { 3: '51363569205413', 6: '51393086521509' }, addon: { 1: '51393086488741', 3: '51390781522085' } };
+const FALLBACK_IDS = { head: { black: '51241994158245', white: '51241994387621' }, 'filters-3': '51363569205413', kit: { 3: '51363569205413', 6: '51393086521509' }, addon: { 3: '51390781522085' } };
 function variantId(key, color) {
   const ids = CATALOG.SHOPIFY_IDS || CATALOG.SHOPIFY || {};
   const pick = (v) => {
@@ -85,7 +84,7 @@ const state = {
   id: mode === 'offer' ? 'head' : rawId,
   color: (getColor(q.get('color')) || COLORS[0]).id,
   n: clampN(q.get('qty')),
-  a: addonFromQuery(q), // extra filters per head: 0 | 1 | 3, none by default
+  a: addonFromQuery(q), // extra filters per head: 0 | 3, none by default
   kit: q.get('kit') === '6' || q.get('variant') === FALLBACK_IDS.kit[6] ? 6 : 3,
 };
 
