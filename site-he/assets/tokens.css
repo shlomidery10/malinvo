@@ -23,19 +23,23 @@
   --c-bg: #ffffff;
   --c-paper: #f5f4f1;        /* product / media card background */
   --c-paper-2: #ecebe7;      /* slightly deeper card (hover, nested) */
-  --c-ink: #1d1d1f;          /* text, primary buttons, announcement, footer */
-  --c-ink-2: #505050;        /* secondary text */
-  --c-muted: #737373;        /* captions, meta (AA 4.7:1 on white) */
+  --c-ink: #1d1d1f;          /* text, primary buttons, announcement, footer: the one black */
+  --c-ink-hover: #3a3936;    /* hover on ink fills (replaces #38383a / #000 hovers) */
+  --c-ink-2: #4f4d49;        /* secondary text (warm grey, ~8.3:1 on white) */
+  --c-muted: #716e68;        /* captions, meta (warm grey, AA ~4.9:1 on white, ~4.5:1 on paper) */
+  --c-stone: #b8ad9c;        /* travertine accent lines (popup rings) */
   --c-line: #e6e4df;         /* hairlines, borders */
-  --c-accent: #d9ffd7;       /* mint — selected states, badges (sparingly) */
+  --c-accent: #d9ffd7;       /* mint: means "you save" ONLY (save chips, savings lines) */
   --c-accent-ink: #1f4d2a;   /* text on accent */
   --c-sale: #b3333a;         /* only if needed */
   --c-focus: #2f6fde;
-  --c-dark: #1d1d1f;         /* announcement bg */
-  --c-footer: #000000;       /* footer bg (pure black, as in reference) */
+  --c-dark: var(--c-ink);    /* announcement bg */
+  --c-footer: var(--c-ink);  /* footer bg: the same one black as the announcement and reviews band */
   --c-on-dark: #ffffff;
   --c-on-dark-2: #a8a8a8;    /* secondary text on dark */
   --c-dark-line: #3a3a3c;
+  --c-star: currentColor;    /* stars follow the text color: ink on light, white on dark */
+  --c-star-off: rgb(29 29 31 / .16);
   --c-placeholder: #f5f4f1;  /* image placeholders = card bg */
   --c-placeholder-2: #e9e7e2;
 
@@ -46,14 +50,17 @@
   --fw-med: 500;
   --fw-bold: 600;
   --fw-heading: 400;
-  --fs-xs: 0.75rem;   /* 12 */
+  --fs-2xs: 0.6875rem; /* 11: numerals inside small badges/circles only, never Hebrew words */
+  --fs-xs: 0.75rem;   /* 12: floor for Hebrew text */
   --fs-sm: 0.875rem;  /* 14 */
   --fs-md: 1rem;      /* 16 */
   --fs-lg: 1.125rem;  /* 18 */
   --fs-xl: 1.25rem;   /* 20 */
   --fs-h3: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);      /* 20-24 */
-  --fs-h2: clamp(1.5rem, 1.2rem + 1vw, 2rem);          /* section titles 24-32 */
+  /* One heading scale (docs/design/02-ui-polish.md #8): H1 > every section H2, on every page. */
+  --fs-h2: clamp(1.625rem, 1.25rem + 1vw, 2.25rem);    /* section titles 26-36: the only H2 size */
   --fs-h1: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);        /* hero 32-56 */
+  --fs-h1-page: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); /* page / product titles 28-40 (always above --fs-h2) */
   --lh-tight: 1.2;
   --lh-body: 1.55;
 
@@ -73,14 +80,27 @@
   --shadow-md: 0 8px 30px rgb(0 0 0 / .08);
 
   /* Chrome sizes */
-  --announce-h: 30px;
+  --announce-h: 36px;
   --header-h: 64px;
 
   /* Motion */
+  /* Motion: strong ease-out for enter/exit, iOS-like curve for sheets.
+     Everything UI stays under 300ms; exits are faster than entrances. */
   --ease-out: cubic-bezier(.23, 1, .32, 1);
-  --t-fast: 160ms;
-  --t-med: 260ms;
-  --t-slow: 420ms;
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --t-press: 120ms;   /* button / icon press */
+  --t-fast: 160ms;    /* hover, color, small popovers */
+  --t-med: 240ms;     /* dropdowns, accordions, search */
+  --t-sheet: 280ms;   /* drawers, menu sheet (enter) */
+  --t-exit: 200ms;    /* drawers, menu sheet (exit) */
+  --t-slow: 280ms;
+  /* additions (docs/design/03-motion.md) */
+  --t-reveal: 560ms;  /* scroll reveal: marketing tier, seen once per visit */
+  --t-ripple: 640ms;  /* CTA droplet ripple (signature) */
+  --rise-sm: 6px;     /* support elements */
+  --rise-md: 12px;    /* lead elements (matches h-rise) */
+  --ease-water: cubic-bezier(.22, .61, .36, 1); /* softer out-curve for ripples and reveals */
 
   /* Layers */
   --z-header: 50;
@@ -90,6 +110,10 @@
   --z-toast: 120;
 }
 
+/* Reduced motion = gentler, not zero: short opacity changes stay, travel goes. */
 @media (prefers-reduced-motion: reduce) {
-  :root { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; }
+  :root {
+    --t-press: 0ms; --t-slow: 160ms; --t-sheet: 160ms; --t-exit: 120ms; --t-med: 160ms; --t-fast: 120ms;
+    --rise-sm: 0px; --rise-md: 0px; --t-reveal: 200ms;
+  }
 }

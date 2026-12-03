@@ -1,0 +1,17 @@
+/* Daily shipping-cutoff line under the add-to-cart button (cutoff.js). Quiet, ink, no red, no motion. */
+.cutoff {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-block-size: 1.4em;               /* reserved even before the first tick: no layout shift */
+  margin: var(--s-3, 12px) 0 0;
+  font-size: 13px; line-height: 1.4; color: var(--c-ink-2, #505050);
+}
+.cutoff[hidden] { display: none; }
+.cutoff svg {
+  flex: none; inline-size: 14px; block-size: 14px;
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.cutoff__time {
+  display: inline-block; min-inline-size: 8ch; text-align: center;  /* fits up to 99:59:59 */
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+  font-weight: var(--fw-med, 500); color: var(--c-ink, #1d1d1f);
+}

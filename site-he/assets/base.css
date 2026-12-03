@@ -16,10 +16,9 @@ html {
   scroll-behavior: smooth;
   scroll-padding-block-start: calc(var(--header-h) + 16px);
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
-}
+/* Reduced motion = gentler, not zero (tokens.css shortens durations and zeroes the rise).
+   Each moving keyframe has an opacity-only twin in its own file's reduced block. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   min-block-size: 100vh;
   background: var(--c-bg);
@@ -42,9 +41,9 @@ h1, h2, h3, h4, h5, h6 { font-weight: var(--fw-heading); line-height: var(--lh-t
 p { text-wrap: pretty; }
 bdi { unicode-bidi: isolate; }
 [hidden] { display: none !important; }
-::selection { background: var(--c-accent); color: var(--c-ink); }
+::selection { background: color-mix(in srgb, var(--c-ink) 16%, transparent); color: var(--c-ink); } /* mint means savings only */
 :focus { outline: none; }
-:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; } /* the ring follows each element's own radius */
 html.is-locked, html.is-locked body { overflow: hidden; }
 
 /* ---------- Icons ---------- */
@@ -62,7 +61,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   padding-inline: var(--gutter);
 }
 .container--narrow { max-inline-size: calc(820px + var(--gutter) * 2); }
-.container--wide { max-inline-size: none; padding-inline: 14px; }
+.container--wide { max-inline-size: none; padding-inline: var(--gutter); } /* full-bleed frames share the page edge (02 #6) */
 .section { padding-block: var(--section-y); }
 .section--paper { background: var(--c-paper); }
 .section--dark { background: var(--c-dark); color: var(--c-on-dark); }
@@ -113,7 +112,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .small { font-size: var(--fs-sm); }
 .xsmall { font-size: var(--fs-xs); }
 .price { font-weight: var(--fw-reg); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.data-note { font-size: 11px; color: var(--c-muted); }
+.data-note { font-size: var(--fs-xs); color: var(--c-muted); }
 .link {
   display: inline-flex; align-items: center; gap: var(--s-1);
   font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 0.3em;
@@ -125,47 +124,51 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .prose ul, .prose ol { padding-inline-start: 1.25em; }
 .prose li + li { margin-block-start: var(--s-2); }
 
-/* ---------- Buttons (compact pills) ---------- */
+/* ---------- Buttons: the one family (02 #12). Sizes sm 36 / default 44 / lg 52; one hover (colour only), one press (.97) ---------- */
 .btn {
   --btn-bg: transparent; --btn-fg: var(--c-ink); --btn-bd: transparent;
   position: relative;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
-  min-block-size: 40px; padding: 0 22px;
+  min-block-size: 44px; padding: 0 22px;
   border: 1px solid var(--btn-bd); border-radius: var(--r-pill);
   background: var(--btn-bg); color: var(--btn-fg);
   font-size: var(--fs-sm); font-weight: var(--fw-med); line-height: 1.2;
   text-decoration: none; white-space: nowrap; cursor: pointer;
   -webkit-tap-highlight-color: transparent; user-select: none;
-  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out),
-    border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), opacity var(--t-fast);
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease,
+    border-color var(--t-fast) ease, box-shadow var(--t-fast) ease, transform var(--t-press) var(--ease-out), opacity var(--t-fast) ease;
 }
-.btn:active { transform: scale(0.97); }
+/* press: instant scale-down, released with the strong ease-out */
+.btn:active { transform: scale(0.97); transition-duration: 60ms; }
 .btn:focus-visible { outline-offset: 3px; border-radius: var(--r-pill); }
+/* touch: 44px targets everywhere a finger lands */
+@media (pointer: coarse) { .btn { min-block-size: 44px; } .btn--sm { min-block-size: 36px; } }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .4; pointer-events: none; }
 .btn--primary { --btn-bg: var(--c-ink); --btn-fg: #fff; --btn-bd: var(--c-ink); }
 .btn--secondary { --btn-bd: var(--c-ink); }
 .btn--light { --btn-bg: #f5f4f1; --btn-fg: var(--c-ink); --btn-bd: #f5f4f1; }
 .btn--accent { --btn-bg: var(--c-accent); --btn-fg: var(--c-ink); --btn-bd: var(--c-accent); }
 .btn--ghost { padding-inline: var(--s-3); }
-@media (hover: hover) {
-  .btn--primary:hover { --btn-bg: #000; --btn-bd: #000; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { --btn-bg: var(--c-ink-hover); --btn-bd: var(--c-ink-hover); }
   .btn--secondary:hover { --btn-bg: var(--c-ink); --btn-fg: #fff; }
   .btn--light:hover { --btn-bg: #fff; --btn-bd: #fff; }
   .btn--ghost:hover { --btn-bg: var(--c-paper); }
 }
-.btn--sm { min-block-size: 32px; padding-inline: var(--s-4); font-size: var(--fs-xs); }
-.btn--lg { min-block-size: 48px; padding-inline: var(--s-6); font-size: var(--fs-md); }
+.btn--sm { min-block-size: 36px; padding-inline: var(--s-4); font-size: var(--fs-xs); }
+.btn--lg { min-block-size: 52px; padding-inline: var(--s-6); font-size: var(--fs-md); }
 .btn--block { display: flex; inline-size: 100%; }
 .btn .icon { inline-size: 1.125rem; block-size: 1.125rem; }
 .icon-btn {
   display: inline-grid; place-items: center;
   inline-size: 40px; block-size: 40px; border-radius: 50%;
   color: var(--c-ink); -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), opacity var(--t-fast);
+  transition: background-color var(--t-fast) ease, transform var(--t-press) var(--ease-out), opacity var(--t-fast) ease;
 }
-.icon-btn:active { transform: scale(0.92); }
+.icon-btn:active { transform: scale(0.92); transition-duration: 60ms; }
 .icon-btn:focus-visible { border-radius: 50%; outline-offset: 0; }
-@media (hover: hover) { .icon-btn:hover { opacity: .6; } }
+@media (hover: hover) and (pointer: fine) { .icon-btn:hover { background-color: var(--c-paper); } }
+@media (pointer: coarse) { .icon-btn { inline-size: 44px; block-size: 44px; } }
 .icon-btn--round { background: var(--c-paper); }
 .icon-btn--outline { border: 1px solid var(--c-line); background: var(--c-bg); }
 .icon-btn--outline[disabled], .icon-btn--round[disabled] { opacity: .35; pointer-events: none; }
@@ -187,7 +190,7 @@ button.chip, a.chip { cursor: pointer; }
   display: inline-flex; align-items: center; gap: var(--s-1);
   padding: 2px 10px; border-radius: var(--r-pill);
   background: #fff; color: var(--c-ink);
-  font-size: 11px; font-weight: var(--fw-reg); line-height: 1.6; white-space: nowrap;
+  font-size: var(--fs-xs); font-weight: var(--fw-reg); line-height: 1.5; white-space: nowrap;
 }
 .badge--corner { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; z-index: 1; }
 .badge--accent { background: var(--c-accent); }
@@ -225,6 +228,29 @@ button.chip, a.chip { cursor: pointer; }
 .ph--flat { --ph-radius: 0; }
 .ph--lg { --ph-radius: var(--r-lg); }
 .ph--bare > span { display: none; }
+/* Real image inside a placeholder box: the box keeps ratio, radius and overflow */
+.ph.has-img { background: var(--c-paper); }
+.ph__img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+/* Lazy images fade in over the paper placeholder once decoded (layout.js adds
+   .is-loaded). Eager/priority images (LCP) are never hidden. Without JS, or with
+   reduced motion, images simply show. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-ready img[loading="lazy"].ph__img:not(.is-loaded) { opacity: 0; }
+  img[loading="lazy"].ph__img { transition: opacity var(--t-med) ease; }
+}
+/* skeleton shimmer while a lazy image is still loading (very soft, paper tones) */
+@media (prefers-reduced-motion: no-preference) {
+  .js-ready .ph.has-img:has(> img[loading="lazy"]:not(.is-loaded))::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%) 0 0 / 220% 100% no-repeat;
+    animation: ph-shimmer 1.4s linear infinite;
+  }
+}
+@keyframes ph-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+/* White text sits on these full-bleed photos: a soft scrim keeps it legible */
+.hero-card__media.has-img::after,
+.band__media.has-img::after,
+.faq-contact__media.has-img::after { content: ""; position: absolute; inset: 0; background: rgb(20 18 16 / .32); }
 
 /* ---------- Cards ---------- */
 .card {
@@ -315,6 +341,19 @@ button.chip, a.chip { cursor: pointer; }
 .accordion .acc__body, details.acc > .acc__body { padding-block-end: var(--s-4); color: var(--c-ink-2); font-size: var(--fs-sm); max-inline-size: 70ch; }
 .accordion details[open] .acc__body, details.acc[open] > .acc__body { animation: acc-in var(--t-med) var(--ease-out); }
 @keyframes acc-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { @keyframes acc-in { from { opacity: 0; } } }
+/* Smooth open/close height where the browser supports animating <details>
+   content (Chromium 131+). Elsewhere it opens instantly with the fade above. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    :root { interpolate-size: allow-keywords; }
+    .accordion details::details-content, details.acc::details-content, .footer__col details::details-content, .mnav details::details-content, .pdp-acc details::details-content {
+      block-size: 0; overflow: clip;
+      transition: block-size var(--t-med) var(--ease-out), content-visibility var(--t-med) allow-discrete;
+    }
+    .accordion details[open]::details-content, details.acc[open]::details-content, .footer__col details[open]::details-content, .mnav details[open]::details-content, .pdp-acc details[open]::details-content { block-size: auto; }
+  }
+}
 
 /* ---------- Stars (placeholder: no numbers) ---------- */
 .stars { display: inline-flex; gap: 2px; color: var(--c-ink); }
@@ -350,3 +389,110 @@ button.chip, a.chip { cursor: pointer; }
 .slider__dot::before { content: ""; display: block; margin: -8px; inline-size: 24px; block-size: 24px; }
 .slider__controls [data-slider-prev] { order: -1; }
 .slider__controls [data-slider-next] { order: 1; }
+
+/* ---------- Shopify cookie banner (Customer privacy), re-skinned to the system ----------
+   Shopify injects class-based CSS; the id selectors here win without !important.
+   A bottom-docked paper card: pill buttons, accept = primary ink, decline = outline. */
+#shopify-pc__banner.shopify-pc__banner__dialog {
+  left: 50%; right: auto; bottom: 12px; translate: -50% 0;
+  width: min(680px, calc(100% - 24px)); min-width: 0; max-height: 40vh; max-height: 40dvh;
+  padding: 20px 24px; border-radius: var(--r-lg); background: var(--c-paper); color: var(--c-ink);
+  box-shadow: 0 20px 50px rgb(29 29 31 / .10); font-family: var(--font); font-size: var(--fs-sm);
+}
+#shopify-pc__banner .shopify-pc__banner__body { margin-bottom: 0; }
+#shopify-pc__banner h2 { margin: 0 0 6px; color: var(--c-ink); font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.35; }
+#shopify-pc__banner p { color: var(--c-ink-2); font-size: var(--fs-sm); line-height: 1.5; }
+#shopify-pc__banner a { color: var(--c-ink); text-underline-offset: .2em; }
+#shopify-pc__banner .shopify-pc__banner__btns { gap: 8px; margin-top: 14px; justify-content: flex-start; align-items: center; }
+#shopify-pc__banner button {
+  flex: 0 1 auto; margin: 0; min-height: 40px; padding: 0 22px; border-radius: var(--r-pill);
+  font-family: var(--font); font-size: var(--fs-sm); font-weight: var(--fw-med); line-height: 1.2;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease, transform var(--t-press) var(--ease-out);
+}
+#shopify-pc__banner button:active { transform: scale(.97); transition-duration: 60ms; }
+#shopify-pc__banner button:focus { box-shadow: none; }
+#shopify-pc__banner button:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+#shopify-pc__banner .shopify-pc__banner__btn-accept { order: 1; border: 1px solid var(--c-ink); background: var(--c-ink); color: var(--c-on-dark); }
+#shopify-pc__banner .shopify-pc__banner__btn-decline { order: 2; border: 1px solid var(--c-ink); background: transparent; color: var(--c-ink); }
+#shopify-pc__banner .shopify-pc__banner__btn-manage-prefs { order: 3; margin-inline-start: auto; padding-inline: 8px; border: 0; background: transparent; color: var(--c-ink-2); font-weight: var(--fw-reg); text-underline-offset: .25em; }
+@media (hover: hover) and (pointer: fine) {
+  #shopify-pc__banner .shopify-pc__banner__btn-accept:hover { background: var(--c-ink-hover); border-color: var(--c-ink-hover); }
+  #shopify-pc__banner .shopify-pc__banner__btn-decline:hover { background: var(--c-ink); color: var(--c-on-dark); }
+  #shopify-pc__banner .shopify-pc__banner__btn-manage-prefs:hover { color: var(--c-ink); }
+}
+@media (max-width: 480px) {
+  #shopify-pc__banner.shopify-pc__banner__dialog { bottom: 8px; width: calc(100% - 16px); padding: 16px; }
+  #shopify-pc__banner .shopify-pc__banner__btns { flex-direction: row; flex-wrap: wrap; }
+  #shopify-pc__banner .shopify-pc__banner__btn-accept, #shopify-pc__banner .shopify-pc__banner__btn-decline { flex: 1 1 0; }
+  #shopify-pc__banner .shopify-pc__banner__btn-manage-prefs { flex: 1 1 100%; min-height: 32px; margin: 0; }
+}
+
+/* ---------- Tier card: the one "how many heads / which kit" choice ----------
+   Master = the PDP BundleUp row (product.css [data-bundleup-slot]): radio at the start,
+   optional 56px thumb, title 14/500 + mint saving pill, sub 12 ink-2, price 14/500 at the end,
+   selected = ink-2 border + 1px inset + paper. Used on home (.h-offer) and collection. */
+.tier-list { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.tier-card {
+  position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; column-gap: 12px;
+  min-block-size: 82px; padding: 12px 14px;
+  border: 1px solid var(--c-line); border-radius: var(--r-md); background: var(--c-bg); color: var(--c-ink);
+  transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.tier-card--plain { grid-template-columns: auto minmax(0, 1fr) auto; min-block-size: 64px; }
+.tier-card:active { transform: scale(.985); }
+.tier-card input {
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none;
+  inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1.5px solid #b9b7b2; background: #fff; cursor: pointer;
+  transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+}
+.tier-card input:checked { border-color: var(--c-ink); box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 9px var(--c-ink); }
+.tier-card:has(input:checked) { border-color: var(--c-ink-2); box-shadow: inset 0 0 0 1px var(--c-ink-2); background: var(--c-paper); }
+.tier-card:has(input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .tier-card:hover { border-color: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); } .tier-card:has(input:checked):hover { border-color: var(--c-ink-2); } }
+.tier-card__thumb { inline-size: 56px; block-size: 56px; border-radius: 10px; overflow: hidden; background: var(--c-paper); line-height: 0; }
+.tier-card__thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.tier-card__text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-inline-size: 0; }
+.tier-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.tier-card__name { font-size: var(--fs-sm); font-weight: var(--fw-med); line-height: 1.3; }
+.tier-card__sub { font-size: var(--fs-xs); line-height: 1.3; color: var(--c-ink-2); }
+.tier-card__save {
+  flex: none; padding: 1px 8px; border-radius: var(--r-pill); background: var(--c-accent); color: var(--c-accent-ink);
+  font-size: var(--fs-xs); line-height: 1.5; white-space: nowrap;
+}
+.tier-card__price { display: flex; flex-direction: column; align-items: flex-end; font-size: var(--fs-sm); font-weight: var(--fw-med); line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tier-card__was { font-size: var(--fs-xs); font-weight: var(--fw-reg); color: var(--c-muted); }
+.tier-card__tag {
+  position: absolute; inset-block-start: -9px; inset-inline-end: 14px;
+  padding: 1px 8px; border-radius: var(--r-pill); background: var(--c-ink); color: var(--c-on-dark);
+  font-size: var(--fs-xs); line-height: 1.5; white-space: nowrap;
+}
+@media (max-width: 359px) { .tier-card__thumb { display: none; } .tier-card { grid-template-columns: auto minmax(0, 1fr) auto; } }
+@media (prefers-reduced-motion: reduce) { .tier-card, .tier-card input { transition: none; } }
+
+/* ---------- One carousel arrow (02 #13): 40px white disc, hairline ring, no drop shadow ---------- */
+.c-arrow {
+  display: inline-grid; place-items: center; flex: none;
+  inline-size: 40px; block-size: 40px; border-radius: 50%;
+  background: var(--c-bg); color: var(--c-ink); box-shadow: 0 0 0 1px var(--c-line);
+  transition: box-shadow var(--t-fast) ease, transform var(--t-press) var(--ease-out);
+}
+.c-arrow svg { inline-size: 18px; block-size: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.c-arrow:active { transform: scale(.94); transition-duration: 60ms; }
+.c-arrow[aria-disabled="true"], .c-arrow:disabled { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) { .c-arrow:hover { box-shadow: 0 0 0 1px var(--c-ink); } }
+@media (pointer: coarse) { .c-arrow { inline-size: 44px; block-size: 44px; } }
+
+/* ---------- Prices that update live (PDP total, home offer) ----------
+   Always inline-block + tabular figures, so the WAAPI dip-and-settle can transform them
+   and a width change never jitters the row (docs/design/03-motion.md 3.7). */
+[data-price-total], [data-offer-total], bdi[data-price] { display: inline-block; font-variant-numeric: tabular-nums; }
+
+/* ---------- Scroll reveals: home + learn only (docs/design/03-motion.md 3.3) ----------
+   layout.js adds html.js-motion only after marking everything already on screen as .is-in,
+   so no-JS visitors and above-the-fold content always paint. transform/opacity only: CLS 0. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(var(--rise-md)); }
+  .js-motion [data-reveal="media"]:not(.is-in) { transform: scale(.985); }
+  .js-motion [data-reveal] { transition: opacity var(--t-reveal) var(--ease-water), transform var(--t-reveal) var(--ease-water); transition-delay: var(--d, 0ms); }
+}

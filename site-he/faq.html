@@ -3,8 +3,18 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>שאלות נפוצות ותמיכה | MEYLI</title>
-  <meta name="description" content="תשובות על המים, ראש המקלחת, ערכת השנה והפילטרים, המשלוחים וההחזרות.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23d9ffd7%27/%3E%3C/svg%3E">
+  <meta name="description" content="התאמה והתקנה, החלפת פילטר, פילטרים נוספים, משלוח חינם תוך 7 ימי עסקים לכל היותר ו־30 יום להחליט. תשובות קצרות על ראש המקלחת של MEYLI.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#1d1d1f">
+  <meta property="og:site_name" content="MEYLI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="שאלות נפוצות ותמיכה | MEYLI">
+  <meta property="og:description" content="התאמה והתקנה, החלפת פילטר, פילטרים נוספים, משלוח חינם תוך 7 ימי עסקים לכל היותר ו־30 יום להחליט. תשובות קצרות על ראש המקלחת של MEYLI.">
+  <meta property="og:image" content="assets/img/og-meyli.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/pages.css">
@@ -16,97 +26,120 @@
     <header class="faq-head">
       <div class="container">
         <h1 class="coll__title">שאלות נפוצות ותמיכה</h1>
-        <p class="faq-head__lead">המים, ראש המקלחת, הפילטרים והמשלוחים. התשובות כאן, ואם חסר משהו, אנחנו זמינים.</p>
+        <p class="faq-head__lead">תשובות קצרות. חסר משהו? <a href="#contact">כותבים לנו במייל</a>.</p>
+        <div class="faq-search" role="search">
+          <label class="visually-hidden" for="faq-q">חיפוש בשאלות</label>
+          <span class="faq-search__ic" data-icon="search" aria-hidden="true"></span>
+          <input id="faq-q" type="search" placeholder="חיפוש: התקנה, פילטר, משלוח" autocomplete="off" enterkeyhint="search" data-faq-q>
+        </div>
+        <p class="faq-search__status" aria-live="polite" data-faq-status></p>
       </div>
     </header>
     <nav class="faq-nav" aria-label="נושאים" data-spy-nav>
       <ul class="tabs" role="list">
-        <li><a class="tabs__btn" href="#water">מים</a></li>
-        <li><a class="tabs__btn" href="#filters">סינון והתקנה</a></li>
-        <li><a class="tabs__btn" href="#year-pack">ערכת שנה</a></li>
-        <li><a class="tabs__btn" href="#care">טיפוח</a></li>
+        <li><a class="tabs__btn" href="#product">ראש המקלחת</a></li>
+        <li><a class="tabs__btn" href="#water">המים</a></li>
+        <li><a class="tabs__btn" href="#install">התקנה</a></li>
+        <li><a class="tabs__btn" href="#filters">פילטרים</a></li>
         <li><a class="tabs__btn" href="#shipping">משלוחים והחזרות</a></li>
         <li><a class="tabs__btn" href="#contact">יצירת קשר</a></li>
       </ul>
     </nav>
 
-    <section class="faq-group" id="water" aria-labelledby="g-water">
+    <section class="faq-group" id="product" aria-labelledby="g-product">
       <div class="container faq-group__head">
-        <h2 class="faq-group__title" id="g-water">מדריך למים שלכם</h2>
-        <p>מה יש במים, ולמה זה משנה במקלחת.</p>
+        <h2 class="faq-group__title" id="g-product">ראש המקלחת</h2>
+        <p>מה הוא, ומה הוא עושה.</p>
       </div>
       <div class="container faq-list accordion">
-        <details class="acc"><summary>מה זה מים קשים?</summary><div class="acc__body"><p>מים עם ריכוז גבוה של מינרלים, בעיקר סידן ומגנזיום. רמת הקשיות משתנה מאזור לאזור.</p></div></details>
-        <details class="acc"><summary>למה יש כלור במים?</summary><div class="acc__body"><p>כלור משמש לחיטוי מים ברשת. לפעמים מרגישים את הטעם או הריח שלו במקלחת.</p></div></details>
-        <details class="acc"><summary>איך אפשר לדעת מה יש במים אצלי?</summary><div class="acc__body"><p>תאגיד המים המקומי מפרסם נתוני איכות מים. אפשר גם לעשות בדיקה מעבדתית פרטית.</p></div></details>
-        <details class="acc"><summary>הפילטרים מרככים את המים?</summary><div class="acc__body"><p>מפרט מלא של הפילטר ותוצאות בדיקה יפורסמו כאן כשיהיו זמינים. לא נכתוב על כך לפני כן.</p></div></details>
+        <details class="acc"><summary>זה באמת עובד?</summary><div class="acc__body"><p>הוא עושה שני דברים: תופס חול, חלודה ומשקעים מהצנרת, ומפחית טעם וריח של כלור. אנחנו לא מבטיחים יותר מזה. ואם אחרי ההתקנה זה לא בשבילכם, יש לכם 30 יום להחליט.</p></div></details>
+        <details class="acc"><summary>מה כלול במחיר?</summary><div class="acc__body"><p>ראש מקלחת, צינור, מתלה ופילטר אחד בתוך הידית. משלוח חינם ממלאי בארץ תוך 7 ימי עסקים לכל היותר, ו־30 יום להחליט, גם אחרי ההתקנה. מי שמזמין כמה ראשים חוסך: 2 ראשים ב־<bdi>₪599</bdi>, 3 ב־<bdi>₪849</bdi>.</p></div></details>
+        <details class="acc"><summary>מה זה בעצם?</summary><div class="acc__body"><p>ראש מקלחת ידני, אובאלי, בגימור מט. בתוך הידית יש פילטר מתחלף, שתופס חול, חלודה ומשקעים מהצנרת ומפחית טעם וריח של כלור.</p></div></details>
+        <details class="acc"><summary>מה יש בתוך הפילטר?</summary><div class="acc__body"><p>פילטר עם פחם פעיל ובד סינון. בד הסינון תופס חול, חלודה ומשקעים מהצנרת. הפחם הפעיל מפחית טעם וריח של כלור.</p></div></details>
+        <details class="acc"><summary>מה יש בקופסה?</summary><div class="acc__body"><p>ראש מקלחת, צינור, מתלה ופילטר אחד. הפילטר כבר בתוך הידית, מוכן לשימוש. אפשר להוסיף לכל ראש פילטר אחד או ערכת שנה של 3 פילטרים, באותה קופסה.</p></div></details>
+        <details class="acc"><summary>באילו צבעים?</summary><div class="acc__body"><p>שחור מט ולבן מט.</p></div></details>
+        <details class="acc"><summary>איזה זרם יש לו?</summary><div class="acc__body"><p>מצב זרם אחד: זרם מלא ואחיד. אין בורר מצבים.</p></div></details>
+        <details class="acc"><summary>הפילטר יחליש את הזרם?</summary><div class="acc__body"><p>הזרם נשאר מלא ונעים. כשהוא נחלש עם הזמן, זה סימן להחליף פילטר.</p></div></details>
+        <details class="acc"><summary>זה יעזור לשיער או לעור?</summary><div class="acc__body"><p>ראש המקלחת לא נועד לטפל בשיער או בעור, ואנחנו לא מבטיחים שם תוצאה. הוא תופס חול, חלודה ומשקעים ומפחית טעם וריח של כלור.</p></div></details>
+      </div>
+    </section>
+
+    <section class="faq-group" id="water" aria-labelledby="g-water">
+      <div class="container faq-group__head">
+        <h2 class="faq-group__title" id="g-water">המים בבית</h2>
+        <p>מה מגיע עם המים, ומה הפילטר עושה איתו.</p>
+      </div>
+      <div class="container faq-list accordion">
+        <details class="acc"><summary>למה מרגישים כלור במקלחת?</summary><div class="acc__body"><p>מוסיפים כלור למים כדי לשמור עליהם בדרך אליכם. לכן יש להם לפעמים טעם וריח של כלור, גם במקלחת.</p></div></details>
+        <details class="acc"><summary>מאיפה מגיעים חול וחלודה?</summary><div class="acc__body"><p>מהצנרת. בדרך אליכם המים עוברים בצינורות, לפעמים ישנים, ואוספים חול, חלודה ומשקעים. את אלה הפילטר תופס.</p></div></details>
+        <details class="acc"><summary>אצלנו המים מותפלים. זה רלוונטי?</summary><div class="acc__body"><p>כן. גם מים מותפלים עוברים בצנרת עד הבית, וגם בהם יש כלור. ראש המקלחת תופס את מה שהצנרת מוסיפה ומפחית טעם וריח של כלור.</p></div></details>
+      </div>
+    </section>
+
+    <section class="faq-group" id="install" aria-labelledby="g-install">
+      <div class="container faq-group__head">
+        <h2 class="faq-group__title" id="g-install">התקנה והתאמה</h2>
+        <p>בערך דקה, ביד.</p>
+      </div>
+      <div class="container faq-list accordion">
+        <details class="acc"><summary>יתאים למקלחת שלי?</summary><div class="acc__body"><p>ראש המקלחת מתברג להברגה סטנדרטית של <bdi>½</bdi> אינץ׳, שמתאימה לרוב המקלחות בישראל. לא בטוחים? אפשר לשלוח לנו תמונה במייל, <bdi dir="ltr">support.meyli@gmail.com</bdi>.</p></div></details>
+        <details class="acc"><summary>צריך כלים או אינסטלטור?</summary><div class="acc__body"><p>לא. מבריגים ביד לצינור הקיים, בערך בדקה.</p></div></details>
+        <details class="acc"><summary>צריך לקדוח בשביל המתלה?</summary><div class="acc__body"><p>לא. המתלה נדבק לקיר, בלי קידוחים.</p></div></details>
+        <details class="acc"><summary>מתאים לדירה שכורה?</summary><div class="acc__body"><p>כן. אין קידוחים, וכשעוברים דירה מבריגים בחזרה את הראש הישן.</p></div></details>
+        <details class="acc"><summary>להשתמש בצינור הקיים או בזה שבקופסה?</summary><div class="acc__body"><p>שתי האפשרויות טובות. אפשר להבריג לצינור הקיים או להשתמש בצינור שבקופסה.</p></div></details>
+        <details class="acc"><summary>יש סרטון התקנה?</summary><div class="acc__body"><p>הסרטון בדרך. בינתיים, השלבים כתובים <a href="learn.html#install">במדריך ההתקנה</a>.</p></div></details>
       </div>
     </section>
 
     <section class="faq-group" id="filters" aria-labelledby="g-filters">
       <div class="container faq-group__head">
-        <h2 class="faq-group__title" id="g-filters">מדריך לסינון</h2>
-        <p>ראש המקלחת וההתקנה.</p>
-      </div>
-      <div class="container faq-list accordion" id="install">
-        <details class="acc"><summary>איזה מכשיר זמין עכשיו?</summary><div class="acc__body"><p>ראש המקלחת המסנן, למקלחות עם צינור ידני. כל ראש מגיע עם פילטר מותקן. ראש <bdi>Pro</bdi>, ראש גשם ופילטר מקלחת יגיעו בקרוב.</p></div></details>
-        <details class="acc"><summary>איך יודעים מה מתאים למקלחת שלי?</summary><div class="acc__body"><p>הכי פשוט: <a href="quiz.html">שאלון ההתאמה</a>. כמה שאלות, והמלצה כמה ראשים להזמין והאם להוסיף ערכת שנה.</p></div></details>
-        <details class="acc"><summary>איך מתקינים?</summary><div class="acc__body"><p>מדריכי וידאו להתקנה של כל מכשיר יעלו <a href="learn.html#install">בעמוד ההתקנה</a> בקרוב.</p></div></details>
-        <details class="acc"><summary>צריך אינסטלטור?</summary><div class="acc__body"><p>פרטים מלאים על ההתקנה יפורסמו עם מדריכי הווידאו. בינתיים אפשר לשאול אותנו בצ׳אט.</p></div></details>
-      </div>
-    </section>
-
-    <section class="faq-group" id="year-pack" aria-labelledby="g-year">
-      <div class="container faq-group__head">
-        <h2 class="faq-group__title" id="g-year">ערכת שנה ופילטרים</h2>
-        <p>פילטרים להחלפה, בלי לחשוב על זה שוב.</p>
+        <h2 class="faq-group__title" id="g-filters">פילטרים</h2>
+        <p>מתי מחליפים, ומה כדאי שיהיה בבית.</p>
       </div>
       <div class="container faq-list accordion">
-        <details class="acc"><summary>מה זו ערכת שנה?</summary><div class="acc__body"><p>3 פילטרים נוספים לכל ראש מקלחת. הם נשלחים יחד עם ההזמנה, באותה קופסה.</p></div></details>
-        <details class="acc"><summary>כמה זה עולה?</summary><div class="acc__body"><p>ראש אחד: <bdi>₪349</bdi>, או <bdi>₪449</bdi> עם ערכת שנה. שני ראשים: <bdi>₪599</bdi>, או <bdi>₪799</bdi> עם ערכת שנה. שלושה ראשים: <bdi>₪849</bdi>, או <bdi>₪1,149</bdi> עם ערכת שנה. המחיר שמופיע הוא המחיר לתשלום.</p></div></details>
-        <details class="acc"><summary>כל כמה זמן מחליפים פילטר?</summary><div class="acc__body"><p>זה תלוי במים אצלכם ובשימוש בבית. ההמלצה שלנו: {{טווח החלפה מומלץ}}.</p></div></details>
-        <details class="acc"><summary>איך מזמינים עוד פילטרים?</summary><div class="acc__body"><p><a href="collection.html?cat=filters">ערכת 3 פילטרים לשנה</a> עולה <bdi>₪149</bdi> ונשלחת במשלוח אחד. פילטרים בודדים לא נמכרים.</p></div></details>
-        <details class="acc"><summary>יש חיובים חוזרים?</summary><div class="acc__body"><p>לא. כל הזמנה היא תשלום אחד. כשתצטרכו עוד פילטרים, מזמינים אותם מהאתר.</p></div></details>
-      </div>
-    </section>
-
-    <section class="faq-group" id="care" aria-labelledby="g-care">
-      <div class="container faq-group__head">
-        <h2 class="faq-group__title" id="g-care">מדריך לטיפוח</h2>
-        <p>שמפו, מרכך, סרום וסבון גוף. בקרוב באתר.</p>
-      </div>
-      <div class="container faq-list accordion">
-        <details class="acc"><summary>למי מתאים השמפו לחיזוק השיער?</summary><div class="acc__body"><p>השמפו יגיע בקרוב. הוא פותח לשיער שבור ויבש, ורשימת הרכיבים המלאה תופיע בעמוד המוצר.</p></div></details>
-        <details class="acc"><summary>אפשר להשתמש במוצרים בלי פילטר?</summary><div class="acc__body"><p>כן. הם נבנו לעבוד גם לבד, וגם כחלק משגרה עם מים מסוננים.</p></div></details>
-        <details class="acc"><summary>המוצרים מתאימים לשיער צבוע?</summary><div class="acc__body"><p>מידע מלא על התאמה לשיער צבוע יפורסם בעמודי המוצרים בקרוב.</p></div></details>
+        <details class="acc"><summary>מתי מחליפים פילטר?</summary><div class="acc__body"><p>כשהזרם נחלש או כשריח הכלור חוזר. אין תאריך קבוע, כי הקצב תלוי במים בבית שלכם.</p></div></details>
+        <details class="acc"><summary>איך מחליפים?</summary><div class="acc__body"><p>פותחים את הידית, מחליפים פילטר וסוגרים. בלי כלים.</p></div></details>
+        <details class="acc"><summary>אילו פילטרים אפשר להוסיף להזמנה?</summary><div class="acc__body"><p>בכל ראש יש פילטר אחד, כבר בתוך הידית. אפשר להוסיף לכל ראש פילטר אחד ב־<bdi>₪49</bdi>, או ערכת שנה של 3 פילטרים ב־<bdi>₪119</bdi>. הכול מגיע באותה קופסה, ומשלמים פעם אחת.</p></div></details>
+        <details class="acc"><summary>ערכת שנה מספיקה לשנה בדיוק?</summary><div class="acc__body"><p>זה שם החבילה, לא הבטחה. כמה זמן פילטר מחזיק תלוי במים בבית ובכמה מקלחות עוברות דרכו.</p></div></details>
+        <details class="acc"><summary>כמה זה עולה?</summary><div class="acc__body"><p>ראש אחד: <bdi>₪349</bdi>. 2 ראשים: <bdi>₪599</bdi>, חוסכים <bdi>₪99</bdi>. 3 ראשים: <bdi>₪849</bdi>, חוסכים <bdi>₪198</bdi>. פילטרים נוספים לכל ראש: פילטר אחד <bdi>₪49</bdi>, ערכת שנה של 3 פילטרים <bdi>₪119</bdi>. המשלוח חינם.</p></div></details>
+        <details class="acc"><summary>איך מזמינים עוד פילטרים?</summary><div class="acc__body"><p><a href="product.html?id=filters-3">ערכת פילטרים</a>: 3 פילטרים ב־<bdi>₪149</bdi>, או 6 פילטרים ב־<bdi>₪259</bdi>. פילטר בודד אפשר להוסיף רק יחד עם ראש מקלחת.</p></div></details>
+        <details class="acc"><summary>יש מנוי או חיובים חוזרים?</summary><div class="acc__body"><p>לא. כל הזמנה היא תשלום אחד. כשתצטרכו עוד פילטרים, מזמינים אותם מהאתר.</p></div></details>
       </div>
     </section>
 
     <section class="faq-group" id="shipping" aria-labelledby="g-ship">
       <div class="container faq-group__head">
-        <h2 class="faq-group__title" id="g-ship">מדריך למשלוחים והחזרות</h2>
-        <p>מתי זה מגיע, ומה עושים אם משהו לא מתאים.</p>
+        <h2 class="faq-group__title" id="g-ship">משלוחים והחזרות</h2>
+        <p>מתי זה מגיע, ומה אם זה לא בשבילכם.</p>
       </div>
       <div class="container faq-list accordion">
-        <details class="acc"><summary>תוך כמה זמן ההזמנה מגיעה?</summary><div class="acc__body"><p>{{זמני משלוח}}. כל הפרטים <a href="policies.html#shipping">במדיניות המשלוחים</a>.</p></div></details>
-        <details class="acc"><summary>כמה עולה משלוח?</summary><div class="acc__body"><p>{{עלות משלוח}}.</p></div></details>
-        <details class="acc"><summary>אפשר לעקוב אחרי ההזמנה?</summary><div class="acc__body"><p>{{אופן מעקב המשלוח}}.</p></div></details>
-        <details class="acc"><summary>מה מדיניות ההחזרות?</summary><div class="acc__body"><p>{{תנאי החזרה}}. <a href="policies.html#returns">למדיניות ההחזרות</a></p></div></details>
-        <details class="acc"><summary>מה עושים אם משהו הגיע פגום?</summary><div class="acc__body"><p>פנו אלינו עם מספר ההזמנה ותמונה, ונטפל בזה. {{פרטי אחריות}}.</p></div></details>
+        <details class="acc"><summary>תוך כמה זמן ההזמנה מגיעה?</summary><div class="acc__body"><p>עד 7 ימי עסקים, ממלאי בארץ. כל הפרטים <a href="policies.html#shipping">במדיניות המשלוחים</a>.</p></div></details>
+        <details class="acc"><summary>כמה עולה משלוח?</summary><div class="acc__body"><p>המשלוח חינם.</p></div></details>
+        <details class="acc"><summary>לאן שולחים?</summary><div class="acc__body"><p>לכל הארץ.</p></div></details>
+        <details class="acc"><summary>אפשר לעקוב אחרי ההזמנה?</summary><div class="acc__body"><p>כן. כשההזמנה יוצאת, נשלח לכם ב־SMS קישור למעקב.</p></div></details>
+        <details class="acc"><summary>ואם זה לא בשבילנו?</summary><div class="acc__body"><p>יש לכם 30 יום להחליט, גם אחרי ההתקנה. כל הפרטים <a href="policies.html#returns">במדיניות ההחזרות</a>.</p></div></details>
+        <details class="acc"><summary>מה עושים אם משהו הגיע פגום?</summary><div class="acc__body"><p>שולחים לנו במייל, <bdi dir="ltr">support.meyli@gmail.com</bdi>, את מספר ההזמנה ותמונה, ואנחנו מטפלים בזה.</p></div></details>
       </div>
     </section>
+
+    <div class="container faq-empty" data-faq-empty hidden>
+      <p class="h3">לא מצאנו שאלה כזאת</p>
+      <p>אפשר לנסות מילה אחרת, או פשוט לשאול אותנו במייל.</p>
+      <button type="button" class="btn btn--secondary" data-faq-clear>לכל השאלות</button>
+    </div>
 
     <section class="section faq-contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="faq-contact__card">
-        <div class="ph ph--dark ph--flat faq-contact__media" aria-hidden="true"><span>תמונה: זרם מים בתקריב</span></div>
+        <div class="ph ph--dark ph--flat faq-contact__media has-img"><img class="ph__img" src="assets/img/hand-stream-black-wide.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
         <h2 class="faq-contact__title" id="contact-title">לא מצאתם תשובה?</h2>
-        <p class="faq-contact__lead">אנחנו כאן. כתבו לנו ונחזור אליכם.</p>
+        <p class="faq-contact__lead">כותבים לנו במייל, ואנחנו חוזרים אליכם.</p>
         <div class="faq-contact__actions">
-          <a class="btn btn--light" href="mailto:{{דוא״ל}}" data-placeholder-link>לשליחת מייל</a>
-          <a class="btn btn--outline-light" href="https://wa.me/{{טלפון}}" data-placeholder-link>לשיחה בוואטסאפ</a>
+          <a class="btn btn--light" href="mailto:support.meyli@gmail.com">לכתוב לנו במייל</a>
+          <a class="btn btn--light" href="#" data-wa hidden target="_blank" rel="noopener">לכתוב בוואטסאפ</a>
+          <a class="btn btn--outline-light" href="product.html?id=head">לראש המקלחת</a>
         </div>
-        <p class="faq-contact__note">{{טלפון}} · {{דוא״ל}} · {{שעות פעילות}}</p>
+        <p class="faq-contact__note"><bdi dir="ltr">support.meyli@gmail.com</bdi> · א׳–ה׳ <bdi>9:00–18:00</bdi></p>
         </div>
       </div>
     </section>

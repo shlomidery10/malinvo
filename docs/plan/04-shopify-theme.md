@@ -56,7 +56,7 @@ shopify theme push --theme <DRAFT_ID> --path theme --store <store>.myshopify.com
 
 | קריטריון | מאפס (from scratch) | על בסיס Dawn / Horizon |
 |---|---|---|
-| התאמה לעיצוב הסטטי (helloklean) | מלאה, בלי פשרות | דורשת עקיפת הרבה CSS/מבנה |
+| התאמה לעיצוב הסטטי (מותג הייחוס) | מלאה, בלי פשרות | דורשת עקיפת הרבה CSS/מבנה |
 | משקל וביצועים | קל, רק מה שצריך | נושא קוד מיותר (variants, predictive search, מנגנוני Web Components) |
 | פונקציונליות מסחר (עגלה, checkout, product form, predictive search, a11y) | צריך לבנות ולבדוק | מוכן ומנוסה |
 | RTL | שליטה מלאה, logical properties מההתחלה | Dawn תומך RTL בסיסי; Horizon תומך אך עם הנחות LTR בחלק מה-CSS |
@@ -68,7 +68,7 @@ shopify theme push --theme <DRAFT_ID> --path theme --store <store>.myshopify.com
 נימוקים:
 1. Dawn הוא Theme ייחוס רשמי, קל ו-JS מינימלי; Horizon כבד יותר ועם מערכת בלוקים מורכבת שלא נחוצה לדף בית שיווקי.
 2. הלוגיקה המסחרית (cart drawer/AJAX, product form, `/cart`, `/search`, 404, customer templates, password, gift card) נשארת מתוקנת ובדוקה — רק שכבת **התצוגה** מוחלפת.
-3. כל ה-markup/CSS/JS של דף הבית הסטטי נבנה **מחדש כ-sections חדשים** (לא עורכים את ה-sections של Dawn), כך שהמראה הוא של helloklean ולא של Dawn.
+3. כל ה-markup/CSS/JS של דף הבית הסטטי נבנה **מחדש כ-sections חדשים** (לא עורכים את ה-sections של Dawn), כך שהמראה הוא של מותג הייחוס ולא של Dawn.
 4. `malinvo_theme_yana` (Horizon) משמש **רק ללמידה**: אילו מוצרים, אילו אפליקציות (ביקורות וכו'), אילו locale קיימים. לא מעתיקים ממנו קוד.
 5. מוחקים מ-Dawn כל מה שלא בשימוש (sections/snippets מיותרים) כדי להישאר רזים.
 
@@ -79,7 +79,7 @@ shopify theme push --theme <DRAFT_ID> --path theme --store <store>.myshopify.com
 ## 3. מבנה תיקיות ב-repo
 
 ```
-helloklean_clone/
+project-root/
 ├─ site/                      # הסטטי המקורי (נשאר כמקור ייחוס, לא נוגעים)
 ├─ theme/                     # תבנית Shopify (שורש ה-CLI: --path theme)
 │  ├─ assets/                 # base.css, malinvo.css (מ-styles.css), app.js (מודולרי), fonts, svg

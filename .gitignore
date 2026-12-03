@@ -8,7 +8,7 @@ node_modules/
 
 # third-party reference material (another brand's assets and screenshots) - never commit
 reference/
-docs/build/hk_ref/
+docs/build/benchmark_ref/
 docs/build/shots/
 
 # tooling noise
@@ -24,3 +24,16 @@ theme-he/
 
 # old English skeleton, superseded by site-he/
 site/
+
+# local-only: third-party / competitor media, screenshots, customer photos, heavy sources (repo is public)
+bash.exe.stackdump
+old-review-photos/
+imagery/01-source-assets/
+imagery/02-briefs/refs/
+imagery/03-generated/
+imagery/99-replaced-originals/
+docs/design/shots/
+docs/design/01-shots/
+docs/growth/shots/
+docs/content/qa-shots/
+docs/build/policy-backups-2026-12-03/

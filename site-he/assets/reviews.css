@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Customer reviews section, rendered by assets/reviews.js (renderReviews).
+   Heading on white with ink stars, optional photo carousel (4+ photos),
+   quote cards (3 in view on desktop, a swipe rail on phones). MEYLI palette, Heebo, RTL.
+   ========================================================================== */
+.mrv {
+  /* colors and easing come from tokens.css (one palette, one star color) */
+  --mrv-ink: var(--c-ink);
+  --mrv-on-ink: var(--c-on-dark);
+  --mrv-star: var(--c-ink);          /* stars: ink on light, white on the dark band (no gold) */
+  --mrv-star-off: var(--c-star-off);
+  --mrv-muted: var(--c-muted);
+  --mrv-dot: rgb(29 29 31 / .28);
+  --mrv-skel: var(--c-paper);
+  --mrv-skel-hi: var(--c-paper-2);
+  --mrv-ease: var(--ease-out);
+  --mrv-dur: 320ms;
+  --mrv-band-pad: 40px;
+  --mrv-band-star: 26px;
+  --mrv-gap: 12px;
+  --mrv-gutter: 16px;
+  --mrv-card-w: clamp(200px, 59vw, 260px);
+  --mrv-part-gap: 32px;
+  --mrv-quote-size: 17px;
+  --mrv-quote-lh: 1.55;
+  --mrv-quote-lines: 5;
+  --mrv-arrow: 44px;
+  --mrv-star-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 18.1l-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z'/%3E%3C/svg%3E");
+  display: block;
+  direction: rtl;
+  text-align: center;
+  color: var(--mrv-ink);
+  font-family: var(--font, "Heebo", system-ui, Arial, sans-serif);
+  overflow-x: clip;
+}
+.mrv *, .mrv *::before, .mrv *::after { box-sizing: border-box; }
+.mrv button {
+  appearance: none; margin: 0; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.mrv :focus-visible { outline: 2px solid var(--c-focus, #2f6fde); outline-offset: 3px; }
+
+/* stars: one element, 5 masked tiles, filled from the right (RTL) up to --n */
+.mrv .mrv__stars {
+  --s: 18px; --g: 3px; --on: var(--mrv-star); --off: var(--mrv-star-off);
+  display: block; flex: none;
+  inline-size: calc(var(--s) * 5 + var(--g) * 4); block-size: var(--s);
+  background: linear-gradient(to left, var(--on) calc(var(--n, 5) * (var(--s) + var(--g))), var(--off) 0);
+  -webkit-mask: var(--mrv-star-svg) 0 0 / var(--s) var(--s) space no-repeat;
+  mask: var(--mrv-star-svg) 0 0 / var(--s) var(--s) space no-repeat;
+}
+
+/* 1. heading on white: ink stars, one H2 (no dark band, no count: 05 gap 4) */
+.mrv__head { display: flex; flex-direction: column; align-items: center; padding-inline: var(--gutter, 16px); }
+.mrv__head .mrv__stars--head { --s: 18px; --g: 4px; }
+.mrv .mrv__h {
+  margin: 14px 0 0; padding: 0;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-heading, 400); line-height: 1.15;
+  color: var(--mrv-ink); text-wrap: balance;
+}
+/* every part sits on the page's one content edge (.container line) */
+.mrv__photos, .mrv__quotes { inline-size: 100%; max-inline-size: calc(var(--container, 1400px) + var(--gutter, 16px) * 2); margin-inline: auto; }
+
+/* 2. photo carousel (only rendered with 4+ customer photos) */
+.mrv__photos { padding-block-start: var(--mrv-part-gap); }
+.mrv__rail { position: relative; }
+.mrv__track {
+  display: flex; gap: var(--mrv-gap);
+  padding: 0 var(--mrv-gutter);
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--mrv-gutter);
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.mrv__track::-webkit-scrollbar { display: none; }
+.mrv__track:focus-visible { outline-offset: -2px; }
+.mrv__card { flex: 0 0 var(--mrv-card-w); scroll-snap-align: start; }
+.mrv__card:first-child { margin-inline-start: auto; }
+.mrv__card:last-child { margin-inline-end: auto; }
+.mrv .mrv__ph {
+  position: relative; display: block; inline-size: 100%; aspect-ratio: 3 / 4;
+  border-radius: var(--r-lg, 20px); overflow: hidden;
+  background: linear-gradient(100deg, var(--mrv-skel) 30%, var(--mrv-skel-hi) 50%, var(--mrv-skel) 70%) 0 0 / 300% 100%;
+  animation: mrv-shimmer 1.2s linear infinite;
+  transition: transform var(--mrv-dur) var(--mrv-ease);
+}
+.mrv .mrv__ph.is-loaded { animation: none; }
+.mrv .mrv__ph:active { transform: scale(.98); }
+@keyframes mrv-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.mrv__img { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; }
+.mrv .mrv__ph::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(29 29 31 / .8) 0%, rgb(29 29 31 / .6) 24%, rgb(29 29 31 / 0) 52%);
+}
+.mrv__cap { position: absolute; z-index: 1; inset-inline: 12px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; }
+.mrv__cap .mrv__stars { --s: 14px; --g: 2px; --on: #fff; --off: rgb(255 255 255 / .35); }
+.mrv__name { max-inline-size: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; font-weight: var(--fw-med, 500); }
+/* arrows: the one carousel arrow (.c-arrow in base.css); placement only here */
+.mrv .mrv__arrow { position: absolute; z-index: 2; inset-block-start: calc(50% - 20px); display: none; background: var(--c-bg); box-shadow: 0 0 0 1px var(--c-line); }
+.mrv__arrow--prev { inset-inline-start: 8px; }
+.mrv__arrow--next { inset-inline-end: 8px; }
+.mrv .c-arrow[aria-disabled="true"] { visibility: hidden; }
+.mrv .c-arrow svg { display: block; inline-size: 18px; block-size: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 3. quote cards: calm paper cards, 3 in view on desktop, a swipe rail on phones */
+.mrv__quotes { position: relative; padding-block-start: var(--mrv-part-gap); }
+.mrv__qtrack {
+  display: flex; align-items: stretch; gap: var(--mrv-gap);
+  padding-inline: var(--mrv-gutter); scroll-padding-inline: var(--mrv-gutter);
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.mrv__qtrack::-webkit-scrollbar { display: none; }
+.mrv__qtrack:focus-visible { outline-offset: -2px; }
+.mrv__q {
+  flex: 0 0 var(--mrv-q-w, 84%); display: flex; flex-direction: column; align-items: flex-start;
+  margin: 0; padding: 24px 24px 20px; border-radius: var(--r-lg, 20px); background: var(--c-paper);
+  text-align: start; scroll-snap-align: start;
+}
+.mrv__q .mrv__qs { --s: 14px; --g: 3px; }
+.mrv__bq {
+  inline-size: 100%;
+  min-block-size: calc(var(--mrv-quote-size) * var(--mrv-quote-lh) * var(--mrv-quote-lines));
+  margin: 16px 0 0; padding: 0; border: 0; quotes: none;
+}
+.mrv__qt {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--mrv-quote-lines); overflow: hidden;
+  margin: 0;
+  font-size: var(--mrv-quote-size); line-height: var(--mrv-quote-lh); font-weight: var(--fw-reg, 400);
+  color: var(--mrv-ink); text-wrap: pretty; overflow-wrap: anywhere;
+}
+.mrv__q.is-open .mrv__qt { display: block; overflow: visible; }
+/* "read more" keeps its space when not needed, so every card's name sits on one line */
+.mrv .mrv__more {
+  display: inline-flex; align-items: center; min-block-size: 32px; margin-block-start: 4px; padding: 0;
+  color: var(--mrv-ink); font-size: var(--fs-sm, 14px); text-decoration: underline; text-decoration-color: rgb(29 29 31 / .35); text-underline-offset: 4px;
+}
+.mrv .mrv__more[hidden] { display: inline-flex !important; visibility: hidden; }
+.mrv__qf { margin-block-start: auto; padding-block-start: 12px; }
+.mrv__qn { font-size: var(--fs-sm, 14px); font-weight: var(--fw-med, 500); line-height: 20px; color: var(--mrv-ink); }
+.mrv__ctl { display: none; align-items: center; justify-content: center; gap: 8px; margin-block-start: 20px; }
+.mrv.is-js .mrv__ctl { display: flex; }
+.mrv .mrv__qa { position: static; }
+.mrv__dots { display: flex; align-items: center; justify-content: center; }
+/* 44x44 hit area (the visual dot stays 8px); shrinks (never under 24px) when many dots share a narrow row */
+.mrv .mrv__dot { display: inline-flex; align-items: center; justify-content: center; flex: 0 1 44px; min-inline-size: 24px; block-size: 44px; padding: 0; }
+.mrv .mrv__dot::before {
+  content: ""; inline-size: 8px; block-size: 8px; border-radius: 999px; background: var(--mrv-dot);
+  transition: inline-size var(--mrv-dur) var(--mrv-ease), background-color var(--mrv-dur) var(--mrv-ease);
+}
+.mrv .mrv__dot[aria-current="true"]::before { inline-size: 20px; background: var(--mrv-ink); }
+
+/* 4. photo review popup */
+.mrv__dlg {
+  position: fixed; inset: 0; inline-size: min(420px, 100vw - 32px); block-size: fit-content;
+  max-inline-size: none; max-block-size: none; margin: auto; padding: 0; border: 0;
+  background: none; color: var(--mrv-ink); overflow: visible; text-align: start;
+}
+.mrv__dlg::backdrop { background: rgb(29 29 31 / .72); }
+.mrv__dlg[open] { animation: mrv-pop var(--mrv-dur) var(--mrv-ease); }
+@keyframes mrv-pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.mrv__dbox { position: relative; display: flex; flex-direction: column; max-block-size: calc(100dvh - 32px); border-radius: var(--r-lg, 20px); overflow: hidden; background: #fff; }
+.mrv__dph { position: relative; flex: none; inline-size: 100%; aspect-ratio: 3 / 4; max-block-size: 62dvh; background: var(--mrv-skel); }
+.mrv__dimg { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; }
+.mrv__dinfo { flex: 1 1 auto; min-block-size: 0; padding: 16px 20px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.mrv__dn { margin: 0; font-size: 17px; font-weight: var(--fw-med, 500); }
+.mrv__ds { margin-block-start: 6px; }
+.mrv__dt { margin: 12px 0 0; font-size: 16px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.mrv .mrv__dx {
+  position: absolute; z-index: 1; top: 12px; inset-inline-end: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 44px; block-size: 44px; border-radius: 50%; background: rgb(29 29 31 / .6); color: #fff;
+}
+.mrv__dx svg { display: block; inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+@media (hover: hover) and (pointer: fine) {
+  .mrv .c-arrow:hover { box-shadow: 0 0 0 1px var(--mrv-ink); }
+  .mrv .mrv__dot:hover::before { background: var(--mrv-ink); }
+}
+@media (min-width: 750px) {
+  .mrv { --mrv-gap: 16px; --mrv-gutter: var(--gutter, 32px); --mrv-card-w: 220px; --mrv-q-w: calc((100% - var(--mrv-gap)) / 2); --mrv-quote-size: 17px; }
+  .mrv.is-js .mrv__rail.is-scrollable .mrv__arrow { display: inline-flex; }
+  .mrv__qtrack { padding-inline: 0; scroll-padding-inline: 0; }
+  .mrv__quotes { padding-inline: var(--mrv-gutter); }
+  .mrv__dlg { inline-size: min(820px, 100vw - 64px); }
+  .mrv__dbox { flex-direction: row; block-size: min(600px, 100dvh - 64px); max-block-size: none; }
+  .mrv__dph { order: 2; flex: 0 0 56%; inline-size: auto; block-size: 100%; aspect-ratio: auto; max-block-size: none; }
+  .mrv__dinfo { flex: 1 1 0; align-self: center; max-block-size: 100%; padding: 32px; }
+}
+@media (min-width: 990px) {
+  .mrv { --mrv-gap: 20px; --mrv-quote-size: 18px; --mrv-quote-lh: 1.6; --mrv-quote-lines: 4; --mrv-card-w: calc((100% - var(--mrv-gap) * 4) / 5); --mrv-part-gap: 48px; --mrv-q-w: calc((100% - var(--mrv-gap) * 2) / 3); }
+  .mrv__photos { padding-inline: var(--mrv-gutter); }
+  .mrv__track { padding-inline: 0; scroll-padding-inline: 0; }
+  .mrv__arrow--prev { inset-inline-start: -20px; }
+  .mrv__arrow--next { inset-inline-end: -20px; }
+  .mrv__q { padding: 32px 32px 28px; }
+  .mrv__ctl { margin-block-start: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mrv .mrv__ph, .mrv__dlg[open] { animation: none; }
+  .mrv .mrv__ph, .mrv .mrv__qa, .mrv .mrv__dot::before { transition: none; }
+}
+
+/* Host spacing (pages that mount the section). */
+.mrv-host { display: block; padding-block-end: var(--section-y, 64px); }
+/* Reserve the rendered height before the module runs (no layout shift). */
+.mrv-host--flush { padding-block-end: 0; }
+.mrv-host:empty { min-block-size: calc(768px + var(--section-y, 64px)); }
+.mrv-host--flush:empty { min-block-size: 768px; }
+@media (min-width: 750px) and (max-width: 989px) { .mrv-host:empty { min-block-size: calc(738px + var(--section-y, 64px)); } .mrv-host--flush:empty { min-block-size: 738px; } }
+@media (min-width: 990px) {
+  .mrv-host:empty { min-block-size: calc(857px + var(--section-y, 64px)); }
+  .mrv-host--flush:empty { min-block-size: 857px; }
+}

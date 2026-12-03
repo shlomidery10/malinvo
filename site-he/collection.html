@@ -3,8 +3,18 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>כל המוצרים | MEYLI</title>
-  <meta name="description" content="ראש מקלחת מסנן, ערכת פילטרים לשנה, ובקרוב טיפוח לשיער ולגוף ואביזרים.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23d9ffd7%27/%3E%3C/svg%3E">
+  <meta name="description" content="ראש המקלחת המסנן של MEYLI ופילטרים להחלפה. משלוח חינם ממלאי בארץ, עד 7 ימי עסקים.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#1d1d1f">
+  <meta property="og:site_name" content="MEYLI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="כל המוצרים | MEYLI">
+  <meta property="og:description" content="ראש המקלחת המסנן של MEYLI ופילטרים להחלפה. משלוח חינם ממלאי בארץ, עד 7 ימי עסקים.">
+  <meta property="og:image" content="assets/img/og-meyli.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/pages.css">
@@ -14,42 +24,123 @@
 
   <main id="main">
     <section class="coll" aria-labelledby="coll-title">
-      <div class="container container--wide">
-        <h1 class="coll__title" id="coll-title" data-coll-title>כל המוצרים</h1>
-
-        <div class="coll__bar">
-          <div class="tabs" role="group" aria-label="סינון לפי קטגוריה" data-tabs>
-            <button type="button" class="tabs__btn" data-cat="all" aria-pressed="true">כל המוצרים</button>
-            <button type="button" class="tabs__btn" data-cat="filters" aria-pressed="false">פילטרים</button>
-            <button type="button" class="tabs__btn" data-cat="hair" aria-pressed="false">שיער</button>
-            <button type="button" class="tabs__btn" data-cat="body" aria-pressed="false">גוף</button>
-            <button type="button" class="tabs__btn" data-cat="accessories" aria-pressed="false">אביזרים</button>
-          </div>
-        </div>
-        <div class="coll__tools">
-          <label class="sort">
-            <span class="visually-hidden">מיון</span>
-            <select data-sort>
-              <option value="featured">מיון: מומלצים</option>
-              <option value="price-asc">מחיר: מהנמוך לגבוה</option>
-              <option value="price-desc">מחיר: מהגבוה לנמוך</option>
-            </select>
-          </label>
-        </div>
+      <div class="container">
+        <header class="coll__head">
+          <h1 class="coll__title" id="coll-title" data-coll-title>כל המוצרים</h1>
+          <p class="coll__lead">ראש המקלחת המסנן, והפילטרים שלו להחלפה.</p>
+        </header>
 
         <p class="coll__q" data-q-note hidden>תוצאות עבור ״<span data-q></span>״ <button type="button" class="link" data-q-clear>לניקוי החיפוש</button></p>
         <p class="visually-hidden" aria-live="polite" data-count></p>
 
-        <ul class="pgrid" role="list" data-grid></ul>
+        <!-- One card anatomy for every product (05 gap 10): paper photo tile, corner badge,
+             title, one line, price, one clear action. Quantity choices use the shared .tier-card. -->
+        <ul class="pgrid" role="list" data-grid>
+          <li class="pcard2" data-pid="head-black" data-search="ראש המקלחת המסנן ראש מקלחת פילטר בתוך הידית שחור מט ידני">
+            <a class="pcard2__media" href="product.html?id=head&amp;color=black" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/head-black-card.webp" alt="" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async">
+              <span class="badge badge--accent pcard2__badge">2 ראשים ב־<bdi>₪599</bdi></span>
+            </a>
+            <div class="pcard2__body">
+              <h2 class="pcard2__title"><a href="product.html?id=head&amp;color=black">ראש מקלחת · שחור מט</a></h2>
+              <p class="pcard2__sub">פילטר בתוך הידית. מתקינים בדקה.</p>
+              <p class="pcard2__price"><bdi>₪349</bdi></p>
+              <a class="btn btn--primary btn--block pcard2__cta" href="product.html?id=head&amp;color=black">לבחירה</a>
+            </div>
+          </li>
+
+          <li class="pcard2" data-pid="head-white" data-search="ראש המקלחת המסנן ראש מקלחת פילטר בתוך הידית לבן מט ידני">
+            <a class="pcard2__media" href="product.html?id=head&amp;color=white" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/head-white-card.webp" alt="" width="800" height="1000" loading="eager" decoding="async">
+              <span class="badge badge--accent pcard2__badge">2 ראשים ב־<bdi>₪599</bdi></span>
+            </a>
+            <div class="pcard2__body">
+              <h2 class="pcard2__title"><a href="product.html?id=head&amp;color=white">ראש מקלחת · לבן מט</a></h2>
+              <p class="pcard2__sub">פילטר בתוך הידית. מתקינים בדקה.</p>
+              <p class="pcard2__price"><bdi>₪349</bdi></p>
+              <a class="btn btn--primary btn--block pcard2__cta" href="product.html?id=head&amp;color=white">לבחירה</a>
+            </div>
+          </li>
+
+          <li class="pcard2 pcard2--kit" data-pid="filters-3" data-search="ערכת 3 6 פילטרים פילטר החלפה להחלפה מילוי">
+            <a class="pcard2__media" href="product.html?id=filters-3" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/filters-3-card.webp" alt="" width="800" height="1000" loading="lazy" decoding="async">
+              <span class="badge pcard2__badge">להחלפה</span>
+            </a>
+            <div class="pcard2__body">
+              <h2 class="pcard2__title"><a href="product.html?id=filters-3">פילטרים להחלפה</a></h2>
+              <p class="pcard2__sub">ערכה של 3 או 6 פילטרים, לכל ראש של <bdi>MEYLI</bdi>.</p>
+              <fieldset class="pcard2__seg">
+                <legend class="visually-hidden">כמה פילטרים</legend>
+                <label class="pcard2__opt"><input type="radio" name="coll-kit" value="3" checked><span><b>3 פילטרים</b><bdi>₪149</bdi></span></label>
+                <label class="pcard2__opt"><input type="radio" name="coll-kit" value="6"><span><b>6 פילטרים</b><bdi>₪259</bdi></span></label>
+              </fieldset>
+              <button type="button" class="btn btn--primary btn--block pcard2__cta" data-add-kit="3" data-kit-btn aria-label="להוספה לסל: 3 פילטרים, ₪149">להוספה לסל · <bdi data-kit-price>₪149</bdi></button>
+            </div>
+          </li>
+        </ul>
+
+        <!-- How many heads: the same tier cards as the home page and the PDP; one head pre-selected -->
+        <section class="coll-qty" aria-labelledby="coll-qty-title" data-coll-qty>
+          <div class="coll-qty__head">
+            <h2 class="h2" id="coll-qty-title">כמה חדרי רחצה יש בבית?</h2>
+            <p class="coll-qty__sub">ראש לכל מקלחת. בכל קופסה: ראש מקלחת, צינור, מתלה ופילטר.</p>
+          </div>
+          <div class="coll-qty__panel">
+            <fieldset class="tier-list">
+              <legend class="visually-hidden">כמה ראשים</legend>
+              <label class="tier-card">
+                <input type="radio" name="coll-qty" value="1" data-price="₪349" checked>
+                <span class="tier-card__thumb"><img src="assets/img/thumb-head-black.webp" alt="" width="500" height="600" loading="lazy" decoding="async"></span>
+                <span class="tier-card__text"><span class="tier-card__head"><span class="tier-card__name">ראש אחד</span></span><span class="tier-card__sub">לחדר רחצה אחד</span></span>
+                <span class="tier-card__price"><bdi>₪349</bdi></span>
+              </label>
+              <label class="tier-card">
+                <input type="radio" name="coll-qty" value="2" data-price="₪599">
+                <span class="tier-card__thumb"><img src="assets/img/thumb-head-black.webp" alt="" width="500" height="600" loading="lazy" decoding="async"></span>
+                <span class="tier-card__text"><span class="tier-card__head"><span class="tier-card__name">2 ראשים</span><span class="tier-card__save">חוסכים <bdi>₪99</bdi></span></span><span class="tier-card__sub">לשני חדרי רחצה</span></span>
+                <span class="tier-card__price"><bdi>₪599</bdi></span>
+              </label>
+              <label class="tier-card">
+                <input type="radio" name="coll-qty" value="3" data-price="₪849">
+                <span class="tier-card__thumb"><img src="assets/img/thumb-head-black.webp" alt="" width="500" height="600" loading="lazy" decoding="async"></span>
+                <span class="tier-card__text"><span class="tier-card__head"><span class="tier-card__name">3 ראשים</span><span class="tier-card__save">חוסכים <bdi>₪198</bdi></span></span><span class="tier-card__sub">לשלושה חדרי רחצה</span></span>
+                <span class="tier-card__price"><bdi>₪849</bdi></span>
+              </label>
+            </fieldset>
+            <a class="btn btn--primary btn--lg btn--block coll-qty__cta" href="product.html?id=head&amp;qty=1" data-qty-cta>לבחירת צבע · <bdi data-qty-price>₪349</bdi></a>
+            <p class="coll-qty__trust">משלוח חינם ממלאי בארץ · 30 יום להחליט</p>
+          </div>
+        </section>
 
         <div class="empty" data-empty hidden>
           <p class="h3">לא מצאנו מוצרים מתאימים</p>
-          <p>נסו קטגוריה אחרת או חזרו לכל המוצרים.</p>
+          <p>אצלנו יש כרגע ראש מקלחת וערכת פילטרים. אפשר לנסות ״פילטר״.</p>
           <button type="button" class="btn btn--primary" data-reset>לכל המוצרים</button>
         </div>
+
+        <ul class="perks" role="list" aria-label="למה לקנות כאן">
+          <li><span class="perks__ic" data-icon="truck"></span><span><strong>משלוח חינם</strong> ממלאי בארץ, עד 7 ימי עסקים</span></li>
+          <li><span class="perks__ic" data-icon="return"></span><span><strong>30 יום להחליט</strong>, גם אחרי ההתקנה</span></li>
+          <li><span class="perks__ic" data-icon="mail"></span><span><strong>שאלה?</strong> עונים במייל, א׳–ה׳ <bdi>9:00–18:00</bdi></span></li>
+        </ul>
       </div>
     </section>
 
+    <section class="section section--flush" aria-labelledby="coll-quiz">
+      <div class="container">
+        <div class="band band--shop">
+          <div class="ph ph--dark ph--flat band__media has-img"><img class="ph__img" src="assets/img/stream-white-shower-wide.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></div>
+          <div class="band__text">
+            <h2 class="h2" id="coll-quiz">כמה ראשים להזמין?</h2>
+            <p>3 שאלות קצרות, וההמלצה מוכנה עם המחיר.</p>
+            <div class="band__actions">
+              <a class="btn btn--light" href="quiz.html">לשאלון ההתאמה</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div data-site-footer></div>

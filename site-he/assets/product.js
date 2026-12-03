@@ -1,8 +1,17 @@
-/* Product page (PDP) — v3 offer: color → number of heads → year filter pack.
+/* Product page (PDP) - offer: color → number of heads → extra filters per head (none / +1 / +3).
    Owned by: product agent. Data: products.js (foundation). Cart: window.Store (layout.js). */
-import { PRODUCTS, COLORS, SINGLE_PRICE, BEST_VALUE, priceFor, bundleLabel, getProduct, getColor } from './products.js';
-import { initGallery } from './product-gallery.js';
+import { PRODUCTS, COLORS, SINGLE_PRICE, BEST_VALUE, ADDONS, KITS, priceFor, bundleLabel, getProduct, getColor, getAddon, getKit, normAddon, addonFromQuery } from './products.js';
+import { initGallery, gallerySet } from './product-gallery.js';
 import { initSections } from './product-sections.js';
+import { renderReviews } from './reviews.js';
+import './cutoff.js';
+import './ab-cta.js';
+/* Namespace imports: SHOPIFY_IDS / isShopify are added by the foundation agent. Reading them off the
+   namespace never throws when they don't exist yet (a named import would break the module). */
+import * as CATALOG from './products.js';
+import * as UTIL from './layout-util.js';
+/* Shared /cart/add.js payload builder (includes the _BU_main line property BundleUp reads). */
+import * as SHOPLIB from './layout-shopify.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -13,21 +22,51 @@ const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---- v3 offer: prices come from products.js (priceFor / SINGLE_PRICE). ---- */
 const OFFER = {
   id: 'head',
-  title: 'ראש מקלחת מסנן',
+  title: 'ראש המקלחת המסנן',
   heads: [
-    { n: 1, name: 'ראש <bdi>1</bdi>', sub: 'לחדר רחצה אחד' },
+    { n: 1, name: 'ראש אחד', sub: 'לחדר רחצה אחד' },
     { n: 2, name: '<bdi>2</bdi> ראשים', sub: 'לשני חדרי רחצה' },
     { n: 3, name: '<bdi>3</bdi> ראשים', sub: 'לשלושה חדרי רחצה' },
   ],
 };
-const SIMPLE_COPY = { 'filters-3': ['פילטרים מוכנים לשנה', 'שלושה פילטרים לראש המקלחת המסנן, במשלוח אחד. נכנסים לידית בלי כלים.'] };
+const SIMPLE_COPY = { 'filters-3': ['הפילטר הבא כבר בבית', '3 או 6 פילטרים לראש המקלחת המסנן, במשלוח אחד. מחליפים כשהזרם נחלש או כשריח הכלור חוזר.'] };
 const ALIAS = { 'refill-head': 'filters-3' };
-const offerPrice = (n, y) => priceFor(n, !!y).price;
-const offerSave = (n, y) => priceFor(n, !!y).save;
-const single = (y) => (y ? SINGLE_PRICE.year : SINGLE_PRICE.base);
+const offerPrice = (n, a) => priceFor(n, a).price;
+const offerSave = (n, a) => priceFor(n, a).save;
+/* Step 3 card copy (ids match ADDONS in products.js: filters per head). */
+const ADDON_COPY = {
+  0: { name: 'ללא', sub: 'הפילטר שבידית' },
+  1: { name: '<bdi dir="ltr">+1</bdi> פילטר', sub: 'פילטר נוסף לכל ראש' },
+  3: { name: 'ערכת שנה', sub: '<bdi dir="ltr">+3</bdi> פילטרים לכל ראש' },
+};
+
+/* ---------- Shopify mode ----------
+   On the live theme window.Shopify exists. Then: the product comes from window.__PRODUCT_HANDLE,
+   add to cart posts to /cart/add.js (Cartify reacts), BundleUp's widget replaces our 1/2/3 cards,
+   and the Vouch reviews section replaces our placeholder line. Locally nothing here runs. */
+const onShopify = () => {
+  try { const f = UTIL.isShopify || CATALOG.isShopify; return typeof f === 'function' ? !!f() : !!window.Shopify; } catch { return !!window.Shopify; }
+};
+const SHOP = onShopify();
+const HANDLE_TO_ID = { 'shower-head': 'head', 'filters-3': 'filters-3' };
+/* Variant IDs from docs/build/SHOPIFY-INTEGRATION.md, used only when products.js has no SHOPIFY_IDS yet. */
+const FALLBACK_IDS = { head: { black: '51241994158245', white: '51241994387621' }, 'filters-3': '51363569205413', kit: { 3: '51363569205413', 6: '51393086521509' }, addon: { 1: '51393086488741', 3: '51390781522085' } };
+function variantId(key, color) {
+  const ids = CATALOG.SHOPIFY_IDS || CATALOG.SHOPIFY || {};
+  const pick = (v) => {
+    if (v == null) return null;
+    if (typeof v === 'string' || typeof v === 'number') return String(v);
+    if (color && v[color] != null) return pick(v[color]);
+    if (color && v.variants?.[color] != null) return String(v.variants[color]);
+    return v.variant != null ? String(v.variant) : v.variantId != null ? String(v.variantId) : null;
+  };
+  const alias = { head: ['head', 'shower-head'], 'filters-3': ['filters-3', 'filters3'] }[key] || [key];
+  for (const k of alias) { const v = pick(ids[k]); if (v) return v; }
+  return pick(FALLBACK_IDS[key]);
+}
 
 const COPY = {
-  head: ['מים נקיים יותר בכל מקלחת', 'מסנן כלור ומשקעים ישר בראש המקלחת. מתברג לצינור הקיים בלי כלים. פילטר אחד כבר בפנים.'],
+  head: ['מקלחת שמרגישה נקייה יותר', 'זרם מלא ונעים בכל מקלחת. הפילטר בתוך הידית מפחית טעם וריח של כלור ותופס חול, חלודה ומשקעים.'],
 };
 
 const form = $('[data-pdp-form]');
@@ -38,7 +77,7 @@ const gallery = initGallery(galleryRoot);
 /* ---------- state from URL ---------- */
 const q = new URLSearchParams(location.search);
 const clampN = (v) => (['1', '2', '3'].includes(v) ? Number(v) : 1);
-let rawId = q.get('id') || q.get('device') || 'head';
+let rawId = (SHOP && HANDLE_TO_ID[window.__PRODUCT_HANDLE]) || q.get('id') || q.get('device') || 'head';
 rawId = ALIAS[rawId] || rawId;
 const found = getProduct(rawId);
 const mode = rawId === 'head' || !found ? 'offer' : found.comingSoon ? 'soon' : 'simple';
@@ -46,7 +85,8 @@ const state = {
   id: mode === 'offer' ? 'head' : rawId,
   color: (getColor(q.get('color')) || COLORS[0]).id,
   n: clampN(q.get('qty')),
-  y: q.get('year') === '0' ? 0 : 1,
+  a: addonFromQuery(q), // extra filters per head: 0 | 1 | 3, none by default
+  kit: q.get('kit') === '6' || q.get('variant') === FALLBACK_IDS.kit[6] ? 6 : 3,
 };
 
 /* ---------- builders ---------- */
@@ -63,49 +103,61 @@ function buildQtys() {
     <label class="pdp-qcard">
       <input type="radio" name="qty" value="${h.n}">
       <span class="pdp-qcard__card">
-        <span class="pdp-qcard__badge" data-best hidden>הכי משתלם</span>
+        <span class="pdp-qcard__badge" data-best hidden></span>
         <span class="pdp-qcard__thumbs" aria-hidden="true">${'<i></i>'.repeat(h.n)}</span>
         <span class="pdp-qcard__name">${h.name}</span>
         <span class="pdp-qcard__sub">${h.sub}</span>
         <span class="pdp-qcard__price" data-qprice></span>
+        <span class="pdp-qcard__per" data-qper></span>
         <span class="pdp-qcard__save" data-qsave></span>
       </span>
     </label>`).join('');
 }
 
+function filterThumbs(k) {
+  return k ? '<i></i>'.repeat(k) : '<b></b>';
+}
 function buildYears() {
-  const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.7"/></svg>';
-  const opts = [
-    { y: 1, title: 'כן, עם ערכת שנה', bullets: ['<bdi>3</bdi> פילטרים נוספים לכל ראש', 'מגיעים באותה קופסה'] },
-    { y: 0, title: 'לא, רק ראש המקלחת', bullets: ['פילטר אחד כבר בתוך הראש', 'אפשר להוסיף ערכת פילטרים בהמשך'] },
-  ];
-  $('[data-years]').innerHTML = opts.map((o) => `
-    <label class="pdp-plan">
-      <input type="radio" name="year" value="${o.y}">
-      <span class="pdp-plan__card">
-        <span class="pdp-plan__thumb ph ph--bare" aria-hidden="true"><span class="pdp-plan__sel">נבחר</span></span>
-        <span class="pdp-plan__body">
-          <span class="pdp-plan__top">
-            <span class="pdp-plan__title">${o.title}</span>
-            <span class="pdp-plan__price" data-yprice="${o.y}"></span>
-          </span>
-          <span class="pdp-plan__bullets">${o.bullets.map((b) => `<span>${check}<span>${b}</span></span>`).join('')}</span>
-        </span>
+  $('[data-years]').innerHTML = ADDONS.map((o) => `
+    <label class="pdp-qcard pdp-acard">
+      <input type="radio" name="addon" value="${o.id}" aria-label="${o.id ? `${o.title} לכל ראש, ${fmt(o.price)} לראש` : "ללא פילטרים נוספים"}">
+      <span class="pdp-qcard__card">
+        <span class="pdp-qcard__thumbs pdp-acard__thumbs" aria-hidden="true">${filterThumbs(o.filters)}</span>
+        <span class="pdp-qcard__name">${ADDON_COPY[o.id].name}</span>
+        <span class="pdp-qcard__sub">${ADDON_COPY[o.id].sub}</span>
+        <span class="pdp-qcard__price" data-aprice="${o.id}"></span>
+        <span class="pdp-qcard__per" data-aper="${o.id}"></span>
+      </span>
+    </label>`).join('');
+}
+function buildKits() {
+  $('[data-kits]').innerHTML = KITS.map((k) => `
+    <label class="pdp-qcard pdp-acard">
+      <input type="radio" name="kit" value="${k.n}" aria-label="${k.title}">
+      <span class="pdp-qcard__card">
+        <span class="pdp-qcard__thumbs pdp-acard__thumbs" aria-hidden="true">${filterThumbs(k.n)}</span>
+        <span class="pdp-qcard__name"><bdi>${k.n}</bdi> פילטרים</span>
+        <span class="pdp-qcard__price">${price(k.price)}</span>
+        <span class="pdp-qcard__per">${k.n > KITS[0].n ? `חוסכים ${price(KITS[0].price * (k.n / KITS[0].n) - k.price)}` : ''}</span>
       </span>
     </label>`).join('');
 }
 
 /* ---------- render ---------- */
 function headLabel() {
-  return `${state.n === 1 ? 'ראש אחד' : `${state.n} ראשים`}${state.y ? ' · ערכת שנה' : ''}`;
+  return state.n === 1 ? 'ראש אחד' : `${state.n} ראשים`;
 }
 
+/* A changed price dips and settles (opacity .35 -> 1, 3px -> 0, 200ms ease-out) via WAAPI:
+   no class toggle, no forced reflow, retargets on rapid clicks (docs/design/03-motion.md 3.7). */
 function setTotal(v) {
   $$('[data-price-total]').forEach((el) => {
     const t = fmt(v);
     if (el.textContent === t) return;
     el.textContent = t;
-    el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump');
+    if (reduce() || !el.animate) return;
+    el.getAnimations().forEach((a) => a.cancel());
+    el.animate([{ opacity: 0.35, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.23, 1, .32, 1)' });
   });
 }
 
@@ -117,126 +169,499 @@ function render() {
   // head copy
   const title = mode === 'offer' ? OFFER.title : (simple || soonP).title;
   $('[data-p-title]').innerHTML = soonP ? soonP.titleHtml : title;
-  document.title = `${title} | BRAND`;
-  const [lead, text] = mode === 'offer' ? COPY.head : simple ? (SIMPLE_COPY[simple.id] || [simple.subtitle || '', '']) : [soonP.subtitle || '', 'המוצר הזה יצטרף לליין בקרוב.'];
+  document.title = `${title} | MEYLI`;
+  const [lead, text] = mode === 'offer' ? COPY.head : simple ? (SIMPLE_COPY[simple.id] || [simple.subtitle || '', '']) : [soonP.subtitle || '', ''];
   $('[data-p-lead]').textContent = lead;
   $('[data-p-text]').textContent = text;
+  $('[data-p-text]').hidden = !text;
+  const priceLine = $('[data-p-price]');
+  priceLine.hidden = mode === 'soon';
+  // Filters are final sale (policies), so the 30-day line belongs to the shower head only.
+  const trust = (t) => `<span class="pdp-price__trust" data-p-trust>${t}</span>`;
+  if (mode === 'offer') priceLine.innerHTML = `<span class="pdp-price__from">${price(SINGLE_PRICE.base)}</span>${trust('משלוח חינם ממלאי בארץ · 30 יום להחליט')}`;
+  if (simple) priceLine.innerHTML = `<span class="pdp-price__from">${price(simplePrice(simple))}</span>${trust('משלוח חינם ממלאי בארץ')}`;
+
+  // head-only sections show only for the shower head; the kit gets its own short section
+  $$('[data-head-only]').forEach((el) => { el.hidden = mode !== 'offer'; });
+  $$('[data-kit-only]').forEach((el) => { el.hidden = !(simple && simple.id === 'filters-3'); });
+  galleryRoot.hidden = mode === 'soon';
 
   // which blocks show
   form.hidden = mode === 'soon';
   $('[data-soon]').hidden = mode !== 'soon';
-  ['[data-step-color]', '[data-step-qty]', '[data-step-year]', '[data-perks]'].forEach((s) => { $(s).hidden = mode !== 'offer'; });
+  ['[data-step-color]', '[data-step-qty]', '[data-step-year]'].forEach((s) => { $(s).hidden = mode !== 'offer'; });
+  $('[data-step-kit]').hidden = !(simple && simple.id === 'filters-3');
+  $('[data-perks]').hidden = mode === 'soon';
+  $('[data-perk-return]').hidden = mode !== 'offer';
+  renderShipping();
   $('[data-float]').dataset.disabled = mode === 'soon' ? 'true' : 'false';
 
   if (mode === 'offer') {
-    const total = offerPrice(state.n, state.y);
-    const save = offerSave(state.n, state.y);
+    const total = offerPrice(state.n, state.a);
+    const save = offerSave(state.n, state.a);
+    const addon = getAddon(state.a);
     $$('input[name="color"]', form).forEach((i) => { i.checked = i.value === state.color; });
     $$('input[name="qty"]', form).forEach((i) => { i.checked = Number(i.value) === state.n; });
-    $$('input[name="year"]', form).forEach((i) => { i.checked = Number(i.value) === state.y; });
+    $$('input[name="addon"]', form).forEach((i) => { i.checked = Number(i.value) === state.a; });
     $('[data-color-label]').textContent = color.title;
+    setVariantInput(variantId('head', color.id), state.n);
 
-    $$('.pdp-qcard').forEach((card, idx) => {
+    // step 2 cards show the heads only; the add-on is its own line below
+    $$('.pdp-qcard', $('[data-qtys]')).forEach((card, idx) => {
       const n = idx + 1;
-      const s = offerSave(n, state.y);
-      $('[data-qprice]', card).innerHTML = price(offerPrice(n, state.y));
+      const s = offerSave(n, 0);
+      $('[data-qprice]', card).innerHTML = price(offerPrice(n, 0));
+      $('[data-qper]', card).innerHTML = perLine(n);
       $('[data-qsave]', card).innerHTML = s ? `חוסכים ${price(s)}` : '';
       $('[data-qsave]', card).hidden = !s;
-      $('[data-best]', card).hidden = !(n === BEST_VALUE.qty && !!state.y === BEST_VALUE.yearPack);
+      // Card 2 carries a plain-fact tag (voice.md)
+      const best = $('[data-best]', card);
+      best.hidden = n !== BEST_VALUE.qty;
+      best.textContent = 'לשתי מקלחות';
     });
-    const diff = offerPrice(state.n, 1) - offerPrice(state.n, 0);
-    $('[data-yprice="1"]').innerHTML = `<bdi dir="ltr">+${fmt(diff)}</bdi><small>${state.n > 1 ? `${price(diff / state.n)} לראש` : 'לראש'}</small>`;
-    $('[data-yprice="0"]').innerHTML = '<small>ללא תוספת</small>';
+    ADDONS.forEach((o) => {
+      $(`[data-aprice="${o.id}"]`).innerHTML = o.price ? `<bdi dir="ltr">+${fmt(o.price)}</bdi>` : 'בלי תוספת';
+      $(`[data-aper="${o.id}"]`).innerHTML = !o.price ? '' : state.n > 1 ? `${price(o.price * state.n)} ל־<bdi>${state.n}</bdi> ראשים` : 'לראש';
+    });
 
     $('[data-sum-label]').textContent = `${OFFER.title} · ${headLabel()}`;
-    $('[data-sum-base]').textContent = fmt(single(state.y) * state.n);
+    $('[data-sum-base]').textContent = fmt(SINGLE_PRICE.base * state.n);
+    $('[data-sum-addon-row]').hidden = !addon.price;
+    $('[data-sum-addon-label]').textContent = state.n > 1 ? `${addon.title} × ${state.n}` : addon.title;
+    $('[data-sum-addon]').textContent = fmt(addon.price * state.n);
     $('[data-sum-save-row]').hidden = !save;
     $('[data-sum-save]').textContent = `-${fmt(save)}`;
     $('[data-sum-total]').textContent = fmt(total);
     setTotal(total);
   } else if (simple) {
-    $('[data-sum-label]').textContent = simple.title;
-    $('[data-sum-base]').textContent = fmt(simple.price);
+    const p = simplePrice(simple);
+    const kit = simple.id === 'filters-3' ? getKit(state.kit) : null;
+    $$('input[name="kit"]', form).forEach((i) => { i.checked = Number(i.value) === state.kit; });
+    setVariantInput(kit ? variantId('kit', String(kit.n)) : variantId(simple.id), 1);
+    $('[data-sum-label]').textContent = kit ? `${simple.title} · ${kit.title}` : simple.title;
+    $('[data-sum-base]').textContent = fmt(p);
+    $('[data-sum-addon-row]').hidden = true;
     $('[data-sum-save-row]').hidden = true;
-    $('[data-sum-total]').textContent = fmt(simple.price);
-    setTotal(simple.price);
+    $('[data-sum-total]').textContent = fmt(p);
+    setTotal(p);
   }
 
   // gallery
-  const gKey = `${state.id}|${state.color}|${state.n}|${mode}`;
+  const gKey = `${state.id}|${state.color}|${state.n}|${state.a === 3 ? 3 : 0}|${mode}`;
   galleryRoot.style.setProperty('--tone', mode === 'offer' ? color.swatch : 'var(--c-muted)');
   if (render.gKey !== gKey) {
+    const first = !render.gKey;
     render.gKey = gKey;
     const label = mode === 'offer' ? `${color.title}${state.n > 1 ? ` · ${state.n} ראשים` : ''}` : '';
-    gallery.build(title, label);
+    const set = mode === 'soon' ? null : gallerySet(state.id, state.color, mode === 'offer' && state.a === 3);
+    // first paint builds directly (the LCP photo never fades); later changes crossfade
+    if (first || !gallery.swap) gallery.build(title, label, set); else gallery.swap(title, label, set);
   }
+  syncBundleUp();
   updateFloat();
 }
 
+/* Per-head line under a bundle card. Prices are never shown with agorot: when the per-head
+   price is not a whole number (₪599 / 2 = ₪299.50) the card shows the bundle total instead. */
+function perLine(n) {
+  if (n < 2) return '';
+  const { price: total, perHead } = priceFor(n, 0);
+  if (Number.isInteger(perHead)) return `${price(perHead)} לראש`;
+  return n === 2 ? `${price(total)} לזוג` : `${price(total)} ל־<bdi>${n}</bdi> ראשים`;
+}
+
+/* Delivery line near the CTA: always the same calm line (owner rule: never show stock levels). */
+const SHIP_LINE = 'משלוח חינם ממלאי בארץ, עד <bdi>7</bdi> ימי עסקים';
+function renderShipping() {
+  const el = $('[data-perk-ship]');
+  if (el && el.innerHTML !== SHIP_LINE) el.innerHTML = SHIP_LINE;
+}
+function simplePrice(p) { return p.id === 'filters-3' ? getKit(state.kit).price : p.price; }
+
+function setVariantInput(id, qty) {
+  const input = $('[data-variant-id]');
+  if (input && id && input.value !== id) { input.value = id; input.dispatchEvent(new Event('change', { bubbles: true })); }
+  const qInput = $('[data-qty-input]');
+  if (qInput) qInput.value = String(qty || 1);
+}
+
 function syncUrl() {
+  if (mode === 'simple' && state.id === 'filters-3') {
+    const u = new URL(location.href);
+    u.searchParams.delete('variant');
+    if (state.kit === 6) u.searchParams.set('kit', '6'); else u.searchParams.delete('kit');
+    history.replaceState(null, '', u);
+    return;
+  }
   if (mode !== 'offer') return;
   const u = new URL(location.href);
   u.searchParams.delete('device');
-  u.searchParams.set('id', 'head');
+  if (SHOP) u.searchParams.delete('id'); else u.searchParams.set('id', 'head');
   u.searchParams.set('color', state.color);
   u.searchParams.set('qty', state.n);
-  u.searchParams.set('year', state.y);
+  u.searchParams.delete('year');
+  u.searchParams.set('addon', state.a);
   history.replaceState(null, '', u);
 }
 
 /* ---------- cart ---------- */
 function announce(msg) { if (status) { status.textContent = ''; setTimeout(() => { status.textContent = msg; }, 30); } }
 
+function openCartDrawer() {
+  const store = window.Store;
+  const open = store?.cart?.open || store?.open;
+  if (typeof open === 'function') open.call(store.cart?.open ? store.cart : store);
+  else document.querySelector('[data-open-cart]')?.click();
+}
+
+/* Quantity per variant id currently in the cart (to undo a partial add). */
+async function cartQtys() {
+  const res = await fetch('/cart.js', { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
+  const cart = await res.json();
+  const map = {};
+  (cart.items || []).forEach((it) => { map[it.variant_id] = (map[it.variant_id] || 0) + it.quantity; });
+  return map;
+}
+
+function linesForState() {
+  if (mode === 'offer') {
+    const input = { id: 'head', variant: state.color, qty: state.n, addon: state.a };
+    let lines = typeof SHOPLIB.cartLinesFor === 'function' ? SHOPLIB.cartLinesFor(input) : null;
+    if (!lines || !lines.length) {
+      // _BU_main = the head's product ID: the line property BundleUp's discount reads
+      lines = [{ id: Number(variantId('head', state.color)), quantity: state.n, properties: { _BU_main: '10904722702501' } }];
+      if (state.a) lines.push({ id: Number(variantId('addon', String(state.a))), quantity: state.n });
+    }
+    // state.n is the one source of truth for the number of heads
+    lines.forEach((l) => { l.quantity = state.n; });
+    // add-on first: if it is refused (e.g. 422 out of stock), nothing after it gets added
+    return lines.slice().sort((a, b) => (a.properties ? 1 : 0) - (b.properties ? 1 : 0));
+  }
+  if (mode === 'simple') {
+    const kit = state.id === 'filters-3' ? state.kit : undefined;
+    const lines = typeof SHOPLIB.cartLinesFor === 'function' ? SHOPLIB.cartLinesFor({ id: state.id, qty: 1, kit }) : [];
+    return lines.length ? lines : [{ id: Number(kit ? variantId('kit', String(kit)) : variantId(state.id)), quantity: 1 }];
+  }
+  return [];
+}
+
+/* ---------- add-to-cart feedback (docs/design/03-motion.md 3.1 + 3.8, 02-ui-polish #11) ----------
+   Each add button gets three stacked labels in one grid cell (idle / busy dots / "נוסף לסל ✓"),
+   so its width never changes. While busy it looks enabled but ignores clicks (aria-busy +
+   pointer-events, never `disabled`, which greys it out). The dots show only if the request is
+   still pending at 120ms; on success: ✓ + one droplet ripple, the cart drawer opens 180ms later
+   so the ✓ registers, and the label returns after 1400ms. On error: back to idle at once. */
+const addButtons = () => [$('[data-add-main]'), $('[data-add-float]')].filter(Boolean);
+function stackLabel(btn) {
+  if (!btn || btn.querySelector('.cta__stack')) return;
+  const stack = document.createElement('span');
+  stack.className = 'cta__stack';
+  const idle = document.createElement('span');
+  idle.className = 'cta__lbl cta__lbl--idle';
+  idle.append(...btn.childNodes);
+  stack.append(idle);
+  stack.insertAdjacentHTML('beforeend', '<span class="cta__lbl cta__lbl--busy" aria-hidden="true"><i></i><i></i><i></i></span><span class="cta__lbl cta__lbl--done" aria-hidden="true">נוסף לסל ✓</span>');
+  btn.append(stack);
+}
+const isBusy = () => addButtons().some((b) => b.getAttribute('aria-busy') === 'true');
+function setCtaState(s) {
+  addButtons().forEach((b) => {
+    clearTimeout(b._revert);
+    if (s) b.dataset.state = s; else delete b.dataset.state;
+    if (s === 'busy' || s === 'pending') { b.setAttribute('aria-busy', 'true'); b.setAttribute('aria-disabled', 'true'); }
+    else { b.removeAttribute('aria-busy'); b.removeAttribute('aria-disabled'); }
+  });
+}
+function ctaSuccess(btn, open) {
+  setCtaState('done');
+  ripple(btn);
+  if (open) setTimeout(open, reduce() ? 0 : 180);
+  addButtons().forEach((b) => { b._revert = setTimeout(() => { if (b.dataset.state === 'done') delete b.dataset.state; }, 1400); });
+}
+let lastPointer = null;
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest?.('[data-add-main], [data-add-float]');
+  if (b) lastPointer = { b, x: e.clientX, y: e.clientY };
+}, { passive: true });
+function ripple(btn) {
+  if (!btn || reduce() || !btn.animate) return;
+  const old = btn.querySelector('.cta-ripple');
+  if (old) old.remove();
+  const r = btn.getBoundingClientRect();
+  const p = lastPointer?.b === btn ? lastPointer : { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  const x = p.x - r.left;
+  const y = p.y - r.top;
+  const size = 2 * Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
+  const drop = document.createElement('span');
+  drop.className = 'cta-ripple';
+  drop.setAttribute('aria-hidden', 'true');
+  drop.style.cssText = `--s:${size}px;--x:${x}px;--y:${y}px`;
+  btn.append(drop);
+  const end = () => drop.remove();
+  drop.animate([{ transform: 'scale(.04)', opacity: 1 }, { opacity: 1, offset: 0.3 }, { transform: 'scale(1)', opacity: 0 }],
+    { duration: 640, easing: 'cubic-bezier(.22, .61, .36, 1)' }).finished.then(end, end);
+}
+
+async function addToCartShopify(btn) {
+  if (isBusy()) return;
+  const items = linesForState();
+  if (!items.length || items.some((i) => !i.id)) return;
+  setCtaState('pending');
+  const busyT = setTimeout(() => setCtaState('busy'), 120);
+  let ok = false;
+  let before = null;
+  try { before = await cartQtys(); } catch { before = null; }
+  try {
+    const res = await fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ items }),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    const label = mode === 'offer' ? `${OFFER.title}, ${bundleLabel(state.n, state.a)}` : simpleLabel();
+    announce(`${label}, נוסף לסל`);
+    document.dispatchEvent(new CustomEvent('cart:refresh'));
+    ok = true;
+    clearTimeout(busyT);
+    ctaSuccess(btn, openCartDrawer);
+  } catch {
+    clearTimeout(busyT);
+    setCtaState('');
+    // All or nothing: undo anything that did get in, then say so calmly
+    if (before) {
+      try {
+        const after = await cartQtys();
+        const updates = {};
+        items.forEach((l) => { if ((after[l.id] || 0) > (before[l.id] || 0)) updates[l.id] = before[l.id] || 0; });
+        if (Object.keys(updates).length) {
+          await fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ updates }) });
+          document.dispatchEvent(new CustomEvent('cart:refresh'));
+        }
+      } catch { /* keep the message */ }
+    }
+    const msg = 'לא הצלחנו להוסיף לסל. נסו שוב בעוד רגע, או כתבו לנו במייל support.meyli@gmail.com.';
+    if (window.Store?.toast) window.Store.toast(msg);
+    announce(msg);
+  } finally {
+    clearTimeout(busyT);
+    if (!ok) setCtaState('');
+  }
+}
+
+function simpleLabel() {
+  const p = getProduct(state.id);
+  if (!p) return '';
+  return p.id === 'filters-3' ? `${p.title}, ${getKit(state.kit).title}` : p.title;
+}
+
 function addToCart(btn) {
+  if (isBusy()) return;
+  if (SHOP) { addToCartShopify(btn); return; }
   const store = window.Store;
   if (!store?.cart?.add) { announce('הסל עוד נטען. נסו שוב בעוד רגע.'); return; }
   if (mode === 'offer') {
     const color = getColor(state.color);
     const head = getProduct('head');
-    store.cart.add({ id: OFFER.id, title: OFFER.title, variant: color?.title || '', qty: state.n, yearPack: !!state.y, price: offerPrice(state.n, state.y), image: head?.image || '' });
-    announce(`${OFFER.title}, ${bundleLabel(state.n, !!state.y)}, נוסף לסל`);
+    store.cart.add({ id: OFFER.id, title: OFFER.title, variant: color?.title || '', qty: state.n, addon: state.a, price: offerPrice(state.n, state.a), image: head?.image || '' }, { open: false });
+    announce(`${OFFER.title}, ${bundleLabel(state.n, state.a)}, נוסף לסל`);
   } else if (mode === 'simple') {
     const s = getProduct(state.id);
-    store.cart.add({ id: s.id, title: s.title, variant: '', qty: 1, price: s.price, image: s.image });
-    announce(`${s.title} נוסף לסל`);
+    const kit = s.id === 'filters-3' ? state.kit : undefined;
+    store.cart.add({ id: s.id, title: s.title, variant: '', kit, qty: 1, price: simplePrice(s), image: s.image }, { open: false });
+    announce(`${simpleLabel()} נוסף לסל`);
   }
-  if (btn) { btn.classList.add('is-added'); setTimeout(() => btn.classList.remove('is-added'), 700); }
+  ctaSuccess(btn, () => store.cart.open?.());
 }
 
 /* ---------- events ---------- */
 form.addEventListener('change', (e) => {
+  if (e.target.matches?.('[data-variant-id]')) return;
+  if (e.target.closest?.('#bundle-up')) { readBundleQty(); return; }
   const { name, value } = e.target;
   if (name === 'color') state.color = value;
   if (name === 'qty') state.n = clampN(value);
-  if (name === 'year') state.y = value === '1' ? 1 : 0;
+  if (name === 'addon') state.a = normAddon(value);
+  if (name === 'kit') state.kit = value === '6' ? 6 : 3;
+  if (!chosen) { chosen = true; setFloatLabel(); }
+  // the step's number turns into a check once the shopper has chosen there
+  e.target.closest?.('.pdp-step')?.classList.add('is-done');
   render(); syncUrl();
 });
 form.addEventListener('submit', (e) => { e.preventDefault(); addToCart($('[data-add-main]')); });
-$('[data-add-float]').addEventListener('click', (e) => addToCart(e.currentTarget));
+/* On Shopify, apps (BundleUp) hook the add button inside .product-form__buttons and may add their own
+   selection. Catch the click first (window, capture phase), stop it there and add exactly state.n ourselves. */
+if (SHOP) {
+  window.addEventListener('click', (e) => {
+    const btn = e.target.closest?.('[data-add-main]');
+    if (!btn || btn.disabled) return;
+    if (isBusy()) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); return; }
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    addToCart(btn);
+  }, true);
+}
+/* Floating button: until a package was chosen it reads "לבחירת חבילה" and takes people to step 1
+   (no blind add); after any choice (or a ?qty link) it adds the current selection. */
+let chosen = q.has('qty') || mode !== 'offer';
+function scrollToSteps() {
+  const target = matchMedia('(max-width: 959px)').matches ? $('[data-step-color]') : $('.pdp');
+  (target || $('.pdp')).scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
+}
+function setFloatLabel() {
+  const el = $('[data-float-label]');
+  if (el) el.textContent = chosen ? 'להוספה לסל' : 'לבחירת חבילה';
+}
+$('[data-add-float]').addEventListener('click', (e) => {
+  if (!chosen) { chosen = true; setFloatLabel(); scrollToSteps(); return; }
+  addToCart(e.currentTarget);
+});
+setFloatLabel();
 $('[data-notify]').addEventListener('click', () => window.Store?.toast?.('נעדכן אתכם כשהמוצר יגיע'));
 
-/* Floating pill: visible while the main CTA is off-screen, hidden near the footer and for coming-soon items. */
+/* Floating pill: on screen whenever the main CTA is not, so the price and the
+   add button are always one tap away on a phone. Hidden while the main CTA shows, after the FAQ
+   (the [data-float-stop] sentinel, so it never covers the footer) and for coming-soon items. */
 const float = $('[data-float]');
-let ctaVisible = true;
+let ctaVisible = false;
 let nearEnd = false;
+let buyVisible = false;
+const otherCtas = new Set();
 function updateFloat() {
-  const show = !ctaVisible && !nearEnd && float.dataset.disabled !== 'true';
+  // hidden while the buy box, the main CTA or any other in-section CTA is on screen (02-ui-polish #2)
+  const show = !ctaVisible && !buyVisible && !otherCtas.size && !nearEnd && float.dataset.disabled !== 'true';
   float.classList.toggle('is-visible', show);
   float.setAttribute('aria-hidden', show ? 'false' : 'true');
   float.toggleAttribute('inert', !show);
 }
 new IntersectionObserver(([e]) => { ctaVisible = e.isIntersecting; updateFloat(); }).observe($('[data-add-main]'));
-const footer = $('[data-site-footer]');
-if (footer) new IntersectionObserver(([e]) => { nearEnd = e.isIntersecting; updateFloat(); }).observe(footer);
+if ($('.pdp-buy')) new IntersectionObserver(([e]) => { buyVisible = e.isIntersecting; updateFloat(); }, { rootMargin: '0px 0px -20% 0px' }).observe($('.pdp-buy'));
+const ctaIO = new IntersectionObserver((es) => {
+  es.forEach((e) => { if (e.isIntersecting) otherCtas.add(e.target); else otherCtas.delete(e.target); });
+  updateFloat();
+});
+$$('.pdp-sec a.btn, .pdp-sec .pdp-cta, .pdp-sec [data-cta], .pdp-sec .h-btn').forEach((el) => ctaIO.observe(el));
+const stop = $('[data-float-stop]') || $('[data-site-footer]');
+if (stop) new IntersectionObserver(([e]) => { nearEnd = e.isIntersecting || e.boundingClientRect.top < 0; updateFloat(); }).observe(stop);
 
-/* From the comparison table: jump back to the buy box. */
-document.addEventListener('pdp:select-device', () => {
-  $('.pdp').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' });
+/* From the comparison table: jump back to the buy box (on a phone, straight to step 1). */
+document.addEventListener('pdp:select-device', (e) => {
+  const a = e.detail?.addon;
+  if (mode === 'offer' && a != null) { state.a = normAddon(a); render(); syncUrl(); }
+  scrollToSteps();
 });
 
+/* ---------- BundleUp (Shopify only) ----------
+   BundleUp attaches its widget (#bundle-up) to the /cart/add form. We move it into step 2, hide our own
+   cards, and read the number of heads from its checked offer. If it never shows up, our cards stay. */
+function bundleRadios() {
+  const root = $('[data-bundleup-slot] #bundle-up') || $('#bundle-up');
+  return root ? $$('.bu-offer-radio', root) : [];
+}
+/* Offers are configured in order 1 / 2 / 3 heads: the checked radio's INDEX is the quantity.
+   (Data attributes and card text hold other numbers: prices, percentages, BundleUp's own quantities.) */
+function bundleQty() {
+  const radios = bundleRadios();
+  const idx = radios.findIndex((x) => x.checked);
+  return idx < 0 ? null : Math.min(3, idx + 1);
+}
+/* Our state -> BundleUp: keep its checked card equal to state.n. */
+let syncing = false;
+function syncBundleUp() {
+  if (!SHOP || mode !== 'offer' || syncing) return;
+  const r = bundleRadios()[state.n - 1];
+  if (!r || r.checked) return;
+  syncing = true;
+  try { r.click(); } finally { syncing = false; }
+}
+function readBundleQty() {
+  if (syncing) return;
+  const n = bundleQty();
+  if (n && n !== state.n) { state.n = n; render(); syncUrl(); }
+}
+/* BundleUp prints prices with agorot ("₪ 599.00", "₪299.50 לראש"). Owner rule: whole shekels only.
+   Rewrite its visible text: drop ".00", and replace a per-head price with agorot by the bundle total
+   (card order = 1 / 2 / 3 heads). Idempotent, so the observer that calls it never loops. */
+function wholePrices(root) {
+  // each offer's card = the radio's nearest ancestor that holds an .offer-price
+  const cards = $$('.bu-offer-radio', root).map((r) => {
+    let e = r.parentElement;
+    while (e && e !== root && !e.querySelector('.offer-price')) e = e.parentElement;
+    return e && e !== root ? e : null;
+  });
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const edits = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const v = node.nodeValue;
+    if (!v || !v.includes('₪') || node.parentElement?.closest('script, style')) continue;
+    let out = v.replace(/₪\s?(\d[\d,]*)\.00\b/g, '₪$1');
+    if (/₪\s?\d[\d,]*\.\d{2}\s*לראש/.test(out)) {
+      const idx = cards.findIndex((c) => c && c.contains(node));
+      const n = idx >= 0 ? idx + 1 : 2;
+      const total = fmt(priceFor(n, 0).price);
+      out = out.replace(/₪\s?\d[\d,]*\.\d{2}\s*לראש/, n === 2 ? `${total} לזוג` : `${total} ל־${n} ראשים`);
+    }
+    if (out !== v) edits.push([node, out]);
+  }
+  edits.forEach(([node, out]) => { node.nodeValue = out; });
+}
+function attachBundleUp(widget) {
+  const slot = $('[data-bundleup-slot]');
+  if (!slot || slot.contains(widget)) return;
+  // BundleUp may re-render and insert a fresh widget: keep only the newest one, inside the slot
+  $$('#bundle-up', slot).forEach((old) => { if (old !== widget) old.remove(); });
+  slot.appendChild(widget);
+  $('[data-step-qty]').classList.add('has-bundleup');
+  $('[data-qtys]').hidden = true;
+  // our state wins on attach (it holds ?qty= from links and the quiz), then BundleUp clicks update it
+  syncBundleUp();
+  wholePrices(widget);
+  new MutationObserver(() => wholePrices(widget)).observe(widget, { childList: true, subtree: true, characterData: true });
+  widget.addEventListener('click', () => setTimeout(readBundleQty, 0));
+  widget.addEventListener('change', () => setTimeout(readBundleQty, 0));
+}
+function watchBundleUp() {
+  if (!SHOP || mode !== 'offer') return;
+  const slot = $('[data-bundleup-slot]');
+  // BundleUp can insert (and re-insert) its widget before the form at any time while it loads,
+  // so keep moving any #bundle-up that sits outside the slot for the first 20 seconds.
+  const sweep = () => {
+    $$('#bundle-up').forEach((w) => { if (slot && !slot.contains(w)) attachBundleUp(w); });
+  };
+  sweep();
+  let queued = false;
+  const mo = new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; sweep(); });
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+  setTimeout(() => mo.disconnect(), 20000);
+}
+
+/* ---------- Vouch reviews (Shopify only): hide our placeholder once the real widget renders ---------- */
+function watchReviews() {
+  if (!SHOP) return;
+  const sec = $('#reviews');
+  if (!sec) return;
+  const check = () => {
+    if (!$('.review-widget', sec)) return false;
+    $$('[data-rv-placeholder]', sec).forEach((el) => { el.hidden = true; });
+    return true;
+  };
+  if (check()) return;
+  const mo = new MutationObserver(() => { if (check()) mo.disconnect(); });
+  mo.observe(sec, { childList: true, subtree: true });
+  setTimeout(() => mo.disconnect(), 20000);
+}
+
 /* ---------- init ---------- */
+addButtons().forEach(stackLabel);
 buildSwatches();
 buildQtys();
 buildYears();
+buildKits();
 render();
+watchBundleUp();
+watchReviews();
+renderReviews(document.querySelector('[data-reviews]'), { headingId: 'reviews-title' });
 initSections({ products: PRODUCTS, colors: COLORS, fmt, fromPrice: SINGLE_PRICE.base });

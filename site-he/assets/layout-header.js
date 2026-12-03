@@ -1,67 +1,83 @@
 /* ==========================================================================
-   Header: announcement marquee, sticky header, glass mega menu, search
-   dropdown, full-screen mobile menu. Owned by: foundation agent.
+   Header: announcement marquee, sticky header (3 nav links, no mega menu),
+   search dropdown, mobile menu. Owned by: foundation agent.
    ========================================================================== */
 import { ICONS } from "./icons.js";
-import { PRODUCTS, CATEGORIES, COLORS, byCategory } from "./products.js";
-import { $, $$, esc, formatPrice, openOverlay, closeOverlay, initHidden } from "./layout-util.js";
+import { PRODUCTS } from "./products.js";
+import { $, $$, esc, formatPrice, openOverlay, closeOverlay, initHidden, phImg } from "./layout-util.js";
 
-/* Promo lines for the marquee (edit freely; keep them true). */
+/* MEYLI wordmark (official artwork, assets/img/meyli-logo-*.svg), inlined so it
+   takes the text color (currentColor) and needs no request. The drop above the
+   "I" touches the top of the viewBox, so never crop it with overflow/clip. */
+const LOGO_D = "M17.6 24.1C33.9 23.5 45.8 22.8 55.2 26.6C63.4 29.7 68.4 37.9 74.1 48.6L121.1 135.2L174.5 37.9C180.1 27.9 187 24.1 198.3 24.1H222.8C207.1 26.6 193.3 31 195.2 51.7L210.3 160.3C212.1 171.6 221.6 176.6 235.4 178.5H168.8C183.9 176 193.3 170.3 190.8 155.3L175.7 46.7L111.7 157.8L54.2 47.9L36 156.5C34.1 170.3 38.7 176.6 59.6 178.5H0C18.2 176.6 28.2 170.3 30.8 156.5L49 45.4C50.2 36 35.8 26 17.6 24.1ZM256.1 24.1H364L368.4 54.8C361.5 36.6 353.4 27.2 334.5 27.2H295V93.8H328.9C342.7 93.8 348.3 88.7 350.2 78.7V114.5C347.7 103.8 342.1 97.5 328.9 97.5H295V164.1C295 172.2 300 175.3 309.4 175.3H334.5C360.3 175.3 376.6 159 386 138.9L374.1 178.5H256.1C269.3 176 276.8 173.5 276.8 161.5V41.7C276.8 31 270.5 26.6 256.1 24.1ZM396.1 24.1H456.9C446.9 26.6 439.4 31.6 445.6 40.4L487.7 95.6L520.3 46.1C529.7 33.5 527.2 27.2 510.9 24.1H562.4C547.9 26.6 536 32.9 526 47.3L490.2 98.8V160.9C490.2 172.8 498.4 176.6 512.8 178.5H448.8C463.8 176 472 172.8 472 160.9V105.7C472 101.9 468.9 99.4 463.8 92.5L426.8 42.3C416.8 31 407.3 26.6 396.1 24.1ZM580.6 24.1H641.5C628.3 26.6 620.8 31 620.1 42.9V163.4C620.1 172.2 625.8 176 635.8 175.3H659.7C684.8 175.3 701.7 159 711.1 127.6L701.1 178.5H580C593.1 176 602.5 172.8 601.9 160.9V42.9C601.9 31.6 595 26.6 580.6 24.1ZM761.3 29.1C767.6 30.4 778.9 30.4 783.9 29.1C782.1 36.6 782.1 42.3 782.1 49.8V160.9C782.1 172.8 789.6 176.6 805.9 178.5H739.4C753.8 176 763.2 172.2 763.2 160.9V49.8C763.2 42.3 763.2 35.4 761.3 29.1ZM739.4 0C762 6.3 783.9 6.9 805.9 0C796.5 5 785.2 13.2 775.8 18.8C773.9 20.1 771.4 20.1 768.9 18.2C757.6 11.3 747.5 5 739.4 0Z";
+export const logoSvg = (cls = "logo") =>
+  `<svg class="${cls}" viewBox="0 0 806 180" width="806" height="180" aria-hidden="true" focusable="false"><path fill="currentColor" d="${LOGO_D}"/></svg>`;
+
+/* Announcement bar: one calm message at a time (docs/design/05-benchmark.md gap 8).
+   Confirmed facts only, max 3, no icons. Messages cross-fade slowly (every 6s) and
+   pause on hover/focus and while the tab is hidden; reduced motion shows the first only. */
 export const ANNOUNCEMENTS = [
-  { text: "ערכת שנה: 3 פילטרים נוספים לכל ראש, באותה קופסה", href: "product.html?id=head&year=1" },
-  { text: "לא בטוחים מה מתאים לכם? שאלון התאמה קצר", href: "quiz.html" },
-];
+  { text: "משלוח חינם לכל הארץ · 30 יום להחליט" },
+  { text: "פילטרים נוספים באותה קופסה" },
+  { text: "מענה בעברית במייל, א׳–ה׳" },
+].slice(0, 3);
+const ANN_MS = 6000;
 
-const PAGE_MAP = { collection: "all", product: "filters" };
-const MEGA_CATS = CATEGORIES.filter((c) => c.id !== "all");
-const SOON_TAG = '<span class="soon-tag">בקרוב</span>';
-
-const cardHtml = (p, color) => p.comingSoon ? `
-  <a class="mcard is-soon" href="${p.url}">
-    <div class="ph" role="img" aria-label="${esc(p.title)}"><span>${esc(p.image)}</span><span class="badge badge--corner">בקרוב</span></div>
-    <span class="mcard__title">${p.titleHtml}</span>
-    <span class="btn btn--secondary">עדכנו אותי</span>
-  </a>` : `
-  <a class="mcard" href="${p.url}${color ? `&color=${color.id}` : ""}">
-    <div class="ph${color && color.id === "black" ? " ph--dark" : ""}" role="img" aria-label="${esc(p.title + (color ? " - " + color.title : ""))}"><span>${esc(p.image)}</span></div>
-    <span class="mcard__title">${color ? esc(color.title) : p.titleHtml}</span>
-    <span class="btn btn--primary">לקנייה - <bdi>${formatPrice(p.price)}</bdi></span>
-  </a>`;
-
-function cardsFor(p, cat) {
-  if (p && !p.comingSoon && p.colors?.length) return cardHtml(p, p.colors[0]) + cardHtml(p, p.colors[2] || p.colors[1]);
-  if (p && p.comingSoon) return cardHtml(p) + cardHtml(PRODUCTS.find((x) => x.id === "head"), COLORS[0]);
-  const list = byCategory(cat);
-  const two = (list.length >= 2 ? list : [...list, ...PRODUCTS.filter((x) => x.id === "filters-3")]).slice(0, 2);
-  return two.map((x) => cardHtml(x)).join("");
+function announceHtml() {
+  const items = ANNOUNCEMENTS.map((a, i) =>
+    `<p class="ann__msg${i ? "" : " is-on"}"${i ? ' aria-hidden="true"' : ""}>${esc(a.text)}</p>`).join("");
+  return `<div class="announce" role="note" aria-label="הודעות האתר" data-announce>${items}</div>`;
 }
 
-function megaPanel(cat) {
-  const list = byCategory(cat.id);
-  return `
-  <div class="mega__panel" data-panel="${cat.id}" id="mega-${cat.id}">
-    <div class="mega__side">
-      <button class="icon-btn mega__close" type="button" data-mega-close aria-label="סגירת התפריט">${ICONS.close}</button>
-      <ul class="mega__links">
-        ${list.map((p) => `<li><a href="${p.url}" data-preview="${p.id}"${p.comingSoon ? ' aria-label="' + esc(p.title) + ' - בקרוב"' : ""}>${p.titleHtml}${p.comingSoon ? SOON_TAG : ""}</a></li>`).join("")}
-        <li><a href="${cat.href}">כל ה${cat.title === "שיער" ? "מוצרים לשיער" : cat.title === "גוף" ? "מוצרים לגוף" : cat.title}</a></li>
-      </ul>
-      <div class="mega__foot"><button class="pill-select" type="button" data-locale><span>ישראל <bdi>ILS</bdi></span>${ICONS.chevron}</button></div>
-    </div>
-    <div class="mega__cards" data-cards>${cardsFor(list.find((p) => !p.comingSoon && p.colors?.length), cat.id)}</div>
-  </div>`;
+function initAnnounce() {
+  const bar = $("[data-announce]");
+  const msgs = bar ? $$(".ann__msg", bar) : [];
+  if (msgs.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i = 0, held = false, timer = 0;
+  const show = (n) => msgs.forEach((m, k) => {
+    m.classList.toggle("is-on", k === n);
+    if (k === n) m.removeAttribute("aria-hidden"); else m.setAttribute("aria-hidden", "true");
+  });
+  const tick = () => { if (!held && !document.hidden) { i = (i + 1) % msgs.length; show(i); } };
+  const start = () => { clearInterval(timer); timer = setInterval(tick, ANN_MS); };
+  const hold = (v) => () => { held = v; if (!v) start(); };
+  bar.addEventListener("pointerenter", hold(true));
+  bar.addEventListener("pointerleave", hold(false));
+  bar.addEventListener("focusin", hold(true));
+  bar.addEventListener("focusout", hold(false));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
+  start();
+}
+
+/* Main nav: only what is for sale, plus the FAQ (owner round 6). */
+const NAV = [
+  { key: "head", title: "ראש המקלחת", href: "product.html?id=head" },
+  { key: "filters", title: "פילטרים", href: "product.html?id=filters-3" },
+  { key: "faq", title: "שאלות נפוצות", href: "faq.html" },
+];
+/* secondary links in the mobile sheet (smaller, under the main three) */
+const MENU_MORE = [
+  ["עלינו", "about.html"],
+  ["התקנה", "faq.html#install"],
+  ["משלוחים והחזרות", "policies.html#shipping"],
+  ["מעקב הזמנה", "track.html"],
+];
+function activeKey(page) {
+  if (page === "faq") return "faq";
+  if (page === "product") {
+    const id = new URLSearchParams(location.search).get("id") || "head";
+    return id === "filters-3" ? "filters" : id === "head" ? "head" : "";
+  }
+  return "";
 }
 
 function headerHtml(page) {
-  const activeCat = PAGE_MAP[page] || "";
-  const marqueeGroup = (hidden) => `<div class="announce__group"${hidden ? ' aria-hidden="true"' : ""}>${
-    [...ANNOUNCEMENTS, ...ANNOUNCEMENTS].map((a) => `<p class="announce__item"><a href="${a.href}"${hidden ? ' tabindex="-1"' : ""}>${a.text}</a></p>`).join("")}</div>`;
+  const active = activeKey(page);
+  const cur = (n) => (n.key === active ? ' aria-current="page"' : "");
 
   return `
   <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
-  <div class="announce" role="region" aria-label="הודעות האתר">
-    <div class="announce__track">${marqueeGroup(false)}${marqueeGroup(true)}</div>
-  </div>
+  ${announceHtml()}
 
   <header class="site-header" data-header>
     <div class="header__bar">
@@ -70,37 +86,31 @@ function headerHtml(page) {
         <button class="icon-btn header__mob" type="button" data-open-search aria-label="חיפוש" aria-expanded="false" aria-controls="site-search">${ICONS.search}</button>
         <nav class="header__nav" aria-label="ניווט ראשי">
           <ul class="nav__list">
-            <li><a class="nav__link" href="collection.html"${activeCat === "all" ? ' aria-current="page"' : ""}>כל המוצרים</a></li>
-            ${MEGA_CATS.map((c) => `<li><a class="nav__link" href="${c.href}" data-mega-trigger="${c.id}" aria-expanded="false" aria-controls="mega-${c.id}" aria-haspopup="true">${c.title}</a></li>`).join("")}
+            ${NAV.map((n) => `<li><a class="nav__link" href="${n.href}"${cur(n)}>${n.title}</a></li>`).join("")}
           </ul>
         </nav>
       </div>
-      <a class="header__logo" href="index.html" aria-label="MEYLI - לדף הבית"><bdi>MEYLI</bdi></a>
+      <a class="header__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}</a>
       <div class="header__end">
-        <a class="learn-link header__desk" href="learn.html">למידה</a>
-        <a class="btn btn--primary quiz-btn header__desk" href="quiz.html">לשאלון ההתאמה</a>
-        <button class="lang-btn header__desk" type="button" data-locale aria-label="שפה ומטבע: עברית, ישראל">${ICONS.globe}</button>
+        <a class="btn btn--secondary btn--sm quiz-btn header__desk" href="quiz.html">לשאלון ההתאמה</a>
         <button class="icon-btn header__desk" type="button" data-open-search aria-label="חיפוש" aria-expanded="false" aria-controls="site-search">${ICONS.search}</button>
-        <button class="icon-btn" type="button" data-account aria-label="החשבון שלי">${ICONS.user}</button>
-        <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="סל הקניות, 0 פריטים" aria-expanded="false" aria-controls="cart-drawer">
+        <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="סל הקניות, ריק" aria-expanded="false" aria-controls="cart-drawer">
           ${ICONS.bag}<span class="cart-btn__count" data-cart-count aria-hidden="true">0</span>
         </button>
       </div>
     </div>
-    <div class="mega glass" data-mega>${MEGA_CATS.map(megaPanel).join("")}</div>
   </header>
-  <div class="page-scrim" data-page-scrim></div>
 
   <div class="search glass" id="site-search" role="dialog" aria-modal="true" aria-label="חיפוש באתר" data-search>
     <form class="search__bar" role="search" data-search-form action="collection.html">
       <label class="search__field">
-        <span class="visually-hidden">מה מחפשים?</span>
+        <span class="visually-hidden">חיפוש מוצר</span>
         ${ICONS.search}
-        <input class="search__input" type="search" name="q" placeholder="מה מחפשים?" autocomplete="off" data-search-input>
+        <input class="search__input" type="search" name="q" placeholder="מה תרצו למצוא?" autocomplete="off" data-search-input>
       </label>
       <button class="icon-btn drawer__close" type="button" data-close-overlay aria-label="סגירת החיפוש">${ICONS.close}</button>
     </form>
-    <h2 class="search__h" data-search-heading aria-live="polite">מוצרים פופולריים</h2>
+    <h2 class="search__h" data-search-heading aria-live="polite">המוצרים שלנו</h2>
     <ul class="search__results" data-search-results></ul>
   </div>
 
@@ -108,30 +118,24 @@ function headerHtml(page) {
   <aside class="drawer drawer--start mmenu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="תפריט" data-menu>
     <div class="drawer__head">
       <button class="icon-btn mega__close" type="button" data-close-overlay aria-label="סגירת התפריט">${ICONS.close}</button>
-      <a class="header__logo" href="index.html" aria-label="MEYLI - לדף הבית"><bdi>MEYLI</bdi></a>
-      <span style="inline-size:34px"></span>
+      <a class="header__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}</a>
+      <span aria-hidden="true"></span>
     </div>
     <div class="drawer__body">
       <ul class="mnav">
-        <li><a href="collection.html"><span>כל המוצרים</span></a></li>
-        ${MEGA_CATS.map((c) => `
-        <li><details>
-          <summary><span>${c.title}</span>${ICONS.chevron}</summary>
-          <ul class="mnav__sub">
-            ${byCategory(c.id).map((p) => `<li><a href="${p.url}"><span>${p.titleHtml}${p.comingSoon ? SOON_TAG : ""}</span></a></li>`).join("")}
-            <li><a href="${c.href}"><span>לכל המוצרים בקטגוריה</span></a></li>
-          </ul>
-        </details></li>`).join("")}
-        <li><a href="learn.html"><span>למידה</span></a></li>
+        ${NAV.map((n) => `<li><a href="${n.href}"${cur(n)}><span>${n.title}</span>${ICONS.chevronEnd}</a></li>`).join("")}
+      </ul>
+      <ul class="mnav2">
+        ${MENU_MORE.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}
       </ul>
       <div class="mmenu__cta">
         <a class="btn btn--primary btn--lg btn--block" href="quiz.html">לשאלון ההתאמה</a>
-        <button class="btn btn--secondary btn--lg btn--block" type="button" data-account>${ICONS.user}החשבון שלי</button>
       </div>
-      <div class="mmenu__foot">
-        <button class="pill-select" type="button" data-locale><span>עברית</span>${ICONS.chevron}</button>
-        <button class="pill-select" type="button" data-locale><span>ישראל <bdi>ILS</bdi></span>${ICONS.chevron}</button>
-      </div>
+      <ul class="mmenu__facts" aria-label="בקצרה">
+        <li>${ICONS.truck}<span>משלוח חינם, עד 7 ימי עסקים</span></li>
+        <li>${ICONS.return}<span>30 יום להחליט, גם אחרי התקנה</span></li>
+        <li>${ICONS.mail}<span>מענה בעברית במייל, א׳-ה׳</span></li>
+      </ul>
     </div>
   </aside>`;
 }
@@ -144,62 +148,8 @@ function initSticky(header) {
   update();
 }
 
-/* ---------- Mega menu ---------- */
-function initMega(header) {
-  const mega = $("[data-mega]", header);
-  const triggers = $$("[data-mega-trigger]", header);
-  const scrim = $("[data-page-scrim]");
-  let openT, closeT, current = null;
-  const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
-
-  const show = (id) => {
-    clearTimeout(openT); clearTimeout(closeT);
-    current = id;
-    $$(".mega__panel", mega).forEach((p) => p.classList.toggle("is-active", p.dataset.panel === id));
-    triggers.forEach((t) => t.setAttribute("aria-expanded", String(t.dataset.megaTrigger === id)));
-    const on = Boolean(id);
-    mega.classList.toggle("is-open", on);
-    scrim.classList.toggle("is-on", on);
-  };
-  const hide = () => show(null);
-
-  triggers.forEach((t) => {
-    t.addEventListener("pointerenter", (e) => {
-      if (e.pointerType !== "mouse" || !isDesktop()) return;
-      clearTimeout(closeT);
-      openT = setTimeout(() => show(t.dataset.megaTrigger), current ? 0 : 80);
-    });
-    t.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { clearTimeout(openT); closeT = setTimeout(hide, 220); } });
-    t.addEventListener("click", (e) => { if (current !== t.dataset.megaTrigger) { e.preventDefault(); show(t.dataset.megaTrigger); } });
-    t.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown") { e.preventDefault(); show(t.dataset.megaTrigger); $(".mega__panel.is-active .mega__links a", mega)?.focus(); }
-    });
-  });
-  mega.addEventListener("pointerenter", () => clearTimeout(closeT));
-  mega.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") closeT = setTimeout(hide, 220); });
-  $$("[data-mega-close]", mega).forEach((b) => b.addEventListener("click", () => {
-    const t = triggers.find((x) => x.dataset.megaTrigger === current); hide(); t?.focus();
-  }));
-  // hovering a product name previews it in the cards area
-  mega.addEventListener("pointerover", (e) => {
-    const a = e.target.closest("[data-preview]");
-    if (!a) return;
-    const p = PRODUCTS.find((x) => x.id === a.dataset.preview);
-    const panel = a.closest(".mega__panel");
-    const box = $("[data-cards]", panel);
-    if (box.dataset.shown !== p.id) { box.dataset.shown = p.id; box.innerHTML = cardsFor(p, panel.dataset.panel); }
-  });
-  header.addEventListener("focusout", (e) => { if (current && !header.contains(e.relatedTarget)) hide(); });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && current) { const t = triggers.find((x) => x.dataset.megaTrigger === current); hide(); t?.focus(); }
-  });
-  scrim.addEventListener("click", hide);
-  window.addEventListener("resize", () => { if (!isDesktop() && current) hide(); });
-  return { close: hide };
-}
-
 /* ---------- Search ---------- */
-function initSearch(mega) {
+function initSearch() {
   const panel = $("[data-search]");
   const input = $("[data-search-input]", panel);
   const results = $("[data-search-results]", panel);
@@ -208,21 +158,21 @@ function initSearch(mega) {
 
   const render = (q = "") => {
     const term = q.trim();
-    const list = term ? PRODUCTS.filter((p) => `${p.title} ${p.subtitle} ${CATEGORIES.find((c) => c.id === p.category)?.title}`.includes(term)) : [...PRODUCTS.filter((p) => !p.comingSoon), ...PRODUCTS.filter((p) => p.comingSoon)].slice(0, 4);
-    heading.textContent = term ? (list.length ? `תוצאות עבור ״${term}״` : `לא מצאנו תוצאות עבור ״${term}״`) : "מוצרים פופולריים";
+    const buyable = PRODUCTS.filter((p) => !p.comingSoon && !p.teaser);
+    const list = term ? buyable.filter((p) => `${p.title} ${p.subtitle || ""} פילטר ראש מקלחת`.includes(term)) : buyable;
+    heading.textContent = term ? (list.length ? `תוצאות עבור ״${term}״` : `לא מצאנו משהו עבור ״${term}״`) : "המוצרים שלנו";
     results.innerHTML = list.length
       ? list.map((p) => `
         <li><a class="search__result" href="${p.url}">
-          <div class="ph ph--bare" role="img" aria-label="${esc(p.image)}"><span></span></div>
+          ${phImg(p.image, "", { square: true, sizes: "52px" }) ? `<div class="ph ph--bare has-img">${phImg(p.image, "", { square: true, sizes: "52px" })}</div>` : `<div class="ph ph--bare" role="img" aria-label="${esc(p.image)}"><span></span></div>`}
           <span class="search__result-title">${p.titleHtml}${p.subtitle ? `<span class="search__result-sub">${esc(p.subtitle)}</span>` : ""}</span>
-          ${p.comingSoon ? SOON_TAG : `<span class="price small"><bdi>${formatPrice(p.price)}</bdi></span>`}
+          <span class="price small"><bdi>${formatPrice(p.price)}</bdi></span>
         </a></li>`).join("")
-      : `<li class="search__empty">אפשר לנסות מילה אחרת, או <a class="link" href="collection.html">לראות את כל המוצרים</a>.</li>`;
+      : `<li class="search__empty">אצלנו יש כרגע ראש מקלחת וערכת פילטרים. אפשר לנסות ״פילטר״, או <a class="link" href="collection.html">לכל המוצרים</a>.</li>`;
   };
   render();
   input.addEventListener("input", () => render(input.value));
   $$("[data-open-search]").forEach((btn) => btn.addEventListener("click", () => {
-    mega.close();
     panel.style.insetBlockStart = `${Math.max(0, $("[data-header]").getBoundingClientRect().bottom) + 8}px`;
     openOverlay(panel, { scrim: $("[data-scrim]"), opener: btn, initialFocus: "[data-search-input]" });
   }));
@@ -247,8 +197,8 @@ export function mountHeader(host, page) {
   host.innerHTML = headerHtml(page);
   const header = $("[data-header]", host);
   initSticky(header);
-  const mega = initMega(header);
-  initSearch(mega);
+  initAnnounce();
+  initSearch();
   initMenu();
   $$("[data-close-overlay]", host).forEach((b) => b.addEventListener("click", () => closeOverlay()));
   $("[data-scrim]", host).addEventListener("click", () => closeOverlay());

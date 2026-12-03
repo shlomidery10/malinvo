@@ -1,8 +1,30 @@
-/* PDP gallery — square scroll-snap slider, dots inside a pill, round arrows below.
+/* PDP gallery - square scroll-snap slider, dots inside a pill, round arrows below.
    RTL aware. Owned by: product agent. */
 
+import { cdnUrl, cdnSrcset } from './layout-util.js';
+
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VIEWS = ['מבט מלא', 'מבט מהצד', 'הידית והפילטר', 'הזרם במקלחת', 'ההתקנה', 'תכולת האריזה', 'פרט עיצוב', 'במקלחת'];
+/* Rendered slide width: ~90% of the phone (product.css), the gallery column on desktop. */
+const SIZES = '(max-width: 959px) 84vw, min(633px, 52vw)';
+const escA = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const VIEWS = ['מבט מלא', 'מבט מהצד', 'הידית והפילטר', 'הזרם במקלחת', 'ההתקנה', 'מה בקופסה', 'פרט עיצוב', 'במקלחת'];
+
+/* Real photo sets: [file in assets/img (without .webp), view label, size]. Views without a photo are skipped. */
+const SETS = {
+  black: [['head-black-square', 'מבט מלא'], ['head-black-stone-shelf-square', 'מבט מהצד'], ['head-filter-stone-square', 'הידית והפילטר'], ['hand-stream-black-square', 'הזרם במקלחת'], ['box-contents-black-square', 'מה בקופסה'], ['head-black-detail-square', 'פרט עיצוב', 600], ['stream-black-closeup-square', 'במקלחת']],
+  white: [['head-white-square', 'מבט מלא'], ['head-white-stone-square', 'מבט מהצד'], ['head-filter-stone-square', 'הפילטר להחלפה']],
+  'filters-3': [['filters-3-square', 'פילטרים להחלפה', 800]],
+};
+const YEAR = { black: ['year-kit-black-square', 'עם ערכת שנה'], white: ['year-kit-white-square', 'עם ערכת שנה'] };
+
+/** Photo list for a product / color, or null when there are no photos (placeholders stay). */
+export function gallerySet(id, color, year) {
+  const base = id === 'head' ? SETS[color] : SETS[id];
+  if (!base) return null;
+  const list = [...base];
+  if (id === 'head' && year && YEAR[color]) list.splice(1, 0, YEAR[color]);
+  return list;
+}
 
 export function initGallery(root) {
   if (!root) return null;
@@ -14,15 +36,65 @@ export function initGallery(root) {
   let dots = [];
   let current = 0;
   let io = null;
+  /* Slides 3+ get no src until the first swipe / arrow / dot / focus (perf doc #3): side by side
+     in a scroller they sit inside the browser's lazy-load distance, so loading="lazy" alone
+     downloads every photo at once and they compete with the LCP photo. */
+  let primed = false;
+  function prime() {
+    if (primed) return;
+    primed = true;
+    track.querySelectorAll('img[data-src]').forEach((im) => {
+      if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+      im.src = im.dataset.src;
+      im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
+    });
+  }
+  ['scroll', 'pointerdown', 'focusin', 'keydown'].forEach((ev) => (ev === 'scroll' ? track : root).addEventListener(ev, prime, { passive: true }));
+
+  function slideImg(file, alt, size, i) {
+    const src = `assets/img/${file}.webp`;
+    const url = escA(cdnUrl(src, Math.min(size, 900)));
+    const set = escA(cdnSrcset(src, size));
+    const dims = `alt="${escA(alt)}" width="${size}" height="${size}" decoding="async"`;
+    if (i >= 2 && !primed) return `<img class="ph__img" data-src="${url}"${set ? ` data-srcset="${set}" sizes="${SIZES}"` : ''} ${dims} loading="lazy">`;
+    return `<img class="ph__img" src="${url}"${set ? ` srcset="${set}" sizes="${SIZES}"` : ''} ${dims} ${i ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"'}>`;
+  }
 
   const isRtl = () => getComputedStyle(track).direction === 'rtl';
 
-  function build(device, colorName) {
+  function build(device, colorName, set) {
+    if (set && set.length) return buildPhotos(device, colorName, set);
     track.innerHTML = VIEWS.map((v, i) => `
       <div class="pdp-gallery__slide" role="group" aria-roledescription="שקופית" aria-label="${i + 1} מתוך ${VIEWS.length}">
         <div class="ph" style="--ar: 1/1" role="img" aria-label="${device}${colorName ? ` ${colorName}` : ''} - ${v}"><span>תמונה: ${device}${colorName ? ` · ${colorName}` : ''} - ${v}</span></div>
       </div>`).join('');
     dotsWrap.innerHTML = VIEWS.map((v, i) => `<button type="button" class="pdp-dot" role="tab" aria-label="תמונה ${i + 1}: ${v}"></button>`).join('');
+    wire();
+  }
+
+  function buildPhotos(device, colorName, set) {
+    const name = `${device}${colorName ? `, ${colorName}` : ''}`;
+    const slide = ([file, v, size = 1200], i) => `
+      <div class="pdp-gallery__slide" role="group" aria-roledescription="שקופית" aria-label="${i + 1} מתוך ${set.length}">
+        <div class="ph has-img" style="--ar: 1/1">${slideImg(file, `${name} - ${v}`, size, i)}</div>
+      </div>`;
+    // product.html renders slide 1 (the LCP photo) in the HTML: keep that node, add the rest
+    const ssr = track.querySelector('[data-gallery-ssr]');
+    if (ssr && ssr.dataset.gallerySsr === set[0][0]) {
+      ssr.removeAttribute('data-gallery-ssr');
+      ssr.setAttribute('aria-label', `1 מתוך ${set.length}`);
+      const im = ssr.querySelector('img');
+      if (im) im.alt = `${name} - ${set[0][1]}`;
+      [...track.children].forEach((c) => { if (c !== ssr) c.remove(); });
+      ssr.insertAdjacentHTML('afterend', set.slice(1).map((s, k) => slide(s, k + 1)).join(''));
+    } else {
+      track.innerHTML = set.map(slide).join('');
+    }
+    dotsWrap.innerHTML = set.map(([, v], i) => `<button type="button" class="pdp-dot" role="tab" aria-label="תמונה ${i + 1}: ${v}"></button>`).join('');
+    wire();
+  }
+
+  function wire() {
     slides = [...track.children];
     dots = [...dotsWrap.children];
     dots.forEach((d, n) => d.addEventListener('click', () => goTo(n)));
@@ -37,6 +109,7 @@ export function initGallery(root) {
 
   // Align the slide's start edge with the track's start edge.
   function goTo(i) {
+    prime();
     const idx = Math.max(0, Math.min(slides.length - 1, i));
     const s = slides[idx].getBoundingClientRect();
     const t = track.getBoundingClientRect();
@@ -61,5 +134,42 @@ export function initGallery(root) {
     if (e.key === 'End') { e.preventDefault(); goTo(slides.length - 1); }
   });
 
-  return { build, goTo, setTone(color) { root.dataset.color = color; } };
+  /* Color change: crossfade instead of a hard innerHTML cut (docs/design/03-motion.md 3.4a).
+     Decode the new first photo, dip the track to .35 (120ms), rebuild at slide 1, settle back
+     (200ms ease-out). A newer swap cancels an older one (token); opacity is a transition, so a
+     rapid black -> white -> black retargets without a flash. Never used for the first build (LCP). */
+  let token = 0;
+  let firstFile = null;
+  function swap(device, colorName, set) {
+    const nextFirst = set && set.length ? set[0][0] : null;
+    const same = nextFirst === firstFile;
+    firstFile = nextFirst;
+    const my = ++token;
+    if (same || !nextFirst || reduceMotion() || !track.children.length) {
+      track.style.transition = ''; track.style.opacity = '';
+      return build(device, colorName, set);
+    }
+    const img = new Image(); // the same candidate the new slide 1 will pick
+    const firstSrc = `assets/img/${nextFirst}.webp`, firstSize = set[0][2] || 1200;
+    const firstSet = cdnSrcset(firstSrc, firstSize);
+    if (firstSet) { img.sizes = SIZES; img.srcset = firstSet; }
+    img.src = cdnUrl(firstSrc, Math.min(firstSize, 900));
+    track.style.transition = 'opacity 120ms ease';
+    track.style.opacity = '.35';
+    Promise.all([img.decode ? img.decode().catch(() => {}) : Promise.resolve(), new Promise((r) => setTimeout(r, 120))]).then(() => {
+      if (my !== token) return;
+      build(device, colorName, set);
+      requestAnimationFrame(() => {
+        if (my !== token) return;
+        track.style.transition = 'opacity 200ms cubic-bezier(.23, 1, .32, 1)';
+        track.style.opacity = '';
+      });
+    });
+  }
+  function buildFirst(device, colorName, set) {
+    firstFile = set && set.length ? set[0][0] : null;
+    return build(device, colorName, set);
+  }
+
+  return { build: buildFirst, swap, goTo, setTone(color) { root.dataset.color = color; } };
 }

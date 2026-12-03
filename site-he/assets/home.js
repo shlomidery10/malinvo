@@ -1,177 +1,97 @@
 /* ==========================================================================
-   Home page behaviour (BRIEF v2). Owned by: home agent.
-   Hero crossfade, bestseller cards from products.js, video placeholder
-   controls, press quote marquee (centre item emphasised). RTL aware.
+   Home page behaviour. Owned by: home agent.
+   - Offer box: color + number of heads + year pack (+3 filters per head) -> live price,
+     picture and a link to the product page with the same choice (?qty&addon&color).
+     Prices come from products.js (priceFor), the single source of truth.
+   - "Coming soon" notify buttons.
+   - Customer reviews (reviews.js).
    ========================================================================== */
-import { getProduct } from './products.js';
+import { priceFor, BEST_VALUE, getColor } from './products.js';
+import { renderReviews } from './reviews.js';
+import { cdnUrl, cdnSrcset } from './layout-util.js';
 
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-const isRTL = () => document.documentElement.dir !== 'ltr';
-const price = (n) => (window.Store?.formatPrice ? window.Store.formatPrice(n) : `₪${Number.isInteger(n) ? n : n.toFixed(2)}`);
-const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-/* ---------- Hero: autoplay crossfade ---------- */
-function initHero() {
-  const card = document.querySelector('[data-hero]');
-  if (!card) return;
-  const slides = [...card.querySelectorAll('.h-hero__slide')];
-  const dots = [...card.querySelectorAll('.h-hero__dot')];
-  const DELAY = 6500;
-  let index = 0, timer = 0, paused = false;
-
-  const go = (i) => {
-    index = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => {
-      const on = n === index;
-      s.classList.toggle('is-active', on);
-      s.setAttribute('aria-hidden', String(!on));
-      s.querySelectorAll('a, button').forEach((el) => { el.tabIndex = on ? 0 : -1; });
-    });
-    dots.forEach((d, n) => {
-      d.classList.toggle('is-active', n === index);
-      d.setAttribute('aria-selected', String(n === index));
-    });
-    schedule();
-  };
-  const schedule = () => {
-    clearTimeout(timer);
-    if (!reduced.matches && !paused && slides.length > 1) timer = setTimeout(() => go(index + 1), DELAY);
-  };
-  const pause = (p) => { paused = p; p ? clearTimeout(timer) : schedule(); };
-
-  dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
-  card.addEventListener('mouseenter', () => pause(true));
-  card.addEventListener('mouseleave', () => pause(false));
-  card.addEventListener('focusin', () => pause(true));
-  card.addEventListener('focusout', (e) => { if (!card.contains(e.relatedTarget)) pause(false); });
-  document.addEventListener('visibilitychange', () => pause(document.hidden));
-
-  // Swipe: in RTL a swipe toward the left shows the next slide
-  let x0 = null;
-  card.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
-  card.addEventListener('pointerup', (e) => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) go(index + ((dx < 0) === isRTL() ? 1 : -1));
-  });
-  card.addEventListener('pointercancel', () => { x0 = null; });
-
-  go(0);
-}
-
-/* ---------- Bestsellers from products.js ----------
-   v3 offer: only `head` is purchasable; the rest are "coming soon".
-   OFFER is a local fallback until products.js carries the v3 fields. */
-const OFFER = {
-  head: { price: 349, badge: 'רב מכר', soon: false },
+const fmt = (n) => (window.Store?.formatPrice ? window.Store.formatPrice(n) : `₪${Number(n).toLocaleString('en-US')}`);
+const IMG = {
+  black: { base: 'assets/img/head-black-square.webp', year: 'assets/img/year-kit-black-square.webp' },
+  white: { base: 'assets/img/head-white-square.webp', year: 'assets/img/year-kit-white-square.webp' },
+};
+const ALT = {
+  base: (c) => `ראש המקלחת ב${c}`,
+  year: (c) => `ראש המקלחת ב${c} ושלושה פילטרים להחלפה`,
 };
 
-function renderBestsellers() {
-  const grid = document.querySelector('[data-bestsellers]');
-  if (!grid) return;
-  const ids = (grid.dataset.ids || '').split(',').map((s) => s.trim()).filter(Boolean);
-  grid.innerHTML = ids.map(getProduct).filter(Boolean).map((p) => {
-    const o = OFFER[p.id] || {};
-    const soon = p.id in OFFER ? !!o.soon : true;
-    const name = p.titleHtml || esc(p.title);
-    const label = soon ? 'בקרוב' : (o.badge ?? p.badge);
-    const badge = label ? `<span class="h-card__badge">${esc(label)}</span>` : '';
-    const media = `
-        <div class="h-card__media">
-          ${badge}
-          <div class="ph" role="img" aria-label="${esc(p.image || p.title)}"><span>תמונה: ${esc(p.image || p.title)}</span></div>
-        </div>
-        <h3 class="h-card__name">${name}</h3>
-        <p class="h-card__sub">${esc(p.subtitle || '')}</p>`;
-    if (soon) {
-      return `
-      <div class="h-card h-card--soon" data-id="${esc(p.id)}">${media}
-        <button class="h-card__btn h-card__btn--soon" type="button" data-notify>עדכנו אותי</button>
-      </div>`;
-    }
-    return `
-      <a class="h-card" href="${esc(p.url || `product.html?id=${p.id}`)}">${media}
-        <span class="h-card__btn">לקנייה - <bdi>${price(o.price ?? p.price)}</bdi></span>
-      </a>`;
-  }).join('');
+/* A price that changed dips and settles (opacity .35 -> 1, 3px -> 0, 200ms): readable at once,
+   no display flip, no forced reflow, retargets on rapid clicks (docs/design/03-motion.md 3.7). */
+function setPrice(el, text) {
+  if (!el || el.textContent === text) return;
+  const first = !el.textContent.trim();
+  el.textContent = text;
+  if (first || !el.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.getAnimations().forEach((a) => a.cancel());
+  el.animate([{ opacity: 0.35, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+}
 
-  grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-notify]');
-    if (!btn) return;
-    const msg = 'תודה! נעדכן אתכם כשהמוצר יהיה זמין.';
-    if (window.Store?.toast) window.Store.toast(msg);
+function initOffer() {
+  const box = document.querySelector('[data-offer]');
+  if (!box) return;
+  const img = document.querySelector('[data-offer-img]');
+  const cta = box.querySelector('[data-offer-cta]');
+  const total = box.querySelector('[data-offer-total]');
+  const colorName = box.querySelector('[data-color-name]');
+  const best = box.querySelector('[data-best]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // warm the cache so a swap never shows an empty frame
+  // (same srcset/sizes as the <img>, so the browser warms the file it will really use)
+  const setSrc = (el, src) => { const set = cdnSrcset(src, 1200); if (set) { el.sizes = img?.sizes || '90vw'; el.srcset = set; } else if (el.hasAttribute('srcset')) el.removeAttribute('srcset'); el.src = cdnUrl(src, 900); };
+  const warm = () => Object.values(IMG).forEach((o) => Object.values(o).forEach((src) => setSrc(new Image(), src)));
+  box.addEventListener('pointerenter', warm, { once: true });
+  box.addEventListener('focusin', warm, { once: true });
+
+  let lastSrc = img?.getAttribute('src')?.split('?')[0]; // the build adds ?width=
+  const update = () => {
+    const color = box.querySelector('input[name="h-color"]:checked')?.value || 'black';
+    const qty = Number(box.querySelector('input[name="h-qty"]:checked')?.value || 1);
+    const year = !!box.querySelector('input[name="h-year"]')?.checked;
+    const c = getColor(color);
+    const { price } = priceFor(qty, year ? 3 : 0);
+
+    if (colorName && c) colorName.textContent = c.title;
+    box.querySelectorAll('[data-tier-thumb]').forEach((t) => {
+      const c2 = color === 'white' ? 'white' : 'black';
+      if ((t.dataset.color || 'black') === c2) return;
+      t.dataset.color = c2;
+      if (t.hasAttribute('srcset')) t.removeAttribute('srcset');
+      t.src = cdnUrl(`assets/img/thumb-head-${c2}.webp`, 120);
+    });
+    [1, 2, 3].forEach((n) => setPrice(box.querySelector(`[data-price="${n}"]`), fmt(priceFor(n, year ? 3 : 0).price)));
+    if (best) best.hidden = !(year && BEST_VALUE.addon === 3);
+    setPrice(total, fmt(price));
+    if (cta) cta.href = `product.html?id=head&qty=${qty}&addon=${year ? 3 : 0}&color=${color}`;
+
+    const src = IMG[color]?.[year ? 'year' : 'base'];
+    if (img && src && src.split('?')[0] !== lastSrc) { // the build adds ?v=<hash>
+      lastSrc = src.split('?')[0];
+      const swap = () => { setSrc(img, src); img.alt = ALT[year ? 'year' : 'base'](c?.title || ''); };
+      if (reduced.matches) { swap(); return; }
+      img.classList.add('is-swapping');
+      const pre = new Image();
+      setSrc(pre, src);
+      const done = () => { swap(); requestAnimationFrame(() => img.classList.remove('is-swapping')); };
+      (pre.decode ? pre.decode() : Promise.resolve()).then(done, done);
+    }
+  };
+  box.addEventListener('change', update);
+  update();
+}
+
+function initSoon() {
+  document.querySelectorAll('[data-notify]').forEach((btn) => btn.addEventListener('click', () => {
+    if (window.Store?.toast) window.Store.toast('תודה, נעדכן אתכם כשהמוצר יהיה זמין.');
     btn.textContent = 'נעדכן אתכם';
     btn.disabled = true;
-  });
+  }));
 }
 
-/* ---------- Video placeholders: play/pause + mute toggles (UI only) ---------- */
-function initVideos() {
-  document.querySelectorAll('[data-video]').forEach((v) => {
-    const play = v.querySelector('[data-video-play]');
-    const mute = v.querySelector('[data-video-mute]');
-    play?.addEventListener('click', () => {
-      const playing = play.getAttribute('aria-pressed') !== 'true';
-      play.setAttribute('aria-pressed', String(playing));
-      play.setAttribute('aria-label', playing ? 'השהיית הסרטון' : 'הפעלת הסרטון');
-    });
-    mute?.addEventListener('click', () => {
-      const muted = mute.getAttribute('aria-pressed') !== 'true';
-      mute.setAttribute('aria-pressed', String(muted));
-      mute.setAttribute('aria-label', muted ? 'הפעלת קול' : 'השתקה');
-    });
-  });
-}
-
-/* ---------- Press quotes: endless marquee, centre item emphasised ---------- */
-function initPress() {
-  const track = document.querySelector('[data-press]');
-  if (!track) return;
-  const originals = [...track.children];
-  const n = originals.length;
-  if (n < 2) return;
-  // three copies so there is always content on both sides of the centre
-  const before = originals.map((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; });
-  const after = originals.map((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; });
-  track.prepend(...before);
-  track.append(...after);
-  const items = [...track.children];
-  let index = n + Math.floor(n / 2);
-  let timer = 0;
-
-  const place = (jump = false) => {
-    const vp = track.parentElement.getBoundingClientRect();
-    const it = items[index];
-    track.classList.toggle('is-jump', jump);
-    // distance from the item centre to the viewport centre, measured without the current transform
-    const cur = new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
-    const r = it.getBoundingClientRect();
-    const delta = (vp.left + vp.width / 2) - (r.left + r.width / 2);
-    track.style.transform = `translateX(${cur + delta}px)`;
-    items.forEach((el, i) => el.classList.toggle('is-active', i === index));
-    if (jump) { void track.offsetWidth; track.classList.remove('is-jump'); }
-  };
-
-  const step = () => {
-    index += 1; // next quote enters from the inline-end side (left in RTL)
-    place();
-    if (index >= 2 * n) {
-      setTimeout(() => { index -= n; place(true); }, 950);
-    }
-  };
-  const start = () => { stop(); if (!reduced.matches) timer = setInterval(step, 3800); };
-  const stop = () => clearInterval(timer);
-
-  place(true);
-  start();
-  track.addEventListener('mouseenter', stop);
-  track.addEventListener('mouseleave', start);
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  let rz = 0;
-  window.addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => place(true)); });
-}
-
-initHero();
-renderBestsellers();
-initVideos();
-initPress();
+initOffer();
+initSoon();
+renderReviews(document.querySelector('[data-reviews]'));

@@ -2,146 +2,191 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MEYLI - פתרונות למים במקלחת</title>
-  <meta name="description" content="ראש מקלחת מסנן שמתחבר בדקה, וערכת שנה עם פילטרים באותה קופסה.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23d9ffd7%27/%3E%3C/svg%3E">
+  <title>MEYLI - ראש מקלחת עם פילטר בידית</title>
+  <meta name="description" content="ראש מקלחת עם פילטר בתוך הידית, לזרם מלא ונעים ופחות ריח כלור. תופס חול, חלודה ומשקעים מהצנרת. מתקינים בדקה, משלוח חינם ממלאי בארץ.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#1d1d1f">
+  <meta property="og:site_name" content="MEYLI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MEYLI - ראש מקלחת עם פילטר בידית">
+  <meta property="og:description" content="ראש מקלחת עם פילטר בתוך הידית, שתופס חול, חלודה ומשקעים ומפחית טעם וריח של כלור. מתקינים בדקה. משלוח חינם ממלאי בארץ.">
+  <meta property="og:image" content="assets/img/og-meyli.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="assets/img/hand-stream-black-portrait.webp" media="(max-width: 989px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hand-stream-black-wide.webp" media="(min-width: 990px)" fetchpriority="high">
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/reviews.css">
 </head>
 <body data-page="home">
   <div data-site-header></div>
 
   <main id="main">
 
-    <!-- 1. Hero card slider -->
-    <section class="h-hero" aria-roledescription="קרוסלה" aria-label="מבצעים ומוצרים">
-      <div class="h-hero__card" data-hero>
-        <article class="h-hero__slide is-active" aria-roledescription="שקופית" aria-label="1 מתוך 3">
-          <div class="ph ph--dark h-hero__media" role="img" aria-label="סט מוצרי המותג על במות עגולות, תאורה חמה ורכה ורקע כהה"><span>תמונה: מוצרי המותג על במות, תאורה חמה</span></div>
-          <div class="h-hero__content">
-            <h1 class="h-hero__title">מים טובים יותר, ממש מהמקלחת</h1>
-            <p class="h-hero__text">ראש מקלחת מסנן שמתחבר בדקה.<br>הפילטר הראשון כבר בפנים.</p>
-            <a class="h-hero__btn" href="product.html?id=head">לקנייה - <bdi>₪349</bdi></a>
-          </div>
-        </article>
-        <article class="h-hero__slide" aria-roledescription="שקופית" aria-label="2 מתוך 3" aria-hidden="true">
-          <div class="ph ph--dark h-hero__media" role="img" aria-label="קופסה פתוחה עם ראש מקלחת מסנן ושלושה פילטרים מסודרים לצידו"><span>תמונה: ערכת שנה - ראש ושלושה פילטרים בקופסה</span></div>
-          <div class="h-hero__content">
-            <h2 class="h-hero__title">ערכת שנה, בקופסה אחת</h2>
-            <p class="h-hero__text">ראש מקלחת ופילטרים לשנה שלמה.<br>שני חדרי רחצה? חוסכים <bdi>₪99</bdi> על זוג.</p>
-            <a class="h-hero__btn" href="product.html?id=head&amp;year=1" tabindex="-1">לבחירת ערכה</a>
-          </div>
-        </article>
-        <article class="h-hero__slide" aria-roledescription="שקופית" aria-label="3 מתוך 3" aria-hidden="true">
-          <div class="ph ph--dark h-hero__media" role="img" aria-label="מקלחת מוארת באור בוקר, ראש מקלחת מסנן תלוי על הקיר"><span>תמונה: מקלחת באור בוקר</span></div>
-          <div class="h-hero__content">
-            <h2 class="h-hero__title">לא בטוחים מה מתאים לכם?</h2>
-            <p class="h-hero__text">כמה שאלות קצרות,<br>והמלצה שמתאימה למקלחת שלכם.</p>
-            <a class="h-hero__btn" href="quiz.html" tabindex="-1">לשאלון ההתאמה</a>
-          </div>
-        </article>
-        <div class="h-hero__dots" role="tablist" aria-label="בחירת שקופית">
-          <button class="h-hero__dot is-active" role="tab" aria-selected="true" aria-label="שקופית 1"></button>
-          <button class="h-hero__dot" role="tab" aria-selected="false" aria-label="שקופית 2"></button>
-          <button class="h-hero__dot" role="tab" aria-selected="false" aria-label="שקופית 3"></button>
+    <!-- 1. Hero: what it is, why, the offer, one action -->
+    <section class="h-hero" aria-labelledby="hero-title">
+      <div class="h-hero__card">
+        <div class="ph ph--dark h-hero__media has-img"><picture><source media="(max-width: 989px)" srcset="assets/img/hand-stream-black-portrait.webp" width="1213" height="1600"><img class="ph__img" src="assets/img/hand-stream-black-wide.webp" alt="יד אוחזת ראש מקלחת בשחור מט, זרם מים מלא באור בוקר" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+        <div class="h-hero__content">
+          <h1 class="h-hero__title" id="hero-title">מקלחת שמרגישה נקייה יותר</h1>
+          <p class="h-hero__text">זרם מלא ונעים, בכל מקלחת. הפילטר בתוך הידית מפחית ריח כלור ותופס חול וחלודה מהצנרת.</p>
+          <p class="h-hero__price"><bdi>₪349</bdi> לראש · 2 ראשים ב־<bdi>₪599</bdi></p>
+          <a class="h-btn h-btn--light h-hero__btn" href="product.html?id=head">לבחירת חבילה וצבע</a>
+          <p class="h-hero__trust">משלוח חינם ממלאי בארץ · 30 יום להחליט</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. Bestsellers -->
-    <section class="h-best" aria-labelledby="best-title">
-      <h2 class="h-title" id="best-title">רבי המכר שלנו</h2>
-      <div class="h-best__grid" data-bestsellers data-ids="head,head-pro,rain,shampoo">
-        <!-- cards rendered by home.js from products.js -->
+    <!-- 2. What it does, in four short lines -->
+    <section class="h-values" aria-labelledby="values-title">
+      <h2 class="visually-hidden" id="values-title">מה מרגישים בכל מקלחת</h2>
+      <ul class="h-values__list">
+        <li class="h-values__item">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="8" rx="8" ry="3.5"/><path d="M10 14l-2 13M14 14l-.7 13M18 14l.7 13M22 14l2 13"/></svg>
+          <span>זרם מלא ונעים</span>
+        </li>
+        <li class="h-values__item">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="10"/><path d="M16 11v6l4 2.5M13 4h6"/></svg>
+          <span>מתקינים בדקה, בלי כלים</span>
+        </li>
+        <li class="h-values__item">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 6.5 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8.5 8-15z"/><path d="M12 20.5c.6 2 2.1 3.3 4 3.5"/></svg>
+          <span>פחות ריח של כלור</span>
+        </li>
+        <li class="h-values__item">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="4" width="10" height="24" rx="3"/><path d="M11 10h10M11 16h10M11 22h10"/></svg>
+          <span>תופס חול, חלודה ומשקעים</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. The offer: color, how many heads, year pack. Hands off to the product page with the choice. -->
+    <section class="h-offer" id="offer" aria-labelledby="offer-title">
+      <div class="h-offer__head">
+        <h2 class="h-offer__title" id="offer-title">כמה חדרי רחצה יש בבית?</h2>
+        <p class="h-offer__sub">בכל קופסה: ראש מקלחת, צינור, מתלה ופילטר.</p>
+      </div>
+      <div class="h-offer__media">
+        <div class="ph has-img h-offer__ph"><img class="ph__img" src="assets/img/head-black-square.webp" alt="ראש המקלחת בשחור מט" width="1200" height="1200" loading="lazy" decoding="async" data-offer-img></div>
+      </div>
+      <div class="h-offer__panel" data-offer>
+
+        <fieldset class="h-offer__group h-offer__group--first">
+          <legend class="h-offer__legend">צבע: <span data-color-name>שחור מט</span></legend>
+          <div class="h-swatches">
+            <label class="h-swatch"><input type="radio" name="h-color" value="black" checked aria-label="שחור מט"><span style="--sw:#2a2a2c" aria-hidden="true"></span></label>
+            <label class="h-swatch"><input type="radio" name="h-color" value="white" aria-label="לבן מט"><span style="--sw:#eeece7" aria-hidden="true"></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="h-offer__group">
+          <legend class="visually-hidden">כמה ראשים</legend>
+          <div class="tier-list">
+            <label class="tier-card">
+              <input type="radio" name="h-qty" value="1" checked>
+              <span class="tier-card__thumb"><img src="assets/img/thumb-head-black.webp" alt="" width="500" height="600" loading="lazy" decoding="async" data-tier-thumb></span>
+              <span class="tier-card__text"><span class="tier-card__head"><span class="tier-card__name">ראש אחד</span></span><span class="tier-card__sub">לחדר רחצה אחד</span></span>
+              <span class="tier-card__price"><bdi data-price="1">₪349</bdi></span>
+            </label>
+            <label class="tier-card">
+              <input type="radio" name="h-qty" value="2">
+              <span class="tier-card__tag" data-best hidden>הכי משתלם</span>
+              <span class="tier-card__thumb"><img src="assets/img/thumb-head-black.webp" alt="" width="500" height="600" loading="lazy" decoding="async" data-tier-thumb></span>
+              <span class="tier-card__text"><span class="tier-card__head"><span class="tier-card__name">2 ראשים</span><span class="tier-card__save">חוסכים <bdi>₪99</bdi></span></span><span class="tier-card__sub">לשני חדרי רחצה</span></span>
+              <span class="tier-card__price"><bdi data-price="2">₪599</bdi></span>
+            </label>
+            <label class="tier-card">
+              <input type="radio" name="h-qty" value="3">
+              <span class="tier-card__thumb"><img src="assets/img/thumb-head-black.webp" alt="" width="500" height="600" loading="lazy" decoding="async" data-tier-thumb></span>
+              <span class="tier-card__text"><span class="tier-card__head"><span class="tier-card__name">3 ראשים</span><span class="tier-card__save">חוסכים <bdi>₪198</bdi></span></span><span class="tier-card__sub">לשלושה חדרי רחצה</span></span>
+              <span class="tier-card__price"><bdi data-price="3">₪849</bdi></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="h-year">
+          <input type="checkbox" name="h-year" value="1">
+          <span class="h-year__box" aria-hidden="true"></span>
+          <span class="h-year__text">
+            <span class="h-year__name">להוסיף ערכת שנה <span class="h-year__plus"><bdi dir="ltr">+₪119</bdi> לראש</span></span>
+            <span class="h-year__note">עוד 3 פילטרים לכל ראש, באותה קופסה. משלמים פעם אחת, בלי מנוי.</span>
+          </span>
+        </label>
+
+        <a class="h-btn h-btn--dark h-offer__cta" href="product.html?id=head&amp;qty=1&amp;addon=0&amp;color=black" data-offer-cta>לקנייה · <bdi data-offer-total>₪349</bdi></a>
+        <p class="h-offer__trust">משלוח חינם ממלאי בארץ · 30 יום להחליט</p>
+        <a class="h-offer__more" href="product.html?id=filters-3">כבר יש לכם ראש? 3 פילטרים ב־<bdi>₪149</bdi>, 6 ב־<bdi>₪259</bdi></a>
       </div>
     </section>
 
-    <!-- 3. Story -->
-    <section class="h-story" aria-labelledby="story-title">
-      <div class="h-story__text">
-        <h2 class="h-title" id="story-title">הסיפור מאחורי הפילטר</h2>
-        <p>כשהעור או השיער לא מרגישים כמו שצריך, טבעי לחשוד במוצרים. מחליפים שמפו, מחליפים קרם, מנסים עוד משהו. כמעט אף אחד לא עוצר לבדוק את המים עצמם.</p>
-        <p>רצינו שזה יהיה פשוט. פילטר שמתחבר למקלחת שכבר יש לכם, ופילטרים לשנה שלמה באותה קופסה, כדי שלא תצטרכו לחשוב על זה שוב.</p>
+    <!-- 4. Customer reviews (rendered by assets/reviews.js) -->
+    <section class="mrv-host h-reviews" id="reviews" data-reviews></section>
+
+    <!-- 5. How it works. Client slot: the install video (owner will shoot it) replaces the step photos when it exists. -->
+    <section class="h-how" aria-labelledby="how-title">
+      <div class="h-how__head" data-reveal>
+        <h2 class="h-title" id="how-title">מתקינים בדקה</h2>
+        <p class="h-how__sub">הברגה סטנדרטית של ½ אינץ׳, מתאימה לרוב המקלחות בארץ.</p>
       </div>
-      <div class="h-video h-story__media" data-video>
-        <div class="ph ph--dark" role="img" aria-label="סרטון: תקריב של פנים בפרופיל, אור רך מהחלון"><span>סרטון: תקריב פנים בפרופיל, אור רך</span></div>
-        <div class="h-video__ctrls">
-          <button class="h-video__ctrl" data-video-play aria-pressed="true" aria-label="השהיית הסרטון">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7M14 8.5v7"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></svg>
-          </button>
-          <button class="h-video__ctrl" data-video-mute aria-pressed="true" aria-label="הפעלת קול">
-            <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
-            <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
-          </button>
+      <ol class="h-how__steps" data-reveal-group>
+        <li class="h-step" data-reveal>
+          <div class="ph has-img h-step__ph"><img class="ph__img" src="assets/img/box-contents-black-square.webp" alt="ראש המקלחת בשחור מט ופילטר על משטח אבן" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <h3 class="h-step__title"><span class="h-step__n">1</span>מבריגים ביד</h3>
+          <p class="h-step__text">לצינור הקיים או לצינור שבקופסה. המתלה נדבק לקיר, בלי קידוחים.</p>
+        </li>
+        <li class="h-step" data-reveal>
+          <div class="ph has-img h-step__ph"><img class="ph__img" src="assets/img/stream-black-closeup-square.webp" alt="זרם מים מלא מראש המקלחת בשחור מט" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <h3 class="h-step__title"><span class="h-step__n">2</span>פותחים את המים</h3>
+          <p class="h-step__text">הפילטר כבר בתוך הידית, מוכן לשימוש.</p>
+        </li>
+        <li class="h-step" data-reveal>
+          <div class="ph has-img h-step__ph"><img class="ph__img" src="assets/img/filter-in-hand-square.webp" alt="יד מחזיקה את הפילטר של ראש המקלחת" width="600" height="600" loading="lazy" decoding="async"></div>
+          <h3 class="h-step__title"><span class="h-step__n">3</span>מחליפים פילטר</h3>
+          <p class="h-step__text">כשהזרם נחלש או שריח הכלור חוזר. פותחים את הידית, מחליפים וסוגרים.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6. Risk reversal + final call to action -->
+    <section class="h-close" aria-labelledby="close-title">
+      <div class="h-close__card" data-reveal="media">
+        <div class="ph has-img h-close__media"><picture><source media="(min-width: 990px)" srcset="assets/img/heads-black-white-stone-3x2.webp" width="1600" height="1067"><img class="ph__img" src="assets/img/heads-black-white-stone-4x3.webp" alt="ראש המקלחת בשחור מט ובלבן מט על משטח אבן" width="1200" height="900" loading="lazy" decoding="async"></picture></div>
+        <div class="h-close__text">
+          <h2 class="h-close__title" id="close-title">30 יום להחליט</h2>
+          <p class="h-close__sub">גם אחרי ההתקנה.</p>
+          <ul class="h-close__list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>משלוח חינם ממלאי בארץ, עד 7 ימי עסקים</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 18h3"/></svg><span>קישור למעקב ב־SMS</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/></svg><span>שאלות במייל, א׳–ה׳ <bdi>9:00–18:00</bdi></span></li>
+          </ul>
+          <a class="h-btn h-btn--dark h-close__btn" href="product.html?id=head">לבחירת חבילה וצבע</a>
         </div>
       </div>
     </section>
 
-    <!-- 4. Press quotes marquee -->
-    <section class="h-press" aria-label="מה כותבים עלינו">
-      <div class="h-press__viewport">
-        <ul class="h-press__track" data-press>
-          <li class="h-press__item"><span class="h-press__logo">לוגו מגזין</span><p>כאן יופיע ציטוט קצר מכתבה, במילים של הכותב או הכותבת.</p></li>
-          <li class="h-press__item"><span class="h-press__logo">לוגו מגזין</span><p>מקום לציטוט מכתבה. משפט או שניים שמסכמים את החוויה.</p></li>
-          <li class="h-press__item"><span class="h-press__logo">לוגו מגזין</span><p>כאן יופיע ציטוט מכתבה על המוצר, אחרי שיתפרסם.</p></li>
-          <li class="h-press__item"><span class="h-press__logo">לוגו מגזין</span><p>מקום לציטוט מביקורת בעיתון או באתר תוכן.</p></li>
-          <li class="h-press__item"><span class="h-press__logo">לוגו מגזין</span><p>כאן יופיע ציטוט קצר מכתבה, במילים של הכותב או הכותבת.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 5. Now playing -->
-    <section class="h-now" aria-labelledby="now-title">
-      <div class="h-video h-now__media" data-video>
-        <div class="ph ph--dark" role="img" aria-label="סרטון: שלושה אנשים יושבים ליד כיור במעבדה מוארת חלש"><span>סרטון: פרק מסדרת הסרטונים שלנו</span></div>
-        <div class="h-video__ctrls h-video__ctrls--lg">
-          <button class="h-video__ctrl" data-video-play aria-pressed="true" aria-label="השהיית הסרטון">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7M14 8.5v7"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></svg>
-          </button>
-          <button class="h-video__ctrl" data-video-mute aria-pressed="true" aria-label="הפעלת קול">
-            <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
-            <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="h-now__text">
-        <p class="h-now__eyebrow">עכשיו בצפייה</p>
-        <h2 class="h-now__title" id="now-title">פרק 1: מה יש במים שלנו?</h2>
-        <p class="h-now__sub">סדרת סרטונים קצרים על המים בבית.</p>
-        <a class="h-now__btn" href="learn.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 9v6l4.5-3z"/></svg>
-          <span>לצפייה</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 6. Two image cards -->
-    <section class="h-news" aria-label="למידה ועלינו">
-      <a class="h-news__card" href="learn.html">
-        <div class="ph h-news__media" role="img" aria-label="יד אוחזת ראש מקלחת מסנן כהה, מים זורמים ממנו"><span>תמונה: יד עם ראש מקלחת, מים זורמים</span></div>
-        <h3 class="h-news__title">לשפר את המים</h3>
-        <p class="h-news__desc">המים במקלחת פוגשים את השיער והעור שלכם כל יום. כדאי להתחיל מהמקור, לא מהתסמינים.</p>
-        <span class="h-news__link">למדריכים</span>
-      </a>
-      <a class="h-news__card" href="about.html">
-        <div class="ph h-news__media" role="img" aria-label="כיור לבן וברז מתכת על קיר טרצו, אור טבעי"><span>תמונה: כיור וברז על קיר טרצו</span></div>
-        <h3 class="h-news__title">עלינו</h3>
-        <p class="h-news__desc">רוב מוצרי הטיפוח מטפלים במה שרואים על פני השטח. אנחנו מתחילים מהמים שזורמים מהברז.</p>
-        <span class="h-news__link">לקריאה נוספת</span>
-      </a>
-    </section>
-
-    <!-- 7. Reviews widget strip -->
-    <section class="h-rw" aria-label="דירוג לקוחות">
-      <div class="h-rw__inner">
-        <span class="h-rw__label">דירוג הלקוחות</span>
-        <span class="h-rw__stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="h-rw__meta"><bdi>—</bdi> מתוך 5 · מבוסס על <bdi>—</bdi> ביקורות</span>
-        <span class="h-rw__tag">וידג׳ט ביקורות</span>
-      </div>
+    <!-- 7. Coming soon (owner: the homepage keeps these two teasers) -->
+    <section class="h-soon" aria-labelledby="soon-title">
+      <h2 class="h-title h-soon__title" id="soon-title" data-reveal>בקרוב ב־<bdi>MEYLI</bdi></h2>
+      <ul class="h-soon__list" data-reveal>
+        <li class="h-soon__item">
+          <svg class="h-soon__ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v8"/><path d="M10 14h28a2 2 0 0 1 2 2v1a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3v-1a2 2 0 0 1 2-2z"/><path d="M14 26l-1.5 6M20 26l-.5 9M28 26l.5 9M34 26l1.5 6M24 26v12"/></svg>
+          <span class="h-soon__eyebrow">בקרוב</span>
+          <h3 class="h-soon__name">ראש מקלחת גשם מסנן</h3>
+          <p class="h-soon__sub">לראש מקלחת קבוע בקיר</p>
+          <button class="h-soon__btn" type="button" data-notify>עדכנו אותי</button>
+        </li>
+        <li class="h-soon__item">
+          <svg class="h-soon__ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h9M31 24h9"/><rect x="17" y="17" width="14" height="14" rx="3"/><path d="M21 21v6M24 21v6M27 21v6"/></svg>
+          <span class="h-soon__eyebrow">בקרוב</span>
+          <h3 class="h-soon__name">פילטר מקלחת</h3>
+          <p class="h-soon__sub">מתחבר בין הקיר לראש הקיים</p>
+          <button class="h-soon__btn" type="button" data-notify>עדכנו אותי</button>
+        </li>
+      </ul>
     </section>
 
   </main>

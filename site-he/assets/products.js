@@ -1,73 +1,119 @@
 /* ==========================================================================
    Catalog (BRIEF v3 offer). Owned by: foundation agent.
-   Final prices in ILS. Render with Store.formatPrice(n) -> "₪349" / "₪1,149"
-   and wrap in <bdi>. Only `head` and `filters-3` are buyable; everything else
-   has comingSoon: true and price: null (show badge "בקרוב", button "עדכנו אותי").
+   Final prices in ILS. Render with Store.formatPrice(n) -> "₪349" / "₪1,206"
+   and wrap in <bdi>. Only `head` and `filters-3` are for sale.
+   `rain` and `inline` are homepage teasers only (teaser + comingSoon, price null):
+   they are NOT in PRODUCTS (so collection, menu and search skip them) but
+   getProduct("rain") still finds them. ALL_PRODUCTS / TEASERS list them.
    ========================================================================== */
 
 export const CATEGORIES = [
   { id: "all", title: "כל המוצרים", href: "collection.html" },
   { id: "filters", title: "פילטרים", href: "collection.html?c=filters" },
-  { id: "hair", title: "שיער", href: "collection.html?c=hair" },
-  { id: "body", title: "גוף", href: "collection.html?c=body" },
-  { id: "accessories", title: "אביזרים", href: "collection.html?c=accessories" },
 ];
 
 export const COLORS = [
-  { id: "chrome", title: "כרום מט", swatch: "#a9a9ab" },
-  { id: "beige", title: "בז׳", swatch: "#cfc6b8" },
-  { id: "black", title: "שחור", swatch: "#2b2b2d" },
-  { id: "clear-blue", title: "כחול שקוף", swatch: "#b9cfd9" },
+  { id: "black", title: "שחור מט", swatch: "#2a2a2c" },
+  { id: "white", title: "לבן מט", swatch: "#eeece7" },
 ];
 
-/* Bundle table for `head`: heads 1-3, with/without the year pack
-   (year pack = +3 filters per head, same box). `save` is vs. buying singles
-   (₪349 / ₪449 each). */
-export const SINGLE_PRICE = { base: 349, year: 449 };
+/* Bundle table for `head`: heads 1-3 (BundleUp applies the 2/3-head price on Shopify).
+   `save` is vs. buying singles at ₪349 each. */
+export const SINGLE_PRICE = { base: 349 };
 export const BUNDLE_PRICES = [
-  { qty: 1, price: 349, save: 0,   yearPrice: 449,  yearSave: 0 },
-  { qty: 2, price: 599, save: 99,  yearPrice: 799,  yearSave: 99 },
-  { qty: 3, price: 849, save: 198, yearPrice: 1149, yearSave: 198 },
+  { qty: 1, price: 349, save: 0 },
+  { qty: 2, price: 599, save: 99 },
+  { qty: 3, price: 849, save: 198 },
 ];
 export const MAX_HEADS = 3;
-export const YEAR_PACK = { title: "ערכת שנה", note: "3 פילטרים נוספים לכל ראש, באותה קופסה" };
-export const BEST_VALUE = { qty: 2, yearPack: true, badge: "הכי משתלם" };
 
-/** priceFor(qty, yearPack) -> { price, save, perHead } for the `head` bundle (qty clamped 1-3). */
-export function priceFor(qty = 1, yearPack = false) {
+/* Step 3 add-on: extra filters PER HEAD (add-on line quantity = heads), same box.
+   id = filters per head. Default is 0 (none). */
+export const ADDONS = [
+  { id: 0, filters: 0, price: 0,   title: "ללא",                  short: "",          note: "פילטר אחד, כבר בתוך הידית" },
+  { id: 1, filters: 1, price: 49,  title: "פילטר נוסף",            short: "פילטר נוסף", note: "פילטר נוסף לכל ראש, באותה קופסה" },
+  { id: 3, filters: 3, price: 119, title: "ערכת שנה: 3 פילטרים",  short: "ערכת שנה", note: "3 פילטרים נוספים לכל ראש, באותה קופסה" },
+];
+/** Kept for old imports: the 3-filter add-on. */
+export const YEAR_PACK = { title: ADDONS[2].short, note: ADDONS[2].note };
+export const BEST_VALUE = { qty: 2, addon: 3, yearPack: true, badge: "הכי משתלם" };
+
+/** normAddon(v) -> 0 | 1 | 3. Accepts the add-on id, or a legacy boolean (true = year pack = 3). */
+export function normAddon(v) {
+  if (v === true) return 3;
+  const n = Number(v);
+  return n === 1 || n === 3 ? n : 0;
+}
+export function getAddon(v) { const id = normAddon(v); return ADDONS.find((a) => a.id === id) || ADDONS[0]; }
+/** Add-on from a URL: ?addon=0|1|3, or legacy ?year=1 (= 3 filters). */
+export function addonFromQuery(q) {
+  if (q.has("addon")) return normAddon(q.get("addon"));
+  return q.get("year") === "1" ? 3 : 0;
+}
+
+/** priceFor(qty, addon) -> { price, save, perHead, addonTotal } for the `head` bundle (qty clamped 1-3).
+    perHead can have agorot (599 / 2 = 299.5): never display it unless Number.isInteger(perHead).
+    addon: 0 | 1 | 3 (or legacy boolean, true = 3). */
+export function priceFor(qty = 1, addon = 0) {
   const n = Math.min(MAX_HEADS, Math.max(1, Math.round(Number(qty) || 1)));
   const row = BUNDLE_PRICES[n - 1];
-  const price = yearPack ? row.yearPrice : row.price;
-  return { qty: n, price, save: yearPack ? row.yearSave : row.save, perHead: Math.round((price / n) * 100) / 100 };
+  const addonTotal = getAddon(addon).price * n;
+  const price = row.price + addonTotal;
+  return { qty: n, price, save: row.save, addonTotal, perHead: Math.round((price / n) * 100) / 100 };
 }
 
 /** Hebrew bundle label: "2 ראשים · ערכת שנה · חוסכים ₪99" (no color). */
-export function bundleLabel(qty, yearPack) {
-  const { qty: n, save } = priceFor(qty, yearPack);
-  return [n === 1 ? "ראש אחד" : `${n} ראשים`, yearPack ? YEAR_PACK.title : "", save ? `חוסכים ₪${save}` : ""].filter(Boolean).join(" · ");
+export function bundleLabel(qty, addon) {
+  const { qty: n, save } = priceFor(qty, addon);
+  return [n === 1 ? "ראש אחד" : `${n} ראשים`, getAddon(addon).short, save ? `חוסכים ₪${save}` : ""].filter(Boolean).join(" · ");
 }
 
-const SOON = { comingSoon: true, price: null };
+/* Standalone filter kits: one Shopify product (filters-3), two variants. */
+export const KITS = [
+  { n: 3, price: 149, title: "3 פילטרים" },
+  { n: 6, price: 259, title: "6 פילטרים" },
+];
+export function getKit(n) { return KITS.find((k) => k.n === Number(n)) || KITS[0]; }
 
-export const PRODUCTS = [
-  { id: "head", title: "ראש מקלחת מסנן", subtitle: "למקלחות עם צינור ידני", category: "filters", price: 349, priceYear: 449, colors: COLORS, defaultColor: "chrome", bundle: true, badge: "רב מכר", url: "product.html?id=head", image: "ראש מקלחת מסנן ידני" },
-  { id: "filters-3", title: "ערכת 3 פילטרים לשנה", subtitle: "לראש המקלחת המסנן, במשלוח אחד", category: "filters", price: 149, colors: [], badge: "", url: "product.html?id=filters-3", image: "ערכת 3 פילטרים" },
-  { id: "head-pro", title: "ראש מקלחת מסנן Pro", titleHtml: "ראש מקלחת מסנן <bdi>Pro</bdi>", subtitle: "עם מעקב חכם אחרי הפילטר", category: "filters", colors: COLORS, badge: "בקרוב", url: "product.html?id=head-pro", image: "ראש מקלחת מסנן Pro", ...SOON },
-  { id: "rain", title: "ראש מקלחת גשם מסנן", subtitle: "למקלחות קיר", category: "filters", colors: COLORS, badge: "בקרוב", url: "product.html?id=rain", image: "ראש מקלחת גשם מסנן", ...SOON },
+const SOON = { comingSoon: true, teaser: true, price: null };
+
+export const ALL_PRODUCTS = [
+  { id: "head", title: "ראש המקלחת המסנן", subtitle: "פילטר בתוך הידית, מתברג לצינור הקיים", category: "filters", price: 349, colors: COLORS, defaultColor: "black", bundle: true, badge: "", url: "product.html?id=head", image: "assets/img/head-black-card.webp" },
+  { id: "filters-3", title: "ערכת פילטרים", subtitle: "פילטרים להחלפה, לראש המקלחת המסנן", category: "filters", price: 149, kits: KITS, colors: [], badge: "", url: "product.html?id=filters-3", image: "assets/img/filters-3-card.webp" },
+  { id: "rain", title: "ראש מקלחת גשם מסנן", subtitle: "לראש מקלחת קבוע בקיר", category: "filters", colors: COLORS, badge: "בקרוב", url: "product.html?id=rain", image: "ראש מקלחת גשם מסנן", ...SOON },
   { id: "inline", title: "פילטר מקלחת", subtitle: "מתחבר בין הקיר לראש הקיים", category: "filters", colors: COLORS, badge: "בקרוב", url: "product.html?id=inline", image: "פילטר מקלחת בין הקיר לראש", ...SOON },
-  { id: "shampoo", title: "שמפו לחיזוק השיער", subtitle: "לשיער שבור ויבש", category: "hair", colors: [], badge: "בקרוב", url: "product.html?id=shampoo", image: "בקבוק שמפו", ...SOON },
-  { id: "conditioner", title: "מרכך לשיער חלק", subtitle: "לשיער רך וקל לסירוק", category: "hair", colors: [], badge: "בקרוב", url: "product.html?id=conditioner", image: "בקבוק מרכך", ...SOON },
-  { id: "scalp-serum", title: "סרום לקרקפת", subtitle: "טיפוח יומי לקרקפת", category: "hair", colors: [], badge: "בקרוב", url: "product.html?id=scalp-serum", image: "בקבוקון סרום", ...SOON },
-  { id: "body-wash", title: "סבון גוף עדין", subtitle: "לשימוש יומיומי במקלחת", category: "body", colors: [], badge: "בקרוב", url: "product.html?id=body-wash", image: "בקבוק סבון גוף", ...SOON },
-  { id: "holder", title: "מתלה קיר", subtitle: "מקום קבוע לראש המקלחת", category: "accessories", colors: [], badge: "בקרוב", url: "product.html?id=holder", image: "מתלה קיר", ...SOON },
-].map((p) => ({ titleHtml: p.title, comingSoon: false, ...p }));
+].map((p) => ({ titleHtml: p.title, comingSoon: false, teaser: false, ...p }));
 
-export const DEVICES = PRODUCTS.filter((p) => ["head", "head-pro", "rain", "inline"].includes(p.id));
+/** What is for sale and listed (collection, menu, search, cart): head + filters-3. */
+export const PRODUCTS = ALL_PRODUCTS.filter((p) => !p.teaser);
+export const TEASERS = ALL_PRODUCTS.filter((p) => p.teaser);
+
+export const DEVICES = ALL_PRODUCTS.filter((p) => ["head", "rain", "inline"].includes(p.id));
 export const BUYABLE = PRODUCTS.filter((p) => !p.comingSoon);
 
-export function getProduct(id) { return PRODUCTS.find((p) => p.id === id) || null; }
+export function getProduct(id) { return ALL_PRODUCTS.find((p) => p.id === id) || null; }
 export function getColor(id) { return COLORS.find((c) => c.id === id || c.title === id) || null; }
 export function byCategory(cat) { return cat && cat !== "all" ? PRODUCTS.filter((p) => p.category === cat) : PRODUCTS; }
+
+/* ---------- Shopify (live store) ----------
+   Variant IDs for /cart/add.js and product handles/URLs. Used only when
+   window.Shopify exists (see layout-shopify.js); the static demo ignores them. */
+export const SHOPIFY_IDS = {
+  head: { black: 51241994158245, white: 51241994387621 },
+  "filters-3": 51363569205413,                          /* 3 filters, ₪149 */
+  kit: { 3: 51363569205413, 6: 51393086521509 },        /* filters-3 variants: ₪149 / ₪259 */
+  addon: { 1: 51393086488741, 3: 51390781522085 },      /* year-pack-addon: +1 ₪49 / +3 ₪119, quantity = heads */
+};
+export const SHOPIFY_HANDLES = { head: "shower-head", "filters-3": "filters-3", addon: "year-pack-addon" };
+export const SHOPIFY_URLS = { head: "/products/shower-head", "filters-3": "/products/filters-3" };
+/** shopifyUrl("head", "?qty=2&addon=3") -> "/products/shower-head?qty=2&addon=3" */
+export function shopifyUrl(id, query = "") { return (SHOPIFY_URLS[id] || "/collections/all") + (query || ""); }
+/** shopifyVariantId("head", "white") -> 51241994387621 (color id or Hebrew title); ("filters-3", 6) -> 6-pack. */
+export function shopifyVariantId(id, color = "") {
+  if (id === "head") { const c = getColor(color); return SHOPIFY_IDS.head[c ? c.id : "black"]; }
+  if (id === "filters-3") return SHOPIFY_IDS.kit[getKit(color || 3).n];
+  return typeof SHOPIFY_IDS[id] === "number" ? SHOPIFY_IDS[id] : null;
+}
 
 /* Deprecated (v2 plans removed). Empty stubs so old imports don't break. */
 export const PLANS = [];

@@ -1,0 +1,48 @@
+/* ==========================================================================
+   popup-fx.css - ring layer for popup-fx.js ringsIn()/ringsOut().
+   popup-fx.js loads this itself if it isn't already present (probe: --pfx-css).
+   Colors default for a dimmed backdrop; override per popup:
+     --pfx-ring-thick  (soft wide band)   --pfx-ring-thin (hairline that draws in)
+   ========================================================================== */
+:root { --pfx-css: 1; }
+
+.pfx-rings {
+  --pfx-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  position: absolute; inset: 0; z-index: -1;
+  pointer-events: none; contain: layout style;
+}
+.pfx-rings__thick,
+.pfx-rings__thin {
+  position: absolute; left: 50%; top: 50%;
+  aspect-ratio: 1 / .66;
+  translate: -50% -50%;
+  rotate: var(--pfx-tilt, -18deg);
+  pointer-events: none;
+}
+.pfx-rings__thick {
+  inline-size: min(150vw, 1040px);
+  border-radius: 50%;
+  border: clamp(30px, 6.5vw, 70px) solid var(--pfx-ring-thick, rgb(216 210 198 / .14));
+  animation: pfx-ring 900ms var(--pfx-ease) both;
+}
+.pfx-rings__thin {
+  inline-size: min(190vw, 1380px);
+  overflow: visible;
+  fill: none;
+  stroke: var(--pfx-ring-thin, rgb(217 255 215 / .5));
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: pfx-ring 1100ms var(--pfx-ease) 80ms both;
+}
+.pfx-rings__thin ellipse { animation: pfx-draw 1300ms var(--pfx-ease) 120ms both; }
+.pfx-rings.is-out { opacity: 0; transition: opacity 180ms ease-out; }
+
+@keyframes pfx-ring { from { opacity: 0; scale: .82; } }
+@keyframes pfx-draw { from { stroke-dashoffset: 1; } }
+@keyframes pfx-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pfx-rings__thick, .pfx-rings__thin { animation: pfx-fade 200ms linear both; }
+  .pfx-rings__thin ellipse { animation: none; }
+}

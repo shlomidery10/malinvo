@@ -1,6 +1,6 @@
 # MEYLI: מחקר צד העלויות (Unit Economics, ישראל)
 
-**תאריך:** 2026-12-02 · **מודל ייחוס:** helloklean.com (ראש מקלחת מסנן + מנוי מחסניות כל 3/6/12 חודשים) · **ערוץ:** Shopify + Meta Ads, ישראל
+**תאריך:** 2026-12-02 · **מודל ייחוס:** מותג הייחוס (ראש מקלחת מסנן + מנוי מחסניות כל 3/6/12 חודשים) · **ערוץ:** Shopify + Meta Ads, ישראל
 
 > **מוסכמות:**
 > - כל המחירים בשקלים **ללא מע"מ**, אלא אם נכתב אחרת.
@@ -35,7 +35,7 @@
 מקורות: [CJ: Filtered Water Shower… Beauty Shower Head](https://www.cjdropshipping.com/product/filtered-water-shower-three-gear-pressurized-water-stop-dechlorination-skin-care-beauty-shower-head-p-1614949813798318080.html) · [CJ: High Pressure Filtered Shower Head 1.5m hose](https://www.cjdropshipping.com/product/high-pressure-filtered-shower-head-with-1.5m-stainless-steel-hose-5-spray-modes-water-saving-handheld-shower-head-with-stop-button-for-low-water-pressurehigh-pressure-filtered-shower-head-with-1.5m-st-p-2115356381151154178.html)
 
 הערות:
-- למוצר הראשון יש מלאי של כ-35 אלף יח' והוא מקושר ל-100 חנויות. מכאן שזה מוצר גנרי, ללא מיתוג, ללא אריזת פרימיום ובלי התאמה מובטחת לעיצוב מחסנית בסגנון helloklean.
+- למוצר הראשון יש מלאי של כ-35 אלף יח' והוא מקושר ל-100 חנויות. מכאן שזה מוצר גנרי, ללא מיתוג, ללא אריזת פרימיום ובלי התאמה מובטחת לעיצוב מחסנית בסגנון מותג הייחוס.
 - לא ברור אם "5filter elements" היא מחסנית שלמה או כדוריות מילוי. **צריך להזמין דוגמה.**
 
 ### 1ב. ייבוא בכמות עם מותג פרטי (Alibaba)

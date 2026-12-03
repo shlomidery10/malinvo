@@ -1,11 +1,13 @@
 /* ==========================================================================
    Cart drawer, toast, and the window.Store API. Owned by: foundation agent.
    Cart persists in localStorage ("store.cart.v3"). `head` lines are bundles:
-   qty = heads (1-3), yearPack true|false, price from priceFor() in products.js.
+   qty = heads (1-3), addon 0|1|3 filters per head, price from priceFor() in products.js.
+   `filters-3` lines carry kit 3|6 (filters per kit).
    ========================================================================== */
 import { ICONS } from "./icons.js";
-import { getProduct, getColor, priceFor, MAX_HEADS, YEAR_PACK } from "./products.js";
-import { $, esc, formatPrice, openOverlay, closeOverlay, currentOverlay, initHidden } from "./layout-util.js";
+import { getProduct, getColor, priceFor, MAX_HEADS, getAddon, normAddon, getKit } from "./products.js";
+import { $, esc, formatPrice, openOverlay, closeOverlay, currentOverlay, initHidden, phImg, isShopify } from "./layout-util.js";
+import { shopifyCart, shopifyAdd, openShopifyCart, mountShopifyCart, refreshCart } from "./layout-shopify.js";
 
 const KEY = "store.cart.v3";
 const MAX_QTY = 10;
@@ -30,7 +32,7 @@ export function toast(message, { icon = "check", duration = 3200 } = {}) {
 }
 
 /* ---------- State ---------- */
-/* Line shape: { id, title, variant (color title), qty, yearPack, unit, price, image }
+/* Line shape: { id, title, variant (color title), qty, addon, kit, unit, price, image }
    For bundle products (`head`) qty = number of heads (1-3) and `price` is the
    table price for the whole line (priceFor). Otherwise price = unit * qty. */
 const isBundle = (id) => Boolean(getProduct(id)?.bundle);
@@ -38,12 +40,13 @@ const maxQty = (id) => (isBundle(id) ? MAX_HEADS : MAX_QTY);
 function normalise(i) {
   const p = getProduct(i.id);
   const color = getColor(i.variant || "");
-  const variant = color ? color.title : String(i.variant || "");
-  const yearPack = Boolean(i.yearPack) && isBundle(i.id);
+  const addon = isBundle(i.id) ? normAddon(i.addon != null ? i.addon : Boolean(i.yearPack)) : 0;
+  const kit = i.id === "filters-3" ? getKit(i.kit || parseInt(i.variant, 10) || 3) : null;
+  const variant = kit ? kit.title : color ? color.title : String(i.variant || "");
   const qty = Math.min(maxQty(i.id), Math.max(1, Math.round(Number(i.qty) || 1)));
-  const unit = isBundle(i.id) ? priceFor(1, yearPack).price : (typeof i.unit === "number" ? i.unit : p?.price);
-  const price = isBundle(i.id) ? priceFor(qty, yearPack).price : Math.round(unit * qty * 100) / 100;
-  return { id: i.id, title: i.title || p?.title || i.id, variant, qty, yearPack, unit, price, image: i.image || p?.image || "" };
+  const unit = isBundle(i.id) ? priceFor(1, addon).price : kit ? kit.price : (typeof i.unit === "number" ? i.unit : p?.price);
+  const price = isBundle(i.id) ? priceFor(qty, addon).price : Math.round(unit * qty * 100) / 100;
+  return { id: i.id, title: i.title || p?.title || i.id, variant, qty, addon, kit: kit ? kit.n : undefined, yearPack: addon === 3, unit, price, image: i.image || p?.image || "" };
 }
 function load() {
   try {
@@ -52,7 +55,7 @@ function load() {
   } catch { return []; }
 }
 let items = load();
-const keyOf = (i) => `${i.id}::${i.variant || ""}::${i.yearPack ? "y" : ""}`;
+const keyOf = (i) => `${i.id}::${i.variant || ""}::${i.addon || ""}`;
 const count = () => items.reduce((n, i) => n + i.qty, 0);
 const subtotal = () => Math.round(items.reduce((s, i) => s + i.price, 0) * 100) / 100;
 const snapshot = () => items.map((i) => ({ ...i }));
@@ -78,14 +81,14 @@ const drawerHtml = () => `
     <div class="drawer__foot" data-cart-foot></div>
   </aside>`;
 
-/* "כרום מט · 2 ראשים · ערכת שנה · חוסכים ₪99" */
+/* "שחור מט · 2 ראשים · ערכת שנה · חוסכים ₪99" */
 function metaLine(i) {
   const parts = [];
   if (i.variant) parts.push(esc(i.variant));
   if (isBundle(i.id)) {
-    const { save } = priceFor(i.qty, i.yearPack);
+    const { save } = priceFor(i.qty, i.addon);
     parts.push(i.qty === 1 ? "ראש אחד" : `${i.qty} ראשים`);
-    if (i.yearPack) parts.push(YEAR_PACK.title);
+    if (i.addon) parts.push(esc(getAddon(i.addon).short));
     if (save) parts.push(`<span class="cart-item__save">חוסכים <bdi>${formatPrice(save)}</bdi></span>`);
   }
   return parts.length ? `<p class="cart-item__meta">${parts.join(" · ")}</p>` : "";
@@ -97,9 +100,10 @@ function itemHtml(i) {
   const p = getProduct(i.id);
   const title = p?.titleHtml && p.title === i.title ? p.titleHtml : esc(i.title);
   const unitLabel = isBundle(i.id) ? "ראש" : "יחידה";
+  const thumb = phImg(i.image || p?.image, "", { color: getColor(i.variant || "")?.id, square: true, sizes: "88px" });
   return `
   <li class="cart-item${k === lastAddedKey ? " is-new" : ""}" data-key="${esc(k)}">
-    <div class="ph ph--bare${dark}" role="img" aria-label="${esc(i.image || i.title)}"><span></span></div>
+    ${thumb ? `<div class="ph ph--bare has-img">${thumb}</div>` : `<div class="ph ph--bare${dark}" role="img" aria-label="${esc(i.image || i.title)}"><span></span></div>`}
     <div>
       <div class="cart-item__top">
         <div>
@@ -114,7 +118,7 @@ function itemHtml(i) {
           <output aria-live="polite">${i.qty}</output>
           <button type="button" data-qty="-1" aria-label="הפחתת ${unitLabel}">${ICONS.minus}</button>
         </div>
-        <button class="cart-item__remove" type="button" data-remove>הסרה</button>
+        <button class="cart-item__remove" type="button" data-remove aria-label="הסרת ${esc(i.title)} מהסל">הסרה</button>
       </div>
     </div>
   </li>`;
@@ -126,13 +130,14 @@ function recsHtml() {
   const rec = ids.includes("head") ? "filters-3" : "head";
   const p = getProduct(rec);
   if (!p || p.comingSoon || ids.includes(rec)) return "";
+  if (items.some((i) => i.id === "head" && i.addon)) return ""; // extra filters already in the box
   return `
   <div class="cart-recs">
-    <h3 class="cart-recs__title">אולי תאהבו גם</h3>
+    <h3 class="cart-recs__title">${rec === "filters-3" ? "פילטרים להמשך" : "להוסיף להזמנה"}</h3>
     <div class="upsell">
-      <div class="ph ph--bare" role="img" aria-label="${esc(p.image)}"><span></span></div>
+      ${phImg(p.image, "", { square: true, sizes: "64px" }) ? `<div class="ph ph--bare has-img">${phImg(p.image, "", { square: true, sizes: "64px" })}</div>` : `<div class="ph ph--bare" role="img" aria-label="${esc(p.image)}"><span></span></div>`}
       <div><p class="upsell__title">${p.titleHtml}</p><p class="price small muted"><bdi>${formatPrice(p.price)}</bdi></p></div>
-      <button class="btn btn--secondary btn--sm" type="button" data-upsell="${p.id}">להוספה</button>
+      <button class="btn btn--secondary btn--sm" type="button" data-upsell="${p.id}" aria-label="להוספת ${esc(p.title)} לסל">להוספה</button>
     </div>
   </div>`;
 }
@@ -143,9 +148,13 @@ function render() {
     const prev = Number(el.textContent);
     el.textContent = String(n);
     el.classList.toggle("has-items", n > 0);
-    if (n > prev) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+    // soft bump (1 -> 1.15 -> 1) via WAAPI: retargets on rapid adds, no forced reflow
+    if (n > prev && prev > 0 && el.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.getAnimations().forEach((a) => a.cancel());
+      el.animate([{ transform: "scale(1)" }, { transform: "scale(1.15)" }, { transform: "scale(1)" }], { duration: 280, easing: "cubic-bezier(.23, 1, .32, 1)" });
+    }
   });
-  document.querySelectorAll("[data-open-cart]").forEach((b) => b.setAttribute("aria-label", `סל הקניות, ${n} פריטים`));
+  document.querySelectorAll("[data-open-cart]").forEach((b) => b.setAttribute("aria-label", n ? `סל הקניות, ${n} פריטים` : "סל הקניות, ריק"));
   if (!drawer) return;
   $("[data-cart-badge]", drawer).textContent = String(n);
 
@@ -153,10 +162,10 @@ function render() {
     body.innerHTML = `
       <div class="cart-empty">
         <p class="h3">הסל שלכם ריק</p>
-        <a class="btn btn--primary" href="product.html?id=head">לראש המקלחת המסנן</a>
+        <a class="btn btn--primary" href="product.html?id=head">לראש המקלחת</a>
         <div class="cart-empty__login">
-          <p>יש לכם חשבון?</p>
-          <p><a href="#" data-account>התחברו</a> כדי לסיים הזמנה מהר יותר.</p>
+          <p>יש שאלה לפני שמזמינים?</p>
+          <p><a href="faq.html">לכל השאלות</a></p>
         </div>
       </div>`;
     foot.hidden = true;
@@ -166,21 +175,24 @@ function render() {
   body.innerHTML = `<ul class="cart-items">${items.map(itemHtml).join("")}</ul>${recsHtml()}`;
   foot.innerHTML = `
     <div class="cart-sum"><span>סכום ביניים</span><span class="price"><bdi>${formatPrice(subtotal())}</bdi></span></div>
-    <div style="block-size:14px"></div>
-    <button class="btn btn--primary btn--block btn--lg" type="button" data-checkout>לתשלום - <bdi>${formatPrice(subtotal())}</bdi></button>`;
+    <p class="cart-note">משלוח חינם ממלאי בארץ · 30 יום להחליט</p>
+    <button class="btn btn--primary btn--block btn--lg" type="button" data-checkout>לתשלום · <bdi>${formatPrice(subtotal())}</bdi></button>`;
   lastAddedKey = null;
 }
 
 /* ---------- Mutations ---------- */
-/* add({ id, variant, qty, yearPack, title?, price?, image? }) - price is optional;
+/* add({ id, variant, qty, addon (0|1|3), kit (3|6), title?, price?, image? }) - price is optional;
    for `head` it always comes from the bundle table. */
 function add(input = {}, { open = true } = {}) {
   const p = getProduct(input.id);
   if (!p) { console.warn("Store.cart.add: unknown id", input.id); return; }
-  if (p.comingSoon) { toast("המוצר הזה יגיע בקרוב", { icon: "info" }); return; }
+  if (p.comingSoon) { toast("המוצר הזה עוד לא זמין להזמנה", { icon: "info" }); return; }
   const line = normalise({ ...input, unit: isBundle(p.id) ? undefined : (typeof input.price === "number" ? input.price : p.price) });
   const k = keyOf(line);
   const found = items.find((i) => keyOf(i) === k);
+  if (found && found.qty + line.qty > maxQty(p.id) && isBundle(p.id)) {
+    toast("אפשר עד 3 ראשים בהזמנה אחת. לכמות גדולה יותר כתבו לנו במייל support.meyli@gmail.com.", { icon: "info", duration: 5000 });
+  }
   if (found) Object.assign(found, normalise({ ...found, qty: found.qty + line.qty }));
   else items.push(line);
   lastAddedKey = k;
@@ -206,6 +218,7 @@ function closeCart() { if (currentOverlay() === drawer) closeOverlay(); }
 
 /* ---------- Mount ---------- */
 export function mountCart() {
+  if (isShopify()) { mountShopifyCart(toast); return; } // Cartify replaces our drawer
   document.body.insertAdjacentHTML("beforeend", drawerHtml());
   drawer = $("[data-cart]");
   body = $("[data-cart-body]", drawer);
@@ -224,11 +237,11 @@ export function mountCart() {
       const again = drawer.querySelector(`[data-key="${CSS.escape(li.dataset.key)}"] [data-qty="${t.dataset.qty}"]`);
       (again && !again.disabled ? again : closeBtn()).focus();
     } else if (t.matches("[data-remove]") && li) {
-      removeKey(li.dataset.key); closeBtn().focus(); toast("הפריט הוסר מהסל");
+      removeKey(li.dataset.key); closeBtn().focus(); toast("הוסר מהסל");
     } else if (t.matches("[data-upsell]")) {
       add({ id: t.dataset.upsell }, { open: false }); closeBtn().focus();
     } else if (t.matches("[data-checkout]")) {
-      toast("הקופה תחובר בשלב Shopify", { icon: "info" });
+      toast("התשלום באתר ייפתח בקרוב. הסל שלכם שמור כאן.", { icon: "info" });
     }
   });
   document.addEventListener("click", (e) => {
@@ -239,18 +252,23 @@ export function mountCart() {
   render();
 }
 
+/* Same API in both modes; Shopify mode talks to /cart.js and Cartify. */
+const S = () => isShopify();
 export const cart = {
-  add,
-  open: () => openCart(),
-  close: closeCart,
-  count,
-  subtotal,
-  items: snapshot,
-  setQty: (id, variant, qty, yearPack = false) => setQtyKey(keyOf(normalise({ id, variant, yearPack })), qty),
-  remove: (id, variant, yearPack = false) => removeKey(keyOf(normalise({ id, variant, yearPack }))),
-  clear,
+  add: (input, opts) => (S() ? shopifyAdd(input, opts) : add(input, opts)),
+  open: () => (S() ? openShopifyCart() : openCart()),
+  close: () => { if (!S()) closeCart(); },
+  count: () => (S() ? shopifyCart.count() : count()),
+  subtotal: () => (S() ? shopifyCart.subtotal() : subtotal()),
+  items: () => (S() ? shopifyCart.items() : snapshot()),
+  refresh: () => (S() ? refreshCart() : Promise.resolve(detail())),
+  /* demo-only line edits (in Shopify mode Cartify edits the cart) */
+  setQty: (id, variant, qty, addon = 0) => { if (!S()) setQtyKey(keyOf(normalise({ id, variant, addon })), qty); },
+  remove: (id, variant, addon = 0) => { if (!S()) removeKey(keyOf(normalise({ id, variant, addon }))); },
+  clear: () => { if (!S()) clear(); },
 };
 
 export function emitInitial() {
+  if (isShopify()) return; // refreshCart() emits cart:change after /cart.js loads
   document.dispatchEvent(new CustomEvent("cart:change", { detail: detail() }));
 }
