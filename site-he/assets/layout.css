@@ -489,9 +489,9 @@ body[data-page="quiz"] .chat { display: none; }
 .pay-trust__lock svg { flex: none; inline-size: 14px; block-size: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .pay-trust__icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .pay-trust__icons li { display: flex; line-height: 0; }
-.pay-icon { inline-size: auto; block-size: 24px; filter: grayscale(1); opacity: .7; }
+.pay-icon { inline-size: auto; block-size: 24px; }
 @media (max-width: 599px) { .pay-icon { block-size: 22px; } }
 /* footer: small, start-aligned under the copyright line, on the dark band */
 .pay-trust--icons { justify-items: start; margin-block-start: 4px; }
 .pay-trust--icons .pay-trust__icons { justify-content: flex-start; }
-.pay-trust--icons .pay-icon { block-size: 20px; opacity: .6; }
+.pay-trust--icons .pay-icon { block-size: 20px; }
