@@ -19,6 +19,9 @@
        Appended inside `el` (z-index:-1, so: above el's background, below its
        content). Colors: CSS vars --pfx-ring-thick / --pfx-ring-thin.
      ringsOut(el) -> fades the rings out (180ms) and removes them.
+     celebrate(canvas, { rain }) / stopCelebrate()
+       The old MALINVO popup confetti (corner cannons + pop; rain:true adds the
+       endless gentle rain of the success step). Used by popup.js.
 
    Rules: prefers-reduced-motion -> no burst, no rain, rings fade only.
    pointer-events:none everywhere. rAF only while something moves; object pool;
@@ -384,8 +387,152 @@ export function ringsOut(el) {
   });
 }
 
+/* ======================================================================
+   celebrate - the MALINVO popup confetti, ported 1:1 (same physics, counts and
+   timing), in the MEYLI palette.
+     celebrate(canvas, { rain, colors })   canvas: caller-owned full-screen canvas.
+       colors: optional list of fills (or [fill, stroke]); default MEYLI palette.
+       Two cannons from the lower corners + a round pop from the upper middle.
+       rain:true (success step): a smaller volley, then an endless gentle rain
+       (depth: far pieces small/slow/faint) until stopCelebrate(). The rain
+       pauses while the tab is hidden and re-fits on resize.
+     stopCelebrate()  clears the canvas and stops the loop.
+   ====================================================================== */
+/* ink, travertine, light stone, mint (2 tones), white; the light ones get a hairline */
+const CEL_COLS = [[INK, null], [INK, null], ["#b8ad9c", null], ["#b8ad9c", null], [STONE_L, "rgba(29,29,31,.25)"],
+  [MINT, "rgba(29,29,31,.28)"], [MINT, "rgba(29,29,31,.28)"], ["#a9e3a6", null], [WHITE, "rgba(184,173,156,.95)"]];
+let CEL = null;
+
+export function stopCelebrate() {
+  const s = CEL;
+  CEL = null;
+  if (!s) return;
+  cancelAnimationFrame(s.raf);
+  clearTimeout(s.rzT);
+  document.removeEventListener("visibilitychange", s.vis);
+  removeEventListener("resize", s.rz);
+  try { s.c.setTransform(1, 0, 0, 1, 0, 0); s.c.clearRect(0, 0, s.cv.width, s.cv.height); } catch { /* ignore */ }
+}
+
+export function celebrate(cv, opts = {}) {
+  stopCelebrate();
+  if (reduced() || !cv || !cv.getContext) return;
+  const c = cv.getContext("2d");
+  if (!c) return;
+  let W = cv.clientWidth, H = cv.clientHeight, r = dprCap();
+  if (!W || !H) return;
+  const mode = !!opts.rain;
+  cv.width = W * r; cv.height = H * r; c.setTransform(r, 0, 0, r, 0, 0);
+  let sc = Math.max(0.75, Math.min(W / 900, 1.35));
+  const P = [], Rn = [];
+  const s = { cv, c, raf: 0, rzT: 0, vis: null, rz: null };
+  CEL = s;
+
+  function draw(p, o) {
+    c.save(); c.globalAlpha = o; c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = p.c;
+    if (p.k === 1) {
+      c.beginPath(); c.arc(0, 0, p.w * 0.5, 0, 6.3); c.fill();
+      if (p.s) { c.strokeStyle = p.s; c.lineWidth = 0.8; c.stroke(); }
+    } else if (p.k === 2) {
+      c.strokeStyle = p.s ? "#b8ad9c" : p.c; c.lineWidth = p.ls || 2.4 * sc; c.lineCap = "round";
+      c.beginPath(); c.moveTo(-p.h * 0.7, 0); c.quadraticCurveTo(0, Math.sin(p.tilt) * p.h * 0.9, p.h * 0.7, 0); c.stroke();
+    } else {
+      c.scale(1, Math.cos(p.tilt)); c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      if (p.s) { c.strokeStyle = p.s; c.lineWidth = 0.8; c.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+    }
+    c.restore();
+  }
+  const COLS = Array.isArray(opts.colors) ? opts.colors.map((x) => (Array.isArray(x) ? x : [x, null])) : CEL_COLS;
+  function col(p) { const k = pick(COLS); p.c = k[0]; p.s = k[1]; return p; }
+  /* rain piece: z 0 = far (small, slow, faint) .. 1 = near */
+  function spawn(p, first) {
+    const z = Math.random(), m = 0.6 + z * 0.85;
+    p.z = z; p.w = (5 + Math.random() * 6) * sc * m; p.h = (8 + Math.random() * 9) * sc * m;
+    p.x = Math.random() * W; p.y = first ? -20 - Math.random() * H * 0.8 : -20 - Math.random() * H * 0.3;
+    p.vy = 1 + z * 1.6; p.sw = Math.random() * 6.3; p.sa = 0.22 + Math.random() * 0.4; p.sv = 0.01 + Math.random() * 0.02;
+    p.rot = Math.random() * 6.3; p.vr = (Math.random() - 0.5) * 0.045; p.tilt = Math.random() * 6.3; p.vt = 0.018 + Math.random() * 0.035;
+    p.k = Math.random() < 0.2 ? 1 : (Math.random() < 0.18 ? 2 : 0); p.a = 0.5 + z * 0.45; p.ls = (1.4 + z * 1.2) * sc;
+    return col(p);
+  }
+  function gun(x, y, ang, spread, n, pow) {
+    for (let i = 0; i < n; i++) {
+      const a = ang + (Math.random() - 0.5) * spread, v = pow * (0.45 + Math.random() * 0.75);
+      P.push(col({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: (6 + Math.random() * 7) * sc, h: (9 + Math.random() * 9) * sc,
+        rot: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.36, tilt: Math.random() * 6.3, vt: 0.08 + Math.random() * 0.14,
+        k: Math.random() < 0.22 ? 1 : (Math.random() < 0.2 ? 2 : 0), life: 0, max: 150 + Math.random() * 90 }));
+    }
+  }
+  const small = W < 600;
+  const n = mode ? (small ? 30 : 50) : (small ? 44 : 74), pw = (small ? 15 : 21) * Math.sqrt(H / 800);
+  gun(-10, H * 0.74, -1.02, 0.75, n, pw); gun(W + 10, H * 0.74, -2.12, 0.75, n, pw);
+  gun(W / 2, H * 0.34, -1.57, 6.28, mode ? (small ? 16 : 26) : (small ? 26 : 40), pw * 0.42);
+  const rainN = () => (W < 600 ? 78 : 130);
+  let t0 = 0, last = 0;
+  if (mode) {
+    for (let j = rainN(); j > 0; j--) Rn.push(spawn({}, true));
+    t0 = performance.now();
+    s.rz = () => {
+      clearTimeout(s.rzT);
+      s.rzT = setTimeout(() => {
+        if (CEL !== s) return;
+        const nW = cv.clientWidth, nH = cv.clientHeight;
+        if (!nW || !nH) return;
+        const q = nW / W; r = dprCap();
+        for (let i = 0; i < Rn.length; i++) Rn[i].x *= q;
+        for (let i = 0; i < P.length; i++) P[i].x *= q;
+        W = nW; H = nH; sc = Math.max(0.75, Math.min(W / 900, 1.35));
+        cv.width = W * r; cv.height = H * r; c.setTransform(r, 0, 0, r, 0, 0);
+        const t = rainN();
+        while (Rn.length > t) Rn.pop();
+        while (Rn.length < t) Rn.push(spawn({}, false));
+      }, 160);
+    };
+    s.vis = () => {
+      if (CEL !== s) return;
+      if (document.hidden) { cancelAnimationFrame(s.raf); s.raf = 0; } else if (!s.raf) { last = 0; tick(); }
+    };
+    addEventListener("resize", s.rz, { passive: true });
+    document.addEventListener("visibilitychange", s.vis);
+  }
+  function tick() {
+    if (CEL !== s) return;
+    const now = performance.now(), k = last ? Math.min((now - last) / 16.7, 3) : 1;
+    last = now;
+    c.clearRect(0, 0, W, H);
+    let alive = 0;
+    for (let i = 0; i < P.length; i++) {
+      const p = P[i];
+      if (p.life > p.max) continue;
+      alive++;
+      p.life += k; p.vx *= Math.pow(0.985, k); p.vy = p.vy * Math.pow(0.985, k) + 0.34 * k;
+      p.x += (p.vx + Math.sin(p.tilt) * 0.9) * k; p.y += p.vy * k; p.rot += p.vr * k; p.tilt += p.vt * k;
+      let o = p.life > p.max - 40 ? (p.max - p.life) / 40 : 1;
+      if (o < 0) o = 0;
+      draw(p, o);
+      if (p.y > H + 40) p.life = p.max + 1;
+    }
+    if (mode) {
+      const ramp = Math.min(1, (now - t0) / 1600);
+      for (let i = 0; i < Rn.length; i++) {
+        const p = Rn[i];
+        p.sw += p.sv * k; p.x += Math.sin(p.sw) * p.sa * k; p.y += p.vy * k; p.rot += p.vr * k; p.tilt += p.vt * k;
+        if (p.y > H + 30) { spawn(p, false); continue; }
+        if (p.x < -30) p.x = W + 30; else if (p.x > W + 30) p.x = -30;
+        if (p.y < -20) continue;
+        let o = p.a * ramp;
+        if (p.y > H - 80) o *= Math.max(0, (H + 30 - p.y) / 110);
+        draw(p, o);
+      }
+    }
+    if (alive || mode) s.raf = (mode && document.hidden) ? 0 : requestAnimationFrame(tick);
+    else { c.clearRect(0, 0, W, H); if (CEL === s) CEL = null; }
+  }
+  tick();
+}
+
 /* stop everything (e.g. on dialog close) */
 export function stopAll() {
+  stopCelebrate();
   bursts.forEach((b) => b.stop());
   return stopRain({ immediate: true });
 }
