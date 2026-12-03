@@ -21,48 +21,32 @@ export const logoSvg = (cls = "logo") =>
    motion still rotates, as a plain cross-fade (no movement).
    A11y: all lines are a real list that screen readers read in full; rotation is
    visual only (aria-live="off"), so nothing is announced on each change. */
+/* 1:1 copy of the MALINVO v22 running bar (owner request 2026-12-03): a continuous CSS marquee
+   with an icon per message and a small copper dot between them. The v22 "price goes up on 1.1"
+   line is intentionally left out (old prices, fake urgency). `x` = tail hidden on small screens
+   under reduced motion, as in v22. */
+const ANN_ICONS = {
+  truck: '<path d="M1.5 4h8v6.5h-8zM9.5 6h2.6l2.4 2.2v2.3h-5"/><circle cx="4.6" cy="11.6" r="1.3"/><circle cx="11.6" cy="11.6" r="1.3"/>',
+  cal: '<rect x="2.3" y="3.3" width="11.4" height="10.4" rx="1.6"/><path d="M2.3 6.8h11.4M5.6 1.9v2.6M10.4 1.9v2.6"/>',
+  chat: '<path d="M3 3.5h10A1.5 1.5 0 0 1 14.5 5v4.5A1.5 1.5 0 0 1 13 11H7.3l-3.1 2.4v-2.4H3A1.5 1.5 0 0 1 1.5 9.5V5A1.5 1.5 0 0 1 3 3.5z"/>',
+};
 export const ANNOUNCEMENTS = [
-  { text: "משלוח חינם לכל הארץ" },
-  { text: "30 יום להחליט, גם אחרי התקנה" },
-  { text: "מתקינים בדקה, בלי כלים" },
-].slice(0, 3);
-const ANN_MS = 4500;   // time each line stays readable
-const ANN_OUT_MS = 520; // must match --ann-out in layout.css (old line clears, then resets below)
+  { icon: "truck", text: "משלוח חינם", x: " לכל הארץ" },
+  { icon: "cal", text: "30 יום להחליט", x: ", גם אחרי התקנה" },
+  { icon: "chat", text: "מענה בעברית", x: "" },
+];
+const ANN_COPIES = 6; // the keyframe moves the track by 1/6 of its width (one copy) per loop
 
 function announceHtml() {
+  const sep = (end) => `<span aria-hidden="true" class="mlv-ann__sep${end ? " mlv-ann__sep--end" : ""}">·</span>`;
   const items = ANNOUNCEMENTS.map((a, i) =>
-    `<li class="ann__msg${i ? "" : " is-on"}">${esc(a.text)}</li>`).join("");
-  return `<div class="announce" role="region" aria-label="הודעות האתר" data-announce><ul class="ann__list" aria-live="off">${items}</ul></div>`;
+    `<span class="mlv-ann__it"><svg class="mlv-ann__ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ANN_ICONS[a.icon]}</svg><span>${esc(a.text)}${a.x ? `<span class="mlv-ann__x">${esc(a.x)}</span>` : ""}</span></span>${sep(i === ANNOUNCEMENTS.length - 1)}`).join("");
+  const groups = Array.from({ length: ANN_COPIES }, (_, i) =>
+    `<p class="mlv-ann__grp${i ? " mlv-ann__dup" : ""}"${i ? ' aria-hidden="true"' : ""}>${items}</p>`).join("");
+  return `<div class="announce mlv-ann" role="note" data-announce><div class="mlv-ann__track">${groups}</div></div>`;
 }
 
-function initAnnounce() {
-  const bar = $("[data-announce]");
-  const msgs = bar ? $$(".ann__msg", bar) : [];
-  if (msgs.length < 2) return;
-  let i = 0, held = false, timer = 0;
-  const next = () => {
-    const prev = msgs[i];
-    i = (i + 1) % msgs.length;
-    prev.classList.remove("is-on");
-    prev.classList.add("is-out");
-    msgs[i].classList.add("is-on");
-    setTimeout(() => prev.classList.remove("is-out"), ANN_OUT_MS + 40);
-  };
-  const stop = () => { clearTimeout(timer); timer = 0; };
-  const start = () => {
-    stop();
-    if (held || document.hidden) return;
-    timer = setTimeout(() => { next(); start(); }, ANN_MS);
-  };
-  const hold = (v) => () => { held = v; v ? stop() : start(); };
-  // touch "hover" would stick after a tap; only a real mouse pauses on hover
-  bar.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold(true)(); });
-  bar.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hold(false)(); });
-  bar.addEventListener("focusin", hold(true));
-  bar.addEventListener("focusout", hold(false));
-  document.addEventListener("visibilitychange", start);
-  start();
-}
+function initAnnounce() { /* CSS-only marquee (v22): nothing to start */ }
 
 /* Main nav: only what is for sale, plus the FAQ (owner round 6). */
 const NAV = [

@@ -23,40 +23,30 @@
    a light blur move. Cycle: waiting below -> .is-on (rises in) -> .is-out (rises
    out, faster) -> waiting below again. Pinned at the top; the sticky header sits
    right under it (top: var(--announce-h), 36px in tokens.css). */
-.announce {
-  --ann-in: 900ms;   /* enter: long, soft settle */
-  --ann-out: 520ms;  /* exit: quicker, matches ANN_OUT_MS in layout-header.js */
-  --ann-rise: 60%;   /* travel, relative to the line's own height */
+/* 1:1 MALINVO v22 running bar: continuous marquee, pinned at the top (sticky header sits under it). */
+.announce.mlv-ann {
   position: sticky; inset-block-start: 0; z-index: calc(var(--z-header) + 1);
-  display: grid; place-items: center;
-  block-size: var(--announce-h); overflow: hidden; direction: rtl; padding-inline: var(--gutter);
-  background: var(--c-dark); color: var(--c-on-dark);
-  font-size: 13px; font-weight: var(--fw-reg); line-height: 1.5; letter-spacing: .02em;
-  font-feature-settings: "kern"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  display: flex; align-items: center; block-size: var(--announce-h); overflow: hidden; direction: rtl;
+  background: #0e1d21; color: #f6efe8; font-size: 14px; font-weight: 400; letter-spacing: .01em; line-height: 1;
+  border-block-end: 1px solid rgba(217,162,122,.22);
 }
-.ann__list {
-  display: grid; grid-template-areas: "msg"; place-items: center;
-  inline-size: 100%; block-size: 100%; margin: 0; padding: 0; list-style: none;
-}
-.ann__msg {
-  grid-area: msg; max-inline-size: 100%; text-align: center;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  color: rgb(255 255 255 / .94);
-  opacity: 0; transform: translateY(var(--ann-rise)); filter: blur(2px);
-  transition: opacity var(--ann-out) var(--ease-out), transform var(--ann-out) var(--ease-out), filter var(--ann-out) var(--ease-out);
-}
-.ann__msg.is-on {
-  opacity: 1; transform: none; filter: none;
-  transition-duration: var(--ann-in); transition-delay: 120ms; /* the old line clears first */
-}
-.ann__msg.is-out { transform: translateY(calc(var(--ann-rise) * -1)); }
-@media (max-width: 359px) { .announce { font-size: 12px; letter-spacing: .01em; } }
-/* reduced motion: still rotates, as a plain cross-fade with no movement or blur */
+.mlv-ann__track { display: flex; flex: none; width: max-content; will-change: transform; animation: mlv-ann-run 28s linear infinite; }
+.mlv-ann:hover .mlv-ann__track, .mlv-ann:active .mlv-ann__track, .mlv-ann:focus-within .mlv-ann__track { animation-play-state: paused; }
+.mlv-ann__grp { flex: none; margin: 0; white-space: nowrap; display: flex; align-items: center; }
+.mlv-ann__it { display: inline-flex; align-items: center; gap: 7px; }
+.mlv-ann__ic { flex: none; display: block; height: 15px; width: auto; }
+.mlv-ann__sep { flex: none; width: 4px; height: 4px; border-radius: 50%; background: #d9a27a; margin-inline: 18px; font-size: 0; }
+@keyframes mlv-ann-run { from { transform: translate3d(0,0,0); } to { transform: translate3d(calc(100% / 6),0,0); } }
+@media (max-width: 359px) { .announce.mlv-ann { font-size: 13px; } .mlv-ann__ic { height: 13px; } }
 @media (prefers-reduced-motion: reduce) {
-  .ann__msg, .ann__msg.is-out { transform: none; filter: none; }
-  .ann__msg { transition: opacity 400ms ease; }
-  .ann__msg.is-on { transition-duration: 600ms; }
+  .announce.mlv-ann { justify-content: center; padding-inline: 12px; }
+  .mlv-ann__track { animation: none; will-change: auto; width: auto; }
+  .mlv-ann__dup, .mlv-ann__sep--end { display: none; }
+  .mlv-ann__sep { margin-inline: 10px; }
+  .mlv-ann__it { gap: 6px; }
 }
+@media (prefers-reduced-motion: reduce) and (max-width: 819px) { .mlv-ann .mlv-ann__x { display: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 359px) { .mlv-ann__sep { margin-inline: 6px; } .mlv-ann__it { gap: 5px; } }
 
 /* ---------- Header ---------- */
 .site-header {
