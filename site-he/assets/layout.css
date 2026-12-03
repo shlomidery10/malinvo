@@ -458,3 +458,19 @@ body[data-page="quiz"] .chat { display: none; }
   /* the mobile bubble sits at the bottom inline end: keep the last row clear of it */
   .footer__brand { padding-block-end: 8px; }
 }
+
+/* ---------- Payment trust row (theme-src/snippets/meyli-payment-icons.liquid) ----------
+   Under the add-to-cart CTA (product, home buy box) and, icons only, in the footer.
+   Icons are the store's real payment methods; kept soft (greyscale) so they reassure
+   without competing with the CTA. */
+.pay-trust { display: grid; justify-items: center; gap: 8px; margin-block-start: var(--s-3); }
+.pay-trust__lock { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-xs); line-height: 1.3; color: var(--c-ink-2); }
+.pay-trust__lock svg { flex: none; inline-size: 14px; block-size: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pay-trust__icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pay-trust__icons li { display: flex; line-height: 0; }
+.pay-icon { inline-size: auto; block-size: 24px; filter: grayscale(1); opacity: .7; }
+@media (max-width: 599px) { .pay-icon { block-size: 22px; } }
+/* footer: small, start-aligned under the copyright line, on the dark band */
+.pay-trust--icons { justify-items: start; margin-block-start: 4px; }
+.pay-trust--icons .pay-trust__icons { justify-content: flex-start; }
+.pay-trust--icons .pay-icon { block-size: 20px; opacity: .6; }

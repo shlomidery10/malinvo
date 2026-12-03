@@ -452,6 +452,13 @@ def build():
         # {{placeholders}} in the copy are not Liquid: render them as literal braces
         html = html.replace("{{", "&#123;&#123;").replace("}}", "&#125;&#125;")
         html = html.replace("{%", "&#123;%").replace("%}", "%&#125;")
+        # Payment trust row: the static marker (lock line only) becomes the Liquid snippet, which
+        # adds the icons of the payment methods the store really accepts (shop.enabled_payment_types).
+        html = re.sub(r'<div class="pay-trust" data-pay-trust>.*?</div>', "{% render 'meyli-payment-icons' %}", html, flags=re.S)
+        # Footer (built by layout-footer.js): the icons wait in a <template> the footer JS copies in.
+        html = html.replace("<div data-site-footer></div>",
+                            "<div data-site-footer></div>\n  <template data-pay-icons>"
+                            "{% render 'meyli-payment-icons', icons_only: true %}</template>", 1)
         html = responsive_images(html)  # srcset/sizes through the CDN's ?width= (perf doc #1)
         if name == "product":
             # The server-rendered gallery slide 1 is the shower head's photo; the filter kit

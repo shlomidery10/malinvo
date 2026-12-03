@@ -81,6 +81,10 @@ function footerHtml() {
 
 export function mountFooter(host, toast) {
   host.innerHTML = footerHtml();
+  // Payment icons: on Shopify the layout holds them in a <template> (rendered from the store's
+  // real payment methods). The local preview has none, so nothing is shown there.
+  const pay = document.querySelector("template[data-pay-icons]");
+  if (pay && pay.content.querySelector(".pay-icon")) $(".footer__brand", host).append(pay.content.cloneNode(true));
   // columns: open on desktop, accordions on mobile
   const mq = window.matchMedia("(min-width: 900px)");
   const sync = () => host.querySelectorAll("[data-fcol]").forEach((d) => { d.open = mq.matches; });

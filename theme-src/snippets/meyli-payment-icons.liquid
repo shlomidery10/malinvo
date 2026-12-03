@@ -1,0 +1,51 @@
+{% doc %}
+Payment trust row: a lock line ("secure, encrypted payment") + icons of the payment methods the
+store really accepts (shop.enabled_payment_types, never a hard-coded list). Shows at most 6, the
+most familiar for Israel first. PayPal is never shown (owner rule), even when enabled.
+Cards are charged through PayPlus (a third-party gateway), and Shopify does not list a third-party
+gateway's card brands in shop.enabled_payment_types (it returns only ["paypal"] here, checked
+2026-12-03). So the card brands PayPlus accepts on this store are listed in gateway_cards below.
+Only add a brand there after seeing it accepted at checkout; never add bit/Apple Pay/Google Pay/Isracard
+unless they really are enabled (then they come through shop.enabled_payment_types anyway).
+Copied into the theme by scripts/build_theme.py, which swaps it in for the static
+<div class="pay-trust" data-pay-trust> markers in site-he/ and the footer template.
+
+@param {boolean} [icons_only] - Icons only, no lock line (footer)
+@example
+{% render 'meyli-payment-icons' %}
+{% render 'meyli-payment-icons', icons_only: true %}
+{% enddoc %}
+{%- liquid
+  assign gateway_cards = 'visa,master,american_express,diners_club' | split: ','
+  assign enabled = shop.enabled_payment_types | concat: gateway_cards | uniq
+  assign preferred = 'visa,master,american_express,diners_club,isracard,apple_pay,google_pay,bit' | split: ','
+  assign shown = ''
+  assign n = 0
+  for t in preferred
+    if n < 6 and enabled contains t
+      assign shown = shown | append: t | append: ','
+      assign n = n | plus: 1
+    endif
+  endfor
+  if n == 0
+    for t in enabled
+      if n < 6 and t != 'paypal'
+        assign shown = shown | append: t | append: ','
+        assign n = n | plus: 1
+      endif
+    endfor
+  endif
+  assign shown = shown | split: ','
+-%}
+{%- if icons_only != true or shown.size > 0 -%}
+<div class="pay-trust{% if icons_only %} pay-trust--icons{% endif %}">
+  {%- unless icons_only -%}
+  <p class="pay-trust__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg><span>תשלום מאובטח ומוצפן</span></p>
+  {%- endunless -%}
+  {%- if shown.size > 0 -%}
+  <ul class="pay-trust__icons" role="list" aria-label="אמצעי תשלום">
+    {%- for t in shown -%}<li>{{ t | payment_type_svg_tag: class: 'pay-icon' }}</li>{%- endfor -%}
+  </ul>
+  {%- endif -%}
+</div>
+{%- endif -%}
