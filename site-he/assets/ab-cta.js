@@ -1,10 +1,11 @@
-/* A/B test: emoji on the add-to-cart buttons (product page main + floating button).
-   A = control (text only), B = "🛒" before the label. Each visitor keeps one variant (localStorage).
+/* A/B test (ended): icon on the add-to-cart buttons (product page main + floating button).
+   A = control (text only), B = cart emoji before the label (was). Each visitor keeps one variant (localStorage).
    The variant is written to the cart as the hidden attribute `_ab_cta` (underscore = not shown at
    checkout), so every order records which version the buyer saw: Admin → order → Additional details.
-   To end the test: set FORCE = 'A' or 'B' (or remove the import in product.js). */
+   Test ENDED (owner, 2026-12-03): FORCE = 'B'. The emoji is gone; product.css draws a line bag icon
+   on the add-to-cart buttons for everyone. The _ab_cta cart tag keeps running (always "B"). */
 const KEY = 'meyli_ab_cta';
-const FORCE = null; // 'A' | 'B' | null
+const FORCE = 'B'; // test ended: B (cart icon) for everyone; the CSS bag icon now shows for all visitors
 
 export function abVariant() {
   if (FORCE) return FORCE;
