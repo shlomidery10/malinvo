@@ -17,25 +17,46 @@
 }
 
 /* ---------- Announcement bar ----------
-   One calm message at a time (layout-header.js rotates .is-on every 6s, pauses on
-   hover and when the tab is hidden). All messages share one grid cell, so the bar
-   never changes height; only opacity moves. Pinned at the top; the sticky header
-   sits right under it (top: var(--announce-h), 36px in tokens.css). */
+   One short line at a time (layout-header.js: 4.5s each, pauses on mouse hover,
+   keyboard focus and a hidden tab). All lines share one grid cell and the bar
+   clips them, so its height never changes (CLS 0); only transform, opacity and
+   a light blur move. Cycle: waiting below -> .is-on (rises in) -> .is-out (rises
+   out, faster) -> waiting below again. Pinned at the top; the sticky header sits
+   right under it (top: var(--announce-h), 36px in tokens.css). */
 .announce {
+  --ann-in: 900ms;   /* enter: long, soft settle */
+  --ann-out: 520ms;  /* exit: quicker, matches ANN_OUT_MS in layout-header.js */
+  --ann-rise: 60%;   /* travel, relative to the line's own height */
   position: sticky; inset-block-start: 0; z-index: calc(var(--z-header) + 1);
-  display: grid; place-items: center; grid-template-areas: "msg";
+  display: grid; place-items: center;
   block-size: var(--announce-h); overflow: hidden; direction: rtl; padding-inline: var(--gutter);
   background: var(--c-dark); color: var(--c-on-dark);
-  font-size: 13px; font-weight: var(--fw-reg); line-height: 1.2; letter-spacing: .01em;
+  font-size: 13px; font-weight: var(--fw-reg); line-height: 1.5; letter-spacing: .02em;
+  font-feature-settings: "kern"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+.ann__list {
+  display: grid; grid-template-areas: "msg"; place-items: center;
+  inline-size: 100%; block-size: 100%; margin: 0; padding: 0; list-style: none;
 }
 .ann__msg {
-  grid-area: msg; margin: 0; max-inline-size: 100%; text-align: center;
+  grid-area: msg; max-inline-size: 100%; text-align: center;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  opacity: 0; transition: opacity 700ms var(--ease-water);
+  color: rgb(255 255 255 / .94);
+  opacity: 0; transform: translateY(var(--ann-rise)); filter: blur(2px);
+  transition: opacity var(--ann-out) var(--ease-out), transform var(--ann-out) var(--ease-out), filter var(--ann-out) var(--ease-out);
 }
-.ann__msg.is-on { opacity: 1; }
-@media (max-width: 359px) { .announce { font-size: 12px; } }
-@media (prefers-reduced-motion: reduce) { .ann__msg { transition: none; } }
+.ann__msg.is-on {
+  opacity: 1; transform: none; filter: none;
+  transition-duration: var(--ann-in); transition-delay: 120ms; /* the old line clears first */
+}
+.ann__msg.is-out { transform: translateY(calc(var(--ann-rise) * -1)); }
+@media (max-width: 359px) { .announce { font-size: 12px; letter-spacing: .01em; } }
+/* reduced motion: still rotates, as a plain cross-fade with no movement or blur */
+@media (prefers-reduced-motion: reduce) {
+  .ann__msg, .ann__msg.is-out { transform: none; filter: none; }
+  .ann__msg { transition: opacity 400ms ease; }
+  .ann__msg.is-on { transition-duration: 600ms; }
+}
 
 /* ---------- Header ---------- */
 .site-header {

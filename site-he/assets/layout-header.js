@@ -13,39 +13,54 @@ const LOGO_D = "M17.6 24.1C33.9 23.5 45.8 22.8 55.2 26.6C63.4 29.7 68.4 37.9 74.
 export const logoSvg = (cls = "logo") =>
   `<svg class="${cls}" viewBox="0 0 806 180" width="806" height="180" aria-hidden="true" focusable="false"><path fill="currentColor" d="${LOGO_D}"/></svg>`;
 
-/* Announcement bar: one calm message at a time (docs/design/05-benchmark.md gap 8).
-   Confirmed facts only, max 3, no icons. Messages cross-fade slowly (every 6s) and
-   pause on hover/focus and while the tab is hidden; reduced motion shows the first only. */
+/* Announcement bar: one short benefit at a time (docs/design/05-benchmark.md gap 8).
+   Confirmed facts only (docs/content/facts.md), max 3, each under ~30 characters so it
+   never wraps or truncates at 320px.
+   Motion (layout.css .ann__msg): the line rises out and the next rises in, 4.5s each.
+   Pauses on mouse hover, on keyboard focus and while the tab is hidden. Reduced
+   motion still rotates, as a plain cross-fade (no movement).
+   A11y: all lines are a real list that screen readers read in full; rotation is
+   visual only (aria-live="off"), so nothing is announced on each change. */
 export const ANNOUNCEMENTS = [
-  { text: "משלוח חינם לכל הארץ · 30 יום להחליט" },
-  { text: "פילטרים נוספים באותה קופסה" },
-  { text: "מענה בעברית במייל, א׳–ה׳" },
+  { text: "משלוח חינם לכל הארץ" },
+  { text: "30 יום להחליט, גם אחרי התקנה" },
+  { text: "מתקינים בדקה, בלי כלים" },
 ].slice(0, 3);
-const ANN_MS = 6000;
+const ANN_MS = 4500;   // time each line stays readable
+const ANN_OUT_MS = 520; // must match --ann-out in layout.css (old line clears, then resets below)
 
 function announceHtml() {
   const items = ANNOUNCEMENTS.map((a, i) =>
-    `<p class="ann__msg${i ? "" : " is-on"}"${i ? ' aria-hidden="true"' : ""}>${esc(a.text)}</p>`).join("");
-  return `<div class="announce" role="note" aria-label="הודעות האתר" data-announce>${items}</div>`;
+    `<li class="ann__msg${i ? "" : " is-on"}">${esc(a.text)}</li>`).join("");
+  return `<div class="announce" role="region" aria-label="הודעות האתר" data-announce><ul class="ann__list" aria-live="off">${items}</ul></div>`;
 }
 
 function initAnnounce() {
   const bar = $("[data-announce]");
   const msgs = bar ? $$(".ann__msg", bar) : [];
-  if (msgs.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (msgs.length < 2) return;
   let i = 0, held = false, timer = 0;
-  const show = (n) => msgs.forEach((m, k) => {
-    m.classList.toggle("is-on", k === n);
-    if (k === n) m.removeAttribute("aria-hidden"); else m.setAttribute("aria-hidden", "true");
-  });
-  const tick = () => { if (!held && !document.hidden) { i = (i + 1) % msgs.length; show(i); } };
-  const start = () => { clearInterval(timer); timer = setInterval(tick, ANN_MS); };
-  const hold = (v) => () => { held = v; if (!v) start(); };
-  bar.addEventListener("pointerenter", hold(true));
-  bar.addEventListener("pointerleave", hold(false));
+  const next = () => {
+    const prev = msgs[i];
+    i = (i + 1) % msgs.length;
+    prev.classList.remove("is-on");
+    prev.classList.add("is-out");
+    msgs[i].classList.add("is-on");
+    setTimeout(() => prev.classList.remove("is-out"), ANN_OUT_MS + 40);
+  };
+  const stop = () => { clearTimeout(timer); timer = 0; };
+  const start = () => {
+    stop();
+    if (held || document.hidden) return;
+    timer = setTimeout(() => { next(); start(); }, ANN_MS);
+  };
+  const hold = (v) => () => { held = v; v ? stop() : start(); };
+  // touch "hover" would stick after a tap; only a real mouse pauses on hover
+  bar.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold(true)(); });
+  bar.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hold(false)(); });
   bar.addEventListener("focusin", hold(true));
   bar.addEventListener("focusout", hold(false));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
+  document.addEventListener("visibilitychange", start);
   start();
 }
 
