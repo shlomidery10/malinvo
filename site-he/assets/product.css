@@ -15,12 +15,13 @@
      button and the perks; title, lead and price stay above the steps. The gallery is sticky. */
   .pdp {
     grid-template-columns: minmax(0, 633fr) minmax(0, 480fr);
-    grid-template-areas: "gallery title" "gallery lead" "gallery price" "gallery buy" "gallery text";
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas: "gallery title" "gallery proof" "gallery lead" "gallery price" "gallery buy" "gallery text";
+    grid-template-rows: auto auto auto auto auto 1fr;
     column-gap: clamp(32px, 4.8vw, 68px); row-gap: 0; align-items: start; padding-block-start: var(--s-2);
   }
   .pdp-head { display: contents; }
   .pdp-buy__title { grid-area: title; padding-block-start: var(--s-2); }
+  .pdp-proof { grid-area: proof; }
   .pdp-buy__lead { grid-area: lead; }
   .pdp-price { grid-area: price; }
   .pdp-buy__text { grid-area: text; margin-block-start: var(--s-5); }
@@ -111,6 +112,16 @@
 .pdp-buy { display: flex; flex-direction: column; min-width: 0; }
 .pdp-buy__title { margin: 0; font-size: var(--fs-h1-page); /* H1 above every section H2 (02 #8) */ font-weight: var(--fw-heading, 400); line-height: 1.1; }
 .pdp-tm { font-size: .38em; font-weight: 500; vertical-align: top; position: relative; inset-block-start: .25em; margin-inline-start: .08em; letter-spacing: 0; }
+/* Social proof under the title: five gold stars + units sold, links to the reviews */
+.pdp-proof {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; justify-self: start;
+  margin-block-start: 8px; color: var(--c-ink); text-decoration: none; font-size: 14px; line-height: 1.2;
+}
+.pdp-proof__stars { display: inline-flex; gap: 2px; }
+.pdp-proof__stars svg { inline-size: 17px; block-size: 17px; fill: #f5b301; }
+.pdp-proof__text { font-weight: var(--fw-med); }
+@media (hover: hover) and (pointer: fine) { .pdp-proof:hover .pdp-proof__text { text-decoration: underline; text-underline-offset: 3px; } }
+.pdp-kit .pdp-proof { display: none; }
 .pdp-rating { display: inline-flex; align-items: center; gap: var(--s-2); align-self: flex-start; margin-block-start: var(--s-3); font-size: 13px; color: var(--c-ink); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .pdp-rating:hover span:last-child { text-decoration: underline; } }
 .pdp-stars { display: inline-flex; gap: 3px; }
@@ -441,7 +452,7 @@
      comes from margins, not the row gap. */
   .pdp { row-gap: 0; }
   /* Hello Klean order: title, subtitle and paragraph above the photos; checks and price below */
-  .pdp-buy__title, .pdp-buy__lead, .pdp-buy__text { order: -2; }
+  .pdp-buy__title, .pdp-proof, .pdp-buy__lead, .pdp-buy__text { order: -2; }
   .pdp-buy__text { margin-block-start: var(--s-3); }
   .pdp-gallery { order: -1; margin-block: var(--s-4); }
   .pdp-head { display: contents; }
