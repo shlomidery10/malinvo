@@ -100,7 +100,6 @@
           <!-- Trust stack: the three answers people look for right before paying -->
           <ul class="pdp-perks" data-perks>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><span data-perk-ship>משלוח חינם ממלאי בארץ, עד <bdi>7</bdi> ימי עסקים</span></li>
-            <li data-perk-return><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><span><bdi>30</bdi> יום להחליט, גם אחרי ההתקנה</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.3z"/></svg><span>שאלה לפני ההזמנה? מייל <a class="link" href="mailto:support.meyli@gmail.com"><bdi dir="ltr">support.meyli@gmail.com</bdi></a>, א׳–ה׳ <bdi>9:00–18:00</bdi></span></li>
           </ul>
           <p class="visually-hidden" role="status" data-pdp-status></p>
@@ -227,26 +226,6 @@
       </div>
       <div class="mrv-host mrv-host--flush" data-reviews data-reviews-layout="grid"></div>
     </section>
-    <!-- ================= Pro comparison: whole-house system vs ours (prices: docs/growth/09-pro-comparison.md, checked 12/2026) ================= -->
-    <section class="pdp-sec pdp-pro" aria-labelledby="pro-title" data-head-only>
-      <div class="pdp-narrow">
-        <header class="pdp-pro__head">
-          <h2 class="pdp-h2" id="pro-title">לסנן את מי המקלחת, בלי אינסטלטור</h2>
-          <p class="pdp-pro__text">מערכת סינון לכל הבית מותקנת על קו המים הראשי ומסננת את כל הברזים. פתרון טוב, עם מחיר והתקנה בהתאם.</p>
-          <p class="pdp-pro__text">ראש המקלחת מסנן רק את המים שאתם מתקלחים בהם, ומתברג על הצינור הקיים בדקה.</p>
-        </header>
-        <table class="pdp-cmp pdp-pro__table">
-          <thead><tr><td></td><th scope="col">מערכת סינון לכל הבית</th><th scope="col" class="is-ours">ראש המקלחת של <bdi>MEYLI</bdi></th></tr></thead>
-          <tbody>
-            <tr><th scope="row">מה מסונן</th><td>כל המים בבית</td><td class="is-ours">המים במקלחת</td></tr>
-            <tr><th scope="row">מחיר</th><td>לפי הצעת ספק</td><td class="is-ours"><bdi dir="ltr">₪349</bdi></td></tr>
-            <tr><th scope="row">התקנה</th><td>אינסטלטור, ליד שעון המים</td><td class="is-ours">מתברג בדקה, בלי כלים</td></tr>
-          </tbody>
-        </table>
-        <p class="pdp-pro__note">המחירים נאספו בדצמבר 2026 מאתרי ספקים ישראליים; ראש המקלחת לא מחליף מערכת לכל הבית.</p>
-      </div>
-    </section>
-
     <!-- ================= Product close-ups ================= -->
     <section class="pdp-sec pdp-sec--flush" aria-label="ראש המקלחת מקרוב" data-head-only>
       <ul class="pdp-overview">
@@ -257,34 +236,44 @@
       </ul>
     </section>
 
-    <!-- ================= Comparison: plain head vs ours, one glance ================= -->
-    <section class="pdp-sec pdp-compare" aria-labelledby="compare-title" data-head-only>
-      <div class="pdp-narrow">
-        <h2 class="pdp-h2 pdp-h2--center" id="compare-title">מה משתנה במקלחת</h2>
-        <div class="pdp-compare__table" data-compare></div>
-      </div>
-    </section>
-
-    <!-- ================= Guarantee (30 days). Copy matches policies.html#returns exactly:
-         head price back (₪349 per head) within 14 days of the return notice, filters are final sale,
-         return shipping on the customer unless the item is faulty. Never "full refund". ================= -->
-    <section class="pdp-sec pdp-guar" aria-labelledby="guar-title" data-head-only>
-      <div class="pdp-narrow">
-      <div class="pdp-guar__card">
-        <svg class="pdp-guar__seal" viewBox="0 0 120 120" role="img" aria-label="30 יום להחליט">
-          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 3"/>
-          <text x="60" y="62" text-anchor="middle" font-size="36" fill="currentColor" aria-hidden="true">30</text>
-          <text x="60" y="82" text-anchor="middle" font-size="12" fill="currentColor" aria-hidden="true">יום להחליט</text>
-        </svg>
-        <div class="pdp-guar__body">
-          <h2 class="pdp-h2" id="guar-title"><bdi>30</bdi> יום להחליט. גם אחרי ההתקנה.</h2>
-          <p class="pdp-guar__text">מתקינים, מתקלחים כמה שבועות ומרגישים בעצמכם. אם זה לא בשבילכם, כותבים לנו עם מספר ההזמנה ומחזירים את ראש המקלחת. את מחיר הראש (<bdi>₪349</bdi>) נחזיר לאמצעי התשלום שלכם תוך <bdi>14</bdi> יום מקבלת ההודעה.</p>
-          <p class="pdp-guar__fine">מחזירים את ראש המקלחת עם הצינור, המתלה והפילטר שהגיעו איתו. פילטרים נוספים וערכות פילטרים אינם ניתנים להחזרה. משלוח ההחזרה על חשבונכם, ואם המוצר פגום, עלינו. כל הפרטים ב<a href="policies.html#returns">מדיניות ההחזרות</a>.</p>
-          <p class="pdp-guar__cta"><a class="btn btn--primary" href="#pdp-buy">לבחירת חבילה וצבע</a></p>
-        </div>
-      </div>
-      </div>
+    <!-- ================= How it works: three clips; drop them into assets/videos/ ================= -->
+    <section class="pdp-sec h-videos" aria-labelledby="videos-title" data-head-only>
+      <h2 class="pdp-h2 pdp-h2--center" id="videos-title">איך זה עובד</h2>
+      <ul class="h-videos__grid">
+        <li class="h-videos__item" data-reveal>
+          <figure class="h-videos__figure">
+            <div class="h-videos__frame">
+              <video controls playsinline preload="metadata" aria-label="סרטון: התקנת ראש המקלחת על הצינור" src="assets/videos/install.mp4"></video>
+            </div>
+            <figcaption class="h-videos__cap">
+              <h3 class="h-videos__title">התקנה</h3>
+              <p class="h-videos__text">איך מתקינים את ראש המקלחת על הצינור.</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="h-videos__item" data-reveal>
+          <figure class="h-videos__figure">
+            <div class="h-videos__frame">
+              <video controls playsinline preload="metadata" aria-label="סרטון: שימוש יומיומי במסנן" src="assets/videos/usage.mp4"></video>
+            </div>
+            <figcaption class="h-videos__cap">
+              <h3 class="h-videos__title">שימוש יומיומי</h3>
+              <p class="h-videos__text">איך משתמשים במסנן ביום יום.</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="h-videos__item" data-reveal>
+          <figure class="h-videos__figure">
+            <div class="h-videos__frame">
+              <video controls playsinline preload="metadata" aria-label="סרטון: החלפת המסנן" src="assets/videos/filter-replace.mp4"></video>
+            </div>
+            <figcaption class="h-videos__cap">
+              <h3 class="h-videos__title">החלפת מסנן</h3>
+              <p class="h-videos__text">איך מחליפים את המסנן בראש המקלחת.</p>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
     </section>
 
     <!-- ================= FAQ ================= -->

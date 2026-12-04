@@ -209,7 +209,6 @@ function render() {
   ['[data-step-color]', '[data-step-qty]', '[data-step-year]'].forEach((s) => { $(s).hidden = mode !== 'offer'; });
   $('[data-step-kit]').hidden = !(simple && simple.id === 'filters-3');
   $('[data-perks]').hidden = mode === 'soon';
-  $('[data-perk-return]').hidden = mode !== 'offer';
   renderShipping();
   $('[data-float]').dataset.disabled = mode === 'soon' ? 'true' : 'false';
 
@@ -618,8 +617,8 @@ function attachBundleUp(widget) {
   // BundleUp may re-render and insert a fresh widget: keep only the newest one, inside the slot
   $$('#bundle-up', slot).forEach((old) => { if (old !== widget) old.remove(); });
   slot.appendChild(widget);
+  // Our cards stay visible; BundleUp's widget is kept off-screen and only mirrors state.n for its cart discount
   $('[data-step-qty]').classList.add('has-bundleup');
-  $('[data-qtys]').hidden = true;
   // our state wins on attach (it holds ?qty= from links and the quiz), then BundleUp clicks update it
   syncBundleUp();
   wholePrices(widget);

@@ -221,3 +221,42 @@
   .pdp-guar__card { grid-template-columns: auto 1fr; justify-items: start; text-align: start; gap: var(--s-7); padding: var(--s-8, 48px) var(--s-7); align-items: center; }
   .pdp-guar__seal { inline-size: 128px; block-size: 128px; }
 }
+
+/* ---------- 2c. Video strip (three clips) ----------
+   Mobile: one swipeable row, each clip about 70% of the width. Desktop: three columns.
+   Until a clip file exists the frame shows a dark placeholder with a play mark; the
+   video sits above it, so a loaded clip covers it without any change to the markup. */
+.h-videos { inline-size: 100%; max-inline-size: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding: 40px var(--gutter) 0; }
+.h-videos__grid {
+  list-style: none; margin: 24px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 4px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 70%; gap: 12px;
+  overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin; scrollbar-color: var(--c-line) transparent;
+}
+.h-videos__item { scroll-snap-align: start; min-inline-size: 0; }
+.h-videos__figure { margin: 0; }
+.h-videos__frame {
+  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 9 / 16;
+  border-radius: var(--r-md); background: var(--c-dark);
+}
+.h-videos__frame::before { /* placeholder mark, shown only behind a clip that has not loaded */
+  content: ""; position: absolute; inset: 0; z-index: 0; margin: auto;
+  inline-size: 56px; block-size: 56px; border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='27' fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='1.5'/%3E%3Cpath d='M23 19v18l15-9z' fill='%23fff'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.h-videos__item video {
+  position: absolute; inset: 0; z-index: 1; display: block; inline-size: 100%; block-size: 100%; object-fit: cover; background: transparent;
+}
+.h-videos__cap { padding: 14px 4px 0; }
+.h-videos__title { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-heading); line-height: 1.2; color: var(--c-ink); }
+.h-videos__text { margin: 4px 0 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); text-wrap: pretty; }
+@media (min-width: 750px) {
+  .h-videos__grid { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; gap: 20px; overflow: visible; scroll-snap-type: none; padding-inline: 0; }
+  .h-videos__frame { border-radius: var(--r-lg); }
+}
+@media (min-width: 750px) {
+  .h-videos__grid { margin-inline: 0; padding-inline: 0; }
+}
+@media (min-width: 990px) {
+  .h-videos { padding-block-start: 56px; }
+}

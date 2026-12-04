@@ -406,6 +406,7 @@
    when BundleUp is not on the page.
    ========================================================================== */
 [data-bundleup-slot]:empty { display: none; }
+[data-bundleup-slot] { position: absolute !important; inline-size: 1px !important; block-size: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap; padding: 0 !important; }
 [data-bundleup-slot] { padding-block-start: var(--s-2); }
 [data-bundleup-slot] #bundle-up, [data-bundleup-slot] #bundle-up * { font-family: inherit !important; letter-spacing: normal !important; }
 /* color is chosen in step 1, and our own CTA adds to the cart */
