@@ -429,7 +429,32 @@ body[data-page="quiz"] .chat { display: none; }
 .footer__service { display: grid; align-content: start; justify-items: start; gap: 8px; }
 .footer__wa { display: inline-flex; align-items: center; gap: var(--s-2); }
 .footer__wa .icon { inline-size: 1.2rem; block-size: 1.2rem; }
-.footer__hours { color: var(--c-on-dark-2); font-size: var(--fs-xs); margin-block-start: -4px; }
+/* mail: a Hebrew label with the address as a quiet second line (no bare English line) */
+.site-footer a.footer__mail { display: inline-flex; align-items: center; gap: 12px; color: var(--c-paper); }
+.footer__mail-ic { display: grid; place-items: center; flex: none; inline-size: 40px; block-size: 40px; border-radius: 50%; border: 1px solid #3a3a3d; }
+.footer__mail-ic svg { inline-size: 18px; block-size: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.footer__mail-txt { display: grid; gap: 1px; line-height: 1.3; }
+.footer__mail-txt strong { font-weight: var(--fw-med); }
+.footer__mail-txt small { font-size: var(--fs-xs); color: var(--c-on-dark-2); }
+.footer__hours { color: var(--c-on-dark-2); font-size: var(--fs-xs); margin: 4px 0 0; }
+
+/* trust strip: three promises above the links */
+.footer__trust {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  margin: 0 0 var(--s-7); padding: 0 0 var(--s-6); list-style: none; border-block-end: 1px solid var(--c-dark-line);
+}
+.footer__trust li { display: flex; align-items: center; gap: 12px; }
+.footer__trust svg { flex: none; inline-size: 26px; block-size: 26px; fill: none; stroke: var(--c-paper); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.footer__trust span { display: grid; gap: 2px; line-height: 1.3; }
+.footer__trust strong { font-size: 15px; font-weight: var(--fw-med); color: var(--c-paper); }
+.footer__trust small { font-size: var(--fs-xs); color: var(--c-on-dark-2); }
+@media (max-width: 899px) {
+  /* phones: three small centered columns, icon above text */
+  .footer__trust { gap: 8px; margin-block-end: var(--s-5); padding-block-end: var(--s-5); }
+  .footer__trust li { flex-direction: column; text-align: center; gap: 8px; }
+  .footer__trust strong { font-size: 13.5px; }
+  .footer__trust small { font-size: 11.5px; }
+}
 @media (min-width: 900px) and (max-width: 1099px) { .footer__cols { gap: var(--s-6); } }
 @media (max-width: 899px) {
   /* hairline rows like the PDP accordions (02 #19); customer service is the third row */
@@ -442,8 +467,8 @@ body[data-page="quiz"] .chat { display: none; }
   .footer__col ul { padding-block-end: var(--s-4); }
   .footer__col ul a { display: inline-flex; align-items: center; min-block-size: 44px; }
   .footer__col details[open] ul { animation: acc-in var(--t-med) var(--ease-out); }
-  .footer__service { margin-block-start: 0; padding: 16px 0 12px; border-block-end: 1px solid var(--c-dark-line); gap: 2px; }
-  .footer__service h2 { margin-block-end: 4px; }
+  .footer__service { margin-block-start: 0; padding: 18px 0 18px; border-block-end: 1px solid var(--c-dark-line); gap: 10px; }
+  .footer__service h2 { margin-block-end: 2px; }
   .footer__service a { min-block-size: 44px; display: inline-flex; align-items: center; }
 }
 
@@ -455,6 +480,8 @@ body[data-page="quiz"] .chat { display: none; }
   padding-inline-end: 0;
 }
 .footer__brand { display: grid; justify-items: start; gap: 12px; }
+.footer__pay:empty { display: none; }
+.footer__pay .pay-trust { margin: 0; }
 .footer__logo { display: inline-flex; color: var(--c-paper); line-height: 0; --logo-h: 30px; transition: opacity var(--t-fast) ease; }
 @media (hover: hover) and (pointer: fine) { .site-footer a.footer__logo:hover { opacity: .75; } }
 .footer__brand p { font-size: var(--fs-xs); color: var(--c-on-dark-2); }
@@ -467,9 +494,10 @@ body[data-page="quiz"] .chat { display: none; }
 .footer__social .icon { inline-size: 1.25rem; block-size: 1.25rem; }
 @media (max-width: 899px) {
   .footer__logo { --logo-h: 26px; }
-  .footer__bottom { flex-direction: column-reverse; align-items: flex-start; gap: var(--s-6); margin-block-start: var(--s-7); }
-  /* the mobile bubble sits at the bottom inline end: keep the last row clear of it */
-  .footer__brand { padding-block-end: 8px; }
+  /* phones: one centered column, no empty band: social, logo, payment icons, copyright */
+  .footer__bottom { flex-direction: column; align-items: center; gap: var(--s-5); margin-block-start: 0; padding-block-start: var(--s-6); border-block-start: 0; text-align: center; }
+  .footer__brand { justify-items: center; gap: 14px; padding-block-end: 40px; /* the chat bubble sits at the bottom corner */ }
+  .footer__pay .pay-trust--icons, .footer__pay .pay-trust__icons { justify-items: center; justify-content: center; }
 }
 
 /* ---------- Payment trust row (theme-src/snippets/meyli-payment-icons.liquid) ----------

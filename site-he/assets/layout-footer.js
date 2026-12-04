@@ -27,10 +27,27 @@ const COLS = [
 const linkHtml = ([label, href, kind]) =>
   `<li><a href="${href}"${kind === "account" ? " data-account" : kind === "soon" ? " data-soon" : ""}>${label}</a></li>`;
 
+/* Trust strip at the top of the footer: the three promises a buyer looks for, in Hebrew. */
+const TRUST = [
+  ['<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/>', "משלוח חינם", "לכל הארץ, עם מעקב"],
+  ['<path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9.5-4.1-1.6-7-5.3-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>', "30 יום לנסות", "כסף בחזרה אם לא מתאים"],
+  ['<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/>', "תשלום מאובטח", "חיבור מוצפן"],
+];
+const trustHtml = () => `
+    <ul class="footer__trust" role="list">${TRUST.map(([d, t, s]) => `
+      <li><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span><strong>${t}</strong><small>${s}</small></span></li>`).join("")}
+    </ul>`;
+
+/* Local preview only: on Shopify the layout holds the store's real payment icons in a <template>.
+   (Path split so the build does not treat this module as an asset-path file.) */
+const PAY_LOCAL = ["visa", "mastercard", "isracard", "applepay", "googlepay"];
+const payLocalHtml = () => `<div class="pay-trust pay-trust--icons"><ul class="pay-trust__icons" role="list" aria-label="אמצעי תשלום">${PAY_LOCAL.map((b) =>
+  `<li><img class="pay-icon" src="${"assets/" + "img"}/pay-${b}.webp" alt="${b}" width="44" height="28" loading="lazy" decoding="async"></li>`).join("")}</ul></div>`;
+
 function footerHtml() {
   const year = new Date().getFullYear();
   return `
-  <footer class="site-footer">
+  <footer class="site-footer">${trustHtml()}
     <div class="footer__top">
       <div class="footer__cols">
         ${COLS.map((c, i) => `
@@ -43,20 +60,23 @@ function footerHtml() {
         <section class="footer__service" aria-labelledby="fc-svc">
           <h2 id="fc-svc">שירות לקוחות</h2>
           <a class="footer__wa" href="#" data-wa hidden target="_blank" rel="noopener">${ICONS.whatsapp}<span>וואטסאפ</span></a>
-          <a class="footer__mail" href="mailto:${SUPPORT_EMAIL}"><bdi dir="ltr">${SUPPORT_EMAIL}</bdi></a>
-          <p class="footer__hours">א׳–ה׳ <bdi>9:00–18:00</bdi></p>
-          <a class="footer__contact" href="faq.html#contact">יצירת קשר</a>
+          <a class="footer__mail" href="mailto:${SUPPORT_EMAIL}">
+            <span class="footer__mail-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
+            <span class="footer__mail-txt"><strong>כתבו לנו במייל</strong><small><bdi dir="ltr">${SUPPORT_EMAIL}</bdi></small></span>
+          </a>
+          <p class="footer__hours">עונים בימים א׳–ה׳, בין <bdi>9:00</bdi> ל־<bdi>18:00</bdi></p>
         </section>
       </div>
     </div>
     <div class="footer__bottom">
-      <div class="footer__brand">
-        <a class="footer__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}</a>
-        <p>© <bdi>${year}</bdi> <bdi>MEYLI</bdi>, מותג ישראלי</p>
-      </div>
       <div class="footer__social">
         <a href="#" data-soon aria-label="אינסטגרם">${ICONS.instagram}</a>
         <a href="#" data-soon aria-label="טיקטוק">${ICONS.tiktok}</a>
+      </div>
+      <div class="footer__brand">
+        <a class="footer__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}</a>
+        <div class="footer__pay" data-footer-pay></div>
+        <p>© <bdi>${year}</bdi> <bdi>MEYLI</bdi> · מותג ישראלי</p>
       </div>
     </div>
   </footer>`;
@@ -65,9 +85,11 @@ function footerHtml() {
 export function mountFooter(host, toast) {
   host.innerHTML = footerHtml();
   // Payment icons: on Shopify the layout holds them in a <template> (rendered from the store's
-  // real payment methods). The local preview has none, so nothing is shown there.
+  // real payment methods); the local preview uses the same five brand images.
+  const slot = $("[data-footer-pay]", host);
   const pay = document.querySelector("template[data-pay-icons]");
-  if (pay && pay.content.querySelector(".pay-icon")) $(".footer__brand", host).append(pay.content.cloneNode(true));
+  if (pay && pay.content.querySelector(".pay-icon")) slot.append(pay.content.cloneNode(true));
+  else if (!window.Shopify) slot.innerHTML = payLocalHtml();
   // columns: open on desktop, accordions on mobile
   const mq = window.matchMedia("(min-width: 900px)");
   const sync = () => host.querySelectorAll("[data-fcol]").forEach((d) => { d.open = mq.matches; });
