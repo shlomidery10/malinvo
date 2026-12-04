@@ -17,15 +17,14 @@ export const COLORS = [
   { id: "white", title: "לבן מט", swatch: "#eeece7" },
 ];
 
-/* Bundle table for `head`: heads 1-3 (BundleUp applies the 2/3-head price on Shopify).
+/* Bundle table for `head`: heads 1-2 (BundleUp applies the 2-head price on Shopify).
    `save` is vs. buying singles at ₪349 each. */
 export const SINGLE_PRICE = { base: 349 };
 export const BUNDLE_PRICES = [
   { qty: 1, price: 349, save: 0 },
   { qty: 2, price: 599, save: 99 },
-  { qty: 3, price: 849, save: 198 },
 ];
-export const MAX_HEADS = 3;
+export const MAX_HEADS = 2;
 
 /* Step 3 add-on: extra filters PER HEAD (add-on line quantity = heads), same box.
    id = filters per head. Default is 0 (none). The +1 filter (₪49) was retired on 2026-12-03:
@@ -63,10 +62,10 @@ export function priceFor(qty = 1, addon = 0) {
   return { qty: n, price, save: row.save, addonTotal, perHead: Math.round((price / n) * 100) / 100 };
 }
 
-/** Hebrew bundle label: "2 ראשים · ערכת שנה · חוסכים ₪99" (no color). */
+/** Hebrew bundle label: "2 ראשים, ערכת שנה, חוסכים ₪99" (no color). */
 export function bundleLabel(qty, addon) {
   const { qty: n, save } = priceFor(qty, addon);
-  return [n === 1 ? "ראש אחד" : `${n} ראשים`, getAddon(addon).short, save ? `חוסכים ₪${save}` : ""].filter(Boolean).join(" · ");
+  return [n === 1 ? "ראש אחד" : `${n} ראשים`, getAddon(addon).short, save ? `חוסכים ₪${save}` : ""].filter(Boolean).join(", ");
 }
 
 /* Standalone filter kits: one Shopify product (filters-3), two variants. */

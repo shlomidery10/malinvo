@@ -81,7 +81,7 @@ const drawerHtml = () => `
     <div class="drawer__foot" data-cart-foot></div>
   </aside>`;
 
-/* "שחור מט · 2 ראשים · ערכת שנה · חוסכים ₪99" */
+/* One fact per line (no middle-dot meta string): "שחור מט" / "2 ראשים" / "ערכת שנה" / "חוסכים ₪99" */
 function metaLine(i) {
   const parts = [];
   if (i.variant) parts.push(esc(i.variant));
@@ -91,7 +91,7 @@ function metaLine(i) {
     if (i.addon) parts.push(esc(getAddon(i.addon).short));
     if (save) parts.push(`<span class="cart-item__save">חוסכים <bdi>${formatPrice(save)}</bdi></span>`);
   }
-  return parts.length ? `<p class="cart-item__meta">${parts.join(" · ")}</p>` : "";
+  return parts.length ? `<p class="cart-item__meta">${parts.map((x) => `<span class="cart-item__fact">${x}</span>`).join("")}</p>` : "";
 }
 
 function itemHtml(i) {
@@ -116,7 +116,7 @@ function itemHtml(i) {
         <div class="qty" role="group" aria-label="${isBundle(i.id) ? "מספר ראשים" : "כמות"}">
           <button type="button" data-qty="+1" aria-label="הוספת ${unitLabel}"${i.qty >= maxQty(i.id) ? " disabled" : ""}>${ICONS.plus}</button>
           <output aria-live="polite">${i.qty}</output>
-          <button type="button" data-qty="-1" aria-label="הפחתת ${unitLabel}">${ICONS.minus}</button>
+          <button type="button" data-qty="-1" aria-label="הפחתת ${unitLabel}"${i.qty <= 1 ? " disabled" : ""}>${ICONS.minus}</button>
         </div>
         <button class="cart-item__remove" type="button" data-remove aria-label="הסרת ${esc(i.title)} מהסל">הסרה</button>
       </div>
@@ -175,8 +175,8 @@ function render() {
   body.innerHTML = `<ul class="cart-items">${items.map(itemHtml).join("")}</ul>${recsHtml()}`;
   foot.innerHTML = `
     <div class="cart-sum"><span>סכום ביניים</span><span class="price"><bdi>${formatPrice(subtotal())}</bdi></span></div>
-    <p class="cart-note">משלוח חינם ממלאי בארץ · 30 יום להחליט</p>
-    <button class="btn btn--primary btn--block btn--lg" type="button" data-checkout>לתשלום · <bdi>${formatPrice(subtotal())}</bdi></button>`;
+    <p class="cart-note">משלוח חינם ממלאי בארץ, 30 יום להחליט</p>
+    <button class="btn btn--primary btn--block btn--lg" type="button" data-checkout><span>לתשלום</span><bdi class="cta-price">${formatPrice(subtotal())}</bdi></button>`;
   lastAddedKey = null;
 }
 
@@ -191,7 +191,7 @@ function add(input = {}, { open = true } = {}) {
   const k = keyOf(line);
   const found = items.find((i) => keyOf(i) === k);
   if (found && found.qty + line.qty > maxQty(p.id) && isBundle(p.id)) {
-    toast("אפשר עד 3 ראשים בהזמנה אחת. לכמות גדולה יותר כתבו לנו במייל support.meyli@gmail.com.", { icon: "info", duration: 5000 });
+    toast("אפשר עד 2 ראשים בהזמנה אחת. לכמות גדולה יותר כתבו לנו במייל support.meyli@gmail.com.", { icon: "info", duration: 5000 });
   }
   if (found) Object.assign(found, normalise({ ...found, qty: found.qty + line.qty }));
   else items.push(line);

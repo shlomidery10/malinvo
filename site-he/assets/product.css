@@ -10,15 +10,22 @@
   padding: var(--s-2) var(--gutter) var(--s-8);
 }
 @media (min-width: 960px) {
+  /* Hallmark #6: the add-to-cart button inside the first 1440 x 900 screen. The head's children join
+     the grid (as on phones) so the description paragraph can sit under the buy box, after the
+     button and the perks; title, lead and price stay above the steps. The gallery is sticky. */
   .pdp {
     grid-template-columns: minmax(0, 633fr) minmax(0, 480fr);
-    grid-template-areas: "gallery head" "gallery buy";
-    grid-template-rows: auto 1fr;
+    grid-template-areas: "gallery title" "gallery lead" "gallery price" "gallery buy" "gallery text";
+    grid-template-rows: auto auto auto auto 1fr;
     column-gap: clamp(32px, 4.8vw, 68px); row-gap: 0; align-items: start; padding-block-start: var(--s-2);
   }
-  .pdp-head { grid-area: head; padding-block-start: var(--s-3); }
+  .pdp-head { display: contents; }
+  .pdp-buy__title { grid-area: title; padding-block-start: var(--s-2); }
+  .pdp-buy__lead { grid-area: lead; }
+  .pdp-price { grid-area: price; }
+  .pdp-buy__text { grid-area: text; margin-block-start: var(--s-5); }
   .pdp-buy { grid-area: buy; }
-  .pdp-gallery { grid-area: gallery; position: sticky; inset-block-start: calc(var(--header-h, 64px) + var(--announce-h, 36px) + var(--s-3)); }
+  .pdp-gallery { grid-area: gallery; align-self: start; position: sticky; inset-block-start: calc(var(--header-h, 64px) + var(--announce-h, 36px) + var(--s-3)); }
 }
 
 .pdp-head { display: flex; flex-direction: column; min-width: 0; }
@@ -69,13 +76,13 @@
 .pdp-buy__lead { margin: var(--s-2) 0 0; font-size: var(--fs-md); color: var(--c-ink-2); }
 .pdp-buy__text { margin: var(--s-4) 0 0; font-size: 15px; line-height: 1.5; color: var(--c-ink); max-inline-size: 52ch; }
 /* Price first, then the two promises that remove the risk (no stars: no aggregate rating exists) */
-.pdp-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); margin: var(--s-4) 0 0; }
+/* The price stands alone: shipping and the 30 days live once, in the perks under the CTA (Hallmark #4) */
+.pdp-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); margin: var(--s-3) 0 0; }
 .pdp-price__from { font-size: 19px; font-weight: var(--fw-med); }
-.pdp-price__trust { font-size: 13px; color: var(--c-ink-2); }
 
-.pdp-form { display: flex; flex-direction: column; margin-block-start: var(--s-6); }
+.pdp-form { display: flex; flex-direction: column; margin-block-start: var(--s-5); }
 @media (max-width: 959px) { .pdp-form { margin-block-start: 0; } }
-.pdp-step { margin: 0 0 var(--s-6); padding: 0; border: 0; min-width: 0; }
+.pdp-step { margin: 0 0 var(--s-5); padding: 0; border: 0; min-width: 0; }
 .pdp-step[hidden] { display: none; }
 .pdp-step__label { display: flex; align-items: center; gap: var(--s-2); padding: 0; margin-block-end: var(--s-3); font-size: 15px; font-weight: var(--fw-med); }
 .pdp-step__num { display: inline-grid; place-items: center; flex: none; inline-size: 20px; block-size: 20px; border-radius: var(--r-pill); background: var(--c-ink); color: var(--c-on-dark); font-size: var(--fs-2xs); font-weight: var(--fw-med); line-height: 1; }
@@ -95,7 +102,7 @@
 }
 
 /* step: number of heads (vertical selector cards) */
-.pdp-qtys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-block-start: var(--s-2); }
+.pdp-qtys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-block-start: var(--s-2); }
 .pdp-qcard { position: relative; display: flex; cursor: pointer; }
 .pdp-qcard__card {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; inline-size: 100%;
@@ -129,11 +136,25 @@
 .pdp-acard .pdp-qcard__per:empty { visibility: hidden; }
 .pdp-step__note { margin: var(--s-2) 0 0; font-size: 12px; color: var(--c-ink-2); }
 
+/* step ③ compact (Hallmark #6): two one-line choices side by side, about 56px instead of a
+   150px card row. Same radios, same product.js; only this step's cards are re-laid out. */
+[data-step-year] .pdp-qcard__card {
+  flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; column-gap: var(--s-2); row-gap: 0;
+  min-block-size: 56px; padding: var(--s-2) var(--s-3); text-align: start;
+}
+[data-step-year] .pdp-qcard__thumbs, [data-step-year] .pdp-qcard__sub { display: none; }
+[data-step-year] .pdp-qcard__name { font-size: var(--fs-sm); }
+[data-step-year] .pdp-qcard__price { margin: 0 0 0 0; margin-inline-start: auto; font-size: var(--fs-sm); }
+[data-step-year] .pdp-qcard__per { flex-basis: 100%; min-block-size: 0; text-align: end; }
+[data-step-year] .pdp-qcard__per:empty { display: none; }
+[data-step-year] .pdp-step__label { margin-block-end: var(--s-2); }
+
 /* coming soon */
 .pdp-soon { display: flex; flex-direction: column; gap: var(--s-4); margin-block-start: var(--s-6); }
 .pdp-soon p { margin: 0; }
 .pdp-soon__text { color: var(--c-ink-2); }
 .pdp-soon__link { align-self: center; font-size: 13px; color: var(--c-ink-2); }
+.pdp-soon .notify { inline-size: 100%; }
 .pdp [hidden] { display: none !important; }
 
 /* ② colors */
@@ -176,16 +197,7 @@
 .pdp-plan__bullets svg { margin-block-start: 2px; }
 .pdp-plan__bullets svg, .pdp-perks svg { flex: none; inline-size: 14px; block-size: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* summary + CTA */
-.pdp-summary { margin: 0 0 var(--s-4); font-size: 14px; }
-.pdp-summary > div { display: flex; justify-content: space-between; padding-block: 3px; }
-.pdp-summary > div[hidden] { display: none; }
-.pdp-summary dt { color: var(--c-muted); }
-.pdp-summary dd { margin: 0; }
-.pdp-summary__save { color: var(--c-accent-ink); }
-.pdp-summary__total { margin-block-start: var(--s-2); padding-block-start: var(--s-3) !important; border-block-start: 1px solid var(--c-line); font-size: 16px; font-weight: var(--fw-med); }
-.pdp-summary__total dt { color: var(--c-ink); }
-
+/* CTA (the label carries the total; the summary table is gone, Hallmark #6) */
 .pdp-cta, .pdp-float__btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .35em;
   border: 0; border-radius: var(--r-pill); background: var(--c-ink); color: var(--c-on-dark);
@@ -200,7 +212,7 @@
 }
 .pdp-cta:active, .pdp-float__btn:active { transform: scale(.98); transition-duration: 60ms; }
 .pdp-cta:focus-visible, .pdp-float__btn:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
-.pdp-cta:disabled, .pdp-float__btn:disabled { cursor: default; }
+.pdp-cta:disabled, .pdp-float__btn:disabled { cursor: not-allowed; background: var(--c-paper-2); color: var(--c-muted); }
 
 /* Add to cart: idle -> (only if still waiting at 120ms) "water level" dots -> "נוסף לסל ✓" -> idle.
    Three labels share one grid cell, so the button never changes width. product.js builds the
@@ -390,6 +402,7 @@
 .pdp-swatches:empty { min-block-size: 36px; }
 .pdp-qtys:empty { min-block-size: 199px; }
 .pdp-acards:empty { min-block-size: 150px; }
+[data-step-year] .pdp-acards:empty { min-block-size: 56px; }
 .pdp-sec[id], .pdp [id], [id$="-title"] { scroll-margin-block-start: calc(var(--header-h, 64px) + var(--announce-h, 36px) + 16px); }
 
 /* BundleUp hides the theme's product form (inline display:none) and shows its own add button.

@@ -6,6 +6,7 @@ import { initSections } from './product-sections.js';
 import { renderReviews } from './reviews.js';
 import './cutoff.js';
 import './ab-cta.js';
+import { mountNotify, notifyFormHtml } from './notify.js';
 /* Namespace imports: SHOPIFY_IDS / isShopify are added by the foundation agent. Reading them off the
    namespace never throws when they don't exist yet (a named import would break the module). */
 import * as CATALOG from './products.js';
@@ -26,7 +27,6 @@ const OFFER = {
   heads: [
     { n: 1, name: 'ראש אחד', sub: 'לחדר רחצה אחד' },
     { n: 2, name: '<bdi>2</bdi> ראשים', sub: 'לשני חדרי רחצה' },
-    { n: 3, name: '<bdi>3</bdi> ראשים', sub: 'לשלושה חדרי רחצה' },
   ],
 };
 const SIMPLE_COPY = { 'filters-3': ['הפילטר הבא כבר בבית', '3 או 6 פילטרים לראש המקלחת המסנן, במשלוח אחד. מחליפים כשהזרם נחלש או כשריח הכלור חוזר.'] };
@@ -75,7 +75,7 @@ const gallery = initGallery(galleryRoot);
 
 /* ---------- state from URL ---------- */
 const q = new URLSearchParams(location.search);
-const clampN = (v) => (['1', '2', '3'].includes(v) ? Number(v) : 1);
+const clampN = (v) => (['1', '2'].includes(v) ? Number(v) : 1);
 let rawId = (SHOP && HANDLE_TO_ID[window.__PRODUCT_HANDLE]) || q.get('id') || q.get('device') || 'head';
 rawId = ALIAS[rawId] || rawId;
 const found = getProduct(rawId);
@@ -160,6 +160,12 @@ function setTotal(v) {
   });
 }
 
+/* Polite live line for screen readers (replaces the visible summary table). */
+function sumSR(t) {
+  const el = $('[data-sum-sr]');
+  if (el && el.textContent !== t) el.textContent = t;
+}
+
 function render() {
   const color = getColor(state.color) || COLORS[0];
   const soonP = mode === 'soon' ? getProduct(state.id) : null;
@@ -175,10 +181,9 @@ function render() {
   $('[data-p-text]').hidden = !text;
   const priceLine = $('[data-p-price]');
   priceLine.hidden = mode === 'soon';
-  // Filters are final sale (policies), so the 30-day line belongs to the shower head only.
-  const trust = (t) => `<span class="pdp-price__trust" data-p-trust>${t}</span>`;
-  if (mode === 'offer') priceLine.innerHTML = `<span class="pdp-price__from">${price(SINGLE_PRICE.base)}</span>${trust('משלוח חינם ממלאי בארץ · 30 יום להחליט')}`;
-  if (simple) priceLine.innerHTML = `<span class="pdp-price__from">${price(simplePrice(simple))}</span>${trust('משלוח חינם ממלאי בארץ')}`;
+  // The price stands alone: shipping and the 30 days are said once, in the perks under the CTA (Hallmark #4).
+  if (mode === 'offer') priceLine.innerHTML = `<span class="pdp-price__from">${price(SINGLE_PRICE.base)}</span>`;
+  if (simple) priceLine.innerHTML = `<span class="pdp-price__from">${price(simplePrice(simple))}</span>`;
 
   // head-only sections show only for the shower head; the kit gets its own short section
   $$('[data-head-only]').forEach((el) => { el.hidden = mode !== 'offer'; });
@@ -223,25 +228,16 @@ function render() {
       $(`[data-aper="${o.id}"]`).innerHTML = !o.price ? '' : state.n > 1 ? `${price(o.price * state.n)} ל־<bdi>${state.n}</bdi> ראשים` : 'לראש';
     });
 
-    $('[data-sum-label]').textContent = `${OFFER.title} · ${headLabel()}`;
-    $('[data-sum-base]').textContent = fmt(SINGLE_PRICE.base * state.n);
-    $('[data-sum-addon-row]').hidden = !addon.price;
-    $('[data-sum-addon-label]').textContent = state.n > 1 ? `${addon.title} × ${state.n}` : addon.title;
-    $('[data-sum-addon]').textContent = fmt(addon.price * state.n);
-    $('[data-sum-save-row]').hidden = !save;
-    $('[data-sum-save]').textContent = `-${fmt(save)}`;
-    $('[data-sum-total]').textContent = fmt(total);
+    // The CTA label carries the total; the old summary table is gone (Hallmark #6). Screen readers
+    // still hear the choice and the total, politely, when it changes.
+    sumSR(`${headLabel()}${addon.price ? `, ${addon.short}` : ''}${save ? `, חוסכים ${fmt(save)}` : ''}. סה״כ ${fmt(total)}`);
     setTotal(total);
   } else if (simple) {
     const p = simplePrice(simple);
     const kit = simple.id === 'filters-3' ? getKit(state.kit) : null;
     $$('input[name="kit"]', form).forEach((i) => { i.checked = Number(i.value) === state.kit; });
     setVariantInput(kit ? variantId('kit', String(kit.n)) : variantId(simple.id), 1);
-    $('[data-sum-label]').textContent = kit ? `${simple.title} · ${kit.title}` : simple.title;
-    $('[data-sum-base]').textContent = fmt(p);
-    $('[data-sum-addon-row]').hidden = true;
-    $('[data-sum-save-row]').hidden = true;
-    $('[data-sum-total]').textContent = fmt(p);
+    sumSR(`${kit ? `${simple.title}, ${kit.title}` : simple.title}. סה״כ ${fmt(p)}`);
     setTotal(p);
   }
 
@@ -251,7 +247,7 @@ function render() {
   if (render.gKey !== gKey) {
     const first = !render.gKey;
     render.gKey = gKey;
-    const label = mode === 'offer' ? `${color.title}${state.n > 1 ? ` · ${state.n} ראשים` : ''}` : '';
+    const label = mode === 'offer' ? `${color.title}${state.n > 1 ? `, ${state.n} ראשים` : ''}` : '';
     const set = mode === 'soon' ? null : gallerySet(state.id, state.color, mode === 'offer' && state.a === 3);
     // first paint builds directly (the LCP photo never fades); later changes crossfade
     if (first || !gallery.swap) gallery.build(title, label, set); else gallery.swap(title, label, set);
@@ -515,7 +511,11 @@ $('[data-add-float]').addEventListener('click', (e) => {
   addToCart(e.currentTarget);
 });
 setFloatLabel();
-$('[data-notify]').addEventListener('click', () => window.Store?.toast?.('נעדכן אתכם כשהמוצר יגיע'));
+// Coming-soon items: a real Shopify customer signup tagged notify-<slug> (notify.js), never a fake thanks.
+if (mode === 'soon') {
+  const slot = $('[data-notify-slot]');
+  if (slot) { slot.innerHTML = notifyFormHtml(state.id, getProduct(state.id)?.title || ''); mountNotify(slot); }
+}
 
 /* Floating pill: on screen whenever the main CTA is not, so the price and the
    add button are always one tap away on a phone. Hidden while the main CTA shows, after the FAQ
@@ -556,12 +556,12 @@ function bundleRadios() {
   const root = $('[data-bundleup-slot] #bundle-up') || $('#bundle-up');
   return root ? $$('.bu-offer-radio', root) : [];
 }
-/* Offers are configured in order 1 / 2 / 3 heads: the checked radio's INDEX is the quantity.
+/* Offers are configured in order 1 / 2 heads: the checked radio's INDEX is the quantity.
    (Data attributes and card text hold other numbers: prices, percentages, BundleUp's own quantities.) */
 function bundleQty() {
   const radios = bundleRadios();
   const idx = radios.findIndex((x) => x.checked);
-  return idx < 0 ? null : Math.min(3, idx + 1);
+  return idx < 0 ? null : Math.min(2, idx + 1);
 }
 /* Our state -> BundleUp: keep its checked card equal to state.n. */
 let syncing = false;
@@ -579,7 +579,7 @@ function readBundleQty() {
 }
 /* BundleUp prints prices with agorot ("₪ 599.00", "₪299.50 לראש"). Owner rule: whole shekels only.
    Rewrite its visible text: drop ".00", and replace a per-head price with agorot by the bundle total
-   (card order = 1 / 2 / 3 heads). Idempotent, so the observer that calls it never loops. */
+   (card order = 1 / 2 heads). Idempotent, so the observer that calls it never loops. */
 function wholePrices(root) {
   // each offer's card = the radio's nearest ancestor that holds an .offer-price
   const cards = $$('.bu-offer-radio', root).map((r) => {
