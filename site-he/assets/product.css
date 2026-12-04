@@ -387,14 +387,16 @@
   .pdp-gallery__slide .ph { --ph-radius: 12px; }
   .pdp-gallery__nav { display: none; }
   .pdp-buy { padding-block-start: var(--s-2); }
-  /* First screen (perf doc #8): the photo first at ~90% width, then title and price, then the
-     steps; the description paragraph moves below the buy box. .pdp-head's children join the
-     grid so they can be ordered; spacing comes from margins, not the row gap. */
+  /* First screen: title, subtitle and paragraph, then the photo at ~90% width, then checks,
+     price and the steps. .pdp-head's children join the grid so they can be ordered; spacing
+     comes from margins, not the row gap. */
   .pdp { row-gap: 0; }
-  .pdp-gallery { order: -1; margin-block-end: var(--s-4); }
+  /* Hello Klean order: title, subtitle and paragraph above the photos; checks and price below */
+  .pdp-buy__title, .pdp-buy__lead, .pdp-buy__text { order: -2; }
+  .pdp-buy__text { margin-block-start: var(--s-3); }
+  .pdp-gallery { order: -1; margin-block: var(--s-4); }
   .pdp-head { display: contents; }
   .pdp-buy { margin-block-start: var(--s-5); }
-  .pdp-buy__text { order: 1; margin-block-start: var(--s-5); }
 }
 
 /* ==========================================================================
