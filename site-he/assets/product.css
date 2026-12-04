@@ -392,6 +392,11 @@
 .pdp-perks { display: grid; gap: 10px; margin: var(--s-4) 0 0; padding: var(--s-4); border-radius: var(--r-md); background: var(--c-paper); list-style: none; font-size: 13.5px; line-height: 1.4; color: var(--c-ink); }
 .pdp-perks li { display: flex; align-items: flex-start; gap: 10px; }
 .pdp-perks svg { inline-size: 18px; block-size: 18px; margin-block-start: 1px; stroke-width: 1.5; }
+/* Local-preview payment chips (on Shopify the build swaps the whole row for the store's real icons) */
+.pay-chip { display: inline-grid; place-items: center; min-inline-size: 44px; block-size: 26px; padding: 0 8px; border-radius: 6px; background: var(--c-bg); box-shadow: 0 0 0 1px var(--c-line); font-size: 11px; font-weight: var(--fw-med); color: var(--c-ink-2); direction: ltr; }
+/* "לרכישה עכשיו" after each persuasion block (Moldavsky 2:10) */
+.pdp-buynow { margin: var(--s-6) 0 0; text-align: center; }
+.pdp-buynow .btn, .pdp-guar__cta .btn { min-inline-size: min(100%, 300px); }
 
 /* ---------- Floating pill (bottom center) ---------- */
 .pdp-float {
@@ -584,7 +589,7 @@
 .pdp-cta > span:first-child:not(.cta__stack)::before,
 .pdp-cta .cta__lbl--idle > span:first-child::before,
 [data-float-label]::before {
-  content: ""; flex: none; inline-size: 19px; block-size: 19px; margin-inline-end: 8px; background: currentColor;
-  -webkit-mask: var(--i-bag) center / contain no-repeat; mask: var(--i-bag) center / contain no-repeat;
+  /* Moldavsky 2:25: an emoji on the add-to-cart button lifts clicks (owner, 2026-12-04) */
+  content: "🛒"; flex: none; margin-inline-end: 8px; font-size: 18px; line-height: 1;
 }
 .pdp-cta, .pdp-float__btn { --i-bag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8.5h13l-1 11.25a1 1 0 0 1-1 .9h-9a1 1 0 0 1-1-.9z'/%3E%3Cpath d='M9 10.5V7a3 3 0 0 1 6 0v3.5'/%3E%3C/svg%3E"); }

@@ -283,7 +283,7 @@ function perLine(n) {
 }
 
 /* Delivery line near the CTA: always the same calm line (owner rule: never show stock levels). */
-const SHIP_LINE = 'משלוח חינם ממלאי בארץ, עד <bdi>7</bdi> ימי עסקים';
+const SHIP_LINE = 'משלוח חינם עד הבית, תוך <bdi>7</bdi> ימי עסקים';
 function renderShipping() {
   const el = $('[data-perk-ship]');
   if (el && el.innerHTML !== SHIP_LINE) el.innerHTML = SHIP_LINE;
@@ -516,12 +516,14 @@ if (SHOP) {
    (no blind add); after any choice (or a ?qty link) it adds the current selection. */
 let chosen = q.has('qty') || mode !== 'offer';
 function scrollToSteps() {
-  const target = matchMedia('(max-width: 959px)').matches ? $('[data-step-color]') : $('.pdp');
+  const target = matchMedia('(max-width: 959px)').matches ? $('[data-step-device]') : $('.pdp');
   (target || $('.pdp')).scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
 }
+// "לרכישה עכשיו" after each persuasion block (Moldavsky 2:10) jumps back to the buy steps
+$$('[data-buynow]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); chosen = true; setFloatLabel(); scrollToSteps(); }));
 function setFloatLabel() {
   const el = $('[data-float-label]');
-  if (el) el.textContent = chosen ? 'להוספה לסל' : 'לבחירת חבילה';
+  if (el) el.textContent = chosen ? 'להוספה לסל' : 'לרכישה עכשיו';
 }
 $('[data-add-float]').addEventListener('click', (e) => {
   if (!chosen) { chosen = true; setFloatLabel(); scrollToSteps(); return; }

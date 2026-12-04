@@ -114,12 +114,13 @@
           </button>
           </div>
           <!-- Payment trust: lock line + the store's real payment icons (theme-src/snippets/meyli-payment-icons.liquid; the build swaps this marker for it) -->
-          <div class="pay-trust" data-pay-trust><p class="pay-trust__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg><span>תשלום מאובטח ומוצפן</span></p></div>
+          <div class="pay-trust" data-pay-trust><p class="pay-trust__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg><span>תשלום מאובטח ומוצפן</span></p><ul class="pay-trust__icons" aria-label="אמצעי תשלום"><li><span class="pay-chip">Visa</span></li><li><span class="pay-chip">Mastercard</span></li><li><span class="pay-chip">Apple Pay</span></li><li><span class="pay-chip">Google Pay</span></li><li><span class="pay-chip">bit</span></li></ul></div>
           <p class="cutoff" data-cutoff></p>
-          <!-- Trust stack: the three answers people look for right before paying -->
+          <!-- Trust stack (Moldavsky 2:18): the three answers people look for right before paying -->
           <ul class="pdp-perks" data-perks>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><span data-perk-ship>משלוח חינם ממלאי בארץ, עד <bdi>7</bdi> ימי עסקים</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.3z"/></svg><span>שאלה לפני ההזמנה? מייל <a class="link" href="mailto:support.meyli@gmail.com"><bdi dir="ltr">support.meyli@gmail.com</bdi></a>, א׳–ה׳ <bdi>9:00–18:00</bdi></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><span data-perk-ship>משלוח חינם עד הבית, תוך <bdi>7</bdi> ימי עסקים</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9.5-4.1-1.6-7-5.3-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg><span><bdi>30</bdi> יום לנסות בבית. לא מרגישים הבדל? מקבלים את הכסף בחזרה</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.3z"/></svg><span>שאלה? כתבו לנו: <a class="link" href="mailto:support.meyli@gmail.com"><bdi dir="ltr">support.meyli@gmail.com</bdi></a></span></li>
           </ul>
           <p class="visually-hidden" role="status" data-pdp-status></p>
         </form>
@@ -192,19 +193,42 @@
           </figure>
         </li>
       </ul>
+      <p class="pdp-buynow"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו</a></p>
     </section>
 
-    <!-- ================= FAQ ================= -->
+    <!-- ================= Guarantee (Moldavsky 1:16 / 2:13): seal + emotional, specific promise.
+         Real terms (policies.html#returns): 30 days, head price ₪349 back within 14 days of the return
+         notice, filters are final sale, return shipping on the customer unless faulty. ================= -->
+    <section class="pdp-sec pdp-guar" aria-labelledby="guar-title" data-head-only>
+      <div class="pdp-narrow">
+      <div class="pdp-guar__card">
+        <svg class="pdp-guar__seal" viewBox="0 0 120 120" role="img" aria-label="30 יום לנסות בבית">
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 3"/>
+          <text x="60" y="62" text-anchor="middle" font-size="36" fill="currentColor" aria-hidden="true">30</text>
+          <text x="60" y="82" text-anchor="middle" font-size="11" fill="currentColor" aria-hidden="true">יום לנסות בבית</text>
+        </svg>
+        <div class="pdp-guar__body">
+          <h2 class="pdp-h2" id="guar-title">מתקלחים איתו חודש. לא מרגישים הבדל? מקבלים את הכסף בחזרה.</h2>
+          <p class="pdp-guar__text">תתקינו את <bdi dir="ltr">MEYLI MAX™</bdi> ותתקלחו איתו <bdi>30</bdi> יום. תשימו לב לשיער אחרי החפיפה ולעור אחרי המגבת. אם זה לא בשבילכם, כותבים לנו עם מספר ההזמנה, מחזירים את ראש המקלחת ומקבלים <bdi dir="ltr">₪349</bdi> חזרה לאמצעי התשלום תוך <bdi>14</bdi> יום.</p>
+          <p class="pdp-guar__fine">מחזירים את ראש המקלחת עם הצינור, המתלה והפילטר שהגיעו איתו. פילטרים נוספים וערכות פילטרים אינם ניתנים להחזרה. משלוח ההחזרה על חשבונכם, ואם המוצר פגום, עלינו. כל הפרטים ב<a href="policies.html#returns">מדיניות ההחזרות</a>.</p>
+          <p class="pdp-guar__cta"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו, בלי סיכון</a></p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ (Moldavsky 1:18: 6-8 questions that answer fears, none that plant doubt) ================= -->
     <section class="pdp-sec" aria-labelledby="faq-title" data-head-only>
       <h2 class="pdp-h2 pdp-h2--center" id="faq-title">שאלות נפוצות</h2>
       <div class="pdp-narrow pdp-acc pdp-acc--faq">
-        <details><summary><span>זה יתאים למקלחת שלי?</span></summary><div class="pdp-acc__body"><p>ההברגה היא <bdi>½</bdi> אינץ׳ סטנדרטית, שמתאימה לרוב המקלחות בישראל. לא בטוחים? אפשר לשלוח לנו תמונה במייל, <a href="mailto:support.meyli@gmail.com"><bdi dir="ltr">support.meyli@gmail.com</bdi></a>.</p></div></details>
-        <details><summary><span>צריך אינסטלטור או כלים?</span></summary><div class="pdp-acc__body"><p>לא. מבריגים את ראש המקלחת לצינור הקיים ביד. ההתקנה פשוטה. המתלה נדבק לקיר, בלי קידוחים.</p></div></details>
-        <details><summary><span>איך הזרם?</span></summary><div class="pdp-acc__body"><p>מלא ואחיד. לראש יש מצב זרם אחד, ואת התחושה בודקים במקלחת שלכם: יש 30 יום להחליט, גם אחרי ההתקנה.</p></div></details>
-        <details><summary><span>ואם זה לא מתאים לנו?</span></summary><div class="pdp-acc__body"><p>יש לכם 30 יום להחליט, גם אחרי ההתקנה. כל הפרטים ב<a href="policies.html">מדיניות ההחזרות</a>.</p></div></details>
-        <details><summary><span>כמה זמן לוקח המשלוח?</span></summary><div class="pdp-acc__body"><p>המשלוח חינם, ממלאי בארץ, לכל הארץ. מגיע תוך 7 ימי עסקים לכל היותר, וקישור למעקב נשלח ב־SMS.</p></div></details>
-        <details><summary><span>מתי מחליפים פילטר?</span></summary><div class="pdp-acc__body"><p>כשהזרם נחלש או כשריח הכלור חוזר. הקצב תלוי במים אצלכם, ולכן אין מספר קבוע.</p></div></details>
-        <details><summary><span>אילו פילטרים אפשר להוסיף?</span></summary><div class="pdp-acc__body"><p>בכל ראש יש פילטר אחד, כבר בתוך הידית. בהזמנה אפשר להוסיף לכל ראש ערכת שנה של <bdi>3</bdi> פילטרים ב־<bdi dir="ltr">₪195</bdi> (<bdi dir="ltr">₪65</bdi> לפילטר). הכול מגיע באותה קופסה, ומשלמים פעם אחת.</p><p>בהמשך אפשר להזמין ערכה של <bdi>3</bdi> פילטרים ב־<bdi dir="ltr">₪149</bdi> או <bdi>6</bdi> פילטרים ב־<bdi dir="ltr">₪259</bdi>.</p></div></details>
+        <details><summary><span>זה יתאים למקלחת שלי?</span></summary><div class="pdp-acc__body"><p>כן, לרוב המקלחות בישראל. ההברגה היא <bdi>½</bdi> אינץ׳ סטנדרטית ומתחברת לצינור הקיים. רוצים לוודא? שלחו תמונה של המקלחת ל־<a href="mailto:support.meyli@gmail.com"><bdi dir="ltr">support.meyli@gmail.com</bdi></a> ונאשר לכם.</p></div></details>
+        <details><summary><span>כמה זמן לוקחת ההתקנה?</span></summary><div class="pdp-acc__body"><p>בערך דקה, ביד. מורידים את ראש המקלחת הישן, מבריגים את <bdi dir="ltr">MEYLI MAX™</bdi> ותולים על המתלה שנדבק לקיר. בלי אינסטלטור, בלי כלים ובלי קידוחים.</p></div></details>
+        <details><summary><span>מה הפילטר עושה בפועל?</span></summary><div class="pdp-acc__body"><p>כל טיפה שיוצאת מהראש עוברת קודם דרך הפילטר שבתוך הידית. הוא מיועד להפחית כלור וטעם וריח של כלור, ותופס חול, חלודה ומשקעים מהצנרת לפני שהם מגיעים לשיער ולעור.</p></div></details>
+        <details><summary><span>הזרם נשאר חזק?</span></summary><div class="pdp-acc__body"><p>כן. זרם מלא ואחיד, כמו שאתם רגילים, עם מים מסוננים.</p></div></details>
+        <details><summary><span>מתי מחליפים פילטר, ואיך?</span></summary><div class="pdp-acc__body"><p>כשהזרם נחלש או כשריח הכלור חוזר. פותחים את הידית, מחליפים פילטר וסוגרים, בלי כלים. הכי משתלם להוסיף ערכת שנה כבר בהזמנה: <bdi>3</bdi> פילטרים ב־<bdi dir="ltr">₪195</bdi>, כלומר <bdi dir="ltr">₪65</bdi> לפילטר.</p></div></details>
+        <details><summary><span>כמה זמן לוקח המשלוח?</span></summary><div class="pdp-acc__body"><p>משלוח חינם עד הבית, ממלאי בארץ, תוך <bdi>7</bdi> ימי עסקים לכל היותר. קישור למעקב נשלח אליכם ב־SMS.</p></div></details>
+        <details><summary><span>אפשר להזמין פילטרים גם בהמשך?</span></summary><div class="pdp-acc__body"><p>כן, בכל זמן: <bdi>3</bdi> פילטרים ב־<bdi dir="ltr">₪149</bdi> או <bdi>6</bdi> פילטרים ב־<bdi dir="ltr">₪259</bdi>. בהזמנה הראשונה ערכת השנה זולה יותר, <bdi dir="ltr">₪65</bdi> לפילטר.</p></div></details>
       </div>
       <p class="pdp-faq__more"><a class="btn btn--primary btn--sm" href="faq.html">לכל השאלות</a></p>
     </section>
@@ -215,6 +239,7 @@
         <div data-shopify-sections></div>
       </div>
       <div class="mrv-host mrv-host--flush" data-reviews data-reviews-layout="grid"></div>
+      <p class="pdp-buynow"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו</a></p>
     </section>
 
     <div data-float-stop aria-hidden="true"></div>
