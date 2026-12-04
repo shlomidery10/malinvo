@@ -37,7 +37,7 @@ const offerCompare = (n, a) => priceFor(n, a).compareAt;
 /* Step 3 card copy (ids match ADDONS in products.js: filters per head). */
 const ADDON_COPY = {
   0: { name: 'ללא', sub: 'הפילטר שבידית' },
-  3: { name: 'שנה של מים מסוננים', sub: '<bdi>3</bdi> פילטרים להחלפה, באותה קופסה' },
+  3: { name: 'ערכת שנה: <bdi>3</bdi> פילטרים', sub: 'מים מסוננים כל השנה, בלי לזכור להזמין שוב' },
 };
 
 /* ---------- Shopify mode ----------
@@ -130,23 +130,28 @@ function buildQtys() {
 function filterThumbs(k) {
   return k ? '<i></i>'.repeat(k) : '<b></b>';
 }
-/* Step 3: one on/off switch for the year pack (+3 filters per head). Off by default. */
+/* Step 3: the year pack as one premium card with a switch. Off by default; tapping anywhere toggles.
+   Two rows: [filter tile · name + benefit · switch] / [price · per-filter pill · reassurance chips]. */
 function buildYears() {
   const o = ADDONS.find((a) => a.id === 3);
   $('[data-years]').innerHTML = `
     <label class="pdp-addon__row">
       <input type="checkbox" role="switch" name="addon" value="${o.id}" aria-label="${o.title}, ${fmt(o.price)}">
       <span class="pdp-addon__card">
-        <span class="pdp-addon__thumbs" aria-hidden="true">${filterThumbs(o.filters)}</span>
-        <span class="pdp-addon__text">
-          <span class="pdp-addon__name">${ADDON_COPY[3].name}</span>
-          <span class="pdp-addon__sub">${ADDON_COPY[3].sub}</span>
+        <span class="pdp-addon__tag">מומלץ</span>
+        <span class="pdp-addon__top">
+          <span class="pdp-addon__tile" aria-hidden="true">${filterThumbs(o.filters)}</span>
+          <span class="pdp-addon__text">
+            <span class="pdp-addon__name">${ADDON_COPY[3].name}</span>
+            <span class="pdp-addon__sub">${ADDON_COPY[3].sub}</span>
+          </span>
+          <span class="pdp-addon__switch" aria-hidden="true"><i></i></span>
         </span>
-        <span class="pdp-addon__prices">
+        <span class="pdp-addon__bottom">
           <span class="pdp-addon__price"><bdi dir="ltr">+${fmt(o.price)}</bdi></span>
           <span class="pdp-addon__per" data-aper></span>
+          <span class="pdp-addon__chips" aria-hidden="true"><span>באותה קופסה</span><span>בלי מנוי</span></span>
         </span>
-        <span class="pdp-addon__switch" aria-hidden="true"><i></i></span>
       </span>
     </label>`;
 }
