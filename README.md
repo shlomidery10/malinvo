@@ -12,7 +12,7 @@ The new Hebrew (RTL) storefront for the Israeli market.
 - One task per request. Every design task goes through the **impeccable** skill, with sub-agents doing the design work.
 - Do not claim unverified facts (stars, customer counts, delivery or warranty times, discount percentages). Show them only with a source.
 - Never push to `origin` (the MALINVO repo) without explicit approval.
-- **Work on the local static site only.** The owner previews `site-he` with `python -m http.server 8000 --directory site-he` at `http://127.0.0.1:8000/product.html`. No build, no `theme dev`, no push needed; the agent edits `site-he` files and the owner refreshes. Shopify is out of scope until the owner says otherwise.
+- **Work on the local static site only.** The owner previews `site-he` with `python scripts/serve.py` (caching off) at `http://localhost:8000/product.html`. No build, no `theme dev`, no push needed; the agent edits `site-he` files and the owner refreshes. Shopify is out of scope until the owner says otherwise.
 - **The owner runs the terminal commands.** The agent edits files and hands over the exact commands (build, `theme dev`, push). It does not run long or waiting commands (sleep, servers, pushes) itself.
 - **The owner pushes to Shopify, not the agent.** The agent implements, runs the build, commits locally, and hands over the push command. Never run `shopify theme push` and never wait on it.
 - **Pre-launch:** the site is not open to customers yet. The owner confirms the review summary is correct: **4.8 stars from 1,300 reviews**. Show it; more reviews, photos and videos will be added later.
