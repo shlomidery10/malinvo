@@ -48,6 +48,35 @@
 }
 
 .pdp-gallery__nav { display: flex; align-items: center; justify-content: center; gap: var(--s-6); margin-block-start: var(--s-4); }
+
+/* Thumbnail strip under the main photo (vedyashop / clearfilter): tap to jump, active = ink ring */
+.pdp-thumbs {
+  display: flex; gap: 8px; margin-block-start: 10px; padding: 2px;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-inline: contain;
+}
+.pdp-thumbs:empty { display: none; }
+.pdp-thumbs::-webkit-scrollbar { display: none; }
+.pdp-thumb {
+  flex: 0 0 64px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 10px; overflow: hidden;
+  background: var(--c-paper); box-shadow: 0 0 0 1px var(--c-line); opacity: .55; cursor: pointer;
+  transition: opacity var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.pdp-thumb img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.pdp-thumb.is-active { opacity: 1; box-shadow: 0 0 0 2px var(--c-ink); }
+.pdp-thumb:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .pdp-thumb:hover { opacity: 1; } }
+@media (min-width: 960px) {
+  .pdp-thumbs { gap: 10px; margin-block-start: 12px; }
+  .pdp-thumb { flex-basis: 80px; }
+  /* Arrows sit over the (square) main photo; the dots give way to the thumbnails */
+  .pdp-gallery { container-type: inline-size; }
+  .pdp-gallery__nav {
+    position: absolute; inset-inline: 12px; inset-block-start: calc(50cqi - 20px);
+    justify-content: space-between; margin: 0; pointer-events: none;
+  }
+  .pdp-gallery__nav .pdp-round { pointer-events: auto; }
+  .pdp-gallery__dots { display: none; }
+}
 .pdp-round {
   display: grid; place-items: center; flex: none; inline-size: 40px; block-size: 40px;
   border: 0; border-radius: var(--r-pill); background: var(--c-bg); color: var(--c-ink);
@@ -377,18 +406,13 @@
 
 /* (Phones: the chat bubble steps aside while the floating pill shows, layout.css) */
 
-/* Mobile: title block, then a peek carousel without arrows/dots, then the buy box */
+/* Mobile: title block, then a full-width swipe carousel with the thumbnail strip, then the buy box */
 @media (max-width: 959px) {
   .pdp { row-gap: var(--s-5); padding-block: var(--s-4) var(--s-5); }
-  .pdp-gallery__viewport {
-    gap: 10px; margin-inline: calc(var(--s-4) * -1); padding-inline: var(--s-4);
-    scroll-padding-inline: var(--s-4); border-radius: 0; background: none;
-  }
-  .pdp-gallery__slide { flex: 0 0 90%; }
-  .pdp-gallery__slide .ph { --ph-radius: 12px; }
+  .pdp-gallery__viewport { border-radius: 12px; }
   .pdp-gallery__nav { display: none; }
   .pdp-buy { padding-block-start: var(--s-2); }
-  /* First screen: title, subtitle and paragraph, then the photo at ~90% width, then checks,
+  /* First screen: title, subtitle and paragraph, then the photo with its thumbnails, then checks,
      price and the steps. .pdp-head's children join the grid so they can be ordered; spacing
      comes from margins, not the row gap. */
   .pdp { row-gap: 0; }

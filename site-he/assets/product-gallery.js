@@ -1,11 +1,11 @@
-/* PDP gallery - square scroll-snap slider, dots inside a pill, round arrows below.
-   RTL aware. Owned by: product agent. */
+/* PDP gallery - square scroll-snap slider with a thumbnail strip below; round arrows over the
+   photo on desktop. RTL aware. Owned by: product agent. */
 
 import { cdnUrl, cdnSrcset } from './layout-util.js';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* Rendered slide width: ~90% of the phone (product.css), the gallery column on desktop. */
-const SIZES = '(max-width: 959px) 84vw, min(633px, 52vw)';
+/* Rendered slide width: the full phone width minus gutters (product.css), the gallery column on desktop. */
+const SIZES = '(max-width: 959px) 92vw, min(633px, 52vw)';
 const escA = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const VIEWS = ['מבט מלא', 'מבט מהצד', 'הידית והפילטר', 'הזרם במקלחת', 'ההתקנה', 'מה בקופסה', 'פרט עיצוב', 'במקלחת'];
 
@@ -32,8 +32,10 @@ export function initGallery(root) {
   const dotsWrap = root.querySelector('[data-gallery-dots]');
   const prev = root.querySelector('[data-gallery-prev]');
   const next = root.querySelector('[data-gallery-next]');
+  const thumbsWrap = root.querySelector('[data-gallery-thumbs]');
   let slides = [];
   let dots = [];
+  let thumbs = [];
   let current = 0;
   let io = null;
   /* Slides 3+ get no src until the first swipe / arrow / dot / focus (perf doc #3): side by side
@@ -69,6 +71,7 @@ export function initGallery(root) {
         <div class="ph" style="--ar: 1/1" role="img" aria-label="${device}${colorName ? ` ${colorName}` : ''} - ${v}"><span>תמונה: ${device}${colorName ? ` · ${colorName}` : ''} - ${v}</span></div>
       </div>`).join('');
     dotsWrap.innerHTML = VIEWS.map((v, i) => `<button type="button" class="pdp-dot" role="tab" aria-label="תמונה ${i + 1}: ${v}"></button>`).join('');
+    if (thumbsWrap) thumbsWrap.innerHTML = '';
     wire();
   }
 
@@ -91,13 +94,16 @@ export function initGallery(root) {
       track.innerHTML = set.map(slide).join('');
     }
     dotsWrap.innerHTML = set.map(([, v], i) => `<button type="button" class="pdp-dot" role="tab" aria-label="תמונה ${i + 1}: ${v}"></button>`).join('');
+    if (thumbsWrap) thumbsWrap.innerHTML = set.map(([file, v], i) => `<button type="button" class="pdp-thumb" role="tab" aria-label="תמונה ${i + 1}: ${escA(v)}"><img src="${escA(cdnUrl(`assets/img/${file}.webp`, 160))}" alt="" width="80" height="80" loading="lazy" decoding="async"></button>`).join('');
     wire();
   }
 
   function wire() {
     slides = [...track.children];
     dots = [...dotsWrap.children];
+    thumbs = thumbsWrap ? [...thumbsWrap.children] : [];
     dots.forEach((d, n) => d.addEventListener('click', () => goTo(n)));
+    thumbs.forEach((t, n) => t.addEventListener('click', () => goTo(n)));
     io?.disconnect();
     io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) setActive(slides.indexOf(e.target)); });
@@ -121,6 +127,14 @@ export function initGallery(root) {
     if (idx < 0) return;
     current = idx;
     dots.forEach((d, n) => { d.classList.toggle('is-active', n === idx); d.setAttribute('aria-selected', n === idx ? 'true' : 'false'); });
+    thumbs.forEach((t, n) => { t.classList.toggle('is-active', n === idx); t.setAttribute('aria-selected', n === idx ? 'true' : 'false'); });
+    // Keep the active thumbnail visible inside the strip without scrolling the page
+    const t = thumbs[idx];
+    if (t) {
+      const tb = t.getBoundingClientRect(), wb = thumbsWrap.getBoundingClientRect();
+      const d = tb.left < wb.left ? tb.left - wb.left - 8 : tb.right > wb.right ? tb.right - wb.right + 8 : 0;
+      if (d) thumbsWrap.scrollBy({ left: d, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    }
     prev.disabled = idx === 0;
     next.disabled = idx === slides.length - 1;
   }
