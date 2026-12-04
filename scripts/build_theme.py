@@ -455,6 +455,10 @@ def build():
         # Payment trust row: the static marker (lock line only) becomes the Liquid snippet, which
         # adds the icons of the payment methods the store really accepts (shop.enabled_payment_types).
         html = re.sub(r'<div class="pay-trust" data-pay-trust>.*?</div>', "{% render 'meyli-payment-icons' %}", html, flags=re.S)
+        # Option-card pack photos live in Shopify Files (Content > Files)
+        html = html.replace("<template data-pack-imgs></template>",
+                            "<template data-pack-imgs data-p1=\"{{ 'mlv-pack-nova-1.png' | file_url }}\""
+                            " data-p2=\"{{ 'mlv-pack-nova-2.png' | file_url }}\"></template>", 1)
         # Footer (built by layout-footer.js): the icons wait in a <template> the footer JS copies in.
         html = html.replace("<div data-site-footer></div>",
                             "<div data-site-footer></div>\n  <template data-pay-icons>"
