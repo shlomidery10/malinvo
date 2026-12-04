@@ -76,7 +76,6 @@ const gallery = initGallery(galleryRoot);
 
 /* ---------- state from URL ---------- */
 const q = new URLSearchParams(location.search);
-const clampN = (v) => (['1', '2'].includes(v) ? Number(v) : 1);
 let rawId = (SHOP && HANDLE_TO_ID[window.__PRODUCT_HANDLE]) || q.get('id') || q.get('device') || 'head';
 rawId = ALIAS[rawId] || rawId;
 const found = getProduct(rawId);
@@ -492,7 +491,7 @@ form.addEventListener('change', (e) => {
   if (e.target.closest?.('#bundle-up')) { readBundleQty(); return; }
   const { name, value } = e.target;
   if (name === 'color') state.color = value;
-  if (name === 'qty') state.n = clampN(value);
+  if (name === 'qty') state.n = 1; // one head only (owner)
   if (name === 'addon') state.a = e.target.type === 'checkbox' ? (e.target.checked ? 3 : 0) : normAddon(value);
   if (name === 'kit') state.kit = value === '6' ? 6 : 3;
   if (!chosen) { chosen = true; setFloatLabel(); }
@@ -591,8 +590,8 @@ function syncBundleUp() {
 }
 function readBundleQty() {
   if (syncing) return;
-  const n = bundleQty();
-  if (n && n !== state.n) { state.n = n; render(); syncUrl(); }
+  // One head only (owner): if BundleUp's hidden widget switches to 2, switch it back
+  if (bundleQty() && bundleQty() !== 1) syncBundleUp();
 }
 /* BundleUp prints prices with agorot ("₪ 499.00", "₪249.50 לראש"). Owner rule: whole shekels only.
    Rewrite its visible text: drop ".00", and replace a per-head price with agorot by the bundle total
