@@ -5,8 +5,8 @@
    - "grid" (product page, host has data-reviews-layout="grid"): a heading bar,
      a masonry of white review cards (photo cards show the photo on top) and an
      "עוד ביקורות" button.
-   CONTENT INTEGRITY: names, texts, ratings and photos are printed exactly as given.
-   No "verified" marks. No count and no average until REVIEW_SUMMARY is set.
+   CONTENT INTEGRITY: names, texts and photos are printed exactly as given.
+   No star ratings, no "verified" marks. No count and no average until REVIEW_SUMMARY is set.
    Data source: docs/content/reviews-real.json (copied verbatim).
    ========================================================================== */
 
@@ -15,35 +15,35 @@
 import { cdnUrl, srcsetAttrs } from "./layout-util.js";
 
 export const REVIEWS = [
-  {"name": "איתי כ׳", "rating": 5, "text": "יש לי ילדים קטנים ורציתי שיהיה לנו פילטר במקלחת. בינתיים ממש מרוצים, גם הזרם מעולה."},
-  {"name": "תמר א׳", "rating": 5, "text": "התקנתי לבד בלי שום בעיה. באמת עניין של דקה."},
-  {"name": "מאיה ר׳", "rating": 5, "text": "החלפתי עכשיו פילטר בפעם הראשונה אחרי שלושה חודשים. ממש פשוט, לא צריך להחליף את כל הראש שזה נחמד."},
-  {"name": "מיכל א׳", "rating": 5, "text": "נראה אפילו יותר טוב מבתמונות. השחור ממש יפה באמבטיה שלנו"},
-  {"name": "מעיין ש׳", "rating": 5, "text": "אהבנו את הראשון אז הזמנתי עוד אחד להורים שלי :)"},
-  {"name": "בר ב'", "rating": 5, "text": "ממליץ בחום, קנייה חשובה וטובה לשמירה על העור"},
-  {"name": "יעל י'", "rating": 5, "text": "ליאנה ולצוות מיילי, תודה רבה! כיף לראות אנשים שבאמת אכפת להם מהמוצר שהם מוכרים. מאחלת לכם המון הצלחה ❤️"},
-  {"name": "שירה פ׳", "rating": 5, "text": "שווה לגמרי"},
-  {"name": "תומר א׳", "rating": 5, "text": "אחלה מוצר"}
+  {"name": "איתי כ׳", "text": "יש לי ילדים קטנים ורציתי שיהיה לנו פילטר במקלחת. בינתיים ממש מרוצים, גם הזרם מעולה."},
+  {"name": "תמר א׳", "text": "התקנתי לבד בלי שום בעיה. באמת עניין של דקה."},
+  {"name": "מאיה ר׳", "text": "החלפתי עכשיו פילטר בפעם הראשונה אחרי שלושה חודשים. ממש פשוט, לא צריך להחליף את כל הראש שזה נחמד."},
+  {"name": "מיכל א׳", "text": "נראה אפילו יותר טוב מבתמונות. השחור ממש יפה באמבטיה שלנו"},
+  {"name": "מעיין ש׳", "text": "אהבנו את הראשון אז הזמנתי עוד אחד להורים שלי :)"},
+  {"name": "בר ב'", "text": "ממליץ בחום, קנייה חשובה וטובה לשמירה על העור"},
+  {"name": "יעל י'", "text": "ליאנה ולצוות מיילי, תודה רבה! כיף לראות אנשים שבאמת אכפת להם מהמוצר שהם מוכרים. מאחלת לכם המון הצלחה ❤️"},
+  {"name": "שירה פ׳", "text": "שווה לגמרי"},
+  {"name": "תומר א׳", "text": "אחלה מוצר"}
 ];
 
-/* Customer photos: { name, photo, text?, rating?, alt? }. The photo row shows only
+/* Customer photos: { name, photo, text?, alt? }. The photo row shows only
    when there are at least 4 entries. Real customer photos only, never generated. */
 // Owner confirmed (2026-12-03) these are real photos sent by these customers. The 3 AI-generated
 // images from the old site (איתי כ׳, דניאל מ׳, שירה פ׳) are deliberately NOT included.
 export const PHOTO_REVIEWS = [
-  { name: 'נועה ל׳', photo: 'assets/img/review-photo-noa.webp', rating: 5 },
-  { name: 'מיכל א׳', photo: 'assets/img/review-photo-michal.webp', rating: 5 },
-  { name: 'יעל י', photo: 'assets/img/review-photo-yael.webp', rating: 5 },
-  { name: 'אור ב׳', photo: 'assets/img/review-photo-or.webp', rating: 5 },
-  { name: 'רועי ב׳', photo: 'assets/img/review-photo-roi.webp', rating: 5 },
-  { name: 'מאיה ר׳', photo: 'assets/img/review-photo-maya.webp', rating: 5 },
-  { name: 'תמר א׳', photo: 'assets/img/review-photo-tamar.webp', rating: 5 },
+  { name: 'נועה ל׳', photo: 'assets/img/review-photo-noa.webp' },
+  { name: 'מיכל א׳', photo: 'assets/img/review-photo-michal.webp' },
+  { name: 'יעל י', photo: 'assets/img/review-photo-yael.webp' },
+  { name: 'אור ב׳', photo: 'assets/img/review-photo-or.webp' },
+  { name: 'רועי ב׳', photo: 'assets/img/review-photo-roi.webp' },
+  { name: 'מאיה ר׳', photo: 'assets/img/review-photo-maya.webp' },
+  { name: 'תמר א׳', photo: 'assets/img/review-photo-tamar.webp' },
 ];
 
 /* Review summary (average + count) for the heading. DISABLED ON PURPOSE.
    Pending the owner's decision about the review photos, no number is shown.
    While this is null the section renders no average and no count anywhere.
-   To enable later: { average: 4.9, count: 23 } (real figures only). */
+   To enable later: { average, count } from real review data only. */
 export const REVIEW_SUMMARY = null;
 
 const MIN_PHOTOS = 4;
@@ -53,10 +53,6 @@ const GRID_MIN_COL = 240;    /* narrowest masonry column */
 let seq = 0;
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const stars = (r, cls = '') => {
-  const n = Math.max(0, Math.min(5, Math.round(Number(r) || 0)));
-  return n ? `<span class="rv__stars ${cls}" role="img" aria-label="${n} מתוך 5 כוכבים" style="--n:${n}"></span>` : '';
-};
 const summary = () => {
   const s = REVIEW_SUMMARY;
   if (!s || !(Number(s.count) > 0) || !Number.isFinite(Number(s.average))) return null;
@@ -83,7 +79,7 @@ function photoRail(pics) {
       <div class="rv__pcard" role="group" aria-roledescription="שקופית" aria-label="${i + 1} מתוך ${total}">
         <button type="button" class="rv__ph" aria-haspopup="dialog" data-rv-open="${i}">
           <img class="rv__img" src="${esc(cdnUrl(p.photo, 480))}"${srcsetAttrs(p.photo, 720, '(min-width: 1140px) 213px, (min-width: 750px) 19vw, clamp(200px, 59vw, 260px)')} alt="${esc(photoAlt(p))}" width="720" height="960" loading="lazy" decoding="async">
-          <span class="rv__cap">${p.name ? `<span class="rv__name">${esc(p.name)}</span>` : ''}${stars(p.rating, 'rv__stars--cap')}</span>
+          <span class="rv__cap">${p.name ? `<span class="rv__name">${esc(p.name)}</span>` : ''}</span>
         </button>
       </div>`).join('');
   return `
@@ -102,7 +98,7 @@ function quoteRail(quotes) {
   const slides = quotes.map((q, i) => `
         <figure class="rv__q" role="group" aria-roledescription="שקופית" aria-label="${i + 1} מתוך ${total}" data-rv-slide>
           <blockquote class="rv__bq"><p class="rv__qt">${esc(q.text)}</p></blockquote>
-          <figcaption class="rv__qf">${stars(q.rating, 'rv__stars--q')}${q.name ? `<span class="rv__qn">${esc(q.name)}</span>` : ''}</figcaption>
+          <figcaption class="rv__qf">${q.name ? `<span class="rv__qn">${esc(q.name)}</span>` : ''}</figcaption>
         </figure>`).join('');
   return `
     <div class="rv__quotes" role="region" aria-roledescription="קרוסלה" aria-label="חוות דעת של לקוחות" data-rv-quotes>
@@ -121,9 +117,8 @@ function carouselMarkup({ quotes, pics, showPhotos, heading, headingId }) {
   return `
   <div class="rv rv--carousel" dir="rtl">
     <div class="rv__band">
-      <span class="rv__stars rv__stars--band" style="--n:5" aria-hidden="true"></span>
       <h2 class="rv__h" id="${esc(headingId)}">${esc(heading)}</h2>${s ? `
-      <p class="rv__sum">(<bdi>${s.count}</bdi> ביקורות · <bdi>${s.avg}</bdi> מתוך 5)</p>` : ''}
+      <p class="rv__sum">(<bdi>${s.avg}</bdi> מתוך 5, <bdi>${s.count}</bdi> ביקורות)</p>` : ''}
     </div>${showPhotos ? photoRail(pics) : ''}${quotes.length ? quoteRail(quotes) : ''}${showPhotos ? dialogMarkup() : ''}
   </div>`;
 }
@@ -151,12 +146,12 @@ function gridCard(it) {
         <button type="button" class="rv__cimg" aria-haspopup="dialog" aria-label="הגדלת ${esc(photoAlt(d))}" data-rv-open="${it.i}">
           <img class="rv__img" src="${esc(cdnUrl(d.photo, 480))}"${srcsetAttrs(d.photo, 720, '(min-width: 1140px) 256px, (min-width: 600px) 45vw, 92vw')} alt="${esc(photoAlt(d))}" width="720" height="960" loading="lazy" decoding="async">
         </button>
-        <div class="rv__cbody">${name}${stars(d.rating, 'rv__stars--card')}${d.text ? `<p class="rv__ct">${esc(d.text)}</p>` : ''}</div>
+        <div class="rv__cbody">${name}${d.text ? `<p class="rv__ct">${esc(d.text)}</p>` : ''}</div>
       </article>`;
   }
   return `
       <article class="rv__card">
-        <div class="rv__cbody">${name}${stars(d.rating, 'rv__stars--card')}<p class="rv__ct">${esc(d.text)}</p></div>
+        <div class="rv__cbody">${name}<p class="rv__ct">${esc(d.text)}</p></div>
       </article>`;
 }
 
@@ -166,7 +161,7 @@ function gridMarkup({ items, pics, heading, headingId }) {
   <div class="rv rv--grid" dir="rtl">
     <div class="rv__bar">
       <h2 class="rv__gh" id="${esc(headingId)}">${esc(heading)}</h2>${s ? `
-      <p class="rv__gsum"><span class="rv__stars rv__stars--sum" style="--n:${Math.round(Number(s.avg))}" aria-hidden="true"></span><span><bdi>${s.count}</bdi> ביקורות · <bdi>${s.avg}</bdi> מתוך 5</span></p>` : ''}
+      <p class="rv__gsum"><span><bdi>${s.avg}</bdi> מתוך 5, <bdi>${s.count}</bdi> ביקורות</span></p>` : ''}
     </div>
     <div class="rv__grid" data-rv-grid></div>
     <template data-rv-cards>${items.map(gridCard).join('')}</template>
@@ -372,7 +367,7 @@ function initDialog(root, pics) {
     const p = pics[Number(b.dataset.rvOpen)];
     if (!p) return;
     opener = b;
-    dinfo.innerHTML = `${p.name ? `<p class="rv__dn">${esc(p.name)}</p>` : ''}${p.rating ? `<div class="rv__ds">${stars(p.rating, 'rv__stars--card')}</div>` : ''}${p.text ? `<p class="rv__dt">${esc(p.text)}</p>` : ''}`;
+    dinfo.innerHTML = `${p.name ? `<p class="rv__dn">${esc(p.name)}</p>` : ''}${p.text ? `<p class="rv__dt">${esc(p.text)}</p>` : ''}`;
     const im = b.querySelector('.rv__img');
     dimg.alt = im ? im.alt : '';
     dimg.src = p.photoFull || cdnUrl(p.photo, 720);

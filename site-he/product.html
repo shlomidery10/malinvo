@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ראש המקלחת המסנן | MEYLI</title>
-  <meta name="description" content="ראש מקלחת עם פילטר בתוך הידית, לזרם מלא ונעים ופחות ריח כלור. תופס חול, חלודה ומשקעים. משלוח חינם ממלאי בארץ, 30 יום להחליט.">
+  <meta name="description" content="ראש מקלחת עם פילטר בתוך הידית, לזרם מלא ונעים, ומיועד להפחית ריח כלור. תופס חול, חלודה ומשקעים. משלוח חינם ממלאי בארץ, 30 יום להחליט.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -11,7 +11,7 @@
   <meta property="og:site_name" content="MEYLI">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ראש המקלחת המסנן | MEYLI">
-  <meta property="og:description" content="ראש מקלחת עם פילטר בתוך הידית, לזרם מלא ונעים ופחות ריח כלור. תופס חול, חלודה ומשקעים. משלוח חינם ממלאי בארץ, 30 יום להחליט.">
+  <meta property="og:description" content="ראש מקלחת עם פילטר בתוך הידית, לזרם מלא ונעים, ומיועד להפחית ריח כלור. תופס חול, חלודה ומשקעים. משלוח חינם ממלאי בארץ, 30 יום להחליט.">
   <meta property="og:image" content="assets/img/og-meyli.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,8 +34,8 @@
       <div class="pdp-head">
         <h1 class="pdp-buy__title" id="pdp-title" data-p-title>ראש המקלחת המסנן</h1>
         <p class="pdp-buy__lead" data-p-lead>מקלחת שמרגישה נקייה יותר</p>
-        <p class="pdp-price" data-p-price><span class="pdp-price__from"><bdi dir="ltr">₪349</bdi></span><span class="pdp-price__trust" data-p-trust>משלוח חינם ממלאי בארץ · 30 יום להחליט</span></p>
-        <p class="pdp-buy__text" data-p-text>זרם מלא ונעים בכל מקלחת. הפילטר בתוך הידית מפחית טעם וריח של כלור ותופס חול, חלודה ומשקעים.</p>
+        <p class="pdp-price" data-p-price><span class="pdp-price__from"><bdi dir="ltr">₪349</bdi></span></p>
+        <p class="pdp-buy__text" data-p-text>זרם מלא ונעים בכל מקלחת. הפילטר בתוך הידית מיועד להפחית טעם וריח של כלור ותופס חול, חלודה ומשקעים.</p>
       </div>
 
       <!-- Gallery: start side (right in RTL) -->
@@ -81,18 +81,12 @@
             <div class="pdp-acards pdp-acards--2" role="radiogroup" aria-label="כמה פילטרים בערכה" data-kits></div>
           </fieldset>
 
-          <dl class="pdp-summary" aria-live="polite" data-summary>
-            <div><dt data-sum-label>ראש המקלחת המסנן</dt><dd><bdi dir="ltr" data-sum-base>₪349</bdi></dd></div>
-            <div data-sum-addon-row hidden><dt data-sum-addon-label>פילטרים נוספים</dt><dd><bdi dir="ltr" data-sum-addon>₪0</bdi></dd></div>
-            <div data-sum-save-row><dt>חוסכים</dt><dd class="pdp-summary__save"><bdi dir="ltr" data-sum-save>₪0</bdi></dd></div>
-            <div><dt>משלוח</dt><dd>חינם</dd></div>
-            <div class="pdp-summary__total"><dt>סה״כ</dt><dd><bdi dir="ltr" data-sum-total>₪349</bdi></dd></div>
-          </dl>
+          <p class="visually-hidden" aria-live="polite" data-sum-sr></p>
 
           <!-- product-form__buttons: the wrapper class BundleUp looks for to find the add-to-cart button -->
           <div class="product-form__buttons" style="display: contents">
           <button type="submit" name="add" class="pdp-cta" data-add-main>
-            <span>להוספה לסל</span> · <bdi dir="ltr" data-price-total>₪349</bdi>
+            <span>להוספה לסל</span><bdi class="cta-price" dir="ltr" data-price-total>₪349</bdi>
           </button>
           </div>
           <!-- Payment trust: lock line + the store's real payment icons (theme-src/snippets/meyli-payment-icons.liquid; the build swaps this marker for it) -->
@@ -108,9 +102,8 @@
         </form>
 
         <div class="pdp-soon" data-soon hidden>
-          <p class="pdp-soon__badge"><span class="badge badge--paper">בקרוב</span></p>
           <p class="pdp-soon__text">המוצר הזה עוד לא זמין להזמנה. נשמח לעדכן אתכם כשיגיע.</p>
-          <button type="button" class="pdp-cta" data-notify>עדכנו אותי</button>
+          <div data-notify-slot></div>
           <a class="pdp-soon__link" href="product.html?id=head">בינתיים, לראש המקלחת</a>
         </div>
       </div>
@@ -147,7 +140,7 @@
             <ul class="pdp-bullets">
               <li>זרם מלא ואחיד, בכל מקלחת</li>
               <li>מתברג לצינור הקיים בדקה, בלי כלים ובלי אינסטלטור</li>
-              <li>פחות טעם וריח של כלור</li>
+              <li>מיועד להפחית טעם וריח של כלור</li>
               <li>הפילטר תופס חול, חלודה ומשקעים מהצנרת</li>
               <li>הברגה סטנדרטית של <bdi>½</bdi> אינץ׳, מתאימה לרוב המקלחות בישראל</li>
               <li>מתלה בהדבקה, בלי קידוחים</li>
@@ -174,7 +167,7 @@
               <li>מבריגים את ראש המקלחת ביד, לצינור הקיים או לזה שבקופסה.</li>
               <li>מדביקים את המתלה לקיר ותולים.</li>
             </ol>
-            <p>הפילטר כבר בתוך הידית, מוכן לשימוש. כל ההתקנה לוקחת בערך דקה.</p>
+            <p>הפילטר כבר בתוך הידית, מוכן לשימוש. ההתקנה פשוטה, ביד.</p>
           </div>
         </details>
         <details>
@@ -215,7 +208,7 @@
           </header>
           <ol class="pdp-water__list">
             <li><span class="pdp-circ" aria-hidden="true">1</span><div><h3>בד סינון כפול</h3><p>תופס חול, חלודה ומשקעים מהצנרת.</p></div></li>
-            <li><span class="pdp-circ" aria-hidden="true">2</span><div><h3>פחם פעיל</h3><p>מפחית טעם וריח של כלור.</p></div></li>
+            <li><span class="pdp-circ" aria-hidden="true">2</span><div><h3>פחם פעיל</h3><p>מיועד להפחית טעם וריח של כלור.</p></div></li>
             <li><span class="pdp-circ" aria-hidden="true">3</span><div><h3>שכבת ליטוש</h3><p>תופסת משקעים לפני שהמים יוצאים מהראש.</p></div></li>
           </ol>
         </div>
@@ -233,7 +226,6 @@
     <section class="pdp-sec pdp-pro" aria-labelledby="pro-title" data-head-only>
       <div class="pdp-narrow">
         <header class="pdp-pro__head">
-          <p class="eyebrow">השוואה הוגנת</p>
           <h2 class="pdp-h2" id="pro-title">לסנן את מי המקלחת, בלי אינסטלטור</h2>
           <p class="pdp-pro__text">מערכת סינון לכל הבית מותקנת על קו המים הראשי ומסננת את כל הברזים. פתרון טוב, עם מחיר והתקנה בהתאם.</p>
           <p class="pdp-pro__text">ראש המקלחת מסנן רק את המים שאתם מתקלחים בהם, ומתברג על הצינור הקיים בדקה.</p>
@@ -242,11 +234,11 @@
           <thead><tr><td></td><th scope="col">מערכת סינון לכל הבית</th><th scope="col" class="is-ours">ראש המקלחת של <bdi>MEYLI</bdi></th></tr></thead>
           <tbody>
             <tr><th scope="row">מה מסונן</th><td>כל המים בבית</td><td class="is-ours">המים במקלחת</td></tr>
-            <tr><th scope="row">מחיר</th><td>מ־<bdi dir="ltr">₪1,250</bdi> + התקנה</td><td class="is-ours"><bdi dir="ltr">₪349</bdi></td></tr>
+            <tr><th scope="row">מחיר</th><td>לפי הצעת ספק</td><td class="is-ours"><bdi dir="ltr">₪349</bdi></td></tr>
             <tr><th scope="row">התקנה</th><td>אינסטלטור, ליד שעון המים</td><td class="is-ours">מתברג בדקה, בלי כלים</td></tr>
           </tbody>
         </table>
-        <p class="pdp-pro__note">המחירים נבדקו בדצמבר 2026 באתרי ספקים ישראליים; ראש המקלחת אינו מחליף מערכת לכל הבית.</p>
+        <p class="pdp-pro__note">המחירים נאספו בדצמבר 2026 מאתרי ספקים ישראליים; ראש המקלחת לא מחליף מערכת לכל הבית.</p>
       </div>
     </section>
 
@@ -282,7 +274,7 @@
         </svg>
         <div class="pdp-guar__body">
           <h2 class="pdp-h2" id="guar-title"><bdi>30</bdi> יום להחליט. גם אחרי ההתקנה.</h2>
-          <p class="pdp-guar__text">מתקינים, מתקלחים כמה שבועות ומרגישים בעצמכם. אם זה לא בשבילכם, כותבים לנו עם מספר ההזמנה ומחזירים את ראש המקלחת. את מחיר הראש, <bdi dir="ltr">₪349</bdi> לכל ראש, נחזיר לאמצעי התשלום שלכם תוך <bdi>14</bdi> יום מההודעה.</p>
+          <p class="pdp-guar__text">מתקינים, מתקלחים כמה שבועות ומרגישים בעצמכם. אם זה לא בשבילכם, כותבים לנו עם מספר ההזמנה ומחזירים את ראש המקלחת. את מחיר הראש (<bdi>₪349</bdi>) נחזיר לאמצעי התשלום שלכם תוך <bdi>14</bdi> יום מקבלת ההודעה.</p>
           <p class="pdp-guar__fine">מחזירים את ראש המקלחת עם הצינור, המתלה והפילטר שהגיעו איתו. פילטרים נוספים וערכות פילטרים אינם ניתנים להחזרה. משלוח ההחזרה על חשבונכם, ואם המוצר פגום, עלינו. כל הפרטים ב<a href="policies.html#returns">מדיניות ההחזרות</a>.</p>
           <p class="pdp-guar__cta"><a class="btn btn--primary" href="#pdp-buy">לבחירת חבילה וצבע</a></p>
         </div>
@@ -295,7 +287,7 @@
       <h2 class="pdp-h2 pdp-h2--center" id="faq-title">שאלות נפוצות</h2>
       <div class="pdp-narrow pdp-acc pdp-acc--faq">
         <details><summary><span>זה יתאים למקלחת שלי?</span></summary><div class="pdp-acc__body"><p>ההברגה היא <bdi>½</bdi> אינץ׳ סטנדרטית, שמתאימה לרוב המקלחות בישראל. לא בטוחים? אפשר לשלוח לנו תמונה במייל, <a href="mailto:support.meyli@gmail.com"><bdi dir="ltr">support.meyli@gmail.com</bdi></a>.</p></div></details>
-        <details><summary><span>צריך אינסטלטור או כלים?</span></summary><div class="pdp-acc__body"><p>לא. מבריגים את ראש המקלחת לצינור הקיים ביד. זה לוקח בערך דקה. המתלה נדבק לקיר, בלי קידוחים.</p></div></details>
+        <details><summary><span>צריך אינסטלטור או כלים?</span></summary><div class="pdp-acc__body"><p>לא. מבריגים את ראש המקלחת לצינור הקיים ביד. ההתקנה פשוטה. המתלה נדבק לקיר, בלי קידוחים.</p></div></details>
         <details><summary><span>איך הזרם?</span></summary><div class="pdp-acc__body"><p>מלא ואחיד. לראש יש מצב זרם אחד, ואת התחושה בודקים במקלחת שלכם: יש 30 יום להחליט, גם אחרי ההתקנה.</p></div></details>
         <details><summary><span>ואם זה לא מתאים לנו?</span></summary><div class="pdp-acc__body"><p>יש לכם 30 יום להחליט, גם אחרי ההתקנה. כל הפרטים ב<a href="policies.html">מדיניות ההחזרות</a>.</p></div></details>
         <details><summary><span>כמה זמן לוקח המשלוח?</span></summary><div class="pdp-acc__body"><p>המשלוח חינם, ממלאי בארץ, לכל הארץ. מגיע תוך 7 ימי עסקים לכל היותר, וקישור למעקב נשלח ב־SMS.</p></div></details>
@@ -310,7 +302,7 @@
 
   <!-- Floating pill CTA (bottom center) -->
   <div class="pdp-float" data-float aria-hidden="true" inert>
-    <button type="button" class="pdp-float__btn" data-add-float><span data-float-label>להוספה לסל</span> · <bdi dir="ltr" data-price-total>₪349</bdi></button>
+    <button type="button" class="pdp-float__btn" data-add-float><span data-float-label>להוספה לסל</span><bdi class="cta-price" dir="ltr" data-price-total>₪349</bdi></button>
   </div>
 
   <div data-site-footer></div>

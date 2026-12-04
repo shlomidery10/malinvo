@@ -92,7 +92,7 @@ export function openShopifyCart() {
 
 /* ---------- Add ---------- */
 /* BundleUp reads the line property `_BU_main` (= the head's PRODUCT id) to apply
-   the 2/3-head bundle price. Every head line must carry it; the add-on (+3 filters)
+   the 2-head bundle price. Every head line must carry it; the add-on (+3 filters)
    and filter-kit lines must not. */
 export const BU_MAIN = "10904722702501";
 

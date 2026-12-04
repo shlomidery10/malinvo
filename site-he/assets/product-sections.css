@@ -2,9 +2,16 @@
    PDP — lower sections. Owned by: product agent. Logical properties only.
    ========================================================================== */
 
-.pdp-sec { padding-block: var(--section-y); }
+/* Section rhythm (Hallmark #5): each section owns only the space above it, so one seam is one
+   token (not two paddings stacked), and the rung follows importance: proof and the guarantee get
+   the loose rung, the photo strip and what follows it the tight one, the rest the default. */
+.pdp-sec { padding-block: var(--section-y) 0; }
+.pdp-sec:last-of-type { padding-block-end: var(--section-y); }
+.pdp-reviews, .pdp-guar { padding-block-start: var(--section-y-loose); }
+.pdp-compare { padding-block-start: var(--section-y-tight); }
 .pdp-sec--tight { padding-block: var(--s-5); }
-.pdp-sec--flush { padding-block: var(--s-6); }
+.pdp-sec--flush { padding-block: var(--section-y-tight) 0; }
+.pdp-kit .pdp-info[data-kit-only] { padding-block-end: var(--section-y); } /* the kit page has no FAQ below it */
 .pdp-narrow { max-inline-size: 774px; margin-inline: auto; padding-inline: var(--s-4); box-sizing: content-box; }
 .pdp-wide { max-inline-size: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
 .pdp-h2 { margin: 0; font-size: var(--fs-h2); font-weight: var(--fw-heading, 400); line-height: 1.12; }

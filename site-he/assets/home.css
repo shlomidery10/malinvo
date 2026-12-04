@@ -1,13 +1,12 @@
 /* ==========================================================================
    Home page. Owned by: home agent. Logical properties only (RTL first).
-   Order: hero -> what it does -> reviews -> how it works
-   -> 30 days + final action -> coming soon.
+   Order: hero -> trust bar -> what it does -> how it works -> final action.
    ========================================================================== */
 
 
 /* Every section sits on the same line as .container (base.css) and the header:
    one content edge per page (docs/design/02-ui-polish.md #6). */
-.h-values, .h-how, .h-close, .h-soon {
+.h-trust, .h-values, .h-how, .h-close {
   inline-size: 100%; max-inline-size: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto; padding-inline: var(--gutter);
 }
@@ -18,7 +17,7 @@
 }
 
 /* ---------- Buttons: the .btn--lg member of the one button family (base.css) ----------
-   Same size (52px), same hover (colour only: no lift, no shadow), same press (.97). */
+   Same size (52px), same hover (colour plus a 1px lift), same press (.97). */
 .h-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
   min-block-size: 52px; padding: 0 var(--s-6); border-radius: var(--r-pill);
@@ -34,6 +33,9 @@
   .h-btn--dark:hover { background: var(--c-ink-hover); }
   .h-btn--light:hover { background: var(--c-paper); }
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .h-btn:hover:not(:active) { transform: translateY(-1px); }
+}
 
 /* ---------- 1. Hero ---------- */
 .h-hero { padding-inline: var(--gutter); } /* full-bleed frame on the page edge */
@@ -41,7 +43,7 @@
   position: relative; overflow: hidden; isolation: isolate;
   display: flex; align-items: flex-end;
   border-radius: var(--r-md); background: var(--c-dark);
-  min-block-size: clamp(560px, calc(100svh - var(--announce-h) - var(--header-h) - 20px), 720px);
+  min-block-size: clamp(520px, calc(100svh - var(--announce-h) - var(--header-h) - 20px), 720px);
 }
 .h-hero__media.ph { position: absolute; inset: 0; block-size: 100%; aspect-ratio: auto; --ph-radius: 0; z-index: -1; }
 .h-hero__media .ph__img { object-position: 50% 30%; }
@@ -59,6 +61,9 @@
 }
 .h-hero__text { margin: 12px 0 0; max-inline-size: 34ch; font-size: var(--fs-md); line-height: 1.45; color: rgb(255 255 255 / .9); text-wrap: pretty; }
 .h-hero__price { margin: 16px 0 0; font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.3; }
+.h-hero__price span { display: block; }
+.h-hero__price span + span { margin-block-start: 4px; }
+.h-hero__was { margin-inline-start: 8px; color: rgb(255 255 255 / .7); text-decoration: line-through; font-weight: var(--fw-reg); }
 .h-hero__btn { margin-block-start: 18px; align-self: stretch; }
 
 /* one entrance on load */
@@ -70,7 +75,7 @@
   .h-hero__content > :nth-child(4) { animation-delay: 210ms; }
 }
 @keyframes h-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes h-settle { from { transform: scale(1.04); } to { transform: none; } }
+@keyframes h-settle { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 
 @media (min-width: 990px) {
   .h-hero__card { align-items: center; min-block-size: 0; block-size: clamp(560px, calc(100svh - var(--announce-h) - var(--header-h) - 24px), 660px); border-radius: var(--r-lg); }
@@ -83,7 +88,20 @@
   .h-hero__btn { align-self: flex-start; margin-block-start: 24px; }
 }
 
-/* ---------- 2. What it does ---------- */
+/* ---------- 2. Trust bar ---------- */
+.h-trust { padding-block: 20px 0; }
+.h-trust__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.h-trust__item {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+  border-radius: var(--r-md); background: var(--c-paper); border: 1px solid var(--c-line);
+  font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.35; color: var(--c-ink);
+}
+.h-trust__item svg { flex: none; inline-size: 24px; block-size: 24px; fill: none; stroke: var(--c-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 750px) {
+  .h-trust__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+}
+
+/* ---------- 3. What it does ---------- */
 .h-values { padding-block: 28px 0; }
 .h-values__list {
   list-style: none; margin: 0; padding: 0;
@@ -98,12 +116,8 @@
   .h-values__item + .h-values__item { border-inline-start: 1px solid var(--c-line); }
 }
 
-/* ---------- 4. Reviews (markup + styles from reviews.js / reviews.css) ---------- */
-/* proof right after the buy box: the tight rung */
-.h-reviews { margin-block-start: var(--section-y-tight); }
-
-/* ---------- 5. How it works ---------- */
-.h-how { padding-block: 0; } /* the reviews host ends on its own var(--section-y) */
+/* ---------- 4. How it works ---------- */
+.h-how { padding-block: 0; }
 .h-how__head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .h-how__sub { margin: 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); }
 .h-how__steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
@@ -127,9 +141,31 @@
 }
 @media (min-width: 990px) { .h-how__steps { gap: 24px; } .h-step__ph { --ph-radius: var(--r-lg); } }
 
-/* ---------- 6. 30 days + final action ---------- */
-/* the closing promise gets the most air, then the footer */
-.h-close { padding-block: var(--section-y-loose) var(--section-y); }
+/* ---------- 2b. Product grid (4 slots; the section stays hidden until products exist) ---------- */
+.h-shop { inline-size: 100%; max-inline-size: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding: 40px var(--gutter) 0; }
+.h-shop__head { display: flex; justify-content: center; margin-block-end: 24px; }
+.h-shop__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.h-shop__slot { min-block-size: 240px; border-radius: var(--r-md); background: var(--c-paper); }
+@media (min-width: 990px) {
+  .h-shop { padding-block-start: 56px; }
+  .h-shop__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .h-shop__slot { min-block-size: 360px; border-radius: var(--r-lg); }
+}
+
+/* ---------- 2c. Video strip (three clips; hidden until the files exist) ---------- */
+.h-videos { inline-size: 100%; max-inline-size: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding: 40px var(--gutter) 0; }
+.h-videos__grid { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+.h-videos__item video { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 9 / 16; border-radius: var(--r-md); background: var(--c-paper); object-fit: cover; }
+@media (min-width: 750px) {
+  .h-videos__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+}
+@media (min-width: 990px) {
+  .h-videos { padding-block-start: 56px; }
+  .h-videos__item video { border-radius: var(--r-lg); }
+}
+
+/* ---------- 5. Final action ---------- */
+.h-close { padding-block: var(--section-y-loose) 0; }
 .h-close__card { display: grid; overflow: hidden; border-radius: var(--r-md); background: var(--c-paper); }
 .h-close__media { --ar: 4/3; --ph-radius: 0; }
 .h-close__text { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 20px 28px; }
@@ -146,23 +182,6 @@
   .h-close__list li { font-size: var(--fs-md); }
   .h-close__btn { align-self: flex-start; }
 }
-
-/* ---------- 7. Coming soon ---------- */
-/* Two paper cards: line icon, name, one line, and a real email signup (notify.js, base.css .notify).
-   Sits above the closing promise (Hallmark #8), on the tight rung (a minor section). */
-.h-soon { padding-block: var(--section-y-tight) 0; }
-.h-soon__title { margin: 0 0 clamp(24px, 1rem + 1.5vw, 40px); }
-.h-soon__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.h-soon__item {
-  display: flex; flex-direction: column; align-items: flex-start;
-  padding: clamp(24px, 1rem + 1.2vw, 36px); border-radius: var(--r-lg); background: var(--c-paper);
-}
-.h-soon__ic { inline-size: 44px; block-size: 44px; margin-block-end: 20px; fill: none; stroke: var(--c-ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.h-soon__name { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-heading); line-height: 1.25; }
-.h-soon__sub { margin: 6px 0 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); }
-.h-soon__item .notify { margin-block-start: var(--s-4); }
-@media (min-width: 750px) { .h-soon__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
-@media (min-width: 990px) { .h-soon__list { gap: 24px; } }
 
 @media (prefers-reduced-motion: reduce) {
   .h-btn, .h-btn:hover { transition: none; transform: none; }

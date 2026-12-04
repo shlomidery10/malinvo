@@ -66,6 +66,9 @@
 }
 .header__start, .header__end { display: flex; align-items: center; gap: 4px; }
 .header__end { justify-content: flex-end; }
+/* header icons read as the main tools, as on HELLO KLEAN: 28px glyphs in 44px tap targets */
+.header__bar .icon-btn { display: inline-grid; place-items: center; color: var(--c-ink); }
+.header__bar .icon-btn .icon { inline-size: 28px; block-size: 28px; }
 /* Wordmark: inline SVG (fill: currentColor). Height drives size; the
    aspect-ratio reserves the width before paint, so there is no layout shift.
    The drop accent sits at the top edge of the viewBox: no overflow clipping. */

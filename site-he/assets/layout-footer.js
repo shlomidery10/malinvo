@@ -69,7 +69,7 @@ function footerHtml() {
     <div class="footer__bottom">
       <div class="footer__brand">
         <a class="footer__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}</a>
-        <p>© <bdi>${year}</bdi> <bdi>MEYLI</bdi> · מותג ישראלי</p>
+        <p>© <bdi>${year}</bdi> <bdi>MEYLI</bdi>, מותג ישראלי</p>
       </div>
       <div class="footer__social">
         <a href="#" data-soon aria-label="אינסטגרם">${ICONS.instagram}</a>

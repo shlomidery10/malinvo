@@ -1,7 +1,7 @@
 /* ==========================================================================
    Cart drawer, toast, and the window.Store API. Owned by: foundation agent.
    Cart persists in localStorage ("store.cart.v3"). `head` lines are bundles:
-   qty = heads (1-3), addon 0|3 filters per head, price from priceFor() in products.js.
+   qty = heads (1-2), addon 0|3 filters per head, price from priceFor() in products.js.
    `filters-3` lines carry kit 3|6 (filters per kit).
    ========================================================================== */
 import { ICONS } from "./icons.js";
@@ -33,7 +33,7 @@ export function toast(message, { icon = "check", duration = 3200 } = {}) {
 
 /* ---------- State ---------- */
 /* Line shape: { id, title, variant (color title), qty, addon, kit, unit, price, image }
-   For bundle products (`head`) qty = number of heads (1-3) and `price` is the
+   For bundle products (`head`) qty = number of heads (1-2) and `price` is the
    table price for the whole line (priceFor). Otherwise price = unit * qty. */
 const isBundle = (id) => Boolean(getProduct(id)?.bundle);
 const maxQty = (id) => (isBundle(id) ? MAX_HEADS : MAX_QTY);
@@ -81,7 +81,7 @@ const drawerHtml = () => `
     <div class="drawer__foot" data-cart-foot></div>
   </aside>`;
 
-/* One fact per line (no middle-dot meta string): "שחור מט" / "2 ראשים" / "ערכת שנה" / "חוסכים ₪99" */
+/* One fact per line (no middle-dot meta string): "שחור מט" / "2 ראשים" / "ערכת שנה" / "חוסכים ₪199" */
 function metaLine(i) {
   const parts = [];
   if (i.variant) parts.push(esc(i.variant));

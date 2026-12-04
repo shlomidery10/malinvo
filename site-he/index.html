@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MEYLI - ראש מקלחת עם פילטר בידית</title>
-  <meta name="description" content="ראש מקלחת עם פילטר בתוך הידית, לזרם מלא ונעים ופחות ריח כלור. תופס חול, חלודה ומשקעים מהצנרת. מתקינים בדקה, משלוח חינם ממלאי בארץ.">
+  <meta name="description" content="ראש מקלחת עם פילטר בתוך הידית, לזרם מלא ונעים, ומיועד להפחית ריח כלור. תופס חול, חלודה ומשקעים מהצנרת. מתקינים ביד, בלי כלים. משלוח חינם ממלאי בארץ.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -11,16 +11,13 @@
   <meta property="og:site_name" content="MEYLI">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MEYLI - ראש מקלחת עם פילטר בידית">
-  <meta property="og:description" content="ראש מקלחת עם פילטר בתוך הידית, שתופס חול, חלודה ומשקעים ומפחית טעם וריח של כלור. מתקינים בדקה. משלוח חינם ממלאי בארץ.">
+  <meta property="og:description" content="ראש מקלחת עם פילטר בתוך הידית, שתופס חול, חלודה ומשקעים ומיועד להפחית טעם וריח של כלור. מתקינים ביד, בלי כלים. משלוח חינם ממלאי בארץ.">
   <meta property="og:image" content="assets/img/og-meyli.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" as="image" href="assets/img/hand-stream-black-portrait.webp" media="(max-width: 989px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/hand-stream-black-wide.webp" media="(min-width: 990px)" fetchpriority="high">
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/home.css">
-  <link rel="stylesheet" href="assets/reviews.css">
 </head>
 <body data-page="home">
   <div data-site-header></div>
@@ -30,31 +27,78 @@
     <!-- 1. Hero: what it is, why, the offer, one action -->
     <section class="h-hero" aria-labelledby="hero-title">
       <div class="h-hero__card">
-        <div class="ph ph--dark h-hero__media has-img"><picture><source media="(max-width: 989px)" srcset="assets/img/hand-stream-black-portrait.webp" width="1213" height="1600"><img class="ph__img" src="assets/img/hand-stream-black-wide.webp" alt="יד אוחזת ראש מקלחת בשחור מט, זרם מים מלא באור בוקר" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+        <div class="ph ph--dark h-hero__media"><img class="ph__img" alt="יד אוחזת ראש מקלחת בשחור מט, זרם מים מלא באור בוקר" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async"></div>
         <div class="h-hero__content">
-          <h1 class="h-hero__title" id="hero-title">מקלחת שמרגישה נקייה יותר</h1>
-          <p class="h-hero__text">זרם מלא ונעים, בכל מקלחת. הפילטר בתוך הידית מפחית ריח כלור ותופס חול וחלודה מהצנרת.</p>
-          <p class="h-hero__price"><bdi>₪349</bdi> לראש, 2 ראשים ב־<bdi>₪599</bdi></p>
-          <a class="h-btn h-btn--light h-hero__btn" href="product.html?id=head">לבחירת חבילה וצבע</a>
+          <h1 class="h-hero__title" id="hero-title">זרם מלא, ומיועד להפחית ריח כלור, בכל מקלחת</h1>
+          <p class="h-hero__text">ראש מקלחת עם פילטר בתוך הידית. הוא תופס חול, חלודה ומשקעים מהצנרת. מתקינים ביד, בלי כלים.</p>
+          <p class="h-hero__price"><span><bdi>₪349</bdi> לראש אחד</span> <span>או 2 ראשים ב־<bdi>₪499</bdi> <s class="h-hero__was"><bdi>₪698</bdi></s> וחוסכים <bdi>₪199</bdi></span></p>
+          <a class="h-btn h-btn--light h-hero__btn" href="product.html?id=head">בחרו חבילה וצבע</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. What it does, in four short lines -->
+    <!-- 1b. Product grid for the 4 products: hidden until they exist; remove the hidden attribute then. -->
+    <section class="h-shop" aria-labelledby="shop-title" hidden>
+      <div class="h-shop__head">
+        <h2 class="h-title" id="shop-title">המוצרים שלנו</h2>
+      </div>
+      <ul class="h-shop__grid">
+        <li class="h-shop__slot" data-product-slot></li>
+        <li class="h-shop__slot" data-product-slot></li>
+        <li class="h-shop__slot" data-product-slot></li>
+        <li class="h-shop__slot" data-product-slot></li>
+      </ul>
+    </section>
+
+    <!-- 2a. Videos: drop the three clips into assets/videos/ and remove `hidden` -->
+    <section class="h-videos" aria-labelledby="videos-title" hidden>
+      <h2 class="h-title" id="videos-title">איך זה עובד</h2>
+      <ul class="h-videos__grid">
+        <li class="h-videos__item">
+          <video controls playsinline preload="metadata" aria-label="התקנת הפילטר" src="assets/videos/install.mp4"></video>
+        </li>
+        <li class="h-videos__item">
+          <video controls playsinline preload="metadata" aria-label="שימוש במקלחת" src="assets/videos/usage.mp4"></video>
+        </li>
+        <li class="h-videos__item">
+          <video controls playsinline preload="metadata" aria-label="החלפת פילטר" src="assets/videos/filter-replace.mp4"></video>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. Trust bar: only facts stated on the product, FAQ and policy pages -->
+    <section class="h-trust" aria-label="למה לקנות אצלנו">
+      <ul class="h-trust__list" data-reveal>
+        <li class="h-trust__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
+          <span>משלוח חינם ממלאי בארץ</span>
+        </li>
+        <li class="h-trust__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+          <span>30 יום להחליט, גם אחרי ההתקנה</span>
+        </li>
+        <li class="h-trust__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/></svg>
+          <span>שאלות במייל, א׳–ה׳ <bdi>9:00–18:00</bdi></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. What it does, in four short lines -->
     <section class="h-values" aria-labelledby="values-title">
       <h2 class="visually-hidden" id="values-title">מה מרגישים בכל מקלחת</h2>
-      <ul class="h-values__list">
+      <ul class="h-values__list" data-reveal>
         <li class="h-values__item">
           <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="8" rx="8" ry="3.5"/><path d="M10 14l-2 13M14 14l-.7 13M18 14l.7 13M22 14l2 13"/></svg>
           <span>זרם מלא ונעים</span>
         </li>
         <li class="h-values__item">
           <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="10"/><path d="M16 11v6l4 2.5M13 4h6"/></svg>
-          <span>מתקינים בדקה, בלי כלים</span>
+          <span>מתקינים ביד, בלי כלים</span>
         </li>
         <li class="h-values__item">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 6.5 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8.5 8-15z"/><path d="M12 20.5c.6 2 2.1 3.3 4 3.5"/></svg>
-          <span>פחות ריח של כלור</span>
+          <span>מיועד להפחית ריח כלור</span>
         </li>
         <li class="h-values__item">
           <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="4" width="10" height="24" rx="3"/><path d="M11 10h10M11 16h10M11 22h10"/></svg>
@@ -63,95 +107,51 @@
       </ul>
     </section>
 
-    <!-- 3. Customer reviews (rendered by assets/reviews.js) -->
-    <section class="mrv-host h-reviews" id="reviews" data-reviews></section>
-
     <!-- 4. How it works. Client slot: the install video (owner will shoot it) replaces the step photos when it exists. -->
     <section class="h-how" aria-labelledby="how-title">
       <div class="h-how__head" data-reveal>
-        <h2 class="h-title" id="how-title">מתקינים בדקה</h2>
+        <h2 class="h-title" id="how-title">מתקינים ביד</h2>
         <p class="h-how__sub">הברגה סטנדרטית של ½ אינץ׳, מתאימה לרוב המקלחות בארץ.</p>
       </div>
       <ol class="h-how__steps" data-reveal-group>
         <li class="h-step" data-reveal>
-          <div class="ph has-img h-step__ph"><img class="ph__img" src="assets/img/box-contents-black-square.webp" alt="ראש המקלחת בשחור מט ופילטר על משטח אבן" width="1200" height="1200" loading="lazy" decoding="async"></div>
-          <h3 class="h-step__title"><span class="h-step__n">1</span>מבריגים ביד</h3>
+          <div class="ph h-step__ph"><img class="ph__img" alt="ראש המקלחת בשחור מט ופילטר על משטח אבן" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <h3 class="h-step__title"><span class="h-step__n">1</span>מברגים ביד</h3>
           <p class="h-step__text">לצינור הקיים או לצינור שבקופסה. המתלה נדבק לקיר, בלי קידוחים.</p>
         </li>
         <li class="h-step" data-reveal>
-          <div class="ph has-img h-step__ph"><img class="ph__img" src="assets/img/stream-black-closeup-square.webp" alt="זרם מים מלא מראש המקלחת בשחור מט" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <div class="ph h-step__ph"><img class="ph__img" alt="זרם מים מלא מראש המקלחת בשחור מט" width="1200" height="1200" loading="lazy" decoding="async"></div>
           <h3 class="h-step__title"><span class="h-step__n">2</span>פותחים את המים</h3>
           <p class="h-step__text">הפילטר כבר בתוך הידית, מוכן לשימוש.</p>
         </li>
         <li class="h-step" data-reveal>
-          <div class="ph has-img h-step__ph"><img class="ph__img" src="assets/img/filter-in-hand-square.webp" alt="יד מחזיקה את הפילטר של ראש המקלחת" width="600" height="600" loading="lazy" decoding="async"></div>
+          <div class="ph h-step__ph"><img class="ph__img" alt="יד מחזיקה את הפילטר של ראש המקלחת" width="600" height="600" loading="lazy" decoding="async"></div>
           <h3 class="h-step__title"><span class="h-step__n">3</span>מחליפים פילטר</h3>
           <p class="h-step__text">כשהזרם נחלש או שריח הכלור חוזר. פותחים את הידית, מחליפים וסוגרים.</p>
         </li>
       </ol>
     </section>
 
-    <!-- 5. Coming soon (owner: the homepage keeps these two teasers). Each "עדכנו אותי" is a real Shopify customer form (assets/notify.js). -->
-    <section class="h-soon" aria-labelledby="soon-title">
-      <h2 class="h-title h-soon__title" id="soon-title" data-reveal>בקרוב ב־<bdi>MEYLI</bdi></h2>
-      <ul class="h-soon__list" data-reveal>
-        <li class="h-soon__item">
-          <svg class="h-soon__ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v8"/><path d="M10 14h28a2 2 0 0 1 2 2v1a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3v-1a2 2 0 0 1 2-2z"/><path d="M14 26l-1.5 6M20 26l-.5 9M28 26l.5 9M34 26l1.5 6M24 26v12"/></svg>
-          <h3 class="h-soon__name">ראש מקלחת גשם מסנן</h3>
-          <p class="h-soon__sub">לראש מקלחת קבוע בקיר</p>
-          <form class="notify" action="/contact" method="post" accept-charset="UTF-8" data-notify-form="rain" novalidate>
-            <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓">
-            <input type="hidden" name="contact[tags]" value="notify-rain">
-            <div class="notify__row">
-              <label class="visually-hidden" for="notify-rain-email">המייל שלכם, לעדכון על ראש מקלחת גשם מסנן</label>
-              <input class="notify__in" id="notify-rain-email" name="contact[email]" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="המייל שלכם" required aria-describedby="notify-rain-msg">
-              <button class="notify__btn" type="submit">עדכנו אותי</button>
-            </div>
-            <label class="notify__consent"><input type="checkbox" name="contact[accepts_marketing]" value="true"><span>אפשר לשלוח לי גם עדכונים והטבות במייל</span></label>
-            <p class="notify__msg" id="notify-rain-msg" role="alert" data-notify-msg hidden></p>
-          </form>
-        </li>
-        <li class="h-soon__item">
-          <svg class="h-soon__ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h9M31 24h9"/><rect x="17" y="17" width="14" height="14" rx="3"/><path d="M21 21v6M24 21v6M27 21v6"/></svg>
-          <h3 class="h-soon__name">פילטר מקלחת</h3>
-          <p class="h-soon__sub">מתחבר בין הקיר לראש הקיים</p>
-          <form class="notify" action="/contact" method="post" accept-charset="UTF-8" data-notify-form="inline" novalidate>
-            <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓">
-            <input type="hidden" name="contact[tags]" value="notify-inline">
-            <div class="notify__row">
-              <label class="visually-hidden" for="notify-inline-email">המייל שלכם, לעדכון על פילטר מקלחת</label>
-              <input class="notify__in" id="notify-inline-email" name="contact[email]" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="המייל שלכם" required aria-describedby="notify-inline-msg">
-              <button class="notify__btn" type="submit">עדכנו אותי</button>
-            </div>
-            <label class="notify__consent"><input type="checkbox" name="contact[accepts_marketing]" value="true"><span>אפשר לשלוח לי גם עדכונים והטבות במייל</span></label>
-            <p class="notify__msg" id="notify-inline-msg" role="alert" data-notify-msg hidden></p>
-          </form>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 6. Risk reversal + final call to action: the page ends on the promise and the action -->
+    <!-- 5. Risk reversal + final call to action -->
     <section class="h-close" aria-labelledby="close-title">
       <div class="h-close__card" data-reveal="media">
-        <div class="ph has-img h-close__media"><picture><source media="(min-width: 990px)" srcset="assets/img/heads-black-white-stone-3x2.webp" width="1600" height="1067"><img class="ph__img" src="assets/img/heads-black-white-stone-4x3.webp" alt="ראש המקלחת בשחור מט ובלבן מט על משטח אבן" width="1200" height="900" loading="lazy" decoding="async"></picture></div>
+        <div class="ph h-close__media"><img class="ph__img" alt="ראש המקלחת בשחור מט ובלבן מט על משטח אבן" width="1200" height="900" loading="lazy" decoding="async"></div>
         <div class="h-close__text">
           <h2 class="h-close__title" id="close-title">30 יום להחליט</h2>
-          <p class="h-close__sub">גם אחרי ההתקנה.</p>
+          <p class="h-close__sub">גם אחרי ההתקנה, ומשלוח חינם על כל הזמנה.</p>
           <ul class="h-close__list">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>מגיע עד 7 ימי עסקים</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 18h3"/></svg><span>קישור למעקב ב־SMS</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/></svg><span>שאלות במייל, א׳–ה׳ <bdi>9:00–18:00</bdi></span></li>
           </ul>
-          <a class="h-btn h-btn--dark h-close__btn" href="product.html?id=head">לבחירת חבילה וצבע</a>
+          <a class="h-btn h-btn--dark h-close__btn" href="product.html?id=head">בחרו חבילה וצבע</a>
         </div>
       </div>
     </section>
-
 
   </main>
 
   <div data-site-footer></div>
   <script type="module" src="assets/layout.js"></script>
-  <script type="module" src="assets/home.js"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ export const COLORS = [
 export const SINGLE_PRICE = { base: 349 };
 export const BUNDLE_PRICES = [
   { qty: 1, price: 349, save: 0 },
-  { qty: 2, price: 599, save: 99 },
+  { qty: 2, price: 499, save: 199 },
 ];
 export const MAX_HEADS = 2;
 
@@ -51,8 +51,8 @@ export function addonFromQuery(q) {
   return q.get("year") === "1" ? 3 : 0;
 }
 
-/** priceFor(qty, addon) -> { price, save, perHead, addonTotal } for the `head` bundle (qty clamped 1-3).
-    perHead can have agorot (599 / 2 = 299.5): never display it unless Number.isInteger(perHead).
+/** priceFor(qty, addon) -> { price, save, perHead, addonTotal } for the `head` bundle (qty clamped 1-2).
+    perHead can have agorot (499 / 2 = 249.5): never display it unless Number.isInteger(perHead).
     addon: 0 | 3 (or legacy boolean, true = 3). */
 export function priceFor(qty = 1, addon = 0) {
   const n = Math.min(MAX_HEADS, Math.max(1, Math.round(Number(qty) || 1)));
@@ -62,7 +62,7 @@ export function priceFor(qty = 1, addon = 0) {
   return { qty: n, price, save: row.save, addonTotal, perHead: Math.round((price / n) * 100) / 100 };
 }
 
-/** Hebrew bundle label: "2 ראשים, ערכת שנה, חוסכים ₪99" (no color). */
+/** Hebrew bundle label: "2 ראשים, ערכת שנה, חוסכים ₪199" (no color). */
 export function bundleLabel(qty, addon) {
   const { qty: n, save } = priceFor(qty, addon);
   return [n === 1 ? "ראש אחד" : `${n} ראשים`, getAddon(addon).short, save ? `חוסכים ₪${save}` : ""].filter(Boolean).join(", ");

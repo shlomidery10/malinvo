@@ -8,7 +8,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const CMP_ROWS = [
   ['פילטר בתוך הידית', false, true],
   ['תופס חול, חלודה ומשקעים מהצנרת', false, true],
-  ['מפחית טעם וריח של כלור', false, true],
+  ['מיועד להפחית טעם וריח של כלור', false, true],
   ['מחליפים רק את הפילטר, לא את הראש', false, true],
   ['מתברג לצינור הקיים, בלי כלים', true, true],
 ];

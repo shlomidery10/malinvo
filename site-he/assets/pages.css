@@ -31,9 +31,10 @@
 .pgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) 10px; }
 @media (min-width: 900px) { .pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7) var(--s-4); } }
 .pcard { display: flex; flex-direction: column; min-inline-size: 0; }
-.pcard__media { position: relative; display: block; text-decoration: none; border-radius: var(--r-md); overflow: hidden; background: var(--c-paper); }
-.pcard__media .ph { --ph-radius: 0; transition: transform var(--t-slow) var(--ease-out); }
-@media (hover: hover) { .pcard:hover .pcard__media .ph { transform: scale(1.025); } }
+/* Still photos, one hover signal (Hallmark #9): the tile's paper fill deepens a step, no zoom. */
+.pcard__media { position: relative; display: block; text-decoration: none; border-radius: var(--r-md); overflow: hidden; background: var(--c-paper); transition: background-color var(--t-fast) var(--ease-out); }
+.pcard__media .ph { --ph-radius: 0; }
+@media (hover: hover) and (pointer: fine) { .pcard:hover .pcard__media { background-color: var(--c-paper-2); } }
 .pcard__info { display: flex; flex-direction: column; flex: 1; padding-block-start: var(--s-3); padding-inline: 2px; }
 .pcard__name { margin: 0; font-size: var(--fs-sm); font-weight: var(--fw-reg); line-height: 1.35; }
 .pcard__name a { color: var(--c-ink); text-decoration: none; }
@@ -67,14 +68,17 @@
   position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5;
   border-radius: var(--r-lg); background: var(--c-paper);
 }
-.pcard2__media img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform var(--t-slow) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .pcard2:hover .pcard2__media img { transform: scale(1.025); } }
+/* Still photos (Hallmark #9): the photo fills the tile, so the card's one hover signal is the
+   title underline appearing, anywhere on the card. */
+.pcard2__media img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .pcard2__badge { position: absolute; inset-block-start: 12px; inset-inline-start: 12px; z-index: 1; }
 .pcard2__body { flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-block-start: var(--s-4); }
 .pcard2__body > * { margin: 0; }
 .pcard2__title { font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.3; }
 .pcard2__title a { color: var(--c-ink); text-decoration: none; }
-@media (hover: hover) { .pcard2__title a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; } }
+.pcard2__variant { display: block; font-size: var(--fs-sm); font-weight: var(--fw-reg); color: var(--c-ink-2); }
+.pcard2__title a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .2em; text-decoration-thickness: 1px; transition: text-decoration-color var(--t-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .pcard2:hover .pcard2__title a { text-decoration-color: currentColor; } }
 .pcard2__sub { font-size: var(--fs-xs); line-height: 1.45; color: var(--c-ink-2); }
 /* the price row and the kit choice row share one height, so every CTA sits on one line */
 .pcard2__price, .pcard2__seg { min-block-size: 48px; margin-block-start: auto; }
@@ -97,9 +101,14 @@
 @media (pointer: coarse) { .pcard2__opt span { min-block-size: 44px; } }
 .pcard2__cta { margin-block-start: var(--s-2); }
 @media (max-width: 899px) {
-  .pcard2--kit { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); column-gap: var(--s-4); align-items: stretch; }
+  .pcard2--kit { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 1fr); column-gap: var(--s-4); align-items: stretch; }
   .pcard2--kit .pcard2__body { padding-block-start: 0; }
+  .pcard2--kit .pcard2__seg { flex-wrap: nowrap; gap: 6px; }
+  .pcard2--kit .pcard2__opt span { padding: 0 10px; }
   .pcard2__badge { inset-block-start: 8px; inset-inline-start: 8px; }
+}
+@media (max-width: 379px) {
+  .pcard2--kit .pcard2__seg { flex-wrap: wrap; }
 }
 @media (min-width: 900px) {
   .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
@@ -218,8 +227,7 @@
 @media (min-width: 900px) { .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .pillar { display: grid; gap: var(--s-2); align-content: start; }
 .pillar .ph { margin-block-end: var(--s-3); }
-.pillar .ph img { transition: transform var(--t-slow) var(--ease-out); }
-@media (hover: hover) { .pillar:hover .ph img { transform: scale(1.03); } }
+/* the pillars are not links: still photos, no hover at all (Hallmark #9) */
 .pillar__n { margin: 0; font-size: var(--fs-xs); font-weight: var(--fw-med); color: var(--c-muted); font-variant-numeric: tabular-nums; }
 .pillar__title { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-heading); }
 .pillar p:last-child { margin: 0; font-size: var(--fs-sm); line-height: 1.65; color: var(--c-ink-2); max-inline-size: 36ch; }
@@ -329,7 +337,7 @@
 .quiz__input { display: grid; justify-items: start; gap: var(--s-4); animation: bubble-in var(--t-med) var(--ease-out) both; }
 .quiz__input:empty { display: none; }
 .quiz__go { min-block-size: 40px; padding-inline: 32px; }
-.quiz__go[disabled] { opacity: .55; }
+/* .quiz__go[disabled]: the shared .btn[disabled] look (base.css: attribute + muted fill + not-allowed) */
 .quiz__text { display: flex; gap: 6px; padding: 6px; padding-inline-start: 20px; border-radius: var(--r-pill); background: rgb(255 255 255 / .3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .quiz__text input { inline-size: min(220px, 50vw); border: 0; background: none; color: #fff; font-size: var(--fs-sm); outline: none; }
 .quiz__text input::placeholder { color: rgb(255 255 255 / .85); }

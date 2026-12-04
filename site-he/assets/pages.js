@@ -7,7 +7,7 @@ import { icon } from "./icons.js";
 
 /* v3 offer: prices come from products.js (priceFor). FALLBACK is used only if that export is missing. */
 /* addon = extra filters per head: 0 | 3 (+₪119). */
-const FALLBACK = { 1: [349, 0], 2: [599, 99], 3: [849, 198] };
+const FALLBACK = { 1: [349, 0], 2: [499, 199] };
 const ADDON_PRICE = { 0: 0, 3: 119 };
 const priceFor = (n, addon = 0) => {
   if (Catalog.priceFor) { const r = Catalog.priceFor(n, addon); return { price: r.price, save: r.save || 0 }; }
@@ -44,13 +44,6 @@ document.addEventListener("click", (e) => {
   if (!a || !a.getAttribute("href").includes("{{")) return;
   e.preventDefault();
   toast("פרטי יצירת הקשר יתעדכנו לפני העלייה לאוויר");
-});
-
-/* "Notify me" on coming-soon products (UI only). */
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-notify]");
-  if (!b) return;
-  toast(`נעדכן אתכם כש״${b.dataset.notify}״ יעלה לאתר`);
 });
 
 /* Quick add for the filter kit: data-add-kit="3" | "6". */
@@ -127,7 +120,7 @@ function initCollChoices() {
   const syncQty = () => {
     const r = $('input[name="coll-qty"]:checked', box);
     if (!r || !cta) return;
-    const n = Math.min(3, Math.max(1, Number(r.value) || 1));
+    const n = Math.min(2, Math.max(1, Number(r.value) || 1));
     $("[data-qty-price]", cta).textContent = money(priceFor(n).price);
     cta.setAttribute("href", `product.html?id=head&qty=${n}`);
   };
@@ -168,7 +161,7 @@ function initSwatches(root) {
 const STEPS = [
   { id: "start", stage: "היכרות", bot: ["שלום.", "3 שאלות קצרות על הבית שלכם, ובסוף המלצה עם מחיר: כמה ראשי מקלחת להזמין, והאם להוסיף פילטרים."], type: "start", cta: "להתחלה" },
   { id: "rooms", stage: "הבית שלכם", bot: ["נתחיל.", "כמה חדרי רחצה יש בבית?"], type: "single",
-    options: [["1", "חדר רחצה אחד"], ["2", "2 חדרי רחצה"], ["3", "3 או יותר"]] },
+    options: [["1", "חדר רחצה אחד"], ["2", "2 חדרי רחצה או יותר"]] },
   { id: "water", stage: "המים שלכם", bot: ["מה מוכר לכם מהמקלחת בבית? אפשר לבחור יותר מתשובה אחת."], type: "multi",
     options: [["chlorine", "ריח של כלור"], ["pipes", "צנרת ישנה בבניין"], ["rust", "מים עם חלודה אחרי הפסקת מים"], ["fine", "שום דבר מיוחד"]] },
   { id: "year", stage: "הפילטרים", bot: ["שאלה אחרונה: להוסיף פילטרים כבר עכשיו?", "בכל ראש יש פילטר אחד. אפשר להוסיף לכל ראש ערכת שנה של 3 פילטרים, באותה קופסה."], type: "single",
@@ -176,12 +169,12 @@ const STEPS = [
 ];
 
 function recommend(s) {
-  const qty = Math.min(3, Math.max(1, Number(s.rooms) || 1));
+  const qty = Math.min(2, Math.max(1, Number(s.rooms) || 1));
   const addon = s.year === "no" ? 0 : 3;
   const water = s.water || [];
   const why = [];
   why.push(qty === 1 ? "ראש אחד לחדר הרחצה שלכם" : `ראש לכל אחד מ־${qty} חדרי הרחצה`);
-  if (water.includes("chlorine")) why.push("ציינתם ריח של כלור. הפילטר מפחית טעם וריח של כלור");
+  if (water.includes("chlorine")) why.push("ציינתם ריח של כלור. הפילטר מיועד להפחית טעם וריח של כלור");
   if (water.includes("pipes") || water.includes("rust")) why.push("הפילטר תופס חול, חלודה ומשקעים מהצנרת");
   if (s.year === "unsure") why.push("עם ערכת שנה, הפילטרים להחלפה כבר בבית כשהזרם ייחלש או כשריח הכלור יחזור");
   return { qty, addon, why };
@@ -228,7 +221,7 @@ function initQuiz() {
     input.innerHTML = "";
     if (!st) return result();
     stageEl.hidden = i === 0;
-    stageEl.textContent = st.type === "start" ? st.stage : `שאלה ${i} מתוך ${questions()} · ${st.stage}`;
+    stageEl.textContent = st.type === "start" ? st.stage : `שאלה ${i} מתוך ${questions()}, ${st.stage}`;
     setProgress(i);
     const lines = typeof st.bot === "function" ? st.bot(state) : st.bot;
     for (const line of lines) { await typing(); bubble(line); }
@@ -315,9 +308,9 @@ function initQuiz() {
             <label class="shop-swatch__opt" style="--sw: #2a2a2c"><input type="radio" name="rec-color" value="black" data-name="שחור מט" checked><span class="visually-hidden">שחור מט</span></label>
             <label class="shop-swatch__opt" style="--sw: #eeece7"><input type="radio" name="rec-color" value="white" data-name="לבן מט"><span class="visually-hidden">לבן מט</span></label>
           </fieldset>
-          <a class="btn btn--primary btn--lg rec__cta" data-rec-link href="${href}&color=black">להמשך עם ההמלצה · <bdi>${money(price)}</bdi></a>
-          <p class="rec__trust">משלוח חינם ממלאי בארץ · 30 יום להחליט</p>
-          <a class="link rec__alt" data-rec-link href="${altHref}&color=black">${a ? "או בלי פילטרים נוספים" : "או עם ערכת שנה"} · <bdi>${money(priceFor(n, alt).price)}</bdi></a>
+          <a class="btn btn--primary btn--lg rec__cta" data-rec-link href="${href}&color=black"><span>להמשך עם ההמלצה</span><bdi class="cta-price">${money(price)}</bdi></a>
+          <p class="rec__trust">משלוח חינם ממלאי בארץ, 30 יום להחליט</p>
+          <a class="link rec__alt" data-rec-link href="${altHref}&color=black">${a ? "או בלי פילטרים נוספים" : "או עם ערכת שנה"}, <bdi>${money(priceFor(n, alt).price)}</bdi></a>
         </div>
       </div>
       <button type="button" class="quiz__skip rec__again" data-restart>להתחיל את השאלון מחדש</button>`;

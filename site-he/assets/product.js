@@ -41,7 +41,7 @@ const ADDON_COPY = {
 
 /* ---------- Shopify mode ----------
    On the live theme window.Shopify exists. Then: the product comes from window.__PRODUCT_HANDLE,
-   add to cart posts to /cart/add.js (Cartify reacts), BundleUp's widget replaces our 1/2/3 cards,
+   add to cart posts to /cart/add.js (Cartify reacts), BundleUp's widget replaces our 1/2 cards,
    and the Vouch reviews section replaces our placeholder line. Locally nothing here runs. */
 const onShopify = () => {
   try { const f = UTIL.isShopify || CATALOG.isShopify; return typeof f === 'function' ? !!f() : !!window.Shopify; } catch { return !!window.Shopify; }
@@ -65,7 +65,7 @@ function variantId(key, color) {
 }
 
 const COPY = {
-  head: ['מקלחת שמרגישה נקייה יותר', 'זרם מלא ונעים בכל מקלחת. הפילטר בתוך הידית מפחית טעם וריח של כלור ותופס חול, חלודה ומשקעים.'],
+  head: ['מקלחת שמרגישה נקייה יותר', 'זרם מלא ונעים בכל מקלחת. הפילטר בתוך הידית מיועד להפחית טעם וריח של כלור ותופס חול, חלודה ומשקעים.'],
 };
 
 const form = $('[data-pdp-form]');
@@ -107,6 +107,7 @@ function buildQtys() {
         <span class="pdp-qcard__name">${h.name}</span>
         <span class="pdp-qcard__sub">${h.sub}</span>
         <span class="pdp-qcard__price" data-qprice></span>
+        <s class="pdp-qcard__was" data-qwas hidden></s>
         <span class="pdp-qcard__per" data-qper></span>
         <span class="pdp-qcard__save" data-qsave></span>
       </span>
@@ -215,6 +216,8 @@ function render() {
       const n = idx + 1;
       const s = offerSave(n, 0);
       $('[data-qprice]', card).innerHTML = price(offerPrice(n, 0));
+      $('[data-qwas]', card).innerHTML = s ? price(n * SINGLE_PRICE.base) : '';
+      $('[data-qwas]', card).hidden = !s;
       $('[data-qper]', card).innerHTML = perLine(n);
       $('[data-qsave]', card).innerHTML = s ? `חוסכים ${price(s)}` : '';
       $('[data-qsave]', card).hidden = !s;
@@ -257,7 +260,7 @@ function render() {
 }
 
 /* Per-head line under a bundle card. Prices are never shown with agorot: when the per-head
-   price is not a whole number (₪599 / 2 = ₪299.50) the card shows the bundle total instead. */
+   price is not a whole number (₪499 / 2 = ₪249.50) the card shows the bundle total instead. */
 function perLine(n) {
   if (n < 2) return '';
   const { price: total, perHead } = priceFor(n, 0);
@@ -577,7 +580,7 @@ function readBundleQty() {
   const n = bundleQty();
   if (n && n !== state.n) { state.n = n; render(); syncUrl(); }
 }
-/* BundleUp prints prices with agorot ("₪ 599.00", "₪299.50 לראש"). Owner rule: whole shekels only.
+/* BundleUp prints prices with agorot ("₪ 499.00", "₪249.50 לראש"). Owner rule: whole shekels only.
    Rewrite its visible text: drop ".00", and replace a per-head price with agorot by the bundle total
    (card order = 1 / 2 heads). Idempotent, so the observer that calls it never loops. */
 function wholePrices(root) {

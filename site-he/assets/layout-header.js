@@ -93,6 +93,7 @@ function headerHtml(page) {
       <div class="header__end">
         <a class="btn btn--secondary btn--sm quiz-btn header__desk" href="quiz.html">לשאלון ההתאמה</a>
         <button class="icon-btn header__desk" type="button" data-open-search aria-label="חיפוש" aria-expanded="false" aria-controls="site-search">${ICONS.search}</button>
+        <a class="icon-btn header__account" href="track.html" aria-label="מעקב הזמנה">${ICONS.account}</a>
         <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="סל הקניות, ריק" aria-expanded="false" aria-controls="cart-drawer">
           ${ICONS.bag}<span class="cart-btn__count" data-cart-count aria-hidden="true">0</span>
         </button>

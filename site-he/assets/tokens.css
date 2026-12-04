@@ -58,7 +58,7 @@
   --fs-xl: 1.25rem;   /* 20 */
   --fs-h3: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);      /* 20-24 */
   /* One heading scale (docs/design/02-ui-polish.md #8): H1 > every section H2, on every page. */
-  --fs-h2: clamp(1.625rem, 1.25rem + 1vw, 2.25rem);    /* section titles 26-36: the only H2 size */
+  --fs-h2: clamp(1.75rem, 1.15rem + 1.9vw, 2.75rem);   /* section titles 28-44: the only H2 size (Hallmark #5: heads that outrank body) */
   --fs-h1: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);        /* hero 32-56 */
   --fs-h1-page: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); /* page / product titles 28-40 (always above --fs-h2) */
   --lh-tight: 1.2;
@@ -67,7 +67,12 @@
   /* Space (4px grid) */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
-  --section-y: clamp(48px, 2.5rem + 3vw, 96px);
+  /* Section rhythm (Hallmark #5): three rungs inside 64-136px at 1440, chosen by section importance,
+     never one even step. tight ~75 (a seam that already changes surface, or a minor section),
+     default ~112, loose ~134 (into the buy box and the closing promise). Phones: 48 / 64 / 80. */
+  --section-y-tight: clamp(48px, 2rem + 3vw, 88px);
+  --section-y: clamp(64px, 2.5rem + 5vw, 136px);
+  --section-y-loose: clamp(80px, 3rem + 6vw, 136px);
   --container: 1400px;
   --gutter: clamp(16px, 2.5vw, 40px);
 
