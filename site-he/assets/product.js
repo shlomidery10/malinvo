@@ -200,6 +200,8 @@ function render() {
   $('[data-p-lead]').textContent = lead;
   $('[data-p-text]').textContent = text;
   $('[data-p-text]').hidden = !text;
+  const moreBtn = $('[data-p-more]');
+  if (moreBtn) moreBtn.hidden = !text;
   const priceLine = $('[data-p-price]');
   priceLine.hidden = mode !== 'simple'; // the head offer shows its prices in the quantity cards
   // The price stands alone: shipping and the 30 days are said once, in the perks under the CTA (Hallmark #4).
@@ -520,6 +522,12 @@ function scrollToSteps() {
   const target = matchMedia('(max-width: 959px)').matches ? $('[data-step-device]') : $('.pdp');
   (target || $('.pdp')).scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
 }
+// "קרא עוד" under the 2-line paragraph on phones
+$('[data-p-more]')?.addEventListener('click', (e) => {
+  const open = $('[data-p-text]').classList.toggle('is-open');
+  e.currentTarget.textContent = open ? 'פחות' : 'קרא עוד';
+  e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
 // "לרכישה עכשיו" after each persuasion block (Moldavsky 2:10) jumps back to the buy steps
 $$('[data-buynow]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); chosen = true; setFloatLabel(); scrollToSteps(); }));
 function setFloatLabel() {

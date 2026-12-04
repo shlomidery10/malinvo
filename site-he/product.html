@@ -40,6 +40,7 @@
         <p class="pdp-buy__lead" data-p-lead>ראש המקלחת המסנן לשיער רך ועור נעים</p>
         <p class="pdp-price" data-p-price hidden></p>
         <p class="pdp-buy__text" data-p-text>המים בישראל מייבשים את השיער ומשאירים את העור מתוח. חשבנו שזה השמפו, עד שהחלפנו את ראש המקלחת. כל טיפה עוברת דרך פילטר בתוך הידית לפני שהיא נוגעת בכם, והוא תופס כלור, חול וחלודה. שיער שנשאר רך גם יום אחרי החפיפה, ועור שלא מותח אחרי המגבת.</p>
+        <button type="button" class="pdp-more" data-p-more aria-expanded="false">קרא עוד</button>
       </div>
 
       <!-- Gallery: start side (right in RTL) -->
@@ -113,14 +114,26 @@
             <span>אני רוצה מקלחת נקייה</span><bdi class="cta-price" dir="ltr" data-price-total>₪349</bdi>
           </button>
           </div>
+          <!-- Mini guarantee seal right under the CTA (Moldavsky 1:16): the risk answer at the moment of the click -->
+          <div class="pdp-seal">
+            <svg class="pdp-seal__mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/><text x="60" y="66" text-anchor="middle" font-size="40" font-weight="700" fill="currentColor">30</text><text x="60" y="88" text-anchor="middle" font-size="15" fill="currentColor">יום</text></svg>
+            <p class="pdp-seal__text"><strong><bdi>30</bdi> יום לנסות בבית</strong><span>לא מרגישים הבדל? מקבלים את הכסף בחזרה</span></p>
+          </div>
           <!-- Payment trust: lock line + the store's real payment icons (theme-src/snippets/meyli-payment-icons.liquid; the build swaps this marker for it) -->
-          <div class="pay-trust" data-pay-trust><p class="pay-trust__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg><span>תשלום מאובטח ומוצפן</span></p><ul class="pay-trust__icons" aria-label="אמצעי תשלום"><li><span class="pay-chip">Visa</span></li><li><span class="pay-chip">Mastercard</span></li><li><span class="pay-chip">Apple Pay</span></li><li><span class="pay-chip">Google Pay</span></li><li><span class="pay-chip">bit</span></li></ul></div>
+          <div class="pay-trust" data-pay-trust><p class="pay-trust__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg><span>תשלום מאובטח ומוצפן</span></p><ul class="pay-trust__icons" role="list" aria-label="אמצעי תשלום"><li><img class="pay-icon" src="assets/img/pay-visa.webp" alt="Visa" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-mastercard.webp" alt="Mastercard" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-isracard.webp" alt="Isracard" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-applepay.webp" alt="Apple Pay" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-googlepay.webp" alt="Google Pay" width="44" height="28" loading="lazy" decoding="async"></li></ul></div>
+          <!-- One real review right under the CTA (Moldavsky 2:55: pin the strongest) -->
+          <figure class="pdp-quote" data-head-only>
+            <img class="pdp-quote__img" src="assets/img/review-photo-tamar.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <figcaption class="pdp-quote__body">
+              <span class="pdp-quote__stars" role="img" aria-label="5 כוכבים">★★★★★</span>
+              <blockquote class="pdp-quote__text">התקנתי לבד בלי שום בעיה. באמת עניין של דקה.</blockquote>
+              <span class="pdp-quote__who">תמר א׳ · קנתה <bdi dir="ltr">MEYLI MAX™</bdi></span>
+            </figcaption>
+          </figure>
           <p class="cutoff" data-cutoff></p>
-          <!-- Trust stack (Moldavsky 2:18): the three answers people look for right before paying -->
+          <!-- Trust stack (Moldavsky 2:18): the answers people look for right before paying -->
           <ul class="pdp-perks" data-perks>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10h17v10.5h-17zM2.5 6.5h19V10h-19zM12 6.5v14"/><path d="M12 6.5C10.5 3.5 7 3.5 7 5.3S10 6.5 12 6.5zM12 6.5c1.5-3 5-3 5-1.2S14 6.5 12 6.5z"/></svg><span><strong>מתנה מושלמת לחנוכה</strong>, מגיע בקופסה מוכנה למסירה</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><span data-perk-ship><strong>משלוח חינם</strong> מהמלאי שלנו בארץ, תוך <bdi>7</bdi> ימי עסקים, עם מעקב ב־SMS</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9.5-4.1-1.6-7-5.3-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg><span><strong><bdi>30</bdi> יום לנסות בבית</strong>. לא מרגישים הבדל? מקבלים את הכסף בחזרה</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.3z"/></svg><span><strong>שאלה?</strong> כתבו לנו: <a class="link" href="mailto:support.meyli@gmail.com"><bdi dir="ltr">support.meyli@gmail.com</bdi></a></span></li>
           </ul>
           <p class="visually-hidden" role="status" data-pdp-status></p>
@@ -171,9 +184,18 @@
             <li><span class="pdp-circ" aria-hidden="true">2</span><div><h3>פחם פעיל</h3><p>מיועד להפחית כלור וטעם וריח של כלור.</p></div></li>
             <li><span class="pdp-circ" aria-hidden="true">3</span><div><h3>שכבת ליטוש</h3><p>תופסת את מה שנשאר, כדי שרק מים נקיים יגיעו אליכם.</p></div></li>
           </ol>
-          <p class="pdp-water__cta"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו</a></p>
+          <p class="pdp-water__cta"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
         </div>
       </div>
+    </section>
+
+    <!-- ================= Reviews (real customers): after the mechanism, before the deeper sections ================= -->
+    <section class="pdp-sec pdp-reviews" id="reviews" aria-labelledby="reviews-title" data-head-only>
+      <div class="pdp-wide pdp-reviews__in">
+        <div data-shopify-sections></div>
+      </div>
+      <div class="mrv-host mrv-host--flush" data-reviews data-reviews-layout="grid"></div>
+      <p class="pdp-buynow"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
     </section>
 
     <!-- ================= Comparison (Moldavsky 1:07: table against "cheap imitations"). Ours = last column (shaded). ================= -->
@@ -192,7 +214,7 @@
             <tr><th scope="row"><bdi>30</bdi> יום לנסות, כסף בחזרה</th><td class="is-no"><svg viewBox="0 0 24 24" role="img" aria-label="לא"><path d="M7 7l10 10M17 7L7 17"/></svg></td><td class="is-no"><svg viewBox="0 0 24 24" role="img" aria-label="לא"><path d="M7 7l10 10M17 7L7 17"/></svg></td><td class="is-ours"><svg viewBox="0 0 24 24" role="img" aria-label="כן"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
           </tbody>
         </table>
-        <p class="pdp-cmp__cta"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו</a></p>
+        <p class="pdp-cmp__cta"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
       </div>
     </section>
 
@@ -234,7 +256,7 @@
           </figure>
         </li>
       </ul>
-      <p class="pdp-buynow"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו</a></p>
+      <p class="pdp-buynow"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
     </section>
 
     <!-- ================= Guarantee (Moldavsky 1:16 / 2:13): seal + emotional, specific promise.
@@ -253,7 +275,7 @@
           <h2 class="pdp-h2" id="guar-title">מתקלחים איתו חודש. לא מרגישים הבדל? מקבלים את הכסף בחזרה.</h2>
           <p class="pdp-guar__text">תתקינו את <bdi dir="ltr">MEYLI MAX™</bdi> ותתקלחו איתו <strong><bdi>30</bdi> יום</strong>. תשימו לב לשיער אחרי החפיפה ולעור אחרי המגבת. אם זה לא בשבילכם, כותבים לנו עם מספר ההזמנה, מחזירים את ראש המקלחת ומקבלים <strong><bdi dir="ltr">₪349</bdi> חזרה</strong> לאמצעי התשלום תוך <bdi>14</bdi> יום.</p>
           <p class="pdp-guar__fine">מחזירים את ראש המקלחת עם הצינור, המתלה והפילטר שהגיעו איתו. פילטרים נוספים וערכות פילטרים אינם ניתנים להחזרה. משלוח ההחזרה על חשבונכם, ואם המוצר פגום, עלינו. כל הפרטים ב<a href="policies.html#returns">מדיניות ההחזרות</a>.</p>
-          <p class="pdp-guar__cta"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו, בלי סיכון</a></p>
+          <p class="pdp-guar__cta"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
         </div>
       </div>
       </div>
@@ -278,17 +300,8 @@
       <div class="pdp-narrow pdp-close__card">
         <h2 class="pdp-h2" id="close-title">מוכנים למקלחת אחרת?</h2>
         <p class="pdp-close__text">מערכת סינון לכל הבית עולה אלפי שקלים ודורשת אינסטלטור. <bdi dir="ltr">MEYLI MAX™</bdi> עולה <strong><bdi dir="ltr">₪349</bdi></strong>, מותקן ביד תוך דקה, ויש לכם <strong><bdi>30</bdi> יום לנסות</strong> בלי סיכון.</p>
-        <p class="pdp-close__cta"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו</a></p>
+        <p class="pdp-close__cta"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
       </div>
-    </section>
-
-    <!-- ================= Reviews (real customers): after the mechanism, before the deeper sections ================= -->
-    <section class="pdp-sec pdp-reviews" id="reviews" aria-labelledby="reviews-title" data-head-only>
-      <div class="pdp-wide pdp-reviews__in">
-        <div data-shopify-sections></div>
-      </div>
-      <div class="mrv-host mrv-host--flush" data-reviews data-reviews-layout="grid"></div>
-      <p class="pdp-buynow"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו</a></p>
     </section>
 
     <div data-float-stop aria-hidden="true"></div>

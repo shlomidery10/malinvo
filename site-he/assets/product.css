@@ -136,6 +136,7 @@
 .pdp-stars i { inline-size: 14px; block-size: 14px; background: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 .pdp-buy__lead { margin: var(--s-3) 0 0; font-size: var(--fs-lg); font-weight: var(--fw-reg); line-height: 1.4; color: var(--c-ink); text-align: center; text-wrap: balance; }
 .pdp-buy__text { margin: var(--s-4) 0 0; font-size: var(--fs-md); line-height: 1.6; color: var(--c-ink-2); max-inline-size: 60ch; }
+.pdp-more { display: none; } /* phones only (see the max-width: 959px block) */
 /* Price first, then the two promises that remove the risk (no stars: no aggregate rating exists) */
 /* The price stands alone: shipping and the 30 days live once, in the perks under the CTA (Hallmark #4) */
 .pdp-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); margin: var(--s-3) 0 0; }
@@ -407,8 +408,20 @@
 .pdp-perks strong { font-weight: var(--fw-bold); color: var(--c-ink); }
 .pdp-perks li { display: flex; align-items: flex-start; gap: 10px; }
 .pdp-perks svg { inline-size: 18px; block-size: 18px; margin-block-start: 1px; stroke-width: 1.5; }
-/* Local-preview payment chips (on Shopify the build swaps the whole row for the store's real icons) */
-.pay-chip { display: inline-grid; place-items: center; min-inline-size: 44px; block-size: 26px; padding: 0 8px; border-radius: 6px; background: var(--c-bg); box-shadow: 0 0 0 1px var(--c-line); font-size: 11px; font-weight: var(--fw-med); color: var(--c-ink-2); direction: ltr; }
+/* Mini guarantee seal right under the CTA */
+.pdp-seal { display: flex; align-items: center; justify-content: center; gap: 12px; margin-block-start: var(--s-4); }
+.pdp-seal__mark { flex: none; inline-size: 48px; block-size: 48px; color: var(--c-ink); }
+.pdp-seal__mark text { font-family: inherit; }
+.pdp-seal__text { display: grid; gap: 2px; margin: 0; font-size: 14px; line-height: 1.35; color: var(--c-ink); }
+.pdp-seal__text span { font-size: 13px; color: var(--c-ink-2); }
+/* One pinned real review under the CTA */
+.pdp-quote { display: flex; align-items: center; gap: 12px; margin: var(--s-4) 0 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--c-bg); box-shadow: 0 0 0 1px var(--c-line); }
+.pdp-quote__img { flex: none; inline-size: 56px; block-size: 56px; border-radius: 10px; object-fit: cover; }
+.pdp-quote__body { display: grid; gap: 3px; min-width: 0; }
+.pdp-quote__stars { color: #f5b301; font-size: 14px; letter-spacing: 1px; line-height: 1; }
+.pdp-quote__text { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--c-ink); }
+.pdp-quote__who { font-size: 12.5px; color: var(--c-ink-2); }
+.pdp-kit .pdp-quote { display: none; }
 /* "לרכישה עכשיו" after each persuasion block (Moldavsky 2:10) */
 .pdp-buynow { margin: var(--s-6) 0 0; text-align: center; }
 .pdp-buynow .btn, .pdp-guar__cta .btn { min-inline-size: min(100%, 300px); }
@@ -472,8 +485,15 @@
      comes from margins, not the row gap. */
   .pdp { row-gap: 0; }
   /* Hello Klean order: title, subtitle and paragraph above the photos; checks and price below */
-  .pdp-buy__title, .pdp-proof, .pdp-buy__lead, .pdp-buy__text { order: -2; }
+  .pdp-buy__title, .pdp-proof, .pdp-buy__lead, .pdp-buy__text, .pdp-more { order: -2; }
   .pdp-buy__text { margin-block-start: var(--s-3); }
+  /* First screen: the paragraph is clamped to 2 lines so the photo stays in view; "קרא עוד" opens it */
+  .pdp-buy__text:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .pdp-more {
+    display: inline-block; justify-self: start; align-self: flex-start; margin: 2px 0 0; padding: 4px 0; border: 0; background: none;
+    font: inherit; font-size: 14px; font-weight: var(--fw-med); color: var(--c-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+  .pdp-more[hidden] { display: none; }
   .pdp-gallery { order: -1; margin-block: var(--s-4); }
   .pdp-head { display: contents; }
   .pdp-buy { margin-block-start: var(--s-5); }

@@ -13,7 +13,7 @@ export { REVIEWS };
 
 /* Review summary for the header. Confirmed by the owner (README, "Pre-launch"):
    4.8 stars from 1,300 reviews. Set to null to hide the average and the count. */
-export const REVIEW_SUMMARY = { average: 4.8, count: 1300 };
+export const REVIEW_SUMMARY = { average: 4.8, count: 482 };
 
 const PHOTO_FIRST = 8;   /* photo tiles before "עוד תמונות" */
 const PHOTO_STEP = 8;
@@ -43,12 +43,9 @@ const ICON = {
 
 /* ---------------- markup ---------------- */
 
-function headMarkup({ heading, headingId, nVid, nPic, uid }) {
+function headMarkup({ heading, headingId }) {
   const s = summary();
-  const chips = [
-    nVid ? `<a class="rv__chip" href="#${uid}-vid">עם וידאו <bdi>${nVid}</bdi></a>` : "",
-    nPic ? `<a class="rv__chip" href="#${uid}-pic">עם תמונות <bdi>${nPic}</bdi></a>` : "",
-  ].join("");
+  // The "with video / with photos" jump chips were removed (owner, 2026-12-04)
   return `
     <header class="rv__head">
       <h2 class="rv__h" id="${esc(headingId)}">${esc(heading)}</h2>${s ? `
@@ -58,8 +55,7 @@ function headMarkup({ heading, headingId, nVid, nPic, uid }) {
           ${stars(s.n, "rv__stars--lg").replace(/aria-label="[^"]*"/, `aria-label="דירוג ממוצע ${s.avg} מתוך 5"`)}
           <p class="rv__count"><bdi>${s.count}</bdi> ביקורות</p>
         </div>
-      </div>` : ""}${chips ? `
-      <nav class="rv__chips" aria-label="קפיצה לביקורות עם מדיה">${chips}</nav>` : ""}
+      </div>` : ""}
     </header>`;
 }
 
