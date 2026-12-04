@@ -90,6 +90,8 @@
 .pdp-water__list p { margin: 0; font-size: 13.5px; line-height: 1.35; color: var(--c-ink); }
 .pdp-water__head .pdp-h2 { margin-block-end: var(--s-3); }
 .pdp-water__lead { margin: 0; max-inline-size: 440px; color: var(--c-ink-2); line-height: 1.55; }
+.pdp-water__cta { margin: 0; }
+.pdp-water__cta .btn, .pdp-cmp__cta .btn { min-inline-size: min(100%, 300px); }
 @media (min-width: 960px) { .pdp-water__grid { grid-template-columns: 633fr 579fr; gap: 68px; } }
 
 /* ---------- Product overview (customer photos) ---------- */

@@ -65,12 +65,12 @@ window.addEventListener("click", (e) => {
 
 document.documentElement.classList.add("js-ready");
 
-/* Scroll reveals (home + learn only: only they carry [data-reveal]). One entrance per block, once.
-   Anything already on screen is marked .is-in BEFORE html.js-motion hides the rest, so nothing
-   that has painted ever disappears. Rects are read in one batch before any class writes. */
+/* Scroll reveals are OFF site-wide (Moldavsky 1:34: "Reveal sections on scroll" off; content shows
+   at once, nothing pops in late). Set REVEAL = true to bring the one-time entrances back. */
+const REVEAL = false;
 (() => {
   const els = [...document.querySelectorAll("[data-reveal]")];
-  if (!els.length || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!REVEAL || !els.length || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const vh = window.innerHeight;
   const inView = els.map((el) => el.getBoundingClientRect().top < vh);
   els.forEach((el, i) => { if (inView[i]) el.classList.add("is-in"); });
