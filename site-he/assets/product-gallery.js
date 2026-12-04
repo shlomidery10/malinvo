@@ -7,7 +7,11 @@ const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 /* Rendered slide width: the full phone width minus gutters (product.css), the gallery column on desktop. */
 const SIZES = '(max-width: 959px) 92vw, min(633px, 52vw)';
 const escA = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-const VIEWS = ['מבט מלא', 'מבט מהצד', 'הידית והפילטר', 'הזרם במקלחת', 'ההתקנה', 'מה בקופסה', 'פרט עיצוב', 'במקלחת'];
+const VIEWS = ['מבט מלא', 'מבט מהצד', 'הידית והפילטר', 'הזרם במקלחת', 'במקלחת'];
+/* Owner, 2026-12-04: the shower-head photos are being reshot per color. Until then the head shows
+   5 placeholder frames per color (dark for black, light for white) with the color name inside.
+   Set HEAD_PHOTOS = true to bring the real photo sets below back. */
+const HEAD_PHOTOS = false;
 
 /* Real photo sets: [file in assets/img (without .webp), view label, size]. Views without a photo are skipped. */
 const SETS = {
@@ -19,6 +23,7 @@ const YEAR = { black: ['year-kit-black-square', 'עם ערכת שנה'], white: 
 
 /** Photo list for a product / color, or null when there are no photos (placeholders stay). */
 export function gallerySet(id, color, year) {
+  if (id === 'head' && !HEAD_PHOTOS) return null;
   const base = id === 'head' ? SETS[color] : SETS[id];
   if (!base) return null;
   const list = [...base];
@@ -68,12 +73,13 @@ export function initGallery(root) {
 
   function build(device, colorName, set) {
     if (set && set.length) return buildPhotos(device, colorName, set);
+    const dark = root.dataset.color === 'black';
     track.innerHTML = VIEWS.map((v, i) => `
       <div class="pdp-gallery__slide" role="group" aria-roledescription="שקופית" aria-label="${i + 1} מתוך ${VIEWS.length}">
-        <div class="ph" style="--ar: 1/1" role="img" aria-label="${device}${colorName ? ` ${colorName}` : ''} - ${v}"><span>תמונה: ${device}${colorName ? ` · ${colorName}` : ''} - ${v}</span></div>
+        <div class="ph pdp-ph${dark ? ' ph--dark' : ''}" style="--ar: 1/1" role="img" aria-label="${device}${colorName ? ` ${colorName}` : ''} - ${v}"><span><strong class="pdp-ph__color">${colorName || device}</strong><span class="pdp-ph__view">${v} · <bdi>${i + 1}</bdi>/<bdi>${VIEWS.length}</bdi></span></span></div>
       </div>`).join('');
     dotsWrap.innerHTML = VIEWS.map((v, i) => `<button type="button" class="pdp-dot" role="tab" aria-label="תמונה ${i + 1}: ${v}"></button>`).join('');
-    if (thumbsWrap) thumbsWrap.innerHTML = '';
+    if (thumbsWrap) thumbsWrap.innerHTML = VIEWS.map((v, i) => `<button type="button" class="pdp-thumb pdp-thumb--ph${dark ? ' is-dark' : ''}" role="tab" aria-label="תמונה ${i + 1}: ${v}"><bdi>${i + 1}</bdi></button>`).join('');
     wire();
   }
 

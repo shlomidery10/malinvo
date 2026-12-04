@@ -273,6 +273,7 @@ function render() {
     render.gKey = gKey;
     const label = mode === 'offer' ? (color.display || color.title) : '';
     const set = mode === 'soon' ? null : gallerySet(state.id, state.color, false);
+    gallery.setTone(mode === 'offer' ? state.color : '');
     // first paint builds directly (the LCP photo never fades); later changes crossfade
     if (first || !gallery.swap) gallery.build(title, label, set); else gallery.swap(title, label, set);
   }
@@ -535,7 +536,7 @@ $('[data-p-more]')?.addEventListener('click', (e) => {
 $$('[data-buynow]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); chosen = true; setFloatLabel(); scrollToSteps(); }));
 function setFloatLabel() {
   const el = $('[data-float-label]');
-  if (el) el.textContent = chosen ? 'להוספה לסל' : 'לרכישה עכשיו';
+  if (el) el.textContent = 'לרכישה עכשיו'; // same words before and after a choice (owner); the click still adds once chosen
 }
 $('[data-add-float]').addEventListener('click', (e) => {
   if (!chosen) { chosen = true; setFloatLabel(); scrollToSteps(); return; }
