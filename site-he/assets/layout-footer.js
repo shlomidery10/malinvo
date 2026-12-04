@@ -45,7 +45,6 @@ const payLocalHtml = () => `<div class="pay-trust pay-trust--icons"><ul class="p
   `<li><img class="pay-icon" src="${"assets/" + "img"}/pay-${b}.webp" alt="${b}" width="44" height="28" loading="lazy" decoding="async"></li>`).join("")}</ul></div>`;
 
 function footerHtml() {
-  const year = new Date().getFullYear();
   return `
   <footer class="site-footer">${trustHtml()}
     <div class="footer__top">
@@ -76,7 +75,7 @@ function footerHtml() {
       <div class="footer__brand">
         <a class="footer__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}</a>
         <div class="footer__pay" data-footer-pay></div>
-        <p>© <bdi>${year}</bdi> <bdi>MEYLI</bdi> · מותג ישראלי</p>
+        <p>© <bdi>MEYLI</bdi> · מותג ישראלי · נוסדה ב־<bdi>2017</bdi></p>
       </div>
     </div>
   </footer>`;
