@@ -47,7 +47,11 @@
       <div class="pdp-gallery" data-gallery>
         <div class="pdp-gallery__viewport" data-gallery-track tabindex="0" role="region" aria-roledescription="גלריה" aria-label="תמונות המוצר"><div class="pdp-gallery__slide" role="group" aria-roledescription="שקופית" aria-label="1" data-gallery-ssr="head-black-square"><div class="ph has-img" style="--ar: 1/1"><img class="ph__img" src="assets/img/head-black-square.webp" sizes="(max-width: 959px) 92vw, min(633px, 52vw)" alt="ראש המקלחת המסנן, שחור מט - מבט מלא" width="1200" height="1200" loading="eager" fetchpriority="high" decoding="async"></div></div></div>
         <script>(function(){try{if(/[?&]color=(?!black\b)/.test(location.search)){var s=document.querySelector('[data-gallery-ssr]');if(s)s.remove();} }catch(e){ } })();</script>
-        <div class="pdp-thumbs" data-gallery-thumbs role="tablist" aria-label="תמונות נוספות"></div>
+        <div class="pdp-thumbs-row">
+          <button class="pdp-thumbs__arrow" type="button" data-thumbs-prev aria-label="לתמונה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+          <div class="pdp-thumbs" data-gallery-thumbs role="tablist" aria-label="תמונות נוספות"></div>
+          <button class="pdp-thumbs__arrow" type="button" data-thumbs-next aria-label="לתמונה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+        </div>
         <div class="pdp-gallery__nav">
           <button class="pdp-round" type="button" data-gallery-prev aria-label="לתמונה הקודמת">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>

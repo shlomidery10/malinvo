@@ -33,6 +33,8 @@ export function initGallery(root) {
   const prev = root.querySelector('[data-gallery-prev]');
   const next = root.querySelector('[data-gallery-next]');
   const thumbsWrap = root.querySelector('[data-gallery-thumbs]');
+  const tPrev = root.querySelector('[data-thumbs-prev]');
+  const tNext = root.querySelector('[data-thumbs-next]');
   let slides = [];
   let dots = [];
   let thumbs = [];
@@ -137,10 +139,14 @@ export function initGallery(root) {
     }
     prev.disabled = idx === 0;
     next.disabled = idx === slides.length - 1;
+    if (tPrev) tPrev.disabled = prev.disabled;
+    if (tNext) tNext.disabled = next.disabled;
   }
 
   prev.addEventListener('click', () => goTo(current - 1));
   next.addEventListener('click', () => goTo(current + 1));
+  tPrev?.addEventListener('click', () => goTo(current - 1));
+  tNext?.addEventListener('click', () => goTo(current + 1));
   track.addEventListener('keydown', (e) => {
     const step = { ArrowLeft: isRtl() ? 1 : -1, ArrowRight: isRtl() ? -1 : 1 }[e.key];
     if (step) { e.preventDefault(); goTo(current + step); }

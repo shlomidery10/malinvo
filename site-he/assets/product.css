@@ -49,33 +49,55 @@
 
 .pdp-gallery__nav { display: flex; align-items: center; justify-content: center; gap: var(--s-6); margin-block-start: var(--s-4); }
 
-/* Thumbnail strip under the main photo (vedyashop / clearfilter): tap to jump, active = ink ring */
+/* Thumbnail strip under the main photo (vedyashop / clearfilter): tap to jump, active = ink ring.
+   Small chevrons on both ends step through the photos. */
+.pdp-thumbs-row { display: flex; align-items: center; gap: 4px; margin-block-start: 10px; }
+.pdp-thumbs-row:has(.pdp-thumbs:empty) { display: none; }
 .pdp-thumbs {
-  display: flex; gap: 8px; margin-block-start: 10px; padding: 2px;
+  flex: 1; min-width: 0; display: flex; gap: 8px; padding: 2px;
   overflow-x: auto; scrollbar-width: none; overscroll-behavior-inline: contain;
 }
-.pdp-thumbs:empty { display: none; }
 .pdp-thumbs::-webkit-scrollbar { display: none; }
 .pdp-thumb {
-  flex: 0 0 64px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 10px; overflow: hidden;
+  flex: 0 0 60px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 10px; overflow: hidden;
   background: var(--c-paper); box-shadow: 0 0 0 1px var(--c-line); opacity: .55; cursor: pointer;
   transition: opacity var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
 }
 .pdp-thumb img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .pdp-thumb.is-active { opacity: 1; box-shadow: 0 0 0 2px var(--c-ink); }
 .pdp-thumb:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .pdp-thumb:hover { opacity: 1; } }
+.pdp-thumbs__arrow {
+  flex: none; display: grid; place-items: center; inline-size: 28px; block-size: 28px; padding: 0;
+  border: 0; border-radius: var(--r-pill); background: none; color: var(--c-ink); cursor: pointer;
+  transition: opacity var(--t-fast) var(--ease-out), transform 160ms var(--ease-out), background-color var(--t-fast) ease;
+}
+.pdp-thumbs__arrow svg { inline-size: 18px; block-size: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pdp-thumbs__arrow:active { transform: scale(.92); }
+.pdp-thumbs__arrow:disabled { opacity: .25; cursor: default; transform: none; }
+.pdp-thumbs__arrow:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .pdp-thumb:hover { opacity: 1; }
+  .pdp-thumbs__arrow:not(:disabled):hover { background: var(--c-paper); }
+}
+
+/* Main photo: round arrows over the (square) photo, vertically centred; thumbnails replace the dots */
+.pdp-gallery { container-type: inline-size; }
+.pdp-gallery__nav {
+  position: absolute; inset-inline: 10px; inset-block-start: calc(50cqi - 18px); z-index: 1;
+  justify-content: space-between; margin: 0; pointer-events: none;
+}
+.pdp-gallery__nav .pdp-round {
+  inline-size: 36px; block-size: 36px; pointer-events: auto;
+  background: color-mix(in srgb, var(--c-bg) 92%, transparent);
+  box-shadow: 0 0 0 1px var(--c-line), 0 2px 8px rgb(0 0 0 / .08);
+}
+.pdp-gallery__dots { display: none; }
 @media (min-width: 960px) {
-  .pdp-thumbs { gap: 10px; margin-block-start: 12px; }
+  .pdp-thumbs-row { margin-block-start: 12px; gap: 6px; }
+  .pdp-thumbs { gap: 10px; }
   .pdp-thumb { flex-basis: 80px; }
-  /* Arrows sit over the (square) main photo; the dots give way to the thumbnails */
-  .pdp-gallery { container-type: inline-size; }
-  .pdp-gallery__nav {
-    position: absolute; inset-inline: 12px; inset-block-start: calc(50cqi - 20px);
-    justify-content: space-between; margin: 0; pointer-events: none;
-  }
-  .pdp-gallery__nav .pdp-round { pointer-events: auto; }
-  .pdp-gallery__dots { display: none; }
+  .pdp-gallery__nav { inset-inline: 14px; inset-block-start: calc(50cqi - 20px); }
+  .pdp-gallery__nav .pdp-round { inline-size: 40px; block-size: 40px; }
 }
 .pdp-round {
   display: grid; place-items: center; flex: none; inline-size: 40px; block-size: 40px;
@@ -410,7 +432,7 @@
 @media (max-width: 959px) {
   .pdp { row-gap: var(--s-5); padding-block: var(--s-4) var(--s-5); }
   .pdp-gallery__viewport { border-radius: 12px; }
-  .pdp-gallery__nav { display: none; }
+  .pdp-gallery { position: relative; }
   .pdp-buy { padding-block-start: var(--s-2); }
   /* First screen: title, subtitle and paragraph, then the photo with its thumbnails, then checks,
      price and the steps. .pdp-head's children join the grid so they can be ordered; spacing
