@@ -37,7 +37,7 @@ const offerCompare = (n, a) => priceFor(n, a).compareAt;
 /* Step 3 card copy (ids match ADDONS in products.js: filters per head). */
 const ADDON_COPY = {
   0: { name: 'ללא', sub: 'הפילטר שבידית' },
-  3: { name: 'ערכת שנה', sub: '<bdi dir="ltr">+3</bdi> פילטרים לכל ראש' },
+  3: { name: 'ערכת שנה', sub: '<bdi>3</bdi> פילטרים להחלפה, באותה קופסה' },
 };
 
 /* ---------- Shopify mode ----------
@@ -134,7 +134,7 @@ function buildYears() {
   const o = ADDONS.find((a) => a.id === 3);
   $('[data-years]').innerHTML = `
     <label class="pdp-addon__row">
-      <input type="checkbox" role="switch" name="addon" value="${o.id}" aria-label="${o.title} לכל ראש, ${fmt(o.price)} לראש">
+      <input type="checkbox" role="switch" name="addon" value="${o.id}" aria-label="${o.title}, ${fmt(o.price)}">
       <span class="pdp-addon__card">
         <span class="pdp-addon__thumbs" aria-hidden="true">${filterThumbs(o.filters)}</span>
         <span class="pdp-addon__text">
@@ -243,7 +243,7 @@ function render() {
     });
     const yp = getAddon(3);
     const aper = $('[data-aper]');
-    if (aper) aper.innerHTML = state.n > 1 ? `${price(yp.price * state.n)} ל־<bdi>${state.n}</bdi> ראשים` : 'לראש';
+    if (aper) aper.innerHTML = `${price(Math.round(yp.price / yp.filters))} לפילטר`;
 
     // The CTA label carries the total; the old summary table is gone (Hallmark #6). Screen readers
     // still hear the choice and the total, politely, when it changes.

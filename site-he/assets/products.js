@@ -31,7 +31,7 @@ export const MAX_HEADS = 2;
    only "none" or the year pack (+3, ₪119) remain. */
 export const ADDONS = [
   { id: 0, filters: 0, price: 0,   title: "ללא",                  short: "",          note: "פילטר אחד, כבר בתוך הידית" },
-  { id: 3, filters: 3, price: 119, title: "ערכת שנה: 3 פילטרים",  short: "ערכת שנה", note: "3 פילטרים נוספים לכל ראש, באותה קופסה" },
+  { id: 3, filters: 3, price: 195, title: "ערכת שנה: 3 פילטרים",  short: "ערכת שנה", note: "3 פילטרים נוספים לכל ראש, ₪65 לפילטר, באותה קופסה" },
 ];
 /** Kept for old imports: the 3-filter add-on. */
 export const YEAR_PACK = { title: ADDONS[1].short, note: ADDONS[1].note };

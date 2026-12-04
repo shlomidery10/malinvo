@@ -8,7 +8,7 @@ import { icon } from "./icons.js";
 /* v3 offer: prices come from products.js (priceFor). FALLBACK is used only if that export is missing. */
 /* addon = extra filters per head: 0 | 3 (+₪119). */
 const FALLBACK = { 1: 349, 2: 499 };
-const ADDON_PRICE = { 0: 0, 3: 119 };
+const ADDON_PRICE = { 0: 0, 3: 195 };
 const priceFor = (n, addon = 0) => {
   if (Catalog.priceFor) { const r = Catalog.priceFor(n, addon); return { price: r.price, compareAt: r.compareAt || 0 }; }
   const addonTotal = (ADDON_PRICE[addon] || 0) * n;
