@@ -258,14 +258,14 @@ function render() {
     setTotal(p);
   }
 
-  // gallery
-  const gKey = `${state.id}|${state.color}|${state.n}|${state.a === 3 ? 3 : 0}|${mode}`;
+  // gallery: only the product and color change the photos; the year-kit switch is a plain yes/no (owner)
+  const gKey = `${state.id}|${state.color}|${mode}`;
   galleryRoot.style.setProperty('--tone', mode === 'offer' ? color.swatch : 'var(--c-muted)');
   if (render.gKey !== gKey) {
     const first = !render.gKey;
     render.gKey = gKey;
-    const label = mode === 'offer' ? `${color.title}${state.n > 1 ? `, ${state.n} ראשים` : ''}` : '';
-    const set = mode === 'soon' ? null : gallerySet(state.id, state.color, mode === 'offer' && state.a === 3);
+    const label = mode === 'offer' ? color.title : '';
+    const set = mode === 'soon' ? null : gallerySet(state.id, state.color, false);
     // first paint builds directly (the LCP photo never fades); later changes crossfade
     if (first || !gallery.swap) gallery.build(title, label, set); else gallery.swap(title, label, set);
   }
