@@ -98,12 +98,19 @@ function buildSwatches() {
 }
 
 function buildQtys() {
+  // Pack photos live in Shopify Files (Content > Files); the Liquid layout prints their URLs.
+  const packs = document.querySelector('[data-pack-imgs]')?.dataset || {};
+  const packImg = (n) => {
+    const u = packs[`p${n}`];
+    return u && /^(https?:)?\/\//.test(u) ? `<img class="pdp-opt__img" src="${u}" alt="" width="64" height="64" loading="lazy" decoding="async">` : '';
+  };
   $('[data-qtys]').innerHTML = OFFER.heads.map((h) => `
     <label class="pdp-qcard pdp-opt">
       <input type="radio" name="qty" value="${h.n}">
       <span class="pdp-opt__card">
         <span class="pdp-opt__badge" data-best hidden></span>
         <span class="pdp-opt__dot" aria-hidden="true"></span>
+        ${packImg(h.n)}
         <span class="pdp-opt__text">
           <span class="pdp-opt__name">${h.name}</span>
           <span class="pdp-opt__sub">${h.sub}</span>

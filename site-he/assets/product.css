@@ -128,6 +128,7 @@
   box-shadow: inset 0 0 0 7px var(--c-ink); opacity: 0; transform: scale(.4);
 }
 .pdp-qcard input:checked + .pdp-opt__card .pdp-opt__dot::after { opacity: 1; transform: none; }
+.pdp-opt__img { flex: none; inline-size: 64px; block-size: 64px; object-fit: contain; border-radius: 12px; background: var(--c-paper); }
 .pdp-opt__text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-inline-size: 0; }
 .pdp-opt__name { font-size: 16px; font-weight: var(--fw-med); line-height: 1.25; }
 .pdp-opt__sub { font-size: 13px; line-height: 1.3; color: var(--c-ink-2); }
