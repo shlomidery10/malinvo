@@ -23,7 +23,8 @@ const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---- v3 offer: prices come from products.js (priceFor / SINGLE_PRICE). ---- */
 const OFFER = {
   id: 'head',
-  title: 'ראש המקלחת המסנן',
+  title: 'MEYLI MAX™',
+  titleHtml: '<bdi dir="ltr">MEYLI MAX<sup class="pdp-tm">™</sup></bdi>',
   heads: [
     { n: 1, name: 'ראש אחד', sub: 'לחדר רחצה אחד' },
     { n: 2, name: '<bdi>2</bdi> ראשים', sub: 'לשני חדרי רחצה' },
@@ -193,7 +194,7 @@ function render() {
 
   // head copy
   const title = mode === 'offer' ? OFFER.title : (simple || soonP).title;
-  $('[data-p-title]').innerHTML = soonP ? soonP.titleHtml : title;
+  $('[data-p-title]').innerHTML = soonP ? soonP.titleHtml : mode === 'offer' ? OFFER.titleHtml : title;
   document.title = `${title} | MEYLI`;
   const [lead, text] = mode === 'offer' ? COPY.head : simple ? (SIMPLE_COPY[simple.id] || [simple.subtitle || '', '']) : [soonP.subtitle || '', ''];
   $('[data-p-lead]').textContent = lead;

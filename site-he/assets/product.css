@@ -69,6 +69,7 @@
 /* ---------- Buy box ---------- */
 .pdp-buy { display: flex; flex-direction: column; min-width: 0; }
 .pdp-buy__title { margin: 0; font-size: var(--fs-h1-page); /* H1 above every section H2 (02 #8) */ font-weight: var(--fw-heading, 400); line-height: 1.1; }
+.pdp-tm { font-size: .38em; font-weight: 500; vertical-align: top; position: relative; inset-block-start: .25em; margin-inline-start: .08em; letter-spacing: 0; }
 .pdp-rating { display: inline-flex; align-items: center; gap: var(--s-2); align-self: flex-start; margin-block-start: var(--s-3); font-size: 13px; color: var(--c-ink); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .pdp-rating:hover span:last-child { text-decoration: underline; } }
 .pdp-stars { display: inline-flex; gap: 3px; }
