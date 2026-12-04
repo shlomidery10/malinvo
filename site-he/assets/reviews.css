@@ -1,250 +1,278 @@
 /* ==========================================================================
    Customer reviews section, rendered by assets/reviews.js (renderReviews).
-   The section keeps its own palette and shapes (--rv-*), set by the owner's
-   reference: deep teal band, gold stars, white cards, rounded photo tiles.
-   Two layouts: .rv--carousel (home) and .rv--grid (product page). Heebo, RTL.
+   Mobile first, RTL. Header with the average -> 9:16 video strip -> photo
+   masonry -> text cards. Dialogs: photo review bottom sheet, video viewer.
+   Palette follows tokens.css (ink, paper, line); stars are gold.
    ========================================================================== */
 .rv {
-  --rv-band: #013b3d;          /* heading band */
-  --rv-on-band: #ffffff;
-  --rv-ink: #000000;           /* text on white */
-  --rv-ink-2: #282828;
-  --rv-star: #fdcc0d;          /* gold stars on white */
-  --rv-star-off: #e3e3e3;
-  --rv-card: #ffffff;
-  --rv-card-shadow: 0 0 3px rgb(0 0 0 / .2);
-  --rv-card-r: 2px;
-  --rv-photo-r: 44px;          /* rounded photo tiles in the carousel */
-  --rv-line: #e8e8e8;          /* hairline buttons */
-  --rv-skel: #f1f1f1;
-  --rv-skel-hi: #e6e6e6;
-  --rv-ease: cubic-bezier(.23, 1, .32, 1);
-  --rv-max: 1100px;            /* carousel width */
-  --rv-grid-max: 1080px;       /* grid width */
+  --rv-ink: var(--c-ink, #1d1d1f);
+  --rv-muted: var(--c-muted, #716e68);
+  --rv-paper: var(--c-paper, #f5f4f1);
+  --rv-line: var(--c-line, #e6e4df);
+  --rv-star: #f2b200;
+  --rv-star-off: rgb(29 29 31 / .14);
+  --rv-r: 16px;
   --rv-gap: 8px;
   --rv-gutter: 16px;
+  --rv-ease: cubic-bezier(.16, 1, .3, 1);
   --rv-star-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.05 6.2 6.85 1-4.95 4.83 1.17 6.82L12 17.43l-6.12 3.22 1.17-6.82L2.1 9l6.85-1z'/%3E%3C/svg%3E");
   display: block;
+  inline-size: 100%;
+  max-inline-size: calc(1170px + var(--rv-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--rv-gutter);
   direction: rtl;
+  text-align: start;
   color: var(--rv-ink);
   font-family: var(--font, "Heebo", system-ui, Arial, sans-serif);
-  overflow-x: clip;
 }
 .rv *, .rv *::before, .rv *::after { box-sizing: border-box; }
+.rv [hidden] { display: none !important; }
 .rv button {
   appearance: none; margin: 0; padding: 0; border: 0; background: none;
   color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .rv :focus-visible { outline: 2px solid var(--c-focus, #2f6fde); outline-offset: 3px; }
-.rv ::selection { background: var(--rv-band); color: #fff; }
+.rv ::selection { background: var(--rv-ink); color: #fff; }
+.rv ul { margin: 0; padding: 0; list-style: none; }
+.rv p { margin: 0; }
+.rv svg { display: block; inline-size: 22px; block-size: 22px; fill: currentColor; }
+.rv svg .rv__ln { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.rv .rv__x svg, .rv .rv__vnav svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* stars: one element, 5 masked tiles, filled from the right (RTL) up to --n */
-.rv .rv__stars {
-  --s: 16px; --g: 2px; --on: var(--rv-star); --off: var(--rv-star-off);
+/* stars: one element, 5 masked tiles, filled from the right (RTL) up to --n (fractions allowed) */
+.rv__stars {
+  --s: 16px; --g: 2px;
   display: block; flex: none;
   inline-size: calc(var(--s) * 5 + var(--g) * 4); block-size: var(--s);
-  background: linear-gradient(to left, var(--on) calc(var(--n, 5) * (var(--s) + var(--g))), var(--off) 0);
+  background: linear-gradient(to left, var(--rv-star) calc(var(--n, 5) * var(--s) + (var(--n, 5) - 1) * var(--g) + var(--g) / 2), var(--rv-star-off) 0);
   -webkit-mask: var(--rv-star-svg) 0 0 / var(--s) var(--s) space no-repeat;
   mask: var(--rv-star-svg) 0 0 / var(--s) var(--s) space no-repeat;
 }
+.rv__stars--lg { --s: 22px; --g: 3px; }
+.rv__stars--sm { --s: 14px; --g: 2px; }
+.rv__stars--light { --rv-star-off: rgb(255 255 255 / .35); }
 
-/* ======================= carousel layout (home) ======================= */
-.rv--carousel { text-align: center; }
-
-/* 1. heading band, full width */
-.rv__band {
-  display: flex; flex-direction: column; align-items: center;
-  padding: 30px var(--rv-gutter); background: var(--rv-band); color: var(--rv-on-band);
-}
-.rv__band .rv__stars--band { --s: 30px; --g: 5px; --on: var(--rv-on-band); --off: rgb(255 255 255 / .3); }
+/* ---------------- 1. header ---------------- */
+.rv__head { display: grid; gap: 18px; margin-block-end: 28px; }
 .rv .rv__h {
-  margin: 22px 0 0; padding: 0; max-inline-size: 18ch;
-  font-size: clamp(26px, 1.4rem + .9vw, 32px); font-weight: 700; line-height: 1.25;
-  color: var(--rv-on-band); text-wrap: balance;
+  margin: 0; font-size: clamp(26px, 1.3rem + 1.4vw, 38px); font-weight: 700;
+  line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; color: var(--rv-ink);
 }
-.rv__sum { margin: 4px 0 0; font-size: clamp(17px, 1rem + .4vw, 23px); font-weight: 400; line-height: 1.35; color: var(--rv-on-band); }
-
-/* 2. rounded photo tiles */
-.rv__photos { inline-size: 100%; max-inline-size: calc(var(--rv-max) + var(--rv-gutter) * 2); margin-inline: auto; padding: 30px 0 0; }
-.rv__rail { position: relative; }
-.rv__track {
-  --rv-pw: clamp(200px, 59vw, 260px);
-  display: flex; gap: var(--rv-gap);
-  padding-inline: calc((100% - var(--rv-pw)) / 2);
-  overflow-x: auto; overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain; scrollbar-width: none;
+.rv__score { display: flex; align-items: center; gap: 14px; }
+.rv .rv__avg {
+  font-size: clamp(60px, 2.6rem + 3vw, 84px); font-weight: 700; line-height: .82;
+  letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--rv-ink);
 }
-.rv__track::-webkit-scrollbar { display: none; }
-.rv__track:focus-visible { outline-offset: -2px; }
-.rv__pcard { flex: 0 0 var(--rv-pw); scroll-snap-align: center; }
-.rv .rv__ph {
-  position: relative; display: block; inline-size: 100%; aspect-ratio: 4 / 5;
-  border-radius: var(--rv-photo-r); overflow: hidden;
-  background: linear-gradient(100deg, var(--rv-skel) 30%, var(--rv-skel-hi) 50%, var(--rv-skel) 70%) 0 0 / 300% 100%;
-  animation: rv-shimmer 1.2s linear infinite;
-  transition: transform 160ms var(--rv-ease);
-}
-.rv .rv__ph.is-loaded { animation: none; }
-.rv .rv__ph:active { transform: scale(.98); }
-@keyframes rv-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
-.rv__img { display: block; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; }
-.rv__ph .rv__img { position: absolute; inset: 0; }
-.rv .rv__ph::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgb(0 0 0 / .55) 0%, rgb(0 0 0 / .25) 22%, rgb(0 0 0 / 0) 42%);
-}
-.rv__cap { position: absolute; z-index: 1; inset-inline: 12px; bottom: 18px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #fff; }
-.rv__name { max-inline-size: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; font-weight: 700; line-height: 18px; text-shadow: 0 1px 2px rgb(0 0 0 / .35); }
-.rv__cap .rv__stars--cap { --s: 13px; --g: 2px; --on: #fff; --off: rgb(255 255 255 / .4); }
-/* white round arrows sitting on the rail's edges (wider screens, only when it scrolls) */
-.rv .rv__parrow {
-  position: absolute; z-index: 2; inset-block-start: calc(50% - 28px);
-  display: none; align-items: center; justify-content: center;
-  inline-size: 56px; block-size: 56px; border-radius: 50%;
-  background: #fff; color: #555; box-shadow: 0 2px 10px rgb(0 0 0 / .16);
-  transition: transform 160ms var(--rv-ease), box-shadow 160ms ease;
-}
-.rv .rv__parrow:active { transform: scale(.95); }
-.rv .rv__parrow svg { inline-size: 22px; block-size: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.rv .rv__parrow[aria-disabled="true"] { visibility: hidden; }
-.rv__parrow--prev { inset-inline-start: 0; }
-.rv__parrow--next { inset-inline-end: 0; }
-
-/* 3. one large quote at a time */
-.rv__quotes { inline-size: 100%; max-inline-size: calc(var(--rv-max) + var(--rv-gutter) * 2); margin-inline: auto; padding: 56px var(--rv-gutter) 0; }
-.rv__qwrap { position: relative; }
-.rv__qtrack {
-  display: flex; align-items: stretch;
-  overflow-x: auto; overflow-y: hidden;
-  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
-}
-.rv__qtrack::-webkit-scrollbar { display: none; }
-.rv__qtrack:focus-visible { outline-offset: 2px; }
-.rv__q {
-  flex: 0 0 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  margin: 0; padding: 0 4px; scroll-snap-align: center; scroll-snap-stop: always;
-}
-.rv__bq { margin: 0; padding: 0; border: 0; quotes: none; max-inline-size: 34em; }
-.rv__qt {
-  margin: 0; font-size: 18px; line-height: 1.6; font-weight: 400; color: var(--rv-ink);
-  text-wrap: balance; overflow-wrap: anywhere;
-}
-.rv__qf { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-block-start: 28px; }
-.rv__q .rv__stars--q { --s: 24px; --g: 2px; }
-.rv__qn { font-size: 14px; font-weight: 500; line-height: 18px; color: var(--rv-ink); }
-.rv .rv__qa {
-  position: absolute; z-index: 1; inset-block-start: calc(50% - 22px);
-  display: none; align-items: center; justify-content: center;
-  inline-size: 44px; block-size: 44px; color: var(--rv-ink);
-  transition: transform 160ms var(--rv-ease), opacity 160ms ease;
-}
-.rv .rv__qa svg { inline-size: 36px; block-size: 36px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.rv .rv__qa:active { transform: scale(.92); }
-.rv .rv__qa[aria-disabled="true"] { opacity: .2; cursor: default; }
-.rv__qa--prev { inset-inline-start: 0; }
-.rv__qa--next { inset-inline-end: 0; }
-.rv__dots { display: none; align-items: center; justify-content: center; flex-wrap: wrap; margin-block-start: 14px; }
-.rv.is-js .rv__dots { display: flex; }
-/* 32px hit area; the visible dot is 8px */
-.rv .rv__dot { display: inline-flex; align-items: center; justify-content: center; inline-size: 24px; block-size: 32px; }
-.rv .rv__dot::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--rv-ink); opacity: .45; transition: opacity 200ms ease; }
-.rv .rv__dot[aria-current="true"]::before { opacity: 1; }
-
-/* ======================= grid layout (product page) ======================= */
-.rv--grid { inline-size: 100%; max-inline-size: calc(var(--rv-grid-max) + var(--rv-gutter) * 2); margin-inline: auto; padding-inline: var(--rv-gutter); text-align: start; }
-.rv__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-block-size: 40px; margin-block-end: 20px; }
-.rv .rv__gh { margin: 0; padding: 0; font-size: clamp(22px, 1.2rem + .5vw, 26px); font-weight: 700; line-height: 1.25; color: var(--rv-ink); }
-.rv__gsum { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; color: var(--rv-ink-2); }
-.rv__gsum .rv__stars--sum { --s: 24px; --g: 2px; }
-.rv__grid { --rv-cols: 1; display: grid; grid-template-columns: repeat(var(--rv-cols), minmax(0, 1fr)); gap: 14px; align-items: start; }
-.rv__col { display: flex; flex-direction: column; gap: 14px; min-inline-size: 0; }
-.rv__card { background: var(--rv-card); border-radius: var(--rv-card-r); box-shadow: var(--rv-card-shadow); overflow: hidden; }
-.rv .rv__cimg {
-  position: relative; display: block; inline-size: 100%; aspect-ratio: 3 / 4;
-  background: linear-gradient(100deg, var(--rv-skel) 30%, var(--rv-skel-hi) 50%, var(--rv-skel) 70%) 0 0 / 300% 100%;
-  animation: rv-shimmer 1.2s linear infinite;
-}
-.rv .rv__cimg.is-loaded { animation: none; }
-.rv .rv__cimg .rv__img { position: absolute; inset: 0; transition: opacity 200ms ease; }
-.rv__cbody { display: flex; flex-direction: column; align-items: flex-start; padding: 18px 20px 20px; }
-.rv__cn { margin: 0; font-size: 15px; font-weight: 700; line-height: 20px; color: var(--rv-ink); }
-.rv__card .rv__stars--card, .rv__ds .rv__stars--card { --s: 16px; --g: 2px; }
-.rv__cn + .rv__stars { margin-block-start: 12px; }
-.rv__ct { margin: 10px 0 0; font-size: 15px; font-weight: 300; line-height: 21px; color: var(--rv-ink); overflow-wrap: anywhere; white-space: pre-line; }
-.rv__morewrap { display: flex; justify-content: center; margin-block-start: 28px; }
-.rv__morewrap[hidden] { display: none; }
-.rv .rv__loadmore {
-  min-block-size: 44px; padding: 0 20px;
-  border: 1px solid var(--rv-line); border-radius: var(--rv-card-r); background: #fff;
-  font-size: 14px; font-weight: 400; color: var(--rv-ink);
+.rv__meta { display: grid; gap: 8px; }
+.rv__count { font-size: 15px; line-height: 1.2; color: var(--rv-muted); }
+.rv__count bdi { font-weight: 600; color: var(--rv-ink); font-variant-numeric: tabular-nums; }
+.rv__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rv .rv__chip {
+  display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding-inline: 18px;
+  border: 1px solid var(--rv-line); border-radius: 999px; background: #fff;
+  font-size: 14px; font-weight: 500; color: var(--rv-ink); text-decoration: none;
   transition: border-color 160ms ease, transform 160ms var(--rv-ease);
 }
-.rv .rv__loadmore:active { transform: scale(.97); }
+.rv .rv__chip bdi { color: var(--rv-muted); font-variant-numeric: tabular-nums; }
+.rv .rv__chip:active { transform: scale(.97); }
 
-/* ======================= photo popup (both layouts) ======================= */
-.rv__dlg {
-  position: fixed; inset: 0; inline-size: min(420px, 100vw - 32px); block-size: fit-content;
-  max-inline-size: none; max-block-size: none; margin: auto; padding: 0; border: 0;
-  background: none; color: var(--rv-ink); overflow: visible; text-align: start;
-}
-.rv__dlg::backdrop { background: rgb(0 0 0 / .6); }
-.rv__dlg[open] { animation: rv-pop 240ms var(--rv-ease); }
-@keyframes rv-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
-.rv__dbox { position: relative; display: flex; flex-direction: column; max-block-size: calc(100dvh - 32px); border-radius: 8px; overflow: hidden; background: #fff; }
-.rv__dph { position: relative; flex: none; inline-size: 100%; aspect-ratio: 3 / 4; max-block-size: 62dvh; background: var(--rv-skel); }
-.rv__dimg { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; }
-.rv__dinfo { flex: 1 1 auto; min-block-size: 0; padding: 16px 20px 20px; overflow-y: auto; overscroll-behavior: contain; }
-.rv__dn { margin: 0; font-size: 16px; font-weight: 700; }
-.rv__ds { margin-block-start: 8px; }
-.rv__dt { margin: 12px 0 0; font-size: 16px; font-weight: 300; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
-.rv .rv__dx {
-  position: absolute; z-index: 1; top: 12px; inset-inline-end: 12px;
-  display: inline-flex; align-items: center; justify-content: center;
-  inline-size: 44px; block-size: 44px; border-radius: 50%; background: rgb(0 0 0 / .55); color: #fff;
-}
-.rv__dx svg { display: block; inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.rv__block { scroll-margin-block-start: 96px; }
+.rv__block + .rv__block { margin-block-start: 28px; }
 
+/* ---------------- 2. video strip (9:16, horizontal snap) ---------------- */
+.rv__vrow {
+  display: flex; gap: 10px;
+  margin-inline: calc(var(--rv-gutter) * -1); padding-inline: var(--rv-gutter);
+  scroll-padding-inline: var(--rv-gutter);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.rv__vrow::-webkit-scrollbar { display: none; }
+.rv__vcard {
+  position: relative; flex: 0 0 clamp(148px, 42vw, 220px); aspect-ratio: 9 / 16;
+  border-radius: var(--rv-r); overflow: hidden; background: var(--rv-ink);
+  scroll-snap-align: start; isolation: isolate;
+}
+.rv__vmedia { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+.rv__vscrim { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .62), rgb(0 0 0 / 0) 46%); pointer-events: none; }
+.rv__vcap { position: absolute; inset-inline: 12px; inset-block-end: 12px; display: grid; gap: 6px; color: #fff; pointer-events: none; }
+.rv__vnm { font-size: 13px; font-weight: 600; line-height: 1.2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rv__vplay {
+  position: absolute; inset-block-start: 10px; inset-inline-end: 10px;
+  display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%;
+  background: rgb(0 0 0 / .45); color: #fff; pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.rv__vplay svg { inline-size: 16px; block-size: 16px; }
+.rv__vcard.is-playing .rv__vplay { opacity: 0; }
+.rv .rv__vopen { position: absolute; inset: 0; z-index: 1; inline-size: 100%; block-size: 100%; border-radius: inherit; }
+.rv .rv__vopen:focus-visible { outline-offset: -3px; outline-color: #fff; }
+
+/* ---------------- 3. photo masonry ---------------- */
+.rv__pgrid { columns: 2; column-gap: var(--rv-gap); }
+.rv__ptile { break-inside: avoid; margin-block-end: var(--rv-gap); }
+.rv .rv__pbtn {
+  position: relative; display: block; inline-size: 100%; aspect-ratio: 4 / 5;
+  border-radius: var(--rv-r); overflow: hidden; background: var(--rv-paper); isolation: isolate;
+  text-align: start;
+}
+.rv__ptile--tall .rv__pbtn { aspect-ratio: 2 / 3; }
+.rv__pimg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; display: block; }
+.rv .rv__pbtn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(0 0 0 / .7) 0%, rgb(0 0 0 / .3) 30%, rgb(0 0 0 / 0) 55%);
+}
+.rv__pcap { position: absolute; z-index: 1; inset-inline: 12px; inset-block-end: 12px; display: grid; gap: 6px; color: #fff; }
+.rv__pq {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-size: 13px; line-height: 1.4; text-shadow: 0 1px 2px rgb(0 0 0 / .3);
+}
+.rv__pnm { font-size: 12px; font-weight: 600; line-height: 1.2; opacity: .9; }
+
+/* ---------------- 4. text cards ---------------- */
+.rv__tgrid { display: grid; gap: 10px; }
+.rv__tin { display: grid; gap: 10px; block-size: 100%; padding: 20px; border-radius: var(--rv-r); background: var(--rv-paper); }
+.rv__tin:focus { outline: none; }
+.rv__tin:focus-visible { outline: 2px solid var(--c-focus, #2f6fde); }
+.rv__who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 15px; line-height: 1.3; }
+.rv__nm { font-weight: 600; }
+.rv__city { color: var(--rv-muted); }
+.rv__city::before { content: "·"; margin-inline-end: 8px; }
+.rv__tt { font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; max-inline-size: 65ch; }
+
+.rv__morewrap { display: flex; justify-content: center; margin-block-start: 20px; }
+.rv .rv__more {
+  min-block-size: 48px; padding-inline: 28px; border: 1px solid var(--rv-ink); border-radius: 999px;
+  font-size: 15px; font-weight: 500; color: var(--rv-ink); background: #fff;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--rv-ease);
+}
+.rv .rv__more:active { transform: scale(.97); }
+
+/* ---------------- photo review: bottom sheet (phone) / centered panel (wide) ---------------- */
+.rv__sheet {
+  position: fixed; inset: auto 0 0; inline-size: 100%; max-inline-size: none; block-size: fit-content;
+  max-block-size: 92dvh; margin: 0; padding: 0; border: 0; background: none; overflow: visible;
+  color: var(--rv-ink); text-align: start;
+}
+.rv__sheet::backdrop { background: rgb(0 0 0 / .55); }
+.rv__sbox {
+  position: relative; display: flex; flex-direction: column; max-block-size: 92dvh;
+  border-radius: 20px 20px 0 0; overflow: hidden; background: #fff;
+  padding-block-end: env(safe-area-inset-bottom);
+}
+.rv__sph { position: relative; flex: none; inline-size: 100%; aspect-ratio: 3 / 4; max-block-size: 56dvh; background: var(--rv-paper); }
+.rv__simg { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; }
+.rv__sinfo { display: grid; gap: 10px; align-content: start; flex: 1 1 auto; min-block-size: 0; padding: 20px 20px 24px; overflow-y: auto; overscroll-behavior: contain; }
+.rv__st { font-size: 17px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.rv .rv__x {
+  position: absolute; z-index: 2; inset-block-start: 12px; inset-inline-end: 12px;
+  display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%;
+  background: rgb(0 0 0 / .55); color: #fff;
+}
+.rv .rv__x svg { inline-size: 20px; block-size: 20px; }
+
+/* ---------------- video viewer (fullscreen) ---------------- */
+.rv__viewer {
+  position: fixed; inset: 0; inline-size: 100vw; block-size: 100dvh; max-inline-size: none; max-block-size: none;
+  margin: 0; padding: 0; border: 0; background: #000; color: #fff; overflow: hidden;
+}
+.rv__viewer::backdrop { background: #000; }
+.rv__stage { position: relative; inline-size: 100%; block-size: 100%; touch-action: pan-y pinch-zoom; }
+.rv__vbig { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; background: #000; }
+.rv .rv__vtoggle {
+  position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: 50% -50%;
+  display: grid; place-items: center; inline-size: 72px; block-size: 72px; border-radius: 50%;
+  background: rgb(0 0 0 / .45); color: #fff; opacity: 0; transition: opacity 200ms ease;
+}
+.rv .rv__vtoggle svg { inline-size: 30px; block-size: 30px; }
+.rv__viewer.is-paused .rv__vtoggle, .rv .rv__vtoggle:focus-visible { opacity: 1; }
+.rv__vbar {
+  position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: max(10px, env(safe-area-inset-top)) 10px 24px;
+  background: linear-gradient(to bottom, rgb(0 0 0 / .5), rgb(0 0 0 / 0));
+}
+.rv .rv__vbtn { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; background: rgb(0 0 0 / .35); color: #fff; }
+.rv .rv__vbtn svg { inline-size: 22px; block-size: 22px; }
+.rv__vbtn[data-rv-close] svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.rv__vpos { font-size: 13px; color: rgb(255 255 255 / .85); font-variant-numeric: tabular-nums; }
+.rv__vinfo {
+  position: absolute; inset-inline: 0; inset-block-end: 0; z-index: 1; display: grid; gap: 8px;
+  padding: 48px 20px max(24px, env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgb(0 0 0 / .7), rgb(0 0 0 / 0));
+  pointer-events: none;
+}
+.rv__who--light .rv__city { color: rgb(255 255 255 / .75); }
+.rv__vt { max-inline-size: 60ch; font-size: 15px; line-height: 1.5; }
+.rv .rv__vnav {
+  position: absolute; z-index: 2; inset-block-start: calc(50% - 24px);
+  display: grid; place-items: center; inline-size: 48px; block-size: 48px; border-radius: 50%;
+  background: rgb(255 255 255 / .14); color: #fff;
+}
+.rv__vnav--prev { inset-inline-start: 10px; }
+.rv__vnav--next { inset-inline-end: 10px; }
+.rv__viewer.is-single .rv__vnav { display: none; }
+
+/* ---------------- hover (fine pointers only) ---------------- */
 @media (hover: hover) and (pointer: fine) {
-  .rv .rv__parrow:hover { box-shadow: 0 3px 14px rgb(0 0 0 / .24); color: var(--rv-ink); }
-  .rv .rv__qa:not([aria-disabled="true"]):hover { opacity: .65; }
-  .rv .rv__dot:hover::before { opacity: .75; }
-  .rv .rv__loadmore:hover { border-color: var(--rv-ink); }
-  .rv .rv__cimg:hover .rv__img { opacity: .92; }
+  .rv .rv__chip:hover { border-color: var(--rv-ink); }
+  .rv .rv__more:hover { background: var(--rv-ink); color: #fff; }
+  .rv .rv__x:hover, .rv .rv__vbtn:hover { background: rgb(0 0 0 / .75); }
+  .rv .rv__vnav:hover { background: rgb(255 255 255 / .28); }
 }
+
+/* ---------------- wider screens ---------------- */
 @media (min-width: 750px) {
-  .rv { --rv-gutter: var(--gutter, 32px); }
-  .rv__band { padding-block: 50px; }
-  .rv__band .rv__stars--band { --s: 34px; --g: 6px; }
-  .rv__photos { padding: 52px var(--rv-gutter) 0; }
-  .rv__track { --rv-pw: calc((100% - var(--rv-gap) * 4) / 5); padding-inline: 0; }
-  .rv__pcard { scroll-snap-align: start; }
-  .rv.is-js .rv__rail.is-scrollable .rv__parrow { display: inline-flex; }
-  .rv__parrow--prev { inset-inline-start: -28px; }
-  .rv__parrow--next { inset-inline-end: -28px; }
-  .rv__quotes { padding-block-start: 96px; }
-  .rv__qwrap { padding-inline: 64px; }
-  .rv.is-js .rv__qa { display: inline-flex; }
-  .rv.is-js .rv__dots { display: none; }
-  .rv__qt { font-size: clamp(21px, .9rem + 1vw, 26px); line-height: 1.5; }
-  .rv__qf { padding-block-start: 44px; }
-  .rv__dlg { inline-size: min(820px, 100vw - 64px); }
-  .rv__dbox { flex-direction: row; block-size: min(600px, 100dvh - 64px); max-block-size: none; }
-  .rv__dph { order: 2; flex: 0 0 56%; inline-size: auto; block-size: 100%; aspect-ratio: auto; max-block-size: none; }
-  .rv__dinfo { flex: 1 1 0; align-self: center; max-block-size: 100%; padding: 32px; }
+  .rv { --rv-gutter: var(--gutter, 32px); --rv-gap: 12px; }
+  .rv__head { grid-template-columns: 1fr auto; align-items: end; gap: 20px 40px; margin-block-end: 36px; }
+  .rv__score { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .rv__chips { grid-column: 1; }
+  .rv__block + .rv__block { margin-block-start: 40px; }
+  .rv__vrow { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; gap: 12px; }
+  .rv__vcard { flex-basis: 200px; }
+  .rv__pgrid { columns: 3; }
+  .rv__tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .rv__tin { padding: 24px; }
+  .rv__sheet { inset: 0; inline-size: min(860px, 100vw - 64px); margin: auto; }
+  .rv__sbox { flex-direction: row; block-size: min(600px, 100dvh - 64px); max-block-size: none; border-radius: 20px; padding: 0; }
+  .rv__sph { order: 2; flex: 0 0 55%; inline-size: auto; block-size: 100%; aspect-ratio: auto; max-block-size: none; }
+  .rv__sinfo { flex: 1 1 0; align-self: center; max-block-size: 100%; padding: 36px; }
+  .rv__vnav--prev { inset-inline-start: 24px; }
+  .rv__vnav--next { inset-inline-end: 24px; }
+  .rv__vinfo { padding-inline: 32px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .rv .rv__ph, .rv .rv__cimg, .rv__dlg[open] { animation: none; }
-  .rv .rv__ph, .rv .rv__parrow, .rv .rv__qa, .rv .rv__loadmore { transition: none; }
+@media (min-width: 1024px) {
+  .rv__pgrid { columns: 4; }
+  .rv__tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rv__vcard { flex-basis: 220px; }
 }
+
+/* ---------------- motion (only when the visitor allows it) ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rv .rv__pimg { opacity: 0; transition: opacity 400ms ease, transform 600ms var(--rv-ease); }
+  .rv .rv__pbtn.is-loaded .rv__pimg { opacity: 1; }
+  .rv .rv__pbtn:active { transform: scale(.985); transition: transform 160ms var(--rv-ease); }
+  .rv .is-new { animation: rv-in 520ms var(--rv-ease) both; }
+  .rv__sheet[open] .rv__sbox { animation: rv-up 380ms var(--rv-ease); }
+  .rv__sheet[open]::backdrop, .rv__viewer[open] { animation: rv-fade 240ms ease; }
+  @media (min-width: 750px) { .rv__sheet[open] .rv__sbox { animation: rv-pop 300ms var(--rv-ease); } }
+  @media (hover: hover) and (pointer: fine) {
+    .rv .rv__pbtn:hover .rv__pimg { transform: scale(1.04); }
+  }
+}
+@keyframes rv-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes rv-up { from { transform: translateY(100%); } }
+@keyframes rv-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes rv-fade { from { opacity: 0; } }
 
 /* Host spacing (pages that mount the section). */
 .mrv-host { display: block; padding-block-end: var(--section-y, 64px); }
 .mrv-host--flush { padding-block-end: 0; }
 /* Reserve the rendered height before the module runs (no layout shift). */
-.mrv-host:empty { min-block-size: calc(735px + var(--section-y, 64px)); }
-.mrv-host--flush:empty { min-block-size: 1557px; }
+.mrv-host:empty { min-block-size: calc(1580px + var(--section-y, 64px)); }
+.mrv-host--flush:empty { min-block-size: 1580px; }
 @media (min-width: 750px) {
-  .mrv-host:empty { min-block-size: calc(826px + var(--section-y, 64px)); }
-  .mrv-host--flush:empty { min-block-size: 1010px; }
+  .mrv-host:empty { min-block-size: calc(1150px + var(--section-y, 64px)); }
+  .mrv-host--flush:empty { min-block-size: 1150px; }
 }

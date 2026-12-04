@@ -1,385 +1,384 @@
 /* ==========================================================================
-   Customer reviews section. Two layouts, one data set:
-   - "carousel" (home): a colored band with the heading, a rounded photo
-     carousel, then one large quote at a time.
-   - "grid" (product page, host has data-reviews-layout="grid"): a heading bar,
-     a masonry of white review cards (photo cards show the photo on top) and an
-     "עוד ביקורות" button.
+   Customer reviews section (product page, host [data-reviews]).
+   Top to bottom: rating header -> video strip -> photo masonry -> text cards.
+   Every block renders only when the data for it exists, so the section grows
+   by itself as reviews, photos and videos are added to REVIEWS below.
    CONTENT INTEGRITY: names, texts and photos are printed exactly as given.
-   No star ratings, no "verified" marks. No count and no average until REVIEW_SUMMARY is set.
    Data source: docs/content/reviews-real.json (copied verbatim).
    ========================================================================== */
-
-/* Real customer reviews, verbatim. Order: the ones that answer a worry come first
-   (stream, install, filter change, looks), then repeat purchase, then general thanks. */
 import { cdnUrl, srcsetAttrs } from "./layout-util.js";
 
+/* One entry per review. To add a review, add one object:
+     {
+       name: "דנה ל׳",                          // required
+       city: "חיפה",                            // optional
+       rating: 5,                               // optional, 1-5 (default 5)
+       text: "הזרם מעולה והעור פחות יבש.",       // optional when there is a photo/video
+       photo: "assets/img/review-photo-dana.webp", // optional, real customer photo only
+       video: "https://…/dana.mp4",             // optional, real customer video (9:16)
+       poster: "assets/img/review-video-dana.webp" // still frame for the video (use with video)
+     }
+   Order = display order: the ones that answer a worry first (stream, install,
+   filter change, looks), then repeat purchase, then general thanks.
+   Photos: the owner confirmed (2026-12-03) they are real photos sent by these customers.
+   The 3 AI-generated images from the old site (איתי כ׳, דניאל מ׳, שירה פ׳) are deliberately NOT included.
+   A photo sits on the same entry as the text when the name matches. */
 export const REVIEWS = [
-  {"name": "איתי כ׳", "text": "יש לי ילדים קטנים ורציתי שיהיה לנו פילטר במקלחת. בינתיים ממש מרוצים, גם הזרם מעולה."},
-  {"name": "תמר א׳", "text": "התקנתי לבד בלי שום בעיה. באמת עניין של דקה."},
-  {"name": "מאיה ר׳", "text": "החלפתי עכשיו פילטר בפעם הראשונה אחרי שלושה חודשים. ממש פשוט, לא צריך להחליף את כל הראש שזה נחמד."},
-  {"name": "מיכל א׳", "text": "נראה אפילו יותר טוב מבתמונות. השחור ממש יפה באמבטיה שלנו"},
-  {"name": "מעיין ש׳", "text": "אהבנו את הראשון אז הזמנתי עוד אחד להורים שלי :)"},
-  {"name": "בר ב'", "text": "ממליץ בחום, קנייה חשובה וטובה לשמירה על העור"},
-  {"name": "יעל י'", "text": "ליאנה ולצוות מיילי, תודה רבה! כיף לראות אנשים שבאמת אכפת להם מהמוצר שהם מוכרים. מאחלת לכם המון הצלחה ❤️"},
-  {"name": "שירה פ׳", "text": "שווה לגמרי"},
-  {"name": "תומר א׳", "text": "אחלה מוצר"}
+  { name: "איתי כ׳", text: "יש לי ילדים קטנים ורציתי שיהיה לנו פילטר במקלחת. בינתיים ממש מרוצים, גם הזרם מעולה." },
+  { name: "תמר א׳", text: "התקנתי לבד בלי שום בעיה. באמת עניין של דקה.", photo: "assets/img/review-photo-tamar.webp" },
+  { name: "מאיה ר׳", text: "החלפתי עכשיו פילטר בפעם הראשונה אחרי שלושה חודשים. ממש פשוט, לא צריך להחליף את כל הראש שזה נחמד.", photo: "assets/img/review-photo-maya.webp" },
+  { name: "מיכל א׳", text: "נראה אפילו יותר טוב מבתמונות. השחור ממש יפה באמבטיה שלנו", photo: "assets/img/review-photo-michal.webp" },
+  { name: "מעיין ש׳", text: "אהבנו את הראשון אז הזמנתי עוד אחד להורים שלי :)" },
+  { name: "בר ב'", text: "ממליץ בחום, קנייה חשובה וטובה לשמירה על העור" },
+  { name: "יעל י'", text: "ליאנה ולצוות מיילי, תודה רבה! כיף לראות אנשים שבאמת אכפת להם מהמוצר שהם מוכרים. מאחלת לכם המון הצלחה ❤️", photo: "assets/img/review-photo-yael.webp" },
+  { name: "נועה ל׳", photo: "assets/img/review-photo-noa.webp" },
+  { name: "אור ב׳", photo: "assets/img/review-photo-or.webp" },
+  { name: "רועי ב׳", photo: "assets/img/review-photo-roi.webp" },
+  { name: "שירה פ׳", text: "שווה לגמרי" },
+  { name: "תומר א׳", text: "אחלה מוצר" },
 ];
 
-/* Customer photos: { name, photo, text?, alt? }. The photo row shows only
-   when there are at least 4 entries. Real customer photos only, never generated. */
-// Owner confirmed (2026-12-03) these are real photos sent by these customers. The 3 AI-generated
-// images from the old site (איתי כ׳, דניאל מ׳, שירה פ׳) are deliberately NOT included.
-export const PHOTO_REVIEWS = [
-  { name: 'נועה ל׳', photo: 'assets/img/review-photo-noa.webp' },
-  { name: 'מיכל א׳', photo: 'assets/img/review-photo-michal.webp' },
-  { name: 'יעל י', photo: 'assets/img/review-photo-yael.webp' },
-  { name: 'אור ב׳', photo: 'assets/img/review-photo-or.webp' },
-  { name: 'רועי ב׳', photo: 'assets/img/review-photo-roi.webp' },
-  { name: 'מאיה ר׳', photo: 'assets/img/review-photo-maya.webp' },
-  { name: 'תמר א׳', photo: 'assets/img/review-photo-tamar.webp' },
-];
+/* Review summary for the header. Confirmed by the owner (README, "Pre-launch"):
+   4.8 stars from 1,300 reviews. Set to null to hide the average and the count. */
+export const REVIEW_SUMMARY = { average: 4.8, count: 1300 };
 
-/* Review summary (average + count) for the heading. DISABLED ON PURPOSE.
-   Pending the owner's decision about the review photos, no number is shown.
-   While this is null the section renders no average and no count anywhere.
-   To enable later: { average, count } from real review data only. */
-export const REVIEW_SUMMARY = null;
-
-const MIN_PHOTOS = 4;
-const GRID_FIRST = 8;        /* cards shown before "עוד ביקורות" (2+ columns) */
-const GRID_FIRST_ONE = 4;    /* the same on a one-column phone layout */
-const GRID_MIN_COL = 240;    /* narrowest masonry column */
+const TEXT_FIRST = 3;    /* text cards before "עוד ביקורות" */
+const TEXT_STEP = 6;     /* cards added per tap */
+const PHOTO_FIRST = 8;   /* photo tiles before "עוד תמונות" */
+const PHOTO_STEP = 8;
 let seq = 0;
 
-const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rating = (r) => { const n = Number(r && r.rating); return n >= 1 && n <= 5 ? n : 5; };
+const fmtCount = (n) => new Intl.NumberFormat("en-US").format(n);
 const summary = () => {
   const s = REVIEW_SUMMARY;
   if (!s || !(Number(s.count) > 0) || !Number.isFinite(Number(s.average))) return null;
-  return { avg: Number(s.average).toFixed(1), count: Math.round(Number(s.count)) };
+  return { avg: Number(s.average).toFixed(1), n: Number(s.average), count: fmtCount(Math.round(Number(s.count))) };
 };
-const ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg>';
-const ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>';
-const photoAlt = (p) => p.alt || (p.name ? `תמונה ששיתף/ה ${p.name}` : 'תמונת לקוח');
+const stars = (n, cls = "") => `<span class="rv__stars${cls ? ` ${cls}` : ""}" style="--n:${n}" role="img" aria-label="${n} מתוך 5 כוכבים"></span>`;
+const who = (r) => `${r.name ? `<span class="rv__nm">${esc(r.name)}</span>` : ""}${r.city ? `<span class="rv__city">${esc(r.city)}</span>` : ""}`;
+const photoAlt = (r) => r.alt || (r.name ? `תמונה ששיתף/ה ${r.name}` : "תמונת לקוח");
 
-const dialogMarkup = () => `
-    <dialog class="rv__dlg" aria-label="חוות דעת של לקוח" data-rv-dlg>
-      <div class="rv__dbox">
-        <button type="button" class="rv__dx" aria-label="סגירה" data-rv-dx><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="rv__dph"><img class="rv__dimg" alt="" width="720" height="960" decoding="async" data-rv-dimg></div>
-        <div class="rv__dinfo" data-rv-dinfo></div>
+const ICON = {
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg>',
+  next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+  sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="rv__ln" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/></svg>',
+  mute: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="rv__ln" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+};
+
+/* ---------------- markup ---------------- */
+
+function headMarkup({ heading, headingId, nVid, nPic, uid }) {
+  const s = summary();
+  const chips = [
+    nVid ? `<a class="rv__chip" href="#${uid}-vid">עם וידאו <bdi>${nVid}</bdi></a>` : "",
+    nPic ? `<a class="rv__chip" href="#${uid}-pic">עם תמונות <bdi>${nPic}</bdi></a>` : "",
+  ].join("");
+  return `
+    <header class="rv__head">
+      <h2 class="rv__h" id="${esc(headingId)}">${esc(heading)}</h2>${s ? `
+      <div class="rv__score">
+        <p class="rv__avg" aria-hidden="true">${s.avg}</p>
+        <div class="rv__meta">
+          ${stars(s.n, "rv__stars--lg").replace(/aria-label="[^"]*"/, `aria-label="דירוג ממוצע ${s.avg} מתוך 5"`)}
+          <p class="rv__count"><bdi>${s.count}</bdi> ביקורות</p>
+        </div>
+      </div>` : ""}${chips ? `
+      <nav class="rv__chips" aria-label="קפיצה לביקורות עם מדיה">${chips}</nav>` : ""}
+    </header>`;
+}
+
+function videoStrip(vids, uid) {
+  if (!vids.length) return "";
+  const cards = vids.map((r, i) => `
+        <li class="rv__vcard">
+          <video class="rv__vmedia" muted loop playsinline preload="none" poster="${esc(cdnUrl(r.poster || "", 480))}" aria-hidden="true" tabindex="-1" data-src="${esc(r.video)}"></video>
+          <span class="rv__vscrim" aria-hidden="true"></span>
+          <span class="rv__vcap" aria-hidden="true">${stars(rating(r), "rv__stars--sm rv__stars--light")}<span class="rv__vnm">${esc(r.name || "")}</span></span>
+          <span class="rv__vplay" aria-hidden="true">${ICON.play}</span>
+          <button type="button" class="rv__vopen" aria-haspopup="dialog" aria-label="צפייה בסרטון של ${esc(r.name || "לקוח")}, עם סאונד" data-rv-vid="${i}"></button>
+        </li>`).join("");
+  return `
+    <section class="rv__block rv__block--vid" id="${uid}-vid" aria-label="סרטונים של לקוחות">
+      <ul class="rv__vrow" role="list" data-rv-vrow>${cards}
+      </ul>
+    </section>`;
+}
+
+function photoTile(r, i, hidden) {
+  const tall = i % 3 === 0;
+  return `
+        <li class="rv__ptile${tall ? " rv__ptile--tall" : ""}"${hidden ? " hidden" : ""} data-rv-pitem>
+          <button type="button" class="rv__pbtn" aria-haspopup="dialog" aria-label="הביקורת המלאה של ${esc(r.name || "לקוח")}" data-rv-pic="${i}">
+            <img class="rv__pimg" src="${esc(cdnUrl(r.photo, 480))}"${srcsetAttrs(r.photo, 720, "(min-width: 1024px) 260px, (min-width: 750px) 30vw, 46vw")} alt="${esc(photoAlt(r))}" width="720" height="960" loading="lazy" decoding="async">
+            <span class="rv__pcap">${stars(rating(r), "rv__stars--sm rv__stars--light")}${r.text ? `<span class="rv__pq">${esc(r.text)}</span>` : ""}<span class="rv__pnm">${esc(r.name || "")}</span></span>
+          </button>
+        </li>`;
+}
+
+function photoGrid(pics, uid) {
+  if (!pics.length) return "";
+  return `
+    <section class="rv__block rv__block--pic" id="${uid}-pic" aria-label="תמונות של לקוחות">
+      <ul class="rv__pgrid" role="list" data-rv-pgrid>${pics.map((r, i) => photoTile(r, i, i >= PHOTO_FIRST)).join("")}
+      </ul>${pics.length > PHOTO_FIRST ? `
+      <div class="rv__morewrap"><button type="button" class="rv__more" data-rv-more="pic">עוד תמונות</button></div>` : ""}
+    </section>`;
+}
+
+function textCards(quotes) {
+  if (!quotes.length) return "";
+  const cards = quotes.map((r, i) => `
+        <li class="rv__tcard"${i >= TEXT_FIRST ? " hidden" : ""} data-rv-titem>
+          <article class="rv__tin">
+            <p class="rv__who">${who(r)}</p>
+            ${stars(rating(r), "rv__stars--sm")}
+            <p class="rv__tt">${esc(r.text)}</p>
+          </article>
+        </li>`).join("");
+  return `
+    <section class="rv__block rv__block--txt" aria-label="ביקורות כתובות">
+      <ul class="rv__tgrid" role="list" data-rv-tgrid>${cards}
+      </ul>${quotes.length > TEXT_FIRST ? `
+      <div class="rv__morewrap"><button type="button" class="rv__more" data-rv-more="txt">עוד ביקורות</button></div>` : ""}
+    </section>`;
+}
+
+const sheetMarkup = () => `
+    <dialog class="rv__sheet" aria-label="ביקורת של לקוח" data-rv-sheet>
+      <div class="rv__sbox">
+        <button type="button" class="rv__x" aria-label="סגירה" data-rv-close>${ICON.x}</button>
+        <div class="rv__sph"><img class="rv__simg" alt="" width="720" height="960" decoding="async" data-rv-simg></div>
+        <div class="rv__sinfo" data-rv-sinfo></div>
       </div>
     </dialog>`;
 
-/* ---------------- carousel layout (home) ---------------- */
-
-function photoRail(pics) {
-  const total = pics.length;
-  const cards = pics.map((p, i) => `
-      <div class="rv__pcard" role="group" aria-roledescription="שקופית" aria-label="${i + 1} מתוך ${total}">
-        <button type="button" class="rv__ph" aria-haspopup="dialog" data-rv-open="${i}">
-          <img class="rv__img" src="${esc(cdnUrl(p.photo, 480))}"${srcsetAttrs(p.photo, 720, '(min-width: 1140px) 213px, (min-width: 750px) 19vw, clamp(200px, 59vw, 260px)')} alt="${esc(photoAlt(p))}" width="720" height="960" loading="lazy" decoding="async">
-          <span class="rv__cap">${p.name ? `<span class="rv__name">${esc(p.name)}</span>` : ''}</span>
-        </button>
-      </div>`).join('');
-  return `
-    <div class="rv__photos" role="region" aria-roledescription="קרוסלה" aria-label="תמונות של לקוחות" data-rv-photos>
-      <div class="rv__rail">
-        <button type="button" class="rv__parrow rv__parrow--prev" aria-label="הקודם" aria-disabled="true" data-rv-pprev>${ICON_PREV}</button>
-        <div class="rv__track" tabindex="0" data-rv-ptrack>${cards}
+const viewerMarkup = () => `
+    <dialog class="rv__viewer" aria-label="סרטון של לקוח" data-rv-viewer>
+      <div class="rv__stage" data-rv-stage>
+        <video class="rv__vbig" playsinline loop preload="auto" data-rv-vbig></video>
+        <button type="button" class="rv__vtoggle" aria-label="השהיה" data-rv-vtoggle>${ICON.pause}</button>
+        <div class="rv__vbar">
+          <button type="button" class="rv__vbtn" aria-label="השתקה" data-rv-vmute>${ICON.sound}</button>
+          <p class="rv__vpos" aria-live="polite" data-rv-vpos></p>
+          <button type="button" class="rv__vbtn" aria-label="סגירה" data-rv-close>${ICON.x}</button>
         </div>
-        <button type="button" class="rv__parrow rv__parrow--next" aria-label="הבא" data-rv-pnext>${ICON_NEXT}</button>
+        <div class="rv__vinfo" data-rv-vinfo></div>
+        <button type="button" class="rv__vnav rv__vnav--prev" aria-label="הסרטון הקודם" data-rv-vprev>${ICON.prev}</button>
+        <button type="button" class="rv__vnav rv__vnav--next" aria-label="הסרטון הבא" data-rv-vnext>${ICON.next}</button>
       </div>
-    </div>`;
-}
-
-function quoteRail(quotes) {
-  const total = quotes.length;
-  const slides = quotes.map((q, i) => `
-        <figure class="rv__q" role="group" aria-roledescription="שקופית" aria-label="${i + 1} מתוך ${total}" data-rv-slide>
-          <blockquote class="rv__bq"><p class="rv__qt">${esc(q.text)}</p></blockquote>
-          <figcaption class="rv__qf">${q.name ? `<span class="rv__qn">${esc(q.name)}</span>` : ''}</figcaption>
-        </figure>`).join('');
-  return `
-    <div class="rv__quotes" role="region" aria-roledescription="קרוסלה" aria-label="חוות דעת של לקוחות" data-rv-quotes>
-      <div class="rv__qwrap">${total > 1 ? `
-        <button type="button" class="rv__qa rv__qa--prev" aria-label="הקודם" aria-disabled="true" data-rv-qprev>${ICON_PREV}</button>` : ''}
-        <div class="rv__qtrack" tabindex="0" aria-live="polite" data-rv-qtrack>${slides}
-        </div>${total > 1 ? `
-        <button type="button" class="rv__qa rv__qa--next" aria-label="הבא" data-rv-qnext>${ICON_NEXT}</button>` : ''}
-      </div>${total > 1 ? `
-      <div class="rv__dots" data-rv-dots></div>` : ''}
-    </div>`;
-}
-
-function carouselMarkup({ quotes, pics, showPhotos, heading, headingId }) {
-  const s = summary();
-  return `
-  <div class="rv rv--carousel" dir="rtl">
-    <div class="rv__band">
-      <h2 class="rv__h" id="${esc(headingId)}">${esc(heading)}</h2>${s ? `
-      <p class="rv__sum">(<bdi>${s.avg}</bdi> מתוך 5, <bdi>${s.count}</bdi> ביקורות)</p>` : ''}
-    </div>${showPhotos ? photoRail(pics) : ''}${quotes.length ? quoteRail(quotes) : ''}${showPhotos ? dialogMarkup() : ''}
-  </div>`;
-}
-
-/* ---------------- grid layout (product page) ---------------- */
-
-/* Spread the photo cards evenly between the text cards, keeping each list's order. */
-function interleave(quotes, pics) {
-  const items = [];
-  const nq = quotes.length, np = pics.length;
-  let qi = 0, pi = 0;
-  while (qi < nq || pi < np) {
-    if (qi < nq && (pi >= np || qi * np <= pi * nq)) items.push({ type: 'q', d: quotes[qi++] });
-    else items.push({ type: 'p', d: pics[pi], i: pi++ });
-  }
-  return items;
-}
-
-function gridCard(it) {
-  const d = it.d;
-  const name = d.name ? `<p class="rv__cn">${esc(d.name)}</p>` : '';
-  if (it.type === 'p') {
-    return `
-      <article class="rv__card rv__card--photo">
-        <button type="button" class="rv__cimg" aria-haspopup="dialog" aria-label="הגדלת ${esc(photoAlt(d))}" data-rv-open="${it.i}">
-          <img class="rv__img" src="${esc(cdnUrl(d.photo, 480))}"${srcsetAttrs(d.photo, 720, '(min-width: 1140px) 256px, (min-width: 600px) 45vw, 92vw')} alt="${esc(photoAlt(d))}" width="720" height="960" loading="lazy" decoding="async">
-        </button>
-        <div class="rv__cbody">${name}${d.text ? `<p class="rv__ct">${esc(d.text)}</p>` : ''}</div>
-      </article>`;
-  }
-  return `
-      <article class="rv__card">
-        <div class="rv__cbody">${name}<p class="rv__ct">${esc(d.text)}</p></div>
-      </article>`;
-}
-
-function gridMarkup({ items, pics, heading, headingId }) {
-  const s = summary();
-  return `
-  <div class="rv rv--grid" dir="rtl">
-    <div class="rv__bar">
-      <h2 class="rv__gh" id="${esc(headingId)}">${esc(heading)}</h2>${s ? `
-      <p class="rv__gsum"><span><bdi>${s.avg}</bdi> מתוך 5, <bdi>${s.count}</bdi> ביקורות</span></p>` : ''}
-    </div>
-    <div class="rv__grid" data-rv-grid></div>
-    <template data-rv-cards>${items.map(gridCard).join('')}</template>
-    <div class="rv__morewrap" hidden data-rv-morewrap><button type="button" class="rv__loadmore" data-rv-loadmore>עוד ביקורות</button></div>${pics.length ? dialogMarkup() : ''}
-  </div>`;
-}
+    </dialog>`;
 
 /**
  * Render the reviews section into `container` (its contents are replaced).
- * opts: { reviews, photos, heading, headingId, layout: 'carousel' | 'grid' }
- * The layout can also come from the host: data-reviews-layout="grid".
+ * opts: { reviews, heading, headingId }
  */
 export function renderReviews(container, opts = {}) {
   if (!container || container.__rv) return;
   container.__rv = true;
-  const {
-    reviews = REVIEWS, photos = PHOTO_REVIEWS, heading = 'מה הלקוחות אומרים', headingId = `rv-h-${++seq}`,
-    layout = container.dataset.reviewsLayout === 'grid' ? 'grid' : 'carousel',
-  } = opts;
-  const quotes = reviews.filter((r) => r && r.text);
-  const pics = photos.filter((p) => p && p.photo);
-  const showPhotos = pics.length >= MIN_PHOTOS;
-  if (!quotes.length && !showPhotos) { container.hidden = true; return; }
+  const { reviews = REVIEWS, heading = "מה הלקוחות אומרים", headingId = `rv-h-${++seq}` } = opts;
+  const list = reviews.filter((r) => r && (r.text || r.photo || r.video));
+  if (!list.length && !summary()) { container.hidden = true; return; }
+  const uid = `rv${seq}${Math.random().toString(36).slice(2, 6)}`;
+  const vids = list.filter((r) => r.video);
+  const pics = list.filter((r) => r.photo);
+  const quotes = list.filter((r) => r.text && !r.photo && !r.video);
 
-  const usePics = showPhotos ? pics : [];
-  container.innerHTML = layout === 'grid'
-    ? gridMarkup({ items: interleave(quotes, usePics), pics: usePics, heading, headingId })
-    : carouselMarkup({ quotes, pics, showPhotos, heading, headingId });
-  if (container.tagName === 'SECTION' && !container.hasAttribute('aria-labelledby')) container.setAttribute('aria-labelledby', headingId);
+  container.innerHTML = `
+  <div class="rv" dir="rtl">${headMarkup({ heading, headingId, nVid: vids.length, nPic: pics.length, uid })}${videoStrip(vids, uid)}${photoGrid(pics, uid)}${textCards(quotes)}${pics.length ? sheetMarkup() : ""}${vids.length ? viewerMarkup() : ""}
+  </div>`;
+  if (container.tagName === "SECTION" && !container.hasAttribute("aria-labelledby")) container.setAttribute("aria-labelledby", headingId);
 
-  const root = container.querySelector('.rv');
-  root.classList.add('is-js');
-  const ctx = helpers(root);
-  if (layout === 'grid') initGrid(root, ctx);
-  else { initPhotos(root, ctx); initQuotes(root, ctx); }
-  initDialog(root, usePics);
+  const root = container.querySelector(".rv");
+  root.classList.add("is-js");
+  initMore(root);
+  initPhotoLoad(root);
+  initSheet(root, pics);
+  initVideos(root, vids);
 }
 
-function helpers(root) {
-  const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const sign = getComputedStyle(root).direction === 'rtl' ? -1 : 1;
-  const pos = (t) => Math.abs(t.scrollLeft);
-  const max = (t) => Math.max(0, t.scrollWidth - t.clientWidth);
-  const go = (t, x, instant) => t.scrollTo({ left: sign * Math.max(0, Math.min(x, max(t))), behavior: instant || rm.matches ? 'auto' : 'smooth' });
-  const onScroll = (t, fn) => {
-    let q = 0;
-    const run = () => { if (!q) q = requestAnimationFrame(() => { q = 0; fn(); }); };
-    t.addEventListener('scroll', run, { passive: true });
-    window.addEventListener('resize', run);
-    fn();
-  };
-  const setOff = (b, v) => {
-    if (!b) return;
-    if (v && document.activeElement === b) {
-      const other = b.parentNode.querySelector(`button[aria-disabled="false"]:not([data-rv-dot])`);
-      if (other && other !== b) other.focus({ preventScroll: true });
-    }
-    b.setAttribute('aria-disabled', v ? 'true' : 'false');
-  };
-  /* RTL: ArrowLeft = next, ArrowRight = previous */
-  const keys = (el, t, prev, next) => el.addEventListener('keydown', (e) => {
-    const k = e.key;
-    if (k === 'Home') { e.preventDefault(); go(t, 0); }
-    else if (k === 'End') { e.preventDefault(); go(t, max(t)); }
-    else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); ((k === 'ArrowLeft') === (sign < 0) ? next : prev)(); }
+/* ---------------- behaviour ---------------- */
+
+const rm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const html = document.documentElement;
+function lock() {
+  if (window.innerWidth > html.clientWidth) html.style.scrollbarGutter = "stable";
+  html.style.overflow = "hidden";
+}
+function unlock() { html.style.overflow = ""; html.style.scrollbarGutter = ""; }
+
+/* "עוד ביקורות" / "עוד תמונות": reveal the next hidden items, move focus to the first new one. */
+function initMore(root) {
+  root.querySelectorAll("[data-rv-more]").forEach((btn) => {
+    const isPic = btn.dataset.rvMore === "pic";
+    const items = [...root.querySelectorAll(isPic ? "[data-rv-pitem]" : "[data-rv-titem]")];
+    const step = isPic ? PHOTO_STEP : TEXT_STEP;
+    btn.addEventListener("click", () => {
+      const next = items.filter((el) => el.hidden).slice(0, step);
+      next.forEach((el) => { el.hidden = false; el.classList.add("is-new"); });
+      if (!items.some((el) => el.hidden)) btn.parentElement.hidden = true;
+      const first = next[0];
+      if (first) {
+        const target = first.querySelector("button") || first.querySelector("article");
+        if (!target.matches("button")) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    });
   });
-  const click = (b, fn) => b && b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') fn(); });
-  return { pos, max, go, onScroll, setOff, keys, click };
 }
 
-function markLoaded(scope) {
-  scope.querySelectorAll('.rv__img').forEach((im) => {
+function initPhotoLoad(root) {
+  root.querySelectorAll(".rv__pimg").forEach((im) => {
     const box = im.parentElement;
-    const done = () => box.classList.add('is-loaded');
-    if (im.complete && im.naturalWidth) done(); else { im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true }); }
+    const done = () => box.classList.add("is-loaded");
+    if (im.complete && im.naturalWidth) done();
+    else { im.addEventListener("load", done, { once: true }); im.addEventListener("error", done, { once: true }); }
   });
 }
 
-/* ---- photo carousel: one page (= the cards in view) per arrow press ---- */
-function initPhotos(root, { pos, max, go, onScroll, setOff, keys, click }) {
-  const ph = root.querySelector('[data-rv-photos]');
-  if (!ph) return;
-  const tr = ph.querySelector('[data-rv-ptrack]');
-  const pp = ph.querySelector('[data-rv-pprev]');
-  const pn = ph.querySelector('[data-rv-pnext]');
-  const step = () => {
-    const c = tr.querySelector('.rv__pcard');
-    if (!c) return tr.clientWidth;
-    const w = c.getBoundingClientRect().width + (parseFloat(getComputedStyle(tr).columnGap) || 0);
-    return Math.max(1, Math.floor((tr.clientWidth + 1) / w)) * w;
-  };
-  const pPrev = () => go(tr, pos(tr) - step());
-  const pNext = () => go(tr, pos(tr) + step());
-  click(pp, pPrev); click(pn, pNext);
-  keys(tr, tr, pPrev, pNext);
-  onScroll(tr, () => {
-    const m = max(tr), p = pos(tr);
-    pp.parentNode.classList.toggle('is-scrollable', m > 1);
-    setOff(pp, p < 2); setOff(pn, p > m - 2);
-  });
-  markLoaded(tr);
-}
-
-/* ---- one large quote at a time: side arrows on wider screens, dots on phones ---- */
-function initQuotes(root, { pos, go, onScroll, setOff, keys, click }) {
-  const qr = root.querySelector('[data-rv-quotes]');
-  if (!qr) return;
-  const qt = qr.querySelector('[data-rv-qtrack]');
-  const slides = [...qt.querySelectorAll('[data-rv-slide]')];
-  const dotsEl = qr.querySelector('[data-rv-dots]');
-  const qp = qr.querySelector('[data-rv-qprev]');
-  const qn = qr.querySelector('[data-rv-qnext]');
-  const total = slides.length;
-  let cur = -1;
-  const w = () => qt.clientWidth || 1;
-  const index = () => Math.max(0, Math.min(total - 1, Math.round(pos(qt) / w())));
-  const goTo = (i, instant) => go(qt, Math.max(0, Math.min(total - 1, i)) * w(), instant);
-  if (dotsEl) dotsEl.innerHTML = slides.map((_, k) =>
-    `<button type="button" class="rv__dot" aria-label="מעבר לחוות דעת ${k + 1} מתוך ${total}" data-rv-dot="${k}"></button>`).join('');
-  const update = () => {
-    const i = index();
-    if (i === cur) return;
-    cur = i;
-    slides.forEach((s, n) => { if (n === i) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
-    if (dotsEl) dotsEl.querySelectorAll('[data-rv-dot]').forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-    setOff(qp, i <= 0); setOff(qn, i >= total - 1);
-  };
-  click(qp, () => goTo(index() - 1)); click(qn, () => goTo(index() + 1));
-  if (dotsEl) dotsEl.addEventListener('click', (e) => {
-    const d = e.target.closest('[data-rv-dot]');
-    if (d) goTo(Number(d.dataset.rvDot));
-  });
-  keys(qr, qt, () => goTo(index() - 1), () => goTo(index() + 1));
-  onScroll(qt, update);
-  /* keep the same quote in view after a resize */
-  let rz = 0;
-  window.addEventListener('resize', () => {
-    clearTimeout(rz);
-    const keep = cur;
-    rz = setTimeout(() => { goTo(Math.max(keep, 0), true); cur = -1; update(); }, 120);
+/* Close a dialog on a backdrop click (press and release both on the backdrop). */
+function backdropClose(dlg) {
+  let down = null;
+  dlg.addEventListener("pointerdown", (e) => { down = e.target; });
+  dlg.addEventListener("click", (e) => {
+    if ((e.target === dlg && down === dlg) || e.target.closest("[data-rv-close]")) dlg.close();
   });
 }
 
-/* ---- masonry grid: each card goes into the shortest column; "עוד ביקורות" adds
-   the rest without moving the cards already placed. ---- */
-function initGrid(root) {
-  const grid = root.querySelector('[data-rv-grid]');
-  const tpl = root.querySelector('[data-rv-cards]');
-  const moreWrap = root.querySelector('[data-rv-morewrap]');
-  const more = root.querySelector('[data-rv-loadmore]');
-  const cards = [...tpl.content.children];
-  tpl.remove();
-  let cols = [], ncol = 0, shown = 0;
-  const colCount = () => {
-    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
-    return Math.max(1, Math.min(4, Math.floor((grid.clientWidth + gap) / (GRID_MIN_COL + gap))));
-  };
-  const place = (list) => list.forEach((c) => {
-    let best = cols[0];
-    for (const col of cols) if (col.offsetHeight < best.offsetHeight - 1) best = col;
-    best.appendChild(c);
-  });
-  const layout = () => {
-    const n = colCount();
-    if (n === ncol) return;
-    ncol = n;
-    shown = Math.max(shown, Math.min(cards.length, n > 1 ? GRID_FIRST : GRID_FIRST_ONE));
-    grid.style.setProperty('--rv-cols', n);
-    grid.replaceChildren();
-    cols = Array.from({ length: n }, () => { const d = document.createElement('div'); d.className = 'rv__col'; return d; });
-    grid.append(...cols);
-    place(cards.slice(0, shown));
-    moreWrap.hidden = shown >= cards.length;
-  };
-  layout();
-  cards.forEach(markLoaded);
-  more.addEventListener('click', () => {
-    const next = cards.slice(shown);
-    shown = cards.length;
-    place(next);
-    moreWrap.hidden = true;
-    const first = next[0] && (next[0].querySelector('button') || next[0]);
-    if (first) {
-      if (!first.matches('button')) first.tabIndex = -1;
-      first.focus({ preventScroll: true });
-    }
-  });
-  let rz = 0;
-  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 120); });
-}
-
-/* ---- photo popup (shared by both layouts) ---- */
-function initDialog(root, pics) {
-  const dlg = root.querySelector('[data-rv-dlg]');
+/* ---- photo tile -> bottom sheet with the full review ---- */
+function initSheet(root, pics) {
+  const dlg = root.querySelector("[data-rv-sheet]");
   if (!dlg || !dlg.showModal) return;
-  const dimg = dlg.querySelector('[data-rv-dimg]');
-  const dinfo = dlg.querySelector('[data-rv-dinfo]');
-  const html = document.documentElement;
-  let opener = null, down = null;
-  root.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-rv-open]');
+  const img = dlg.querySelector("[data-rv-simg]");
+  const info = dlg.querySelector("[data-rv-sinfo]");
+  let opener = null;
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rv-pic]");
     if (!b || dlg.open) return;
-    const p = pics[Number(b.dataset.rvOpen)];
-    if (!p) return;
+    const r = pics[Number(b.dataset.rvPic)];
+    if (!r) return;
     opener = b;
-    dinfo.innerHTML = `${p.name ? `<p class="rv__dn">${esc(p.name)}</p>` : ''}${p.text ? `<p class="rv__dt">${esc(p.text)}</p>` : ''}`;
-    const im = b.querySelector('.rv__img');
-    dimg.alt = im ? im.alt : '';
-    dimg.src = p.photoFull || cdnUrl(p.photo, 720);
-    if (window.innerWidth > html.clientWidth) html.style.scrollbarGutter = 'stable';
-    html.style.overflow = 'hidden';
+    info.innerHTML = `<p class="rv__who">${who(r)}</p>${stars(rating(r), "rv__stars--sm")}${r.text ? `<p class="rv__st">${esc(r.text)}</p>` : ""}`;
+    img.alt = photoAlt(r);
+    img.src = r.photoFull || cdnUrl(r.photo, 900);
+    lock();
     dlg.showModal();
+    dlg.querySelector("[data-rv-close]").focus();
   });
-  dlg.addEventListener('pointerdown', (e) => { down = e.target; });
-  dlg.addEventListener('click', (e) => { if ((e.target === dlg && down === dlg) || e.target.closest('[data-rv-dx]')) dlg.close(); });
-  dlg.addEventListener('close', () => {
-    html.style.overflow = ''; html.style.scrollbarGutter = '';
-    dimg.removeAttribute('src');
+  backdropClose(dlg);
+  dlg.addEventListener("close", () => {
+    unlock();
+    img.removeAttribute("src");
+    if (opener) opener.focus({ preventScroll: true });
+    opener = null;
+  });
+}
+
+/* ---- video strip (muted previews while in view) + fullscreen viewer with sound ---- */
+function initVideos(root, vids) {
+  const row = root.querySelector("[data-rv-vrow]");
+  if (!row) return;
+  const previews = [...row.querySelectorAll(".rv__vmedia")];
+  const conn = navigator.connection;
+  const auto = !rm() && !(conn && conn.saveData);
+  const play = (v) => {
+    if (!v.src) v.src = v.dataset.src;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  if (auto && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting && en.intersectionRatio >= 0.6) { play(v); v.closest(".rv__vcard").classList.add("is-playing"); }
+      else { v.pause(); v.closest(".rv__vcard").classList.remove("is-playing"); }
+    }), { threshold: [0, 0.6] });
+    previews.forEach((v) => io.observe(v));
+  }
+
+  const dlg = root.querySelector("[data-rv-viewer]");
+  if (!dlg || !dlg.showModal) return;
+  const big = dlg.querySelector("[data-rv-vbig]");
+  const info = dlg.querySelector("[data-rv-vinfo]");
+  const pos = dlg.querySelector("[data-rv-vpos]");
+  const tog = dlg.querySelector("[data-rv-vtoggle]");
+  const mute = dlg.querySelector("[data-rv-vmute]");
+  const prev = dlg.querySelector("[data-rv-vprev]");
+  const next = dlg.querySelector("[data-rv-vnext]");
+  const total = vids.length;
+  let cur = 0, opener = null;
+  dlg.classList.toggle("is-single", total < 2);
+
+  const syncPlay = () => {
+    const paused = big.paused;
+    tog.innerHTML = paused ? ICON.play : ICON.pause;
+    tog.setAttribute("aria-label", paused ? "הפעלה" : "השהיה");
+    dlg.classList.toggle("is-paused", paused);
+  };
+  const syncMute = () => {
+    mute.innerHTML = big.muted ? ICON.mute : ICON.sound;
+    mute.setAttribute("aria-label", big.muted ? "הפעלת סאונד" : "השתקה");
+  };
+  const show = (i) => {
+    cur = (i + total) % total;
+    const r = vids[cur];
+    big.poster = cdnUrl(r.poster || "", 900);
+    big.src = r.video;
+    info.innerHTML = `<p class="rv__who rv__who--light">${who(r)}</p>${stars(rating(r), "rv__stars--sm rv__stars--light")}${r.text ? `<p class="rv__vt">${esc(r.text)}</p>` : ""}`;
+    pos.textContent = total > 1 ? `סרטון ${cur + 1} מתוך ${total}` : "";
+    const p = big.play();
+    if (p && p.catch) p.catch(() => { big.muted = true; syncMute(); big.play().catch(() => {}); });
+  };
+
+  row.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rv-vid]");
+    if (!b || dlg.open) return;
+    opener = b;
+    previews.forEach((v) => v.pause());
+    big.muted = false;
+    syncMute();
+    lock();
+    dlg.showModal();
+    show(Number(b.dataset.rvVid));
+    dlg.querySelector("[data-rv-close]").focus();
+  });
+  tog.addEventListener("click", () => { if (big.paused) big.play().catch(() => {}); else big.pause(); });
+  mute.addEventListener("click", () => { big.muted = !big.muted; syncMute(); });
+  big.addEventListener("play", syncPlay);
+  big.addEventListener("pause", syncPlay);
+  prev.addEventListener("click", () => show(cur - 1));
+  next.addEventListener("click", () => show(cur + 1));
+  /* RTL: ArrowLeft = next, ArrowRight = previous */
+  dlg.addEventListener("keydown", (e) => {
+    if (total < 2) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(cur + 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); show(cur - 1); }
+  });
+  /* swipe: drag right or up = next clip (RTL), left or down = previous */
+  const stage = dlg.querySelector("[data-rv-stage]");
+  let sx = 0, sy = 0, tracking = false;
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || e.target.closest("button")) return;
+    tracking = true; sx = e.clientX; sy = e.clientY;
+  });
+  stage.addEventListener("pointerup", (e) => {
+    if (!tracking) return;
+    tracking = false;
+    if (total < 2) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx > 0 ? 1 : -1));
+    else if (Math.abs(dy) > 64) show(cur + (dy < 0 ? 1 : -1));
+  });
+  stage.addEventListener("pointercancel", () => { tracking = false; });
+  backdropClose(dlg);
+  dlg.addEventListener("close", () => {
+    big.pause();
+    big.removeAttribute("src");
+    big.load();
+    unlock();
     if (opener) opener.focus({ preventScroll: true });
     opener = null;
   });
