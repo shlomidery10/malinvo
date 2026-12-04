@@ -69,6 +69,8 @@ const COPY = {
   // Moldavsky AIDA (1:09): name + benefit, then pain -> curiosity -> mechanism -> life after
   head: ['עשר הדקות הכי טובות שלכם ביום, עכשיו עם מים מסוננים', 'המים בישראל מייבשים את השיער ומשאירים את העור מתוח. חשבנו שזה השמפו, עד שהחלפנו את ראש המקלחת. כל טיפה עוברת דרך פילטר בתוך הידית לפני שהיא נוגעת בכם, והוא תופס כלור, חול וחלודה. שיער שנשאר רך גם יום אחרי החפיפה, ועור שלא מותח אחרי המגבת.'],
 };
+/* The same subtitle with one emphasis: the hook strong, "הכי טובות" highlighted, the benefit quieter below */
+const LEAD_HTML = '<span class="pdp-lead__hook">עשר הדקות <mark>הכי טובות</mark> שלכם ביום,</span> <span class="pdp-lead__sub">עכשיו עם מים מסוננים</span>';
 
 const form = $('[data-pdp-form]');
 const status = $('[data-pdp-status]');
@@ -202,7 +204,8 @@ function render() {
   $('[data-p-title]').innerHTML = soonP ? soonP.titleHtml : mode === 'offer' ? OFFER.titleHtml : title;
   document.title = `${title} | MEYLI`;
   const [lead, text] = mode === 'offer' ? COPY.head : simple ? (SIMPLE_COPY[simple.id] || [simple.subtitle || '', '']) : [soonP.subtitle || '', ''];
-  $('[data-p-lead]').textContent = lead;
+  const leadEl = $('[data-p-lead]');
+  if (mode === 'offer') leadEl.innerHTML = LEAD_HTML; else leadEl.textContent = lead;
   $('[data-p-text]').textContent = text;
   $('[data-p-text]').hidden = !text;
   const moreBtn = $('[data-p-more]');

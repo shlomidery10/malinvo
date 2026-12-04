@@ -143,6 +143,14 @@
 .pdp-stars { display: inline-flex; gap: 3px; }
 .pdp-stars i { inline-size: 14px; block-size: 14px; background: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 .pdp-buy__lead { margin: var(--s-3) 0 0; font-size: var(--fs-lg); font-weight: var(--fw-reg); line-height: 1.4; color: var(--c-ink); text-align: center; text-wrap: balance; }
+/* Subtitle emphasis: the hook in medium weight, a soft highlighter under "הכי טובות", the benefit quieter on its own line */
+.pdp-lead__hook { display: block; font-weight: var(--fw-med); }
+.pdp-lead__hook mark {
+  padding: 0 .12em; color: inherit; font-weight: var(--fw-bold, 700);
+  background: linear-gradient(180deg, transparent 58%, color-mix(in srgb, #f5b301 38%, transparent) 58%, color-mix(in srgb, #f5b301 38%, transparent) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.pdp-lead__sub { display: block; margin-block-start: 2px; font-size: .86em; color: var(--c-ink-2); }
 .pdp-buy__text { margin: var(--s-4) 0 0; font-size: var(--fs-md); line-height: 1.6; color: var(--c-ink-2); max-inline-size: 60ch; }
 .pdp-more { display: none; } /* phones only (see the max-width: 959px block) */
 /* Price first, then the two promises that remove the risk (no stars: no aggregate rating exists) */
