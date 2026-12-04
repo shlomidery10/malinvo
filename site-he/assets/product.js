@@ -84,7 +84,7 @@ const mode = rawId === 'head' || !found ? 'offer' : found.comingSoon ? 'soon' : 
 const state = {
   id: mode === 'offer' ? 'head' : rawId,
   color: (getColor(q.get('color')) || COLORS[0]).id,
-  n: clampN(q.get('qty')),
+  n: 1, // the quantity step is hidden for now (owner): always one head
   a: addonFromQuery(q), // extra filters per head: 0 | 3, none by default
   kit: q.get('kit') === '6' || q.get('variant') === FALLBACK_IDS.kit[6] ? 6 : 3,
 };
@@ -214,7 +214,8 @@ function render() {
   // which blocks show
   form.hidden = mode === 'soon';
   $('[data-soon]').hidden = mode !== 'soon';
-  ['[data-step-color]', '[data-step-qty]', '[data-step-year]'].forEach((s) => { $(s).hidden = mode !== 'offer'; });
+  ['[data-step-color]', '[data-step-year]'].forEach((s) => { $(s).hidden = mode !== 'offer'; });
+  $('[data-step-qty]').hidden = true; // quantity cards removed for now (owner)
   $('[data-step-kit]').hidden = !(simple && simple.id === 'filters-3');
   $('[data-perks]').hidden = mode === 'soon';
   renderShipping();
