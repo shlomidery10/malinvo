@@ -21,6 +21,7 @@ __pycache__/
 
 # build output - regenerate with: python scripts/build_theme.py
 theme-he/
+.theme-he-build/
 
 # old English skeleton, superseded by site-he/
 site/

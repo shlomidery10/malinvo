@@ -577,6 +577,36 @@ def check_placeholders() -> int:
     return 0
 
 
+def sync_dir(src: Path, dst: Path) -> int:
+    """Mirror src into dst touching only changed files, so `shopify theme dev` (which
+    watches dst) never sees the layouts deleted and re-created mid-build."""
+    changed = 0
+    for f in src.rglob("*"):
+        if f.is_dir():
+            continue
+        d = dst / f.relative_to(src)
+        if d.exists() and d.read_bytes() == f.read_bytes():
+            continue
+        d.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, d)
+        changed += 1
+    for d in sorted(dst.rglob("*"), reverse=True):
+        rel = d.relative_to(dst)
+        if not (src / rel).exists():
+            if d.is_dir():
+                shutil.rmtree(d)
+            else:
+                d.unlink()
+            changed += 1
+    return changed
+
+
 if __name__ == "__main__":
+    FINAL = OUT
+    OUT = ROOT / ".theme-he-build"
     build()
-    sys.exit(check_placeholders())
+    status = check_placeholders()
+    FINAL.mkdir(exist_ok=True)
+    print(f"synced {sync_dir(OUT, FINAL)} changed file(s) into {FINAL}")
+    shutil.rmtree(OUT)
+    sys.exit(status)
