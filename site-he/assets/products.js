@@ -18,11 +18,11 @@ export const COLORS = [
 ];
 
 /* Bundle table for `head`: heads 1-2 (BundleUp applies the 2-head price on Shopify).
-   `save` is vs. buying singles at ₪349 each. */
+   The compare-at price is the same heads bought one at a time (see priceFor). */
 export const SINGLE_PRICE = { base: 349 };
 export const BUNDLE_PRICES = [
-  { qty: 1, price: 349, save: 0 },
-  { qty: 2, price: 499, save: 199 },
+  { qty: 1, price: 349 },
+  { qty: 2, price: 499 },
 ];
 export const MAX_HEADS = 2;
 
@@ -51,21 +51,23 @@ export function addonFromQuery(q) {
   return q.get("year") === "1" ? 3 : 0;
 }
 
-/** priceFor(qty, addon) -> { price, save, perHead, addonTotal } for the `head` bundle (qty clamped 1-2).
-    perHead can have agorot (499 / 2 = 249.5): never display it unless Number.isInteger(perHead).
+/** priceFor(qty, addon) -> { price, compareAt, perHead, addonTotal } for the `head` bundle (qty clamped 1-2).
+    compareAt is the struck-through price: the same heads at the single price (plus the add-on at list).
+    It is 0 for one head, where there is nothing to compare. perHead can have agorot (499 / 2 = 249.5).
     addon: 0 | 3 (or legacy boolean, true = 3). */
 export function priceFor(qty = 1, addon = 0) {
   const n = Math.min(MAX_HEADS, Math.max(1, Math.round(Number(qty) || 1)));
   const row = BUNDLE_PRICES[n - 1];
   const addonTotal = getAddon(addon).price * n;
   const price = row.price + addonTotal;
-  return { qty: n, price, save: row.save, addonTotal, perHead: Math.round((price / n) * 100) / 100 };
+  const compareAt = n > 1 ? n * SINGLE_PRICE.base + addonTotal : 0;
+  return { qty: n, price, compareAt, addonTotal, perHead: Math.round((price / n) * 100) / 100 };
 }
 
-/** Hebrew bundle label: "2 ראשים, ערכת שנה, חוסכים ₪199" (no color). */
+/** Hebrew bundle label: "2 ראשים, ערכת שנה" (no color, no savings). */
 export function bundleLabel(qty, addon) {
-  const { qty: n, save } = priceFor(qty, addon);
-  return [n === 1 ? "ראש אחד" : `${n} ראשים`, getAddon(addon).short, save ? `חוסכים ₪${save}` : ""].filter(Boolean).join(", ");
+  const { qty: n } = priceFor(qty, addon);
+  return [n === 1 ? "ראש אחד" : `${n} ראשים`, getAddon(addon).short].filter(Boolean).join(", ");
 }
 
 /* Standalone filter kits: one Shopify product (filters-3), two variants. */

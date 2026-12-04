@@ -32,7 +32,7 @@ const OFFER = {
 const SIMPLE_COPY = { 'filters-3': ['הפילטר הבא כבר בבית', '3 או 6 פילטרים לראש המקלחת המסנן, במשלוח אחד. מחליפים כשהזרם נחלש או כשריח הכלור חוזר.'] };
 const ALIAS = { 'refill-head': 'filters-3' };
 const offerPrice = (n, a) => priceFor(n, a).price;
-const offerSave = (n, a) => priceFor(n, a).save;
+const offerCompare = (n, a) => priceFor(n, a).compareAt;
 /* Step 3 card copy (ids match ADDONS in products.js: filters per head). */
 const ADDON_COPY = {
   0: { name: 'ללא', sub: 'הפילטר שבידית' },
@@ -106,10 +106,8 @@ function buildQtys() {
         <span class="pdp-qcard__thumbs" aria-hidden="true">${'<i></i>'.repeat(h.n)}</span>
         <span class="pdp-qcard__name">${h.name}</span>
         <span class="pdp-qcard__sub">${h.sub}</span>
-        <span class="pdp-qcard__price" data-qprice></span>
-        <s class="pdp-qcard__was" data-qwas hidden></s>
+        <span class="pdp-qcard__prices"><s class="pdp-qcard__was" data-qwas hidden></s><span class="pdp-qcard__price" data-qprice></span></span>
         <span class="pdp-qcard__per" data-qper></span>
-        <span class="pdp-qcard__save" data-qsave></span>
       </span>
     </label>`).join('');
 }
@@ -138,7 +136,7 @@ function buildKits() {
         <span class="pdp-qcard__thumbs pdp-acard__thumbs" aria-hidden="true">${filterThumbs(k.n)}</span>
         <span class="pdp-qcard__name"><bdi>${k.n}</bdi> פילטרים</span>
         <span class="pdp-qcard__price">${price(k.price)}</span>
-        <span class="pdp-qcard__per">${k.n > KITS[0].n ? `חוסכים ${price(KITS[0].price * (k.n / KITS[0].n) - k.price)}` : ''}</span>
+        <span class="pdp-qcard__per"></span>
       </span>
     </label>`).join('');
 }
@@ -203,7 +201,6 @@ function render() {
 
   if (mode === 'offer') {
     const total = offerPrice(state.n, state.a);
-    const save = offerSave(state.n, state.a);
     const addon = getAddon(state.a);
     $$('input[name="color"]', form).forEach((i) => { i.checked = i.value === state.color; });
     $$('input[name="qty"]', form).forEach((i) => { i.checked = Number(i.value) === state.n; });
@@ -214,13 +211,11 @@ function render() {
     // step 2 cards show the heads only; the add-on is its own line below
     $$('.pdp-qcard', $('[data-qtys]')).forEach((card, idx) => {
       const n = idx + 1;
-      const s = offerSave(n, 0);
+      const was = offerCompare(n, 0);
       $('[data-qprice]', card).innerHTML = price(offerPrice(n, 0));
-      $('[data-qwas]', card).innerHTML = s ? price(n * SINGLE_PRICE.base) : '';
-      $('[data-qwas]', card).hidden = !s;
+      $('[data-qwas]', card).innerHTML = was ? price(was) : '';
+      $('[data-qwas]', card).hidden = !was;
       $('[data-qper]', card).innerHTML = perLine(n);
-      $('[data-qsave]', card).innerHTML = s ? `חוסכים ${price(s)}` : '';
-      $('[data-qsave]', card).hidden = !s;
       // Card 2 carries a plain-fact tag (voice.md)
       const best = $('[data-best]', card);
       best.hidden = n !== BEST_VALUE.qty;
@@ -233,7 +228,7 @@ function render() {
 
     // The CTA label carries the total; the old summary table is gone (Hallmark #6). Screen readers
     // still hear the choice and the total, politely, when it changes.
-    sumSR(`${headLabel()}${addon.price ? `, ${addon.short}` : ''}${save ? `, חוסכים ${fmt(save)}` : ''}. סה״כ ${fmt(total)}`);
+    sumSR(`${headLabel()}${addon.price ? `, ${addon.short}` : ''}. סה״כ ${fmt(total)}`);
     setTotal(total);
   } else if (simple) {
     const p = simplePrice(simple);
@@ -264,8 +259,8 @@ function render() {
 function perLine(n) {
   if (n < 2) return '';
   const { price: total, perHead } = priceFor(n, 0);
-  if (Number.isInteger(perHead)) return `${price(perHead)} לראש`;
-  return n === 2 ? `${price(total)} לזוג` : `${price(total)} ל־<bdi>${n}</bdi> ראשים`;
+  const unit = Number.isInteger(perHead) ? price(perHead) : `<bdi dir="ltr">₪${perHead.toFixed(2)}</bdi>`;
+  return `${unit} ליחידה`;
 }
 
 /* Delivery line near the CTA: always the same calm line (owner rule: never show stock levels). */

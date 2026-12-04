@@ -7,12 +7,12 @@ import { icon } from "./icons.js";
 
 /* v3 offer: prices come from products.js (priceFor). FALLBACK is used only if that export is missing. */
 /* addon = extra filters per head: 0 | 3 (+₪119). */
-const FALLBACK = { 1: [349, 0], 2: [499, 199] };
+const FALLBACK = { 1: 349, 2: 499 };
 const ADDON_PRICE = { 0: 0, 3: 119 };
 const priceFor = (n, addon = 0) => {
-  if (Catalog.priceFor) { const r = Catalog.priceFor(n, addon); return { price: r.price, save: r.save || 0 }; }
-  const row = FALLBACK[n];
-  return { price: row[0] + (ADDON_PRICE[addon] || 0) * n, save: row[1] };
+  if (Catalog.priceFor) { const r = Catalog.priceFor(n, addon); return { price: r.price, compareAt: r.compareAt || 0 }; }
+  const addonTotal = (ADDON_PRICE[addon] || 0) * n;
+  return { price: FALLBACK[n] + addonTotal, compareAt: n > 1 ? n * 349 + addonTotal : 0 };
 };
 const BEST = Catalog.BEST_VALUE || { qty: 2, addon: 3, badge: "הכי משתלם" };
 const CATEGORIES = Catalog.CATEGORIES || [];
@@ -284,7 +284,7 @@ function initQuiz() {
     await wait(250);
     const n = r.qty, a = r.addon, y = a === 3;
     const alt = a ? 0 : 3;
-    const { price, save } = priceFor(n, a);
+    const { price, compareAt } = priceFor(n, a);
     const href = `product.html?id=head&qty=${n}&addon=${a}`;
     const altHref = `product.html?id=head&qty=${n}&addon=${alt}`;
     const IMG = (c) => `assets/img/${y ? "year-kit" : "head"}-${c}-square.webp`;
@@ -302,7 +302,7 @@ function initQuiz() {
             ${a === 3 ? `<li>ערכת שנה: עוד 3 פילטרים לכל ראש (${3 * n} בסך הכול)</li>` : ""}
           </ul>
           ${r.why.length ? `<ul class="rec__why">${r.why.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
-          <p class="rec__price"><bdi>${money(price)}</bdi>${save ? ` <span class="badge badge--accent">חוסכים <bdi>${money(save)}</bdi></span>` : ""}</p>
+          <p class="rec__price">${compareAt ? `<s class="rec__was"><bdi>${money(compareAt)}</bdi></s> ` : ""}<bdi>${money(price)}</bdi></p>
           <fieldset class="shop-swatch rec__swatch">
             <legend class="shop-swatch__label">צבע: <span data-rec-color>שחור מט</span></legend>
             <label class="shop-swatch__opt" style="--sw: #2a2a2c"><input type="radio" name="rec-color" value="black" data-name="שחור מט" checked><span class="visually-hidden">שחור מט</span></label>

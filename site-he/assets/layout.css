@@ -236,7 +236,6 @@
 .cart-item__top { display: flex; justify-content: space-between; gap: var(--s-3); }
 .cart-item__title { font-size: var(--fs-sm); line-height: 1.4; }
 .cart-item__meta { font-size: var(--fs-xs); color: var(--c-muted); line-height: 1.5; margin-block-start: 2px; }
-.cart-item__save { color: var(--c-ink); font-weight: var(--fw-med); }
 .soon-tag { display: inline-block; margin-inline-start: 8px; padding: 1px 8px; border-radius: var(--r-pill); background: var(--c-paper-2); color: var(--c-ink-2); font-size: var(--fs-xs); font-weight: var(--fw-reg); line-height: 1.5; vertical-align: middle; }
 .mega__links .soon-tag { font-size: 12px; }
 .mcard.is-soon .ph { opacity: .75; }

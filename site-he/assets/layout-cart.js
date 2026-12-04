@@ -81,15 +81,13 @@ const drawerHtml = () => `
     <div class="drawer__foot" data-cart-foot></div>
   </aside>`;
 
-/* One fact per line (no middle-dot meta string): "שחור מט" / "2 ראשים" / "ערכת שנה" / "חוסכים ₪199" */
+/* One fact per line (no middle-dot meta string): "שחור מט" / "2 ראשים" / "ערכת שנה" */
 function metaLine(i) {
   const parts = [];
   if (i.variant) parts.push(esc(i.variant));
   if (isBundle(i.id)) {
-    const { save } = priceFor(i.qty, i.addon);
     parts.push(i.qty === 1 ? "ראש אחד" : `${i.qty} ראשים`);
     if (i.addon) parts.push(esc(getAddon(i.addon).short));
-    if (save) parts.push(`<span class="cart-item__save">חוסכים <bdi>${formatPrice(save)}</bdi></span>`);
   }
   return parts.length ? `<p class="cart-item__meta">${parts.map((x) => `<span class="cart-item__fact">${x}</span>`).join("")}</p>` : "";
 }

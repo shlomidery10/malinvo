@@ -366,6 +366,7 @@ body[data-page="quiz"] .chat { display: none; }
 .rec__sub { margin: 0; color: var(--c-muted); font-size: var(--fs-sm); }
 .rec__incl { margin: var(--s-2) 0 0; padding-inline-start: 1.1em; font-size: var(--fs-sm); color: var(--c-ink); }
 .rec__price { display: flex; align-items: center; gap: var(--s-2); margin: var(--s-2) 0 0; font-size: var(--fs-xl); }
+.rec__was { font-size: var(--fs-sm); font-weight: var(--fw-reg); color: var(--c-ink-2); text-decoration: line-through; }
 .rec__why { margin: var(--s-2) 0 0; padding-inline-start: 1.1em; font-size: var(--fs-sm); color: var(--c-ink-2); }
 .rec__cta { margin-block-start: var(--s-3); }
 .rec__alt { color: var(--c-ink-2); }
