@@ -110,14 +110,13 @@
 .rv .rv__vopen:focus-visible { outline-offset: -3px; outline-color: #fff; }
 
 /* ---------------- 3. photo masonry ---------------- */
-.rv__pgrid { columns: 2; column-gap: var(--rv-gap); }
-.rv__ptile { break-inside: avoid; margin-block-end: var(--rv-gap); }
+.rv__pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rv-gap); }
+.rv__ptile { min-inline-size: 0; }
 .rv .rv__pbtn {
   position: relative; display: block; inline-size: 100%; aspect-ratio: 4 / 5;
   border-radius: var(--rv-r); overflow: hidden; background: var(--rv-paper); isolation: isolate;
   text-align: start;
 }
-.rv__ptile--tall .rv__pbtn { aspect-ratio: 2 / 3; }
 .rv__pimg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; display: block; }
 .rv .rv__pbtn::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -231,7 +230,7 @@
   .rv__block + .rv__block { margin-block-start: 40px; }
   .rv__vrow { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; gap: 12px; }
   .rv__vcard { flex-basis: 200px; }
-  .rv__pgrid { columns: 3; }
+  .rv__pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rv__tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .rv__tin { padding: 24px; }
   .rv__sheet { inset: 0; inline-size: min(860px, 100vw - 64px); margin: auto; }
@@ -243,7 +242,7 @@
   .rv__vinfo { padding-inline: 32px; }
 }
 @media (min-width: 1024px) {
-  .rv__pgrid { columns: 4; }
+  .rv__pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .rv__tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rv__vcard { flex-basis: 220px; }
 }

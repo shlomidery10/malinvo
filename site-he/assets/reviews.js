@@ -2,48 +2,19 @@
    Customer reviews section (product page, host [data-reviews]).
    Top to bottom: rating header -> video strip -> photo masonry -> text cards.
    Every block renders only when the data for it exists, so the section grows
-   by itself as reviews, photos and videos are added to REVIEWS below.
+   by itself as reviews, photos and videos are added to reviews-data.js.
    CONTENT INTEGRITY: names, texts and photos are printed exactly as given.
    Data source: docs/content/reviews-real.json (copied verbatim).
    ========================================================================== */
 import { cdnUrl, srcsetAttrs } from "./layout-util.js";
 
-/* One entry per review. To add a review, add one object:
-     {
-       name: "דנה ל׳",                          // required
-       city: "חיפה",                            // optional
-       rating: 5,                               // optional, 1-5 (default 5)
-       text: "הזרם מעולה והעור פחות יבש.",       // optional when there is a photo/video
-       photo: "assets/img/review-photo-dana.webp", // optional, real customer photo only
-       video: "https://…/dana.mp4",             // optional, real customer video (9:16)
-       poster: "assets/img/review-video-dana.webp" // still frame for the video (use with video)
-     }
-   Order = display order: the ones that answer a worry first (stream, install,
-   filter change, looks), then repeat purchase, then general thanks.
-   Photos: the owner confirmed (2026-12-03) they are real photos sent by these customers.
-   The 3 AI-generated images from the old site (איתי כ׳, דניאל מ׳, שירה פ׳) are deliberately NOT included.
-   A photo sits on the same entry as the text when the name matches. */
-export const REVIEWS = [
-  { name: "איתי כ׳", text: "יש לי ילדים קטנים ורציתי שיהיה לנו פילטר במקלחת. בינתיים ממש מרוצים, גם הזרם מעולה." },
-  { name: "תמר א׳", text: "התקנתי לבד בלי שום בעיה. באמת עניין של דקה.", photo: "assets/img/review-photo-tamar.webp" },
-  { name: "מאיה ר׳", text: "החלפתי עכשיו פילטר בפעם הראשונה אחרי שלושה חודשים. ממש פשוט, לא צריך להחליף את כל הראש שזה נחמד.", photo: "assets/img/review-photo-maya.webp" },
-  { name: "מיכל א׳", text: "נראה אפילו יותר טוב מבתמונות. השחור ממש יפה באמבטיה שלנו", photo: "assets/img/review-photo-michal.webp" },
-  { name: "מעיין ש׳", text: "אהבנו את הראשון אז הזמנתי עוד אחד להורים שלי :)" },
-  { name: "בר ב'", text: "ממליץ בחום, קנייה חשובה וטובה לשמירה על העור" },
-  { name: "יעל י'", text: "ליאנה ולצוות מיילי, תודה רבה! כיף לראות אנשים שבאמת אכפת להם מהמוצר שהם מוכרים. מאחלת לכם המון הצלחה ❤️", photo: "assets/img/review-photo-yael.webp" },
-  { name: "נועה ל׳", photo: "assets/img/review-photo-noa.webp" },
-  { name: "אור ב׳", photo: "assets/img/review-photo-or.webp" },
-  { name: "רועי ב׳", photo: "assets/img/review-photo-roi.webp" },
-  { name: "שירה פ׳", text: "שווה לגמרי" },
-  { name: "תומר א׳", text: "אחלה מוצר" },
-];
+import { REVIEWS } from "./reviews-data.js";
+export { REVIEWS };
 
 /* Review summary for the header. Confirmed by the owner (README, "Pre-launch"):
    4.8 stars from 1,300 reviews. Set to null to hide the average and the count. */
 export const REVIEW_SUMMARY = { average: 4.8, count: 1300 };
 
-const TEXT_FIRST = 3;    /* text cards before "עוד ביקורות" */
-const TEXT_STEP = 6;     /* cards added per tap */
 const PHOTO_FIRST = 8;   /* photo tiles before "עוד תמונות" */
 const PHOTO_STEP = 8;
 let seq = 0;
@@ -110,9 +81,8 @@ function videoStrip(vids, uid) {
 }
 
 function photoTile(r, i, hidden) {
-  const tall = i % 3 === 0;
   return `
-        <li class="rv__ptile${tall ? " rv__ptile--tall" : ""}"${hidden ? " hidden" : ""} data-rv-pitem>
+        <li class="rv__ptile"${hidden ? " hidden" : ""} data-rv-pitem>
           <button type="button" class="rv__pbtn" aria-haspopup="dialog" aria-label="הביקורת המלאה של ${esc(r.name || "לקוח")}" data-rv-pic="${i}">
             <img class="rv__pimg" src="${esc(cdnUrl(r.photo, 480))}"${srcsetAttrs(r.photo, 720, "(min-width: 1024px) 260px, (min-width: 750px) 30vw, 46vw")} alt="${esc(photoAlt(r))}" width="720" height="960" loading="lazy" decoding="async">
             <span class="rv__pcap">${stars(rating(r), "rv__stars--sm rv__stars--light")}${r.text ? `<span class="rv__pq">${esc(r.text)}</span>` : ""}<span class="rv__pnm">${esc(r.name || "")}</span></span>
@@ -127,24 +97,6 @@ function photoGrid(pics, uid) {
       <ul class="rv__pgrid" role="list" data-rv-pgrid>${pics.map((r, i) => photoTile(r, i, i >= PHOTO_FIRST)).join("")}
       </ul>${pics.length > PHOTO_FIRST ? `
       <div class="rv__morewrap"><button type="button" class="rv__more" data-rv-more="pic">עוד תמונות</button></div>` : ""}
-    </section>`;
-}
-
-function textCards(quotes) {
-  if (!quotes.length) return "";
-  const cards = quotes.map((r, i) => `
-        <li class="rv__tcard"${i >= TEXT_FIRST ? " hidden" : ""} data-rv-titem>
-          <article class="rv__tin">
-            <p class="rv__who">${who(r)}</p>
-            ${stars(rating(r), "rv__stars--sm")}
-            <p class="rv__tt">${esc(r.text)}</p>
-          </article>
-        </li>`).join("");
-  return `
-    <section class="rv__block rv__block--txt" aria-label="ביקורות כתובות">
-      <ul class="rv__tgrid" role="list" data-rv-tgrid>${cards}
-      </ul>${quotes.length > TEXT_FIRST ? `
-      <div class="rv__morewrap"><button type="button" class="rv__more" data-rv-more="txt">עוד ביקורות</button></div>` : ""}
     </section>`;
 }
 
@@ -181,15 +133,14 @@ export function renderReviews(container, opts = {}) {
   if (!container || container.__rv) return;
   container.__rv = true;
   const { reviews = REVIEWS, heading = "מה הלקוחות אומרים", headingId = `rv-h-${++seq}` } = opts;
-  const list = reviews.filter((r) => r && (r.text || r.photo || r.video));
+  const list = reviews.filter((r) => r && (r.photo || r.video));
   if (!list.length && !summary()) { container.hidden = true; return; }
   const uid = `rv${seq}${Math.random().toString(36).slice(2, 6)}`;
   const vids = list.filter((r) => r.video);
   const pics = list.filter((r) => r.photo);
-  const quotes = list.filter((r) => r.text && !r.photo && !r.video);
 
   container.innerHTML = `
-  <div class="rv" dir="rtl">${headMarkup({ heading, headingId, nVid: vids.length, nPic: pics.length, uid })}${videoStrip(vids, uid)}${photoGrid(pics, uid)}${textCards(quotes)}${pics.length ? sheetMarkup() : ""}${vids.length ? viewerMarkup() : ""}
+  <div class="rv" dir="rtl">${headMarkup({ heading, headingId, nVid: vids.length, nPic: pics.length, uid })}${videoStrip(vids, uid)}${photoGrid(pics, uid)}${pics.length ? sheetMarkup() : ""}${vids.length ? viewerMarkup() : ""}
   </div>`;
   if (container.tagName === "SECTION" && !container.hasAttribute("aria-labelledby")) container.setAttribute("aria-labelledby", headingId);
 
@@ -211,12 +162,11 @@ function lock() {
 }
 function unlock() { html.style.overflow = ""; html.style.scrollbarGutter = ""; }
 
-/* "עוד ביקורות" / "עוד תמונות": reveal the next hidden items, move focus to the first new one. */
+/* "עוד תמונות": reveal the next hidden tiles, move focus to the first new one. */
 function initMore(root) {
   root.querySelectorAll("[data-rv-more]").forEach((btn) => {
-    const isPic = btn.dataset.rvMore === "pic";
-    const items = [...root.querySelectorAll(isPic ? "[data-rv-pitem]" : "[data-rv-titem]")];
-    const step = isPic ? PHOTO_STEP : TEXT_STEP;
+    const items = [...root.querySelectorAll("[data-rv-pitem]")];
+    const step = PHOTO_STEP;
     btn.addEventListener("click", () => {
       const next = items.filter((el) => el.hidden).slice(0, step);
       next.forEach((el) => { el.hidden = false; el.classList.add("is-new"); });
