@@ -6,11 +6,20 @@ The new Hebrew (RTL) storefront for the Israeli market.
 - `scripts/build_theme.py`: builds a preview-only Shopify theme into `theme-he/`
 - `docs/`: plans, the build brief, QA and market research
 
-## Shopify safety
-- There is **no automatic deploy** on this branch. The live store keeps running the old theme.
-- Push only to the unpublished preview theme `#169523118245`:
-  `python scripts/build_theme.py` → `shopify theme info --theme 169523118245` (role must be `unpublished`) → `shopify theme push --theme 169523118245 --path theme-he`
-- Never use `--live`, `--allow-live` or `theme publish` from this repo.
+## Working agreements (owner's rules)
+- Follow the owner's instructions as given. Do not argue with them; if something is unclear, ask.
+- Work fast and token-efficiently. No long explanations, and no browser-based testing unless asked.
+- One task per request. Every design task goes through the **impeccable** skill, with sub-agents doing the design work.
+- Do not claim unverified facts (stars, customer counts, delivery or warranty times, discount percentages). Show them only with a source.
+- Never push to `origin` (the MALINVO repo) without explicit approval.
+- **The owner pushes to Shopify, not the agent.** The agent implements, runs the build, commits locally, and hands over the push command. Never run `shopify theme push` and never wait on it.
+- **Pre-launch:** the site is not open to customers yet. The owner confirms the review summary is correct: **4.8 stars from 1,300 reviews**. Show it; more reviews, photos and videos will be added later.
+
+## Shopify deploy
+- The live theme is **MEYLI v1** `#169523118245` (role `live`). The owner has approved pushing to it directly.
+- Build, then the owner pushes: `python scripts/build_theme.py` → `shopify theme push --store fpevad-a6.myshopify.com --theme 169523118245 --path theme-he --allow-live --nodelete`. Check for "pushed successfully" in the output.
+- If a push fails with "Cannot overwrite generated asset", delete the stale remote asset in Shopify admin and push again.
+- Do not restore the legacy `deploy.yml` auto-deploy workflow without approval.
 
 ## The old site
 The previous MALINVO theme (live theme "MALINVO v22") is kept in full:
