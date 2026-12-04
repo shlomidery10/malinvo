@@ -20,6 +20,9 @@ export const COLORS = [
 /* Bundle table for `head`: heads 1-2 (BundleUp applies the 2-head price on Shopify).
    The compare-at price is the same heads bought one at a time (see priceFor). */
 export const SINGLE_PRICE = { base: 349 };
+/* Struck-through "before" price for one head, shown with the winter sale (owner, 2026-12-04).
+   Keep in sync with the Shopify compare-at price of the shower-head variants. */
+export const HEAD_WAS = 449;
 export const BUNDLE_PRICES = [
   { qty: 1, price: 349 },
   { qty: 2, price: 499 },

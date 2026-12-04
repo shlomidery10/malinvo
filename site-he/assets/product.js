@@ -1,6 +1,6 @@
 /* Product page (PDP) - offer: color → number of heads → extra filters per head (none / +3 year pack).
    Owned by: product agent. Data: products.js (foundation). Cart: window.Store (layout.js). */
-import { PRODUCTS, COLORS, SINGLE_PRICE, BEST_VALUE, ADDONS, KITS, priceFor, bundleLabel, getProduct, getColor, getAddon, getKit, normAddon, addonFromQuery } from './products.js';
+import { PRODUCTS, COLORS, SINGLE_PRICE, HEAD_WAS, BEST_VALUE, ADDONS, KITS, priceFor, bundleLabel, getProduct, getColor, getAddon, getKit, normAddon, addonFromQuery } from './products.js';
 import { initGallery, gallerySet } from './product-gallery.js';
 import { initSections } from './product-sections.js';
 import { renderReviews } from './reviews.js';
@@ -253,7 +253,10 @@ function render() {
     // still hear the choice and the total, politely, when it changes.
     sumSR(`${headLabel()}${addon.price ? `, ${addon.short}` : ''}. סה״כ ${fmt(total)}`);
     setTotal(total);
+    // winter sale: the struck "before" price follows the add-on (₪449 + kit)
+    $$('[data-price-was]').forEach((el) => { el.textContent = fmt(HEAD_WAS * state.n + addon.price); el.hidden = false; });
   } else if (simple) {
+    $$('[data-price-was]').forEach((el) => { el.hidden = true; });
     const p = simplePrice(simple);
     const kit = simple.id === 'filters-3' ? getKit(state.kit) : null;
     $$('input[name="kit"]', form).forEach((i) => { i.checked = Number(i.value) === state.kit; });
