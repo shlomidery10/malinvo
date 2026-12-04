@@ -14,7 +14,8 @@
 .pdp-kit .pdp-info[data-kit-only] { padding-block-end: var(--section-y); } /* the kit page has no FAQ below it */
 .pdp-narrow { max-inline-size: 774px; margin-inline: auto; padding-inline: var(--s-4); box-sizing: content-box; }
 .pdp-wide { max-inline-size: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
-.pdp-h2 { margin: 0; font-size: var(--fs-h2); font-weight: var(--fw-heading, 400); line-height: 1.12; }
+/* Section H2: one role, 26-40, always below the product H1 (36-52) at every width */
+.pdp-h2 { margin: 0; font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem); font-weight: var(--fw-heading, 400); line-height: 1.15; letter-spacing: -.005em; text-wrap: balance; }
 /* The product facts list (no heading) sits in the gallery column, on the wrap's start edge,
    instead of a centred island under a start-aligned buy box (02 #6). Same grid as .pdp. */
 @media (min-width: 960px) {
@@ -25,7 +26,7 @@
   .pdp-info .pdp-narrow > * { grid-column: 1; }
 }
 .pdp-h2--center { text-align: center; margin-block-end: var(--s-7); }
-.pdp-circ { display: inline-grid; place-items: center; flex: none; inline-size: 15px; block-size: 15px; border: 1px solid currentColor; border-radius: var(--r-pill); font-size: 10px; line-height: 1; }
+.pdp-circ { display: inline-grid; place-items: center; flex: none; inline-size: 24px; block-size: 24px; border: 1px solid currentColor; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: var(--fw-med); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 
 /* ---------- Accordions (info list + FAQ) ---------- */
 .pdp-acc details { border-block-end: 1px solid var(--c-line); }
@@ -43,7 +44,9 @@
 .pdp-acc details[open] > summary::after { transform: rotate(90deg); background: linear-gradient(currentColor 0 0) center / 1px 100% no-repeat; }
 .pdp-acc summary:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: 4px; }
 @media (hover: hover) and (pointer: fine) { .pdp-acc summary:hover span { opacity: .7; } }
-.pdp-acc__body { padding-block: var(--s-6) var(--s-6); font-size: var(--fs-md); }
+.pdp-acc__body { padding-block: var(--s-2) var(--s-6); font-size: var(--fs-md); line-height: 1.65; color: var(--c-ink-2); }
+.pdp-acc__body p { max-inline-size: 64ch; }
+.pdp-acc__body strong { font-weight: var(--fw-bold); color: var(--c-ink); }
 .pdp-info details:first-child > .pdp-acc__body { border-block-start: 1px solid var(--c-line); margin-block-start: -1px; }
 .pdp-acc details[open] .pdp-acc__body { animation: pdp-reveal var(--t-med) var(--ease-out); }
 @keyframes pdp-reveal { from { opacity: 0; transform: translateY(-4px); } }
@@ -70,12 +73,13 @@
 .pdp-spec > div { display: flex; gap: var(--s-4); padding-block: var(--s-2); border-block-end: 1px solid var(--c-line); }
 .pdp-spec dt { min-inline-size: 110px; color: var(--c-muted); }
 .pdp-spec dd { margin: 0; }
-.pdp-acc--faq summary { padding-block: 19px; font-size: 15px; }
+.pdp-acc--faq summary { padding-block: 19px; font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.35; }
 .pdp-faq__more { margin: var(--s-6) 0 0; text-align: center; }
 /* Closing block before the reviews (AIDA "Action"): one question, the anchor, one button */
 .pdp-close__card { display: grid; gap: var(--s-3); justify-items: center; text-align: center; padding: var(--s-7) var(--s-5); border-radius: 20px; background: var(--c-paper); }
 .pdp-close__card .pdp-h2 { margin: 0; }
-.pdp-close__text { margin: 0; max-inline-size: 46ch; line-height: 1.6; color: var(--c-ink); text-wrap: pretty; }
+.pdp-close__text { margin: 0; max-inline-size: 46ch; font-size: var(--fs-lg); line-height: 1.6; color: var(--c-ink-2); text-wrap: pretty; }
+.pdp-close__text strong, .pdp-guar__text strong { font-weight: var(--fw-bold); color: var(--c-ink); font-variant-numeric: lining-nums; }
 .pdp-close__cta { margin: var(--s-2) 0 0; }
 .pdp-close__cta .btn { min-inline-size: min(100%, 300px); }
 
@@ -84,12 +88,12 @@
 .pdp-water__media { --ph-radius: 16px; }
 .pdp-water__body { display: flex; flex-direction: column; gap: var(--s-7); }
 .pdp-water__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7) var(--s-6); margin: 0; padding: 0; list-style: none; max-inline-size: 500px; }
-.pdp-water__list li { display: flex; gap: 10px; }
-.pdp-water__list .pdp-circ { margin-block-start: 2px; }
-.pdp-water__list h3 { margin: 0 0 2px; font-size: 14px; font-weight: var(--fw-med); }
-.pdp-water__list p { margin: 0; font-size: 13.5px; line-height: 1.35; color: var(--c-ink); }
+.pdp-water__list li { display: flex; gap: 12px; }
+.pdp-water__list .pdp-circ { margin-block-start: 0; }
+.pdp-water__list h3 { margin: 0 0 4px; font-size: var(--fs-lg); font-weight: var(--fw-med); line-height: 1.3; }
+.pdp-water__list p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--c-ink-2); }
 .pdp-water__head .pdp-h2 { margin-block-end: var(--s-3); }
-.pdp-water__lead { margin: 0; max-inline-size: 440px; color: var(--c-ink-2); line-height: 1.55; }
+.pdp-water__lead { margin: 0; max-inline-size: 44ch; font-size: var(--fs-lg); color: var(--c-ink-2); line-height: 1.55; }
 .pdp-water__cta { margin: 0; }
 .pdp-water__cta .btn, .pdp-cmp__cta .btn { min-inline-size: min(100%, 300px); }
 @media (min-width: 960px) { .pdp-water__grid { grid-template-columns: 633fr 579fr; gap: 68px; } }
@@ -113,14 +117,14 @@
 /* ---------- Comparison: two-column check table ---------- */
 .pdp-cmp { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; } /* separate: lets the header cell round */
 .pdp-cmp th, .pdp-cmp td { padding: 14px 8px; border-block-end: 1px solid var(--c-line); text-align: center; vertical-align: middle; }
-.pdp-cmp thead th { padding-block: 0 12px; font-size: 13px; font-weight: var(--fw-med); color: var(--c-ink-2); inline-size: 24%; }
-.pdp-cmp thead th.is-ours { color: var(--c-ink); }
+.pdp-cmp thead th { padding-block: 0 12px; font-size: 13px; line-height: 1.3; font-weight: var(--fw-med); color: var(--c-ink-2); inline-size: 24%; }
+.pdp-cmp thead th.is-ours { color: var(--c-ink); font-weight: var(--fw-bold); }
 .pdp-cmp tbody th { padding-inline-start: 0; font-weight: var(--fw-reg); text-align: start; line-height: 1.35; }
 .pdp-cmp td.is-ours, .pdp-cmp tr > td:last-child { background: var(--c-paper); }
 .pdp-cmp thead td:last-child { background: none; }
 /* the highlighted column includes its header (02 #21): shaded, rounded top, medium weight */
 .pdp-cmp thead th.is-ours, .pdp-cmp thead th:last-child {
-  padding-block: 14px 12px; background: var(--c-paper); color: var(--c-ink); font-weight: var(--fw-med);
+  padding-block: 14px 12px; background: var(--c-paper); color: var(--c-ink); font-weight: var(--fw-bold);
   border-start-start-radius: var(--r-md); border-start-end-radius: var(--r-md);
 }
 .pdp-cmp svg { inline-size: 22px; block-size: 22px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -256,7 +260,7 @@
   position: absolute; inset: 0; z-index: 1; display: block; inline-size: 100%; block-size: 100%; object-fit: cover; background: transparent;
 }
 .h-videos__cap { padding: 14px 4px 0; }
-.h-videos__title { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-heading); line-height: 1.2; color: var(--c-ink); }
+.h-videos__title { margin: 0; font-size: var(--fs-lg); font-weight: var(--fw-med); line-height: 1.3; color: var(--c-ink); }
 .h-videos__text { margin: 4px 0 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); text-wrap: pretty; }
 @media (min-width: 750px) {
   .h-videos__grid { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; gap: 20px; overflow: visible; scroll-snap-type: none; padding-inline: 0; }
@@ -268,3 +272,6 @@
 @media (min-width: 990px) {
   .h-videos { padding-block-start: 56px; }
 }
+
+/* Reviews band heading joins the section-H2 role (same size, weight and tracking as .pdp-h2) */
+.pdp-reviews .rv .rv__h { font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem); font-weight: var(--fw-heading, 400); line-height: 1.15; letter-spacing: -.005em; }

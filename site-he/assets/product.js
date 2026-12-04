@@ -284,7 +284,7 @@ function perLine(n) {
 }
 
 /* Delivery line near the CTA: always the same calm line (owner rule: never show stock levels). */
-const SHIP_LINE = 'משלוח חינם מהמלאי שלנו בארץ, תוך <bdi>7</bdi> ימי עסקים, עם מעקב ב־SMS';
+const SHIP_LINE = '<strong>משלוח חינם</strong> מהמלאי שלנו בארץ, תוך <bdi>7</bdi> ימי עסקים, עם מעקב ב־SMS';
 function renderShipping() {
   const el = $('[data-perk-ship]');
   if (el && el.innerHTML !== SHIP_LINE) el.innerHTML = SHIP_LINE;
