@@ -37,7 +37,7 @@ const offerCompare = (n, a) => priceFor(n, a).compareAt;
 /* Step 3 card copy (ids match ADDONS in products.js: filters per head). */
 const ADDON_COPY = {
   0: { name: 'ללא', sub: 'הפילטר שבידית' },
-  3: { name: 'ערכת שנה', sub: '<bdi>3</bdi> פילטרים להחלפה, באותה קופסה' },
+  3: { name: 'שנה של מים מסוננים', sub: '<bdi>3</bdi> פילטרים להחלפה, באותה קופסה' },
 };
 
 /* ---------- Shopify mode ----------
@@ -66,7 +66,8 @@ function variantId(key, color) {
 }
 
 const COPY = {
-  head: ['ראש המקלחת שמסנן את הכלור, בלי אינסטלטור', 'הכלור והמשקעים במים מייבשים את השיער ומשאירים את העור מתוח ויבש. הפילטר הרב-שלבי בתוך הידית תופס כלור, חול וחלודה מהמקלחת הראשונה, ומתברג במקום הראש הקיים תוך 60 שניות.'],
+  // Moldavsky AIDA (1:09): name + benefit, then pain -> curiosity -> mechanism -> life after
+  head: ['ראש המקלחת המסנן לשיער רך ועור נעים', 'המים בישראל מייבשים את השיער ומשאירים את העור מתוח. חשבנו שזה השמפו, עד שהחלפנו את ראש המקלחת. כל טיפה עוברת דרך פילטר בתוך הידית לפני שהיא נוגעת בכם, והוא תופס כלור, חול וחלודה. שיער שנשאר רך גם יום אחרי החפיפה, ועור שלא מותח אחרי המגבת.'],
 };
 
 const form = $('[data-pdp-form]');
@@ -91,8 +92,8 @@ const state = {
 /* ---------- builders ---------- */
 function buildSwatches() {
   $('[data-swatches]').innerHTML = COLORS.map((c) => `
-    <label class="pdp-swatch" title="${c.title}">
-      <input type="radio" name="color" value="${c.id}" aria-label="${c.title}">
+    <label class="pdp-swatch" title="${c.display || c.title}">
+      <input type="radio" name="color" value="${c.id}" aria-label="${c.display || c.title}">
       <span class="pdp-swatch__dot" style="--sw: ${c.swatch}" aria-hidden="true"></span>
     </label>`).join('');
 }
@@ -226,7 +227,7 @@ function render() {
     $$('input[name="color"]', form).forEach((i) => { i.checked = i.value === state.color; });
     $$('input[name="qty"]', form).forEach((i) => { i.checked = Number(i.value) === state.n; });
     $$('input[name="addon"]', form).forEach((i) => { i.checked = state.a === 3; });
-    $('[data-color-label]').textContent = color.title;
+    $('[data-color-label]').textContent = color.display || color.title;
     $$('[data-device-img]').forEach((im) => { im.hidden = im.dataset.deviceImg !== state.color; });
     setVariantInput(variantId('head', color.id), state.n);
 
@@ -265,7 +266,7 @@ function render() {
   if (render.gKey !== gKey) {
     const first = !render.gKey;
     render.gKey = gKey;
-    const label = mode === 'offer' ? color.title : '';
+    const label = mode === 'offer' ? (color.display || color.title) : '';
     const set = mode === 'soon' ? null : gallerySet(state.id, state.color, false);
     // first paint builds directly (the LCP photo never fades); later changes crossfade
     if (first || !gallery.swap) gallery.build(title, label, set); else gallery.swap(title, label, set);
@@ -283,7 +284,7 @@ function perLine(n) {
 }
 
 /* Delivery line near the CTA: always the same calm line (owner rule: never show stock levels). */
-const SHIP_LINE = 'משלוח חינם עד הבית, תוך <bdi>7</bdi> ימי עסקים';
+const SHIP_LINE = 'משלוח חינם מהמלאי שלנו בארץ, תוך <bdi>7</bdi> ימי עסקים, עם מעקב ב־SMS';
 function renderShipping() {
   const el = $('[data-perk-ship]');
   if (el && el.innerHTML !== SHIP_LINE) el.innerHTML = SHIP_LINE;
@@ -681,5 +682,5 @@ buildKits();
 render();
 watchBundleUp();
 watchReviews();
-renderReviews(document.querySelector('[data-reviews]'), { headingId: 'reviews-title' });
+renderReviews(document.querySelector('[data-reviews]'), { headingId: 'reviews-title', heading: '1,278 בתים כבר עברו למקלחת מסוננת' });
 initSections({ products: PRODUCTS, colors: COLORS, fmt, fromPrice: SINGLE_PRICE.base });

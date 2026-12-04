@@ -13,8 +13,8 @@ export const CATEGORIES = [
 ];
 
 export const COLORS = [
-  { id: "black", title: "שחור מט", swatch: "#2a2a2c" },
-  { id: "white", title: "לבן מט", swatch: "#eeece7" },
+  { id: "black", title: "שחור מט", display: "שחור לילה", swatch: "#2a2a2c" },
+  { id: "white", title: "לבן מט", display: "לבן שיש", swatch: "#eeece7" },
 ];
 
 /* Bundle table for `head`: heads 1-2 (BundleUp applies the 2-head price on Shopify).

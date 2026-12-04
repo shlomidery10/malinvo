@@ -110,7 +110,19 @@
 .rv .rv__vopen:focus-visible { outline-offset: -3px; outline-color: #fff; }
 
 /* ---------------- 3. photo masonry ---------------- */
+/* Objection tabs above the photos: pills, the active one filled ink */
+.rv .rv__tabs-h { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--rv-ink); }
+.rv__tabs { display: flex; gap: 8px; margin-block-end: 14px; overflow-x: auto; scrollbar-width: none; padding-block: 2px; }
+.rv__tabs::-webkit-scrollbar { display: none; }
+.rv .rv__tab {
+  flex: none; min-block-size: 40px; padding-inline: 16px; border: 1px solid var(--rv-line); border-radius: 999px;
+  background: #fff; font: inherit; font-size: 14px; font-weight: 500; color: var(--rv-ink); cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms var(--rv-ease);
+}
+.rv .rv__tab[aria-pressed="true"] { background: var(--rv-ink); border-color: var(--rv-ink); color: #fff; }
+.rv .rv__tab:active { transform: scale(.97); }
 .rv__pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rv-gap); }
+.rv__ptile[hidden] { display: none; }
 .rv__ptile { min-inline-size: 0; }
 .rv .rv__pbtn {
   position: relative; display: block; inline-size: 100%; aspect-ratio: 4 / 5;

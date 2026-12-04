@@ -31,9 +31,9 @@ const ANN_ICONS = {
   chat: '<path d="M3 3.5h10A1.5 1.5 0 0 1 14.5 5v4.5A1.5 1.5 0 0 1 13 11H7.3l-3.1 2.4v-2.4H3A1.5 1.5 0 0 1 1.5 9.5V5A1.5 1.5 0 0 1 3 3.5z"/>',
 };
 export const ANNOUNCEMENTS = [
+  { icon: "cal", text: "מבצע חנוכה", x: " · עד נר שמיני" },
   { icon: "truck", text: "משלוח חינם", x: " לכל הארץ" },
-  { icon: "cal", text: "30 יום להחליט", x: ", גם אחרי התקנה" },
-  { icon: "chat", text: "מענה בעברית", x: "" },
+  { icon: "chat", text: "30 יום לנסות", x: ", בלי סיכון" },
 ];
 const ANN_COPIES = 6; // the keyframe moves the track by 1/6 of its width (one copy) per loop
 

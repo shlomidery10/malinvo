@@ -82,7 +82,7 @@ function videoStrip(vids, uid) {
 
 function photoTile(r, i, hidden) {
   return `
-        <li class="rv__ptile"${hidden ? " hidden" : ""} data-rv-pitem>
+        <li class="rv__ptile"${hidden ? " hidden" : ""} data-rv-pitem${r.topic ? ` data-topic="${esc(r.topic)}"` : ""}>
           <button type="button" class="rv__pbtn" aria-haspopup="dialog" aria-label="הביקורת המלאה של ${esc(r.name || "לקוח")}" data-rv-pic="${i}">
             <img class="rv__pimg" src="${esc(cdnUrl(r.photo, 480))}"${srcsetAttrs(r.photo, 720, "(min-width: 1024px) 260px, (min-width: 750px) 30vw, 46vw")} alt="${esc(photoAlt(r))}" width="720" height="960" loading="lazy" decoding="async">
             <span class="rv__pcap">${stars(rating(r), "rv__stars--sm rv__stars--light")}${r.text ? `<span class="rv__pq">${esc(r.text)}</span>` : ""}<span class="rv__pnm">${esc(r.name || "")}</span></span>
@@ -92,8 +92,16 @@ function photoTile(r, i, hidden) {
 
 function photoGrid(pics, uid) {
   if (!pics.length) return "";
+  // Objection tabs (Moldavsky 2:56): one tab per worry, filled by each review's `topic`
+  const topics = [...new Set(pics.map((r) => r.topic).filter(Boolean))];
+  const tabs = topics.length > 1 ? `
+      <p class="rv__tabs-h">מה הכי חשוב לכם?</p>
+      <div class="rv__tabs" role="group" aria-label="סינון ביקורות לפי נושא">
+        <button type="button" class="rv__tab" aria-pressed="true" data-rv-topic="">הכול</button>${topics.map((t) => `
+        <button type="button" class="rv__tab" aria-pressed="false" data-rv-topic="${esc(t)}">${esc(t)}</button>`).join("")}
+      </div>` : "";
   return `
-    <section class="rv__block rv__block--pic" id="${uid}-pic" aria-label="תמונות של לקוחות">
+    <section class="rv__block rv__block--pic" id="${uid}-pic" aria-label="תמונות של לקוחות">${tabs}
       <ul class="rv__pgrid" role="list" data-rv-pgrid>${pics.map((r, i) => photoTile(r, i, i >= PHOTO_FIRST)).join("")}
       </ul>${pics.length > PHOTO_FIRST ? `
       <div class="rv__morewrap"><button type="button" class="rv__more" data-rv-more="pic">עוד תמונות</button></div>` : ""}
@@ -147,6 +155,7 @@ export function renderReviews(container, opts = {}) {
   const root = container.querySelector(".rv");
   root.classList.add("is-js");
   initMore(root);
+  initTopics(root);
   initPhotoLoad(root);
   initSheet(root, pics);
   initVideos(root, vids);
@@ -161,6 +170,20 @@ function lock() {
   html.style.overflow = "hidden";
 }
 function unlock() { html.style.overflow = ""; html.style.scrollbarGutter = ""; }
+
+/* Topic tabs: show only the photo reviews that answer that worry; "הכול" restores the first page. */
+function initTopics(root) {
+  const tabs = [...root.querySelectorAll("[data-rv-topic]")];
+  if (!tabs.length) return;
+  const items = [...root.querySelectorAll("[data-rv-pitem]")];
+  const more = root.querySelector('[data-rv-more="pic"]')?.parentElement;
+  tabs.forEach((tab) => tab.addEventListener("click", () => {
+    const t = tab.dataset.rvTopic;
+    tabs.forEach((b) => b.setAttribute("aria-pressed", b === tab ? "true" : "false"));
+    items.forEach((el, i) => { el.hidden = t ? el.dataset.topic !== t : i >= PHOTO_FIRST; });
+    if (more) more.hidden = !!t || items.length <= PHOTO_FIRST;
+  }));
+}
 
 /* "עוד תמונות": reveal the next hidden tiles, move focus to the first new one. */
 function initMore(root) {
