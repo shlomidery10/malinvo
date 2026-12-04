@@ -1,14 +1,13 @@
 /* ==========================================================================
    Home page. Owned by: home agent. Logical properties only (RTL first).
-   Order: hero -> what it does -> offer (buy box) -> reviews -> how it works
+   Order: hero -> what it does -> reviews -> how it works
    -> 30 days + final action -> coming soon.
    ========================================================================== */
 
-main#main { --h-gap: clamp(56px, 4rem + 2vw, 112px); }
 
 /* Every section sits on the same line as .container (base.css) and the header:
    one content edge per page (docs/design/02-ui-polish.md #6). */
-.h-values, .h-offer, .h-how, .h-close, .h-soon {
+.h-values, .h-how, .h-close, .h-soon {
   inline-size: 100%; max-inline-size: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto; padding-inline: var(--gutter);
 }
@@ -61,7 +60,6 @@ main#main { --h-gap: clamp(56px, 4rem + 2vw, 112px); }
 .h-hero__text { margin: 12px 0 0; max-inline-size: 34ch; font-size: var(--fs-md); line-height: 1.45; color: rgb(255 255 255 / .9); text-wrap: pretty; }
 .h-hero__price { margin: 16px 0 0; font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.3; }
 .h-hero__btn { margin-block-start: 18px; align-self: stretch; }
-.h-hero__trust { margin: 12px 0 0; align-self: stretch; text-align: center; font-size: var(--fs-xs); line-height: 1.4; color: rgb(255 255 255 / .82); }
 
 /* one entrance on load */
 @media (prefers-reduced-motion: no-preference) {
@@ -70,7 +68,6 @@ main#main { --h-gap: clamp(56px, 4rem + 2vw, 112px); }
   .h-hero__content > :nth-child(2) { animation-delay: 80ms; }
   .h-hero__content > :nth-child(3) { animation-delay: 150ms; }
   .h-hero__content > :nth-child(4) { animation-delay: 210ms; }
-  .h-hero__content > :nth-child(5) { animation-delay: 260ms; }
 }
 @keyframes h-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes h-settle { from { transform: scale(1.04); } to { transform: none; } }
@@ -84,7 +81,6 @@ main#main { --h-gap: clamp(56px, 4rem + 2vw, 112px); }
   .h-hero__text { font-size: var(--fs-lg); margin-block-start: 16px; }
   .h-hero__price { font-size: var(--fs-lg); margin-block-start: 20px; }
   .h-hero__btn { align-self: flex-start; margin-block-start: 24px; }
-  .h-hero__trust { align-self: flex-start; text-align: start; font-size: var(--fs-sm); }
 }
 
 /* ---------- 2. What it does ---------- */
@@ -102,90 +98,12 @@ main#main { --h-gap: clamp(56px, 4rem + 2vw, 112px); }
   .h-values__item + .h-values__item { border-inline-start: 1px solid var(--c-line); }
 }
 
-/* ---------- 3. Offer (buy box) ---------- */
-.h-offer {
-  display: grid; grid-template-areas: "head" "media" "panel"; gap: 20px;
-  padding-block: var(--h-gap) 0; scroll-margin-block-start: calc(var(--header-h) + 12px);
-}
-.h-offer__head { grid-area: head; }
-.h-offer__media { grid-area: media; }
-.h-offer__panel { grid-area: panel; }
-.h-offer__ph { --ar: 4/3; --ph-radius: var(--r-md); }
-.h-offer__ph .ph__img { object-fit: contain; }
-@media (min-width: 990px) { .h-offer__ph { --ar: 1/1; } .h-offer__ph .ph__img { object-fit: cover; } }
-.h-offer__ph .ph__img { transition: opacity 260ms var(--ease-out); }
-.h-offer__ph .ph__img.is-swapping { opacity: .25; }
-.h-offer__panel { display: flex; flex-direction: column; min-inline-size: 0; }
-.h-offer__title { margin: 0; font-weight: var(--fw-heading); font-size: var(--fs-h2); line-height: 1.15; text-wrap: balance; }
-.h-offer__sub { margin: 10px 0 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); }
-.h-offer__group { margin: 22px 0 0; padding: 0; border: 0; min-inline-size: 0; }
-.h-offer__group--first { margin-block-start: 4px; }
-.h-offer__legend { padding: 0; margin-block-end: 10px; font-size: var(--fs-sm); color: var(--c-ink-2); }
-.h-offer__legend span { color: var(--c-ink); font-weight: var(--fw-med); }
-
-.h-swatches { display: flex; gap: 12px; }
-.h-swatch { position: relative; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; cursor: pointer; }
-.h-swatch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.h-swatch span {
-  inline-size: 34px; block-size: 34px; border-radius: 50%; background: var(--sw);
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12), 0 0 0 2px #fff, 0 0 0 3px transparent;
-  transition: box-shadow var(--t-fast) var(--ease-out), transform var(--t-press) var(--ease-out);
-}
-.h-swatch input:checked + span { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12), 0 0 0 3px #fff, 0 0 0 4px var(--c-ink); }
-.h-swatch input:focus-visible + span { outline: 2px solid var(--c-focus); outline-offset: 5px; }
-.h-swatch:active span { transform: scale(.94); }
-
-/* "how many heads": the shared .tier-card (base.css), the PDP BundleUp row is the master */
-
-.h-year {
-  position: relative; cursor: pointer; margin-block-start: 14px;
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start;
-  padding: 14px 16px; border: 1px dashed #c9c6bf; border-radius: var(--r-md);
-  transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
-}
-.h-year input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
-.h-year__box {
-  inline-size: 20px; block-size: 20px; margin-block-start: 1px; border-radius: 6px; border: 1.5px solid #b9b7b2; background: #fff;
-  display: grid; place-items: center; transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease;
-}
-.h-year__box::after { content: ""; inline-size: 10px; block-size: 6px; border: solid #fff; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg) scale(.4); opacity: 0; transition: transform var(--t-fast) var(--ease-out), opacity var(--t-fast) ease; }
-.h-year input:checked ~ .h-year__box { background: var(--c-ink); border-color: var(--c-ink); }
-.h-year input:checked ~ .h-year__box::after { opacity: 1; transform: translateY(-1px) rotate(-45deg) scale(1); }
-.h-year:has(input:checked) { border-style: solid; border-color: var(--c-ink); background: var(--c-paper); }
-.h-year:has(input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .h-year:hover { border-color: #8d8b86; } }
-.h-year__text { display: flex; flex-direction: column; gap: 4px; }
-.h-year__name { font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.3; }
-.h-year__plus { font-weight: var(--fw-reg); color: var(--c-ink-2); font-size: var(--fs-sm); }
-.h-year__note { font-size: var(--fs-xs); line-height: 1.45; color: var(--c-ink-2); }
-
-.h-offer__cta { margin-block-start: 20px; inline-size: 100%; font-variant-numeric: tabular-nums; }
-.h-offer__trust { margin: 10px 0 0; text-align: center; font-size: var(--fs-xs); color: var(--c-ink-2); }
-.h-offer__more {
-  align-self: center; margin-block-start: 14px; font-size: var(--fs-sm); color: var(--c-ink);
-  text-decoration: underline; text-decoration-color: rgb(29 29 31 / .35); text-underline-offset: 4px;
-  transition: text-decoration-color var(--t-fast) ease;
-}
-.h-offer__more:hover { text-decoration-color: currentColor; }
-@media (pointer: coarse) { .h-offer__more { padding-block: 12px; margin-block-start: 2px; } }
-
-@media (min-width: 990px) {
-  .h-offer {
-    /* the photo and the panel fill the wrap edge to edge (no centred island) */
-    grid-template-columns: minmax(0, 1.15fr) minmax(360px, 1fr); grid-template-rows: 1fr auto auto 1fr;
-    grid-template-areas: "media ." "media head" "media panel" "media ."; column-gap: clamp(48px, 6vw, 96px); row-gap: 0;
-  }
-  .h-offer__media { align-self: center; }
-  .h-offer__head { align-self: end; padding-block-end: 22px; }
-  .h-offer__panel { align-self: start; }
-  .h-offer__ph { --ph-radius: var(--r-lg); }
-}
-
 /* ---------- 4. Reviews (markup + styles from reviews.js / reviews.css) ---------- */
-.h-reviews { margin-block-start: var(--h-gap); }
+/* proof right after the buy box: the tight rung */
+.h-reviews { margin-block-start: var(--section-y-tight); }
 
 /* ---------- 5. How it works ---------- */
-.h-how { padding-block: var(--h-gap) 0; }
+.h-how { padding-block: 0; } /* the reviews host ends on its own var(--section-y) */
 .h-how__head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .h-how__sub { margin: 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); }
 .h-how__steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
@@ -210,7 +128,8 @@ main#main { --h-gap: clamp(56px, 4rem + 2vw, 112px); }
 @media (min-width: 990px) { .h-how__steps { gap: 24px; } .h-step__ph { --ph-radius: var(--r-lg); } }
 
 /* ---------- 6. 30 days + final action ---------- */
-.h-close { padding-block: var(--h-gap) 0; }
+/* the closing promise gets the most air, then the footer */
+.h-close { padding-block: var(--section-y-loose) var(--section-y); }
 .h-close__card { display: grid; overflow: hidden; border-radius: var(--r-md); background: var(--c-paper); }
 .h-close__media { --ar: 4/3; --ph-radius: 0; }
 .h-close__text { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 20px 28px; }
@@ -229,8 +148,9 @@ main#main { --h-gap: clamp(56px, 4rem + 2vw, 112px); }
 }
 
 /* ---------- 7. Coming soon ---------- */
-/* Two refined paper cards (05 gap 9): line icon, eyebrow, name, one line, a quiet text action. */
-.h-soon { padding-block: var(--h-gap) clamp(64px, 3rem + 3vw, 112px); }
+/* Two paper cards: line icon, name, one line, and a real email signup (notify.js, base.css .notify).
+   Sits above the closing promise (Hallmark #8), on the tight rung (a minor section). */
+.h-soon { padding-block: var(--section-y-tight) 0; }
 .h-soon__title { margin: 0 0 clamp(24px, 1rem + 1.5vw, 40px); }
 .h-soon__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .h-soon__item {
@@ -238,21 +158,12 @@ main#main { --h-gap: clamp(56px, 4rem + 2vw, 112px); }
   padding: clamp(24px, 1rem + 1.2vw, 36px); border-radius: var(--r-lg); background: var(--c-paper);
 }
 .h-soon__ic { inline-size: 44px; block-size: 44px; margin-block-end: 20px; fill: none; stroke: var(--c-ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.h-soon__eyebrow { font-size: var(--fs-xs); font-weight: var(--fw-med); color: var(--c-muted); }
-.h-soon__name { margin: 6px 0 0; font-size: var(--fs-h3); font-weight: var(--fw-heading); line-height: 1.25; }
+.h-soon__name { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-heading); line-height: 1.25; }
 .h-soon__sub { margin: 6px 0 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); }
-.h-soon__btn {
-  display: inline-flex; align-items: center; min-block-size: 44px; margin-block-start: 16px; padding: 0;
-  border: 0; background: none; color: var(--c-ink); font: inherit; font-size: var(--fs-sm); cursor: pointer;
-  text-decoration: underline; text-decoration-color: rgb(29 29 31 / .35); text-underline-offset: 5px;
-  transition: text-decoration-color var(--t-fast) ease;
-}
-@media (hover: hover) and (pointer: fine) { .h-soon__btn:hover { text-decoration-color: currentColor; } }
-.h-soon__btn:disabled { cursor: default; text-decoration: none; color: var(--c-ink-2); }
+.h-soon__item .notify { margin-block-start: var(--s-4); }
 @media (min-width: 750px) { .h-soon__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 @media (min-width: 990px) { .h-soon__list { gap: 24px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .h-offer__ph .ph__img { transition: none; }
   .h-btn, .h-btn:hover { transition: none; transform: none; }
 }
