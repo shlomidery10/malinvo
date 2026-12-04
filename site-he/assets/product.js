@@ -99,15 +99,22 @@ function buildSwatches() {
 
 function buildQtys() {
   $('[data-qtys]').innerHTML = OFFER.heads.map((h) => `
-    <label class="pdp-qcard">
+    <label class="pdp-qcard pdp-opt">
       <input type="radio" name="qty" value="${h.n}">
-      <span class="pdp-qcard__card">
-        <span class="pdp-qcard__badge" data-best hidden></span>
-        <span class="pdp-qcard__thumbs" aria-hidden="true">${'<i></i>'.repeat(h.n)}</span>
-        <span class="pdp-qcard__name">${h.name}</span>
-        <span class="pdp-qcard__sub">${h.sub}</span>
-        <span class="pdp-qcard__prices"><s class="pdp-qcard__was" data-qwas hidden></s><span class="pdp-qcard__price" data-qprice></span></span>
-        <span class="pdp-qcard__per" data-qper></span>
+      <span class="pdp-opt__card">
+        <span class="pdp-opt__badge" data-best hidden></span>
+        <span class="pdp-opt__dot" aria-hidden="true"></span>
+        <span class="pdp-opt__text">
+          <span class="pdp-opt__name">${h.name}</span>
+          <span class="pdp-opt__sub">${h.sub}</span>
+        </span>
+        <span class="pdp-opt__prices">
+          <span class="pdp-opt__price" data-qprice></span>
+          <span class="pdp-opt__aside">
+            <s class="pdp-opt__was" data-qwas hidden></s>
+            <span class="pdp-opt__per" data-qper></span>
+          </span>
+        </span>
       </span>
     </label>`).join('');
 }
@@ -115,18 +122,25 @@ function buildQtys() {
 function filterThumbs(k) {
   return k ? '<i></i>'.repeat(k) : '<b></b>';
 }
+/* Step 3: one on/off switch for the year pack (+3 filters per head). Off by default. */
 function buildYears() {
-  $('[data-years]').innerHTML = ADDONS.map((o) => `
-    <label class="pdp-qcard pdp-acard">
-      <input type="radio" name="addon" value="${o.id}" aria-label="${o.id ? `${o.title} לכל ראש, ${fmt(o.price)} לראש` : "ללא פילטרים נוספים"}">
-      <span class="pdp-qcard__card">
-        <span class="pdp-qcard__thumbs pdp-acard__thumbs" aria-hidden="true">${filterThumbs(o.filters)}</span>
-        <span class="pdp-qcard__name">${ADDON_COPY[o.id].name}</span>
-        <span class="pdp-qcard__sub">${ADDON_COPY[o.id].sub}</span>
-        <span class="pdp-qcard__price" data-aprice="${o.id}"></span>
-        <span class="pdp-qcard__per" data-aper="${o.id}"></span>
+  const o = ADDONS.find((a) => a.id === 3);
+  $('[data-years]').innerHTML = `
+    <label class="pdp-addon__row">
+      <input type="checkbox" role="switch" name="addon" value="${o.id}" aria-label="${o.title} לכל ראש, ${fmt(o.price)} לראש">
+      <span class="pdp-addon__card">
+        <span class="pdp-addon__thumbs" aria-hidden="true">${filterThumbs(o.filters)}</span>
+        <span class="pdp-addon__text">
+          <span class="pdp-addon__name">${ADDON_COPY[3].name}</span>
+          <span class="pdp-addon__sub">${ADDON_COPY[3].sub}</span>
+        </span>
+        <span class="pdp-addon__prices">
+          <span class="pdp-addon__price"><bdi dir="ltr">+${fmt(o.price)}</bdi></span>
+          <span class="pdp-addon__per" data-aper></span>
+        </span>
+        <span class="pdp-addon__switch" aria-hidden="true"><i></i></span>
       </span>
-    </label>`).join('');
+    </label>`;
 }
 function buildKits() {
   $('[data-kits]').innerHTML = KITS.map((k) => `
@@ -204,7 +218,7 @@ function render() {
     const addon = getAddon(state.a);
     $$('input[name="color"]', form).forEach((i) => { i.checked = i.value === state.color; });
     $$('input[name="qty"]', form).forEach((i) => { i.checked = Number(i.value) === state.n; });
-    $$('input[name="addon"]', form).forEach((i) => { i.checked = Number(i.value) === state.a; });
+    $$('input[name="addon"]', form).forEach((i) => { i.checked = state.a === 3; });
     $('[data-color-label]').textContent = color.title;
     setVariantInput(variantId('head', color.id), state.n);
 
@@ -216,15 +230,13 @@ function render() {
       $('[data-qwas]', card).innerHTML = was ? price(was) : '';
       $('[data-qwas]', card).hidden = !was;
       $('[data-qper]', card).innerHTML = perLine(n);
-      // Card 2 carries a plain-fact tag (voice.md)
       const best = $('[data-best]', card);
       best.hidden = n !== BEST_VALUE.qty;
-      best.textContent = 'לשתי מקלחות';
+      best.textContent = BEST_VALUE.badge;
     });
-    ADDONS.forEach((o) => {
-      $(`[data-aprice="${o.id}"]`).innerHTML = o.price ? `<bdi dir="ltr">+${fmt(o.price)}</bdi>` : 'בלי תוספת';
-      $(`[data-aper="${o.id}"]`).innerHTML = !o.price ? '' : state.n > 1 ? `${price(o.price * state.n)} ל־<bdi>${state.n}</bdi> ראשים` : 'לראש';
-    });
+    const yp = getAddon(3);
+    const aper = $('[data-aper]');
+    if (aper) aper.innerHTML = state.n > 1 ? `${price(yp.price * state.n)} ל־<bdi>${state.n}</bdi> ראשים` : 'לראש';
 
     // The CTA label carries the total; the old summary table is gone (Hallmark #6). Screen readers
     // still hear the choice and the total, politely, when it changes.
@@ -254,8 +266,7 @@ function render() {
   updateFloat();
 }
 
-/* Per-head line under a bundle card. Prices are never shown with agorot: when the per-head
-   price is not a whole number (₪499 / 2 = ₪249.50) the card shows the bundle total instead. */
+/* Per-unit line under the struck compare price on a bundle card ("₪249.50 ליחידה", owner's call). */
 function perLine(n) {
   if (n < 2) return '';
   const { price: total, perHead } = priceFor(n, 0);
@@ -474,7 +485,7 @@ form.addEventListener('change', (e) => {
   const { name, value } = e.target;
   if (name === 'color') state.color = value;
   if (name === 'qty') state.n = clampN(value);
-  if (name === 'addon') state.a = normAddon(value);
+  if (name === 'addon') state.a = e.target.type === 'checkbox' ? (e.target.checked ? 3 : 0) : normAddon(value);
   if (name === 'kit') state.kit = value === '6' ? 6 : 3;
   if (!chosen) { chosen = true; setFloatLabel(); }
   // the step's number turns into a check once the shopper has chosen there

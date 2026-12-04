@@ -100,12 +100,56 @@
 .pdp-step__value { color: var(--c-muted); }
 
 /* hidden native inputs, still focusable */
-.pdp-qcard input, .pdp-swatch input, .pdp-plan input, .pdp-rate input, .pdp-cmp__sw input {
+.pdp-qcard input, .pdp-swatch input, .pdp-plan input, .pdp-rate input, .pdp-cmp__sw input, .pdp-addon input {
   position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; margin: 0; pointer-events: none;
 }
 
-/* step: number of heads (vertical selector cards) */
-.pdp-qtys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-block-start: var(--s-2); }
+/* step ② number of heads: two stacked option rows. Choice on the start side, price on the end side:
+   sale price large, the struck compare-at beside it, the per-unit price under the compare-at. */
+.pdp-qtys { display: grid; gap: 12px; padding-block-start: var(--s-3); }
+.pdp-opt__card {
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--s-3); inline-size: 100%;
+  min-block-size: 80px; padding: var(--s-3) var(--s-4); border: 1px solid var(--c-line); border-radius: 16px;
+  background: var(--c-bg); text-align: start;
+}
+/* selected depth lives on a layer that only fades (opacity), so nothing repaints the card */
+.pdp-opt__card::after {
+  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  box-shadow: inset 0 0 0 1.5px var(--c-ink), 0 14px 32px -18px rgb(29 29 31 / .45), 0 2px 6px -2px rgb(29 29 31 / .08);
+}
+.pdp-qcard input:checked + .pdp-opt__card::after { opacity: 1; }
+.pdp-qcard input:focus-visible + .pdp-opt__card { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+.pdp-opt__dot {
+  position: relative; flex: none; inline-size: 22px; block-size: 22px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-muted) 60%, var(--c-bg));
+}
+.pdp-opt__dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--c-bg);
+  box-shadow: inset 0 0 0 7px var(--c-ink); opacity: 0; transform: scale(.4);
+}
+.pdp-qcard input:checked + .pdp-opt__card .pdp-opt__dot::after { opacity: 1; transform: none; }
+.pdp-opt__text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-inline-size: 0; }
+.pdp-opt__name { font-size: 16px; font-weight: var(--fw-med); line-height: 1.25; }
+.pdp-opt__sub { font-size: 13px; line-height: 1.3; color: var(--c-ink-2); }
+.pdp-opt__prices { display: flex; align-items: center; gap: 10px; flex: none; }
+.pdp-opt__price { font-size: 26px; font-weight: var(--fw-med); line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums lining-nums; }
+.pdp-opt__aside { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.pdp-opt__aside:not(:has(.pdp-opt__was:not([hidden]))) { display: none; }
+.pdp-opt__was { font-size: 14px; line-height: 1; color: var(--c-muted); text-decoration: line-through; text-decoration-thickness: 1px; font-variant-numeric: tabular-nums; }
+.pdp-opt__was[hidden] { display: none; }
+.pdp-opt__per { font-size: 12px; line-height: 1.2; color: var(--c-ink-2); white-space: nowrap; }
+.pdp-opt__per:empty { display: none; }
+.pdp-opt__badge {
+  position: absolute; inset-block-start: 0; inset-inline-end: var(--s-4); translate: 0 -50%;
+  padding: 3px 10px; border-radius: var(--r-pill); background: var(--c-ink); color: var(--c-on-dark);
+  font-size: 11px; font-weight: var(--fw-med); line-height: 1.3; letter-spacing: .02em; white-space: nowrap;
+}
+.pdp-opt__badge[hidden] { display: none; }
+@media (max-width: 359px) {
+  .pdp-opt__card { padding-inline: var(--s-3); gap: var(--s-2); }
+  .pdp-opt__price { font-size: 22px; }
+}
+
 .pdp-qcard { position: relative; display: flex; cursor: pointer; }
 .pdp-qcard__card {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; inline-size: 100%;
@@ -140,18 +184,52 @@
 .pdp-acard .pdp-qcard__per:empty { visibility: hidden; }
 .pdp-step__note { margin: var(--s-2) 0 0; font-size: 12px; color: var(--c-ink-2); }
 
-/* step ③ compact (Hallmark #6): two one-line choices side by side, about 56px instead of a
-   150px card row. Same radios, same product.js; only this step's cards are re-laid out. */
-[data-step-year] .pdp-qcard__card {
-  flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; column-gap: var(--s-2); row-gap: 0;
-  min-block-size: 56px; padding: var(--s-2) var(--s-3); text-align: start;
+/* step ③ year pack: one row with a switch. Off by default; tapping anywhere on the row turns it on. */
+.pdp-addon__row { position: relative; display: flex; cursor: pointer; }
+.pdp-addon__card {
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--s-3); inline-size: 100%;
+  min-block-size: 72px; padding: var(--s-3) var(--s-4); border: 1px solid var(--c-line); border-radius: 16px; background: var(--c-paper);
 }
-[data-step-year] .pdp-qcard__thumbs, [data-step-year] .pdp-qcard__sub { display: none; }
-[data-step-year] .pdp-qcard__name { font-size: var(--fs-sm); }
-[data-step-year] .pdp-qcard__price { margin: 0 0 0 0; margin-inline-start: auto; font-size: var(--fs-sm); }
-[data-step-year] .pdp-qcard__per { flex-basis: 100%; min-block-size: 0; text-align: end; }
-[data-step-year] .pdp-qcard__per:empty { display: none; }
+.pdp-addon__card::after {
+  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: var(--c-bg); box-shadow: inset 0 0 0 1.5px var(--c-ink), 0 14px 32px -18px rgb(29 29 31 / .45);
+}
+.pdp-addon input:checked + .pdp-addon__card::after { opacity: 1; }
+.pdp-addon input:focus-visible + .pdp-addon__card { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+.pdp-addon__thumbs { display: flex; gap: 3px; align-items: flex-end; flex: none; block-size: 26px; }
+.pdp-addon__thumbs i { inline-size: 7px; block-size: 22px; border-radius: 3px; background: linear-gradient(180deg, color-mix(in srgb, var(--c-muted) 35%, var(--c-bg)), color-mix(in srgb, var(--c-muted) 80%, var(--c-bg))); }
+.pdp-addon__text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-inline-size: 0; }
+.pdp-addon__name { font-size: 15px; font-weight: var(--fw-med); line-height: 1.25; }
+.pdp-addon__sub { font-size: 12px; line-height: 1.3; color: var(--c-ink-2); }
+.pdp-addon__prices { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; text-align: end; }
+.pdp-addon__price { font-size: 16px; font-weight: var(--fw-med); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pdp-addon__per { font-size: 11px; color: var(--c-ink-2); white-space: nowrap; }
+.pdp-addon__switch {
+  position: relative; flex: none; inline-size: 44px; block-size: 26px; border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--c-muted) 30%, var(--c-bg)); overflow: hidden;
+}
+.pdp-addon__switch::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--c-ink); opacity: 0; }
+.pdp-addon__switch i {
+  position: absolute; inset-block-start: 3px; inset-inline-start: 3px; inline-size: 20px; block-size: 20px; border-radius: 50%;
+  background: var(--c-bg); box-shadow: 0 1px 3px rgb(0 0 0 / .2);
+}
+.pdp-addon input:checked + .pdp-addon__card .pdp-addon__switch::before { opacity: 1; }
+/* RTL: "on" moves the knob toward the inline end (left) */
+.pdp-addon input:checked + .pdp-addon__card .pdp-addon__switch i { transform: translateX(-18px); }
+[dir="ltr"] .pdp-addon input:checked + .pdp-addon__card .pdp-addon__switch i { transform: translateX(18px); }
+@media (max-width: 359px) {
+  .pdp-addon__thumbs { display: none; }
+  .pdp-addon__card { padding-inline: var(--s-3); gap: var(--s-2); }
+}
 [data-step-year] .pdp-step__label { margin-block-end: var(--s-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pdp-opt__card::after, .pdp-addon__card::after, .pdp-addon__switch::before { transition: opacity 220ms var(--ease-out); }
+  .pdp-opt__dot::after { transition: opacity 180ms var(--ease-out), transform 240ms var(--ease-out); }
+  .pdp-addon__switch i { transition: transform 260ms var(--ease-out); }
+  .pdp-opt__card, .pdp-addon__card { transition: transform var(--t-press, 120ms) var(--ease-out); }
+  .pdp-qcard:active .pdp-opt__card, .pdp-addon__row:active .pdp-addon__card { transform: scale(.99); }
+}
 
 /* coming soon */
 .pdp-soon { display: flex; flex-direction: column; gap: var(--s-4); margin-block-start: var(--s-6); }
@@ -291,6 +369,7 @@
   .pdp-dot:hover { transform: scale(1.2); }
   .pdp-swatch:hover .pdp-swatch__dot { transform: scale(1.06); }
   .pdp-qcard:hover .pdp-qcard__card { border-color: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); }
+  .pdp-qcard:hover .pdp-opt__card, .pdp-addon__row:hover .pdp-addon__card { border-color: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); }
   .pdp-plan:hover .pdp-plan__card { border-color: var(--c-line); }
 }
 
@@ -417,9 +496,9 @@
 .pdp-gallery__viewport:empty { aspect-ratio: 1; }
 @media (max-width: 959px) { .pdp-gallery__viewport:empty { aspect-ratio: auto; min-block-size: calc((100vw - 2 * var(--s-4)) * .9); } }
 .pdp-swatches:empty { min-block-size: 36px; }
-.pdp-qtys:empty { min-block-size: 199px; }
+.pdp-qtys:empty { min-block-size: 184px; }
 .pdp-acards:empty { min-block-size: 150px; }
-[data-step-year] .pdp-acards:empty { min-block-size: 56px; }
+.pdp-addon:empty { min-block-size: 72px; }
 .pdp-sec[id], .pdp [id], [id$="-title"] { scroll-margin-block-start: calc(var(--header-h, 64px) + var(--announce-h, 36px) + 16px); }
 
 /* BundleUp hides the theme's product form (inline display:none) and shows its own add button.
