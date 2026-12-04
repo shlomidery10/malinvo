@@ -147,6 +147,22 @@ export function initGallery(root) {
   next.addEventListener('click', () => goTo(current + 1));
   tPrev?.addEventListener('click', () => goTo(current - 1));
   tNext?.addEventListener('click', () => goTo(current + 1));
+
+  /* Autoplay: advance every 4s once the page has loaded (never competes with the LCP photo).
+     Only while the gallery is on screen and the tab is visible; any touch, click, key or wheel
+     on the gallery stops it for good. Off with reduced motion. */
+  let auto = null, inView = true, stopped = reduceMotion();
+  const stopAuto = () => { stopped = true; clearInterval(auto); auto = null; };
+  ['pointerdown', 'keydown', 'wheel', 'focusin'].forEach((ev) => root.addEventListener(ev, stopAuto, { passive: true }));
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.3 }).observe(root);
+  const startAuto = () => {
+    if (stopped || auto) return;
+    auto = setInterval(() => {
+      if (document.hidden || !inView || slides.length < 2) return;
+      goTo((current + 1) % slides.length);
+    }, 4000);
+  };
+  if (document.readyState === 'complete') startAuto(); else window.addEventListener('load', startAuto, { once: true });
   track.addEventListener('keydown', (e) => {
     const step = { ArrowLeft: isRtl() ? 1 : -1, ArrowRight: isRtl() ? -1 : 1 }[e.key];
     if (step) { e.preventDefault(); goTo(current + step); }

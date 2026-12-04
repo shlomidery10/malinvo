@@ -80,24 +80,14 @@
   .pdp-thumbs__arrow:not(:disabled):hover { background: var(--c-paper); }
 }
 
-/* Main photo: round arrows over the (square) photo, vertically centred; thumbnails replace the dots */
-.pdp-gallery { container-type: inline-size; }
-.pdp-gallery__nav {
-  position: absolute; inset-inline: 10px; inset-block-start: calc(50cqi - 18px); z-index: 1;
-  justify-content: space-between; margin: 0; pointer-events: none;
-}
-.pdp-gallery__nav .pdp-round {
-  inline-size: 36px; block-size: 36px; pointer-events: auto;
-  background: color-mix(in srgb, var(--c-bg) 92%, transparent);
-  box-shadow: 0 0 0 1px var(--c-line), 0 2px 8px rgb(0 0 0 / .08);
-}
-.pdp-gallery__dots { display: none; }
+/* Main photo: no arrows over the photo (owner); thumbnails replace the dots. Photos run left to
+   right like the competitors: the first photo is the leftmost and autoplay moves right. */
+.pdp-gallery__nav, .pdp-gallery__dots { display: none; }
+.pdp-gallery__viewport, .pdp-thumbs-row { direction: ltr; }
 @media (min-width: 960px) {
   .pdp-thumbs-row { margin-block-start: 12px; gap: 6px; }
   .pdp-thumbs { gap: 10px; }
   .pdp-thumb { flex-basis: 80px; }
-  .pdp-gallery__nav { inset-inline: 14px; inset-block-start: calc(50cqi - 20px); }
-  .pdp-gallery__nav .pdp-round { inline-size: 40px; block-size: 40px; }
 }
 .pdp-round {
   display: grid; place-items: center; flex: none; inline-size: 40px; block-size: 40px;
