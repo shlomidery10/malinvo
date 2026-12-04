@@ -213,7 +213,7 @@ function render() {
   // which blocks show
   form.hidden = mode === 'soon';
   $('[data-soon]').hidden = mode !== 'soon';
-  ['[data-step-color]', '[data-step-year]'].forEach((s) => { $(s).hidden = mode !== 'offer'; });
+  ['[data-step-device]', '[data-step-color]', '[data-step-year]'].forEach((s) => { $(s).hidden = mode !== 'offer'; });
   $('[data-step-qty]').hidden = true; // quantity cards removed for now (owner)
   $('[data-step-kit]').hidden = !(simple && simple.id === 'filters-3');
   $('[data-perks]').hidden = mode === 'soon';
@@ -227,6 +227,7 @@ function render() {
     $$('input[name="qty"]', form).forEach((i) => { i.checked = Number(i.value) === state.n; });
     $$('input[name="addon"]', form).forEach((i) => { i.checked = state.a === 3; });
     $('[data-color-label]').textContent = color.title;
+    $$('[data-device-img]').forEach((im) => { im.hidden = im.dataset.deviceImg !== state.color; });
     setVariantInput(variantId('head', color.id), state.n);
 
     // step 2 cards show the heads only; the add-on is its own line below

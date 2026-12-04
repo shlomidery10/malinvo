@@ -64,8 +64,22 @@
         <form class="pdp-form" action="/cart/add" method="post" data-pdp-form novalidate>
           <input type="hidden" name="id" value="51241994158245" data-variant-id>
           <input type="hidden" name="quantity" value="1" data-qty-input>
+          <fieldset class="pdp-step" data-step-device data-head-only>
+            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">1</span>בחירת המכשיר:</legend>
+            <div class="pdp-device" aria-current="true">
+              <span class="pdp-device__img" aria-hidden="true">
+                <img src="assets/img/head-black-square.webp" alt="" width="64" height="64" loading="lazy" decoding="async" data-device-img="black">
+                <img src="assets/img/head-white-square.webp" alt="" width="64" height="64" loading="lazy" decoding="async" data-device-img="white" hidden>
+              </span>
+              <span class="pdp-device__text">
+                <span class="pdp-device__name"><bdi dir="ltr">MEYLI MAX<sup class="pdp-tm">™</sup></bdi></span>
+                <span class="pdp-device__sub">ראש מקלחת עם פילטר מובנה</span>
+                <span class="pdp-device__price"><bdi dir="ltr">₪349</bdi></span>
+              </span>
+            </div>
+          </fieldset>
           <fieldset class="pdp-step" data-step-color>
-            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">1</span>בחירת צבע: <span class="pdp-step__value" data-color-label>שחור מט</span></legend>
+            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">2</span>בחירת צבע: <span class="pdp-step__value" data-color-label>שחור מט</span></legend>
             <div class="pdp-swatches" role="radiogroup" aria-label="בחירת צבע" data-swatches></div>
           </fieldset>
 
@@ -77,7 +91,7 @@
           </fieldset>
 
           <fieldset class="pdp-step" data-step-year>
-            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">2</span>להוסיף ערכת שנה?</legend>
+            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">3</span>להוסיף ערכת שנה?</legend>
             <div class="pdp-addon" data-years></div>
             <p class="pdp-step__note">באותה קופסה. משלמים פעם אחת, בלי מנוי.</p>
           </fieldset>
