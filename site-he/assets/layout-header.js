@@ -89,7 +89,7 @@ function headerHtml(page) {
           </ul>
         </nav>
       </div>
-      <a class="header__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}</a>
+      <a class="header__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}${page === "product" ? '<span class="logo-tm" aria-hidden="true">™</span>' : ""}</a>
       <div class="header__end">
         <a class="btn btn--secondary btn--sm quiz-btn header__desk" href="quiz.html">לשאלון ההתאמה</a>
         <button class="icon-btn header__desk" type="button" data-open-search aria-label="חיפוש" aria-expanded="false" aria-controls="site-search">${ICONS.search}</button>

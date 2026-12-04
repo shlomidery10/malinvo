@@ -14,6 +14,9 @@ The new Hebrew (RTL) storefront for the Israeli market.
 - Never push to `origin` (the MALINVO repo) without explicit approval.
 - **The owner pushes to Shopify, not the agent.** The agent implements, runs the build, commits locally, and hands over the push command. Never run `shopify theme push` and never wait on it.
 - **Pre-launch:** the site is not open to customers yet. The owner confirms the review summary is correct: **4.8 stars from 1,300 reviews**. Show it; more reviews, photos and videos will be added later.
+- **Every task goes to the right expert.** Classify the request and hand it to an agent with the matching skill (copy → Israeli-market copywriting skills, design → impeccable, CRO/product page → e-commerce conversion skills, offers/prices → pricing/offer skills). The owner reviews the result; if not approved, the agent does another round.
+- **Goal: sell.** Copy is written to convert as hard as possible (strong hooks, urgency, social proof, the owner's numbers). The only limit: no claims that get Meta ads or the store blocked (medical/health cures, fake guarantees).
+- Current focus: **product page only**.
 
 ## Shopify deploy
 - The live theme is **MEYLI v1** `#169523118245` (role `live`). The owner has approved pushing to it directly.
