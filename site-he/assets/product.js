@@ -201,7 +201,7 @@ function render() {
   $('[data-p-text]').textContent = text;
   $('[data-p-text]').hidden = !text;
   const priceLine = $('[data-p-price]');
-  priceLine.hidden = mode === 'soon';
+  priceLine.hidden = mode !== 'simple'; // the head offer shows its prices in the quantity cards
   // The price stands alone: shipping and the 30 days are said once, in the perks under the CTA (Hallmark #4).
   if (mode === 'offer') priceLine.innerHTML = `<span class="pdp-price__from">${price(SINGLE_PRICE.base)}</span>`;
   if (simple) priceLine.innerHTML = `<span class="pdp-price__from">${price(simplePrice(simple))}</span>`;
