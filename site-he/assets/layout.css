@@ -78,8 +78,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .logo { display: block; block-size: var(--logo-h, 19px); inline-size: auto; aspect-ratio: 806 / 180; overflow: visible; }
-.header__logo { --logo-h: 21px; direction: ltr; } /* the İ swash needs ~21px to read */
-.logo-tm { align-self: flex-start; margin-inline-start: 2px; font-size: 10px; font-weight: var(--fw-med); line-height: 1; }
+.header__logo { --logo-h: 21px; } /* the İ swash needs ~21px to read */
 .header__nav { display: none; }
 .header__desk { display: none !important; }
 .cart-btn { position: relative; }
