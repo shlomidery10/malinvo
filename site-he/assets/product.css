@@ -799,7 +799,9 @@
 .pdp-cta > span:first-child:not(.cta__stack)::before,
 .pdp-cta .cta__lbl--idle > span:first-child::before,
 [data-float-label]::before {
-  /* Moldavsky 2:25: an emoji on the add-to-cart button lifts clicks (owner, 2026-12-04) */
-  content: "🛒"; flex: none; margin-inline-end: 8px; font-size: 18px; line-height: 1;
+  /* A thin line shopping bag in the label colour (owner, 2026-12-05: replaces the cart emoji, premium tone).
+     Drawn as a mask of --i-bag so it follows currentColor, also in the disabled state. */
+  content: ""; flex: none; inline-size: 20px; block-size: 20px; margin-inline-end: 8px; background: currentColor;
+  -webkit-mask: var(--i-bag) center / contain no-repeat; mask: var(--i-bag) center / contain no-repeat;
 }
 .pdp-cta, .pdp-float__btn { --i-bag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8.5h13l-1 11.25a1 1 0 0 1-1 .9h-9a1 1 0 0 1-1-.9z'/%3E%3Cpath d='M9 10.5V7a3 3 0 0 1 6 0v3.5'/%3E%3C/svg%3E"); }
