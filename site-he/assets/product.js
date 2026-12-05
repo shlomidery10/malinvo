@@ -4,7 +4,7 @@ import { PRODUCTS, COLORS, SINGLE_PRICE, HEAD_WAS, BEST_VALUE, ADDONS, KITS, pri
 import { initGallery, gallerySet } from './product-gallery.js';
 import { initSections } from './product-sections.js';
 import { renderReviews } from './reviews.js';
-import './cutoff.js';
+import { SHIP_DAYS, HOLIDAYS } from './cutoff.js';
 import './ab-cta.js';
 import { mountNotify, notifyFormHtml } from './notify.js';
 /* Namespace imports: SHOPIFY_IDS / isShopify are added by the foundation agent. Reading them off the
@@ -297,11 +297,29 @@ function perLine(n) {
   return `${unit} ליחידה`;
 }
 
-/* Delivery line near the CTA: always the same calm line (owner rule: never show stock levels). */
-const SHIP_LINE = '<strong>משלוח חינם</strong> מהמלאי שלנו בארץ, תוך <bdi>7</bdi> ימי עסקים, עם מעקב ב־SMS';
+/* Trust block under the CTA. The delivery date is the shipping policy said as a date: up to 7 business days
+   (Sun-Thu, minus HOLIDAYS in cutoff.js) from today in Israel. Never shows stock levels (owner rule).
+   "Available now" follows the published service hours: Sun-Thu 9:00-18:00, Israel time. */
+const SHIP_MAX_DAYS = 7;
+const SERVICE_HOURS = [9, 18];
+const IL_DAY_NAMES = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+const IL_FMT = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit' });
+function israelNow() {
+  const p = {};
+  for (const { type, value } of IL_FMT.formatToParts(new Date())) p[type] = value;
+  return { day: new Date(Date.UTC(+p.year, +p.month - 1, +p.day)), hour: +p.hour % 24 };
+}
+const isShipDay = (d) => SHIP_DAYS.includes(d.getUTCDay()) && !HOLIDAYS.includes(d.toISOString().slice(0, 10));
+function shipEtaHtml() {
+  const d = israelNow().day;
+  for (let left = SHIP_MAX_DAYS; left > 0;) { d.setUTCDate(d.getUTCDate() + 1); if (isShipDay(d)) left--; }
+  return `עד יום ${IL_DAY_NAMES[d.getUTCDay()]}, <bdi dir="ltr">${d.getUTCDate()}.${d.getUTCMonth() + 1}</bdi>`;
+}
 function renderShipping() {
-  const el = $('[data-perk-ship]');
-  if (el && el.innerHTML !== SHIP_LINE) el.innerHTML = SHIP_LINE;
+  const eta = $('[data-ship-eta]');
+  if (eta && !eta.dataset.ready) { eta.dataset.ready = '1'; eta.innerHTML = shipEtaHtml(); }
+  const open = $('[data-open-now]');
+  if (open) { const { day, hour } = israelNow(); open.hidden = !(isShipDay(day) && hour >= SERVICE_HOURS[0] && hour < SERVICE_HOURS[1]); }
 }
 function simplePrice(p) { return p.id === 'filters-3' ? getKit(state.kit).price : p.price; }
 

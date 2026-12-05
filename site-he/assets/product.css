@@ -398,7 +398,7 @@
 .pdp-plan__bullets { display: flex; flex-direction: column; gap: 5px; margin-block-start: auto; font-size: 13px; line-height: 1.35; color: var(--c-ink); }
 .pdp-plan__bullets > span { display: flex; align-items: flex-start; gap: 6px; }
 .pdp-plan__bullets svg { margin-block-start: 2px; }
-.pdp-plan__bullets svg, .pdp-perks svg { flex: none; inline-size: 14px; block-size: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pdp-plan__bullets svg, .pdp-trust svg { flex: none; inline-size: 14px; block-size: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* CTA (the label carries the total; the summary table is gone, Hallmark #6) */
 .pdp-cta, .pdp-float__btn {
@@ -409,7 +409,33 @@
   /* the droplet ripple stays inside the pill */
   position: relative; overflow: clip; isolation: isolate;
 }
-.pdp-cta { inline-size: 100%; min-block-size: 56px; font-size: var(--fs-md); }
+.pdp-cta {
+  inline-size: 100%; min-block-size: 60px; padding-inline: 18px; gap: 12px; font-size: 17px; font-weight: var(--fw-bold);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .14) inset, 0 14px 26px -14px rgb(29 29 31 / .7), 0 3px 6px -2px rgb(29 29 31 / .25);
+}
+/* The price rides in its own capsule: the eye lands on "what I get" then "what I pay" */
+.cta-tag {
+  display: inline-flex; align-items: baseline; gap: 7px; padding: 5px 11px; border-radius: var(--r-pill);
+  background: rgb(255 255 255 / .14); box-shadow: 0 0 0 1px rgb(255 255 255 / .1) inset; line-height: 1.2; white-space: nowrap;
+}
+.cta-tag .cta-was { margin-inline-start: 0; opacity: .7; }
+.cta-tag .cta-price, .pdp-float__txt .cta-price { margin: 0; padding: 0; border: 0; }
+:is(.pdp-cta, .pdp-float__btn):disabled .cta-tag { background: none; box-shadow: none; }
+/* One slow light sweep across the idle button: draws the eye without shouting */
+.pdp-cta::after {
+  content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline-start: 0; inline-size: 34%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / .2) 50%, transparent);
+  transform: translateX(120%) skewX(-12deg); opacity: 0; pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pdp-cta:not(:disabled, [aria-busy="true"])::after { animation: cta-sheen 5.5s var(--ease-in-out, ease-in-out) 1.2s infinite; }
+}
+@keyframes cta-sheen {
+  0% { transform: translateX(120%) skewX(-12deg); opacity: 0; }
+  6% { opacity: 1; }
+  24% { transform: translateX(-420%) skewX(-12deg); opacity: 1; }
+  28%, 100% { transform: translateX(-420%) skewX(-12deg); opacity: 0; }
+}
 .pdp-cta .cta-price, .pdp-float__btn .cta-price { font-weight: var(--fw-bold); font-variant-numeric: lining-nums tabular-nums; }
 @media (hover: hover) and (pointer: fine) {
   .pdp-cta:hover, .pdp-float__btn:hover { background: var(--c-ink-hover); }
@@ -444,26 +470,113 @@
   box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .45);
 }
 
-/* Trust stack right under the CTA: shipping, returns, a human to ask */
-.pdp-perks { display: grid; gap: 10px; margin: var(--s-4) 0 0; padding: var(--s-4); border-radius: var(--r-md); background: var(--c-paper); list-style: none; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); }
-.pdp-perks strong { font-weight: var(--fw-bold); color: var(--c-ink); }
-.pdp-perks li { display: flex; align-items: flex-start; gap: 10px; }
-.pdp-perks svg { inline-size: 18px; block-size: 18px; margin-block-start: 1px; stroke-width: 1.5; }
+/* Trust block under the CTA: a delivery route (where it leaves from -> the date it lands) and a human to ask */
+.pdp-trust { margin: var(--s-4) 0 0; border-radius: 16px; background: var(--c-paper); color: var(--c-ink-2); font-size: var(--fs-sm); line-height: 1.45; }
+.pdp-trust[hidden] { display: none; }
+.pdp-trust p { margin: 0; }
+.pdp-trust strong { font-weight: var(--fw-bold); color: var(--c-ink); }
+.pdp-trust svg { inline-size: 18px; block-size: 18px; stroke-width: 1.5; }
+.pdp-trust__ship { padding: 14px 16px 16px; }
+.pdp-trust__head { display: flex; align-items: center; gap: 8px; }
+.pdp-trust__head strong { font-size: 15px; }
+.pdp-trust__head span { margin-inline-start: auto; font-size: 12.5px; color: var(--c-muted); }
+/* The route: hollow dot (origin) - dashed line with the truck - solid dot (your door) */
+.pdp-route { display: grid; grid-template-columns: 1fr 1fr; row-gap: 8px; margin-block-start: 14px; }
+.pdp-route__line {
+  grid-column: 1 / -1; position: relative; block-size: 20px; margin-inline: 5px;
+  background: linear-gradient(to left, var(--c-ink) 55%, transparent 0) center / 7px 1.5px repeat-x;
+}
+.pdp-route__line::before, .pdp-route__line::after {
+  content: ""; position: absolute; inset-block-start: 50%; inline-size: 10px; block-size: 10px; border-radius: 50%;
+  translate: 0 -50%; box-sizing: border-box; box-shadow: 0 0 0 4px var(--c-paper);
+}
+.pdp-route__line::before { inset-inline-start: -5px; border: 1.5px solid var(--c-ink); background: var(--c-paper); }
+.pdp-route__line::after { inset-inline-end: -5px; background: var(--c-ink); }
+.pdp-route__line svg {
+  position: absolute; inset-block-start: 50%; inset-inline-start: 58%; translate: 50% -50%;
+  inline-size: 30px; block-size: 20px; padding-inline: 5px; background: var(--c-paper); color: var(--c-ink);
+  transform: scaleX(-1); /* the truck drives toward the destination (inline-end) */
+}
+.pdp-route__end { display: grid; gap: 1px; min-width: 0; }
+.pdp-route__end small { font-size: 12px; color: var(--c-muted); }
+.pdp-route__end b { font-weight: var(--fw-med); color: var(--c-ink); font-size: 13.5px; }
+.pdp-route__end--to { text-align: end; }
+.pdp-route__end--to b { font-weight: var(--fw-bold); font-size: 15px; font-variant-numeric: lining-nums tabular-nums; }
+/* A human to ask */
+.pdp-trust__help {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 10px; row-gap: 2px;
+  padding: 12px 16px 14px; border-block-start: 1px solid var(--c-line);
+}
+.pdp-trust__help > svg { align-self: start; margin-block-start: 2px; }
+.pdp-trust__q { display: grid; gap: 1px; min-width: 0; }
+.pdp-trust__q span { font-size: 12.5px; }
+.pdp-trust__open { display: inline-flex; align-items: center; gap: 6px; color: var(--c-accent-ink); font-weight: var(--fw-med); }
+.pdp-trust__open[hidden] { display: none; }
+.pdp-trust__open::before { content: ""; inline-size: 7px; block-size: 7px; border-radius: 50%; background: #2e9e4f; box-shadow: 0 0 0 3px rgb(46 158 79 / .18); }
+.pdp-trust__acts { display: flex; gap: 6px; }
+.pdp-trust__btn {
+  display: inline-flex; align-items: center; min-block-size: 36px; padding-inline: 14px; border-radius: var(--r-pill);
+  background: var(--c-bg); box-shadow: 0 0 0 1px var(--c-line), 0 1px 2px rgb(29 29 31 / .06);
+  color: var(--c-ink); font-size: 13px; font-weight: var(--fw-med); text-decoration: none; white-space: nowrap;
+  transition: box-shadow var(--t-fast, .15s) ease, transform var(--t-press, .12s) var(--ease-out, ease-out);
+}
+.pdp-trust__btn[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) { .pdp-trust__btn:hover { box-shadow: 0 0 0 1px var(--c-ink), 0 1px 2px rgb(29 29 31 / .06); } }
+.pdp-trust__btn:active { transform: scale(.97); }
+.pdp-trust__btn:focus-visible, .pdp-trust__mail:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.pdp-trust__mail { grid-column: 2 / -1; justify-self: start; font-size: 12px; color: var(--c-muted); text-decoration: underline; text-decoration-color: var(--c-line); text-underline-offset: 3px; }
 /* Mini guarantee seal right under the CTA */
 /* 30-day guarantee: a gold rosette seal on a warm card (premium, reads at a glance) */
 .pdp-seal {
-  display: flex; align-items: center; gap: 14px; margin-block-start: var(--s-4); padding: 14px 16px;
-  border-radius: 16px; border: 1px solid color-mix(in srgb, #d4a73c 35%, transparent);
-  background: linear-gradient(135deg, #fbf5e6 0%, #fffdf8 60%, var(--c-bg) 100%);
-  box-shadow: 0 10px 24px -18px rgb(168 122 28 / .55);
+  --seal-gold: #b8892a; --seal-gold-ink: #7a5a12;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; row-gap: 12px;
+  margin-block-start: var(--s-4); padding: 14px 16px 12px;
+  border-radius: 18px; border: 1px solid color-mix(in srgb, #d4a73c 32%, transparent);
+  background:
+    radial-gradient(120% 140% at 100% 0%, #f8ecc9 0%, transparent 55%),
+    linear-gradient(180deg, #fffaf0 0%, var(--c-bg) 100%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 14px 28px -22px rgb(122 90 18 / .6);
 }
-.pdp-seal__mark { flex: none; inline-size: 64px; block-size: 64px; filter: drop-shadow(0 3px 6px rgb(168 122 28 / .28)); }
-.pdp-seal__mark text { font-family: inherit; }
-.pdp-seal__text { display: grid; gap: 3px; min-width: 0; font-size: 14px; line-height: 1.4; color: var(--c-ink); }
-.pdp-seal__text strong { font-size: 16px; font-weight: var(--fw-bold, 700); }
-.pdp-seal__text span { font-size: 13.5px; color: var(--c-ink-2); }
-.pdp-seal__link { justify-self: start; font-size: 13px; font-weight: var(--fw-med); color: #8a6414; text-decoration: underline; text-underline-offset: 3px; }
+.pdp-seal__mark {
+  inline-size: 76px; block-size: 76px; margin-block: -4px;
+  filter: drop-shadow(0 6px 8px rgb(90 62 8 / .28)) drop-shadow(0 1px 1px rgb(90 62 8 / .25));
+}
+.pdp-seal__text { display: grid; gap: 3px; min-width: 0; line-height: 1.4; color: var(--c-ink); }
+.pdp-seal__text strong { font-size: 17px; font-weight: var(--fw-bold, 700); letter-spacing: -.01em; }
+.pdp-seal__text span { font-size: 13.5px; color: var(--c-ink-2); text-wrap: pretty; }
+/* Three real steps on a gold rail: the return policy at a glance */
+.pdp-seal__steps {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  margin: 0; padding: 12px 0 0; list-style: none; counter-reset: seal;
+  border-block-start: 1px dashed color-mix(in srgb, #d4a73c 45%, transparent);
+}
+.pdp-seal__steps li { position: relative; display: grid; justify-items: center; gap: 1px; text-align: center; font-size: 12.5px; line-height: 1.3; color: var(--c-ink-2); counter-increment: seal; }
+.pdp-seal__steps li::before {
+  content: counter(seal); display: grid; place-items: center; inline-size: 22px; block-size: 22px; margin-block-end: 5px;
+  border-radius: 50%; background: linear-gradient(145deg, #f3d98b, #c99a35); color: #2a1f05;
+  font-size: 11.5px; font-weight: var(--fw-bold, 700); font-variant-numeric: lining-nums;
+  box-shadow: 0 2px 4px -1px rgb(122 90 18 / .45), 0 0 0 3px #fffaf0; position: relative; z-index: 1;
+}
+/* connector from this badge to the next one (RTL: next step sits to the left) */
+.pdp-seal__steps li:not(:last-child)::after {
+  content: ""; position: absolute; inset-block-start: 11px; inset-inline-start: calc(50% + 14px); inline-size: calc(100% - 22px);
+  block-size: 1.5px; background: linear-gradient(to left, #d4a73c, color-mix(in srgb, #d4a73c 35%, transparent));
+}
+.pdp-seal__steps b { font-weight: var(--fw-bold, 700); color: var(--c-ink); font-size: 13px; }
+.pdp-seal__link { grid-column: 1 / -1; justify-self: center; font-size: 12.5px; font-weight: var(--fw-med); color: var(--seal-gold-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--seal-gold) 55%, transparent); text-underline-offset: 3px; }
 .pdp-seal__link::after { content: " ←"; }
+@media (hover: hover) and (pointer: fine) { .pdp-seal__link:hover { text-decoration-color: currentColor; } }
+/* One moment: the medallion is stamped onto the card as it scrolls into view (where supported) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pdp-seal__mark { animation: seal-stamp linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+  }
+}
+@keyframes seal-stamp {
+  from { transform: scale(1.35) rotate(-14deg); opacity: 0; filter: blur(3px) drop-shadow(0 18px 14px rgb(90 62 8 / .2)); }
+  70%  { transform: scale(.96) rotate(1deg); opacity: 1; }
+  to   { transform: none; opacity: 1; }
+}
 /* One pinned real review under the CTA */
 .pdp-quote { display: flex; align-items: center; gap: 12px; margin: var(--s-4) 0 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--c-bg); box-shadow: 0 0 0 1px var(--c-line); }
 .pdp-quote__img { flex: none; inline-size: 56px; block-size: 56px; border-radius: 10px; object-fit: cover; }
@@ -491,7 +604,16 @@
   .pdp-float, [dir="ltr"] .pdp-float { inset-inline-start: var(--s-6); translate: none; }
 }
 .pdp-float.is-visible { opacity: 1; transform: none; pointer-events: auto; }
-.pdp-float__btn { min-block-size: 44px; padding-inline: var(--s-5); font-size: 14px; white-space: nowrap; }
+.pdp-float__btn { min-block-size: 44px; padding-inline: var(--s-5); font-size: 14px; white-space: nowrap; gap: 10px; }
+.pdp-float__btn .cta-tag { padding: 3px 9px; }
+.pdp-float__info { display: none; }
+.pdp-float__thumb { flex: none; inline-size: 44px; block-size: 44px; border-radius: 10px; overflow: hidden; background: var(--c-paper); }
+.pdp-float__thumb img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.pdp-float__thumb img[hidden] { display: none; }
+.pdp-float__txt { display: grid; gap: 1px; min-width: 0; line-height: 1.25; white-space: nowrap; color: var(--c-ink); }
+.pdp-float__txt b { font-size: 13px; font-weight: var(--fw-bold); }
+.pdp-float__txt .cta-price { font-size: 15px; font-weight: var(--fw-bold); font-variant-numeric: lining-nums tabular-nums; }
+.pdp-float__txt .cta-was { margin-inline-start: 6px; font-size: 12.5px; color: var(--c-muted); opacity: 1; }
 
 /* Phone: the same button becomes a full-width sticky bar at the bottom (safe-area aware) */
 @media (max-width: 760px) {
@@ -502,7 +624,10 @@
     -webkit-backdrop-filter: none; backdrop-filter: none; transform: translateY(100%);
   }
   .pdp-float.is-visible { transform: none; }
-  .pdp-float__btn { inline-size: 100%; min-block-size: 52px; font-size: var(--fs-md); }
+  .pdp-float, [dir="ltr"] .pdp-float { display: flex; align-items: center; gap: 12px; background: var(--c-bg); box-shadow: 0 -1px 0 var(--c-line), 0 -12px 24px -18px rgb(29 29 31 / .35); }
+  .pdp-float__info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .pdp-float__btn { flex: 1; min-block-size: 52px; padding-inline: var(--s-4); font-size: var(--fs-md); font-weight: var(--fw-bold); }
+  .pdp-float__btn .cta-tag { display: none; } /* the price sits next to the product name here */
   body:has(.pdp-float.is-visible) { padding-block-end: calc(84px + env(safe-area-inset-bottom)); }
 }
 
