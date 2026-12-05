@@ -48,6 +48,8 @@ const PATHS = {
   instagram: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.75"/><path d="M16.75 7.25v.01"/>',
   facebook: '<path d="M13.5 20.5v-7h2.5l.5-3h-3V8.75c0-.9.4-1.5 1.6-1.5h1.5V4.6a14 14 0 0 0-2.3-.2c-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5v7"/>',
   tiktok: '<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4a4.5 4.5 0 0 0 4.5 4.5"/>',
+  youtube: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4-2.5z"/>',
+  pinterest: '<circle cx="12" cy="12" r="8.5"/><path d="M10.6 20.2 12.4 13"/><path d="M11.4 14.6c.5.5 1.2.8 2 .8 2 0 3.3-1.8 3.3-4.1 0-2.4-2-4.1-4.6-4.1-2.9 0-4.6 2-4.6 4.2 0 1 .4 2 1.1 2.4"/>',
   /* directional: drawn pointing right (LTR end), mirrored in RTL via .i-dir */
   chevronEnd: '<path d="m9.5 6.5 5.5 5.5-5.5 5.5"/>',
   chevronStart: '<path d="m14.5 6.5-5.5 5.5 5.5 5.5"/>',

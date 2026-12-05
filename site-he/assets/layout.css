@@ -510,9 +510,15 @@ body[data-page="quiz"] .chat { display: none; }
 .footer__logo { display: inline-flex; color: var(--c-paper); line-height: 0; --logo-h: 30px; transition: opacity var(--t-fast) ease; }
 @media (hover: hover) and (pointer: fine) { .site-footer a.footer__logo:hover { opacity: .75; } }
 .footer__brand p { font-size: var(--fs-xs); color: var(--c-on-dark-2); }
-.footer__social { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.site-footer .footer__social a { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding: 0 16px 0 14px; border-radius: 999px; border: 1px solid #2e2e30; color: var(--c-paper); text-decoration: none; transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease, transform var(--t-press) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .site-footer .footer__social a:hover { border-color: #8a8a8d; background: rgb(255 255 255 / .05); text-decoration: none; } }
+.footer__social { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.footer__social li { display: flex; }
+.footer__social li:has(> [hidden]) { display: none; }
+.site-footer .footer__social a {
+  display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%;
+  background: rgb(255 255 255 / .07); color: var(--c-paper); text-decoration: none;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-press) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .site-footer .footer__social a:hover { background: var(--c-paper); color: var(--c-footer); } }
 .footer__social a:active { transform: scale(.94); }
 .footer__social .icon { inline-size: 1.25rem; block-size: 1.25rem; }
 @media (max-width: 899px) {

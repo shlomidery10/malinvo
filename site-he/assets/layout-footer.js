@@ -24,6 +24,9 @@ const COLS = [
   ] },
 ];
 
+/* Social profiles. OWNER-TODO: swap "#" + data-soon for the real profile URLs. */
+const SOCIAL = [["instagram", "אינסטגרם"], ["tiktok", "טיקטוק"], ["facebook", "פייסבוק"], ["youtube", "יוטיוב"], ["pinterest", "פינטרסט"]];
+
 const linkHtml = ([label, href, kind]) =>
   `<li><a href="${href}"${kind === "account" ? " data-account" : kind === "soon" ? " data-soon" : ""}>${label}</a></li>`;
 
@@ -74,10 +77,10 @@ function footerHtml() {
       </div>
       <section class="footer__follow" aria-labelledby="fc-follow">
         <h2 id="fc-follow">עקבו אחרינו</h2>
-        <div class="footer__social">
-          <a href="#" data-soon>${ICONS.instagram}<span>אינסטגרם</span></a>
-          <a href="#" data-soon>${ICONS.tiktok}<span>טיקטוק</span></a>
-        </div>
+        <ul class="footer__social" role="list">${SOCIAL.map(([k, label]) => `
+          <li><a href="#" data-soon aria-label="${label}" title="${label}">${ICONS[k]}</a></li>`).join("")}
+          <li><a href="#" data-wa hidden target="_blank" rel="noopener" aria-label="וואטסאפ" title="וואטסאפ">${ICONS.whatsapp}</a></li>
+        </ul>
       </section>
       <section class="footer__payblock" aria-labelledby="fc-pay">
         <h2 id="fc-pay">תשלום מאובטח</h2>
