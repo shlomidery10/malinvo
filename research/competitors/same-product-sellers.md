@@ -78,3 +78,34 @@ Nektar, Pureflow Solutions, Bela Aqua, Luxury Showers, Hydro Design, FloEasyTrip
 AliExpress, Alibaba, Temu, DHgate, Lazada, Yami, eBay, Amazon (אמירויות, הודו, בריטניה, גרמניה), B&Q (בריטניה),
 Bilka (דנמרק, תחת השם Essential), Bol (הולנד, מוכר את Klense), Alza ו-Heureka (צ'כיה, מוכרים את GLOX),
 Snoonu ו-Alanees ו-mzadqatar (קטאר, מוכרים את Rootier), M and M Promotions (מפיץ מוצרי פרסום עם הדפסת לוגו).
+
+## קישורי חיפוש בספריית המודעות של Meta (למותגים שלא נמצא להם עמוד)
+
+לוחצים על הקישור. אם המותג מפרסם, הוא יופיע בתוצאות או בהצעות של שורת החיפוש (תחת "מפרסמים"). הקישור מוגדר למדינה הראשית של המותג ולמודעות פעילות בלבד.
+
+| מותג | מדינה | קישור |
+|---|---|---|
+| Velio Care | FR | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Velio%20Care&search_type=keyword_unordered&media_type=all |
+| Aquora | AU | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=AU&q=Aquora%20shower%20filter&search_type=keyword_unordered&media_type=all |
+| Purify & Co. | NL | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=NL&q=Purify%20Co%20shower%20filter&search_type=keyword_unordered&media_type=all |
+| Purelen | LB | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=LB&q=Purelen&search_type=keyword_unordered&media_type=all |
+| DGFLIPS | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=DGFLIPS&search_type=keyword_unordered&media_type=all |
+| Floenzy | GB | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=GB&q=Floenzy&search_type=keyword_unordered&media_type=all |
+| Naturally Mooi | AE | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=AE&q=Naturally%20shower%20filter&search_type=keyword_unordered&media_type=all |
+| Velvet Home | CH | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CH&q=Velvet%20Home&search_type=keyword_unordered&media_type=all |
+| Floglow | AU | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=AU&q=Floglow&search_type=keyword_unordered&media_type=all |
+| Tanzy | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Tanzy&search_type=keyword_unordered&media_type=all |
+| Gonest | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Gonest&search_type=keyword_unordered&media_type=all |
+| nimbeau | NZ | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=NZ&q=nimbeau&search_type=keyword_unordered&media_type=all |
+| Elio Living | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Elio%20Living&search_type=keyword_unordered&media_type=all |
+| dripdeal | DE | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=DE&q=dripdeal&search_type=keyword_unordered&media_type=all |
+| Ablua | FR | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Ablua&search_type=keyword_unordered&media_type=all |
+| ideoon | CH | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CH&q=ideoon&search_type=keyword_unordered&media_type=all |
+| Worvane | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Worvane&search_type=keyword_unordered&media_type=all |
+| Purova | FR | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Purova%20pommeau&search_type=keyword_unordered&media_type=all |
+| Mon Pommeau de Douche | FR | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Mon%20Pommeau%20de%20Douche&search_type=keyword_unordered&media_type=all |
+| HelloBeauty | SE | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=SE&q=HelloBeauty%20PureFlow&search_type=keyword_unordered&media_type=all |
+| So Good Wash | CZ | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CZ&q=so%20good%20wash&search_type=keyword_unordered&media_type=all |
+| GLOX | CZ | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CZ&q=GLOX&search_type=keyword_unordered&media_type=all |
+| Kitchen & Bath Supply | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Kitchen%20%26%20Bath%20Supply&search_type=keyword_unordered&media_type=all |
+| Index Bath | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Index%20Bath&search_type=keyword_unordered&media_type=all |
