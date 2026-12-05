@@ -36,7 +36,7 @@
 | 25 | Gonest | https://gonest.homes | https://gonest.homes/products/aura-shower-head | $89.95 | לא נמצא עמוד | ארה"ב, קנדה, בריטניה, אירלנד, גרמניה, הולנד, שוודיה, אמירויות, אוסטרליה, ניו זילנד, סינגפור, הונג קונג |
 | 26 | nimbeau | https://nimbeau.com | https://nimbeau.com/products/shower-head | 169 NZD | לא נמצא עמוד | ניו זילנד ואוסטרליה |
 | 27 | Elio Living | https://eliolivingco.com | לא נמצא דף מוצר (רק עמוד הבית) | לא נבדק | לא נמצא עמוד | ארה"ב ו-17 מדינות באירופה |
-| 28 | NU Aqua Systems | https://nuaquasystems.com | https://nuaquasystems.com/products/nu-aqua-handheld-filtered-showerhead-black-special-offer | $54.95 | 73 (כל המוצרים שלהם) | ארה"ב (בסיס), כל העולם |
+| 28 | NU Aqua Systems (אישר הבעלים) | https://nuaquasystems.com | https://nuaquasystems.com/products/nu-aqua-handheld-filtered-showerhead-black-special-offer | $54.95 | 73 (כל המוצרים שלהם) | ארה"ב (בסיס), כל העולם |
 | 29 | Aéraly (AQUANE) | https://aeraly.com | https://aeraly.com/en/products/aquane-home-accessory | לא נבדק | 1 (לא על ראש המקלחת) | צרפת (בסיס), 59 מדינות: אירופה, המפרץ, ארה"ב, קנדה |
 | 30 | Vera Beauty (Purea) | https://verabeauty.se | https://verabeauty.se/products/purea-arspaket | 1,495 SEK (עם 4 פילטרים) | 360 (כל המוצרים, כ-84 על ראש המקלחת) | שוודיה בלבד |
 | 31 | dripdeal (PureFlow One) | https://dripdeal.de | https://dripdeal.de/products/pureflow-one-premium-filter-duschkopf | €79.99 | לא נמצא עמוד | גרמניה, אוסטריה, שווייץ |
