@@ -27,7 +27,6 @@
 | 15 | Purelen | https://buypurelen.com | https://buypurelen.com/products/shower-head-3-months-pkg | $53 | לא נמצא עמוד | לבנון בלבד |
 | 16 | DGFLIPS | https://dgflips.com | https://dgflips.com/products/purifying-shower-head | $59.90 | לא נמצא עמוד | ארה"ב, קנדה, בריטניה, גרמניה, צרפת, איטליה, פינלנד, אוסטרליה, ישראל |
 | 17 | Floenzy | https://floenzy.com | https://floenzy.com/shop/hard-water-filter-beige | לא נבדק | לא נמצא עמוד | בריטניה (גם באמזון בריטניה). שאר המדינות לא נבדקו |
-| 18 | Purestream | https://purestream.ch | https://purestream.ch/en/products/purestream-aquabliss-duschkopf-mit-filter-mit-universellem-filtersystem | לא נבדק | 93 | שווייץ וליכטנשטיין בלבד |
 | 19 | Lurevis | https://lurevis.com | https://lurevis.com/products/lurevis-pure-filtered-shower-head | $184 | 9 | ארה"ב (בסיס), קנדה, בריטניה, אוסטרליה, ושאר העולם |
 | 20 | AquaPure | https://aquapurefilter.es | https://aquapurefilter.es/products/cabezal-de-ducha-2-0 | €85 | 186 (עמוד בשם Aquapure MX) | ספרד (בסיס), פורטוגל, ועוד 15 מדינות באירופה |
 | 21 | Naturally Mooi | https://wearenaturally.com | https://wearenaturally.com/collections/clean-showers | לא נבדק | לא נמצא עמוד | אמירויות (בסיס), כל העולם. נמכר גם באמזון הודו |
@@ -60,6 +59,7 @@
 - Leroy Merlin "Pack Infinity" (צרפת): התמונה מזווית שלא מאפשרת לקבוע.
 
 ## נפסלו אחרי בדיקה בתמונה
+- Purestream (שווייץ, דגם Aquabliss): הבעלים קבע ב-5.12.2026 שזה לא אותו מוצר. אני סיווגתי אותו בטעות לפי תמונה מזווית.
 - The Hydra Filter (אוסטרליה): טבעת עגולה, לא אובלית.
 - Serei Skin Co, Muravai: ראש רגיל.
 - Mistvana: אתר ביקורות, לא חנות.
