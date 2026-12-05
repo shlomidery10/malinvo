@@ -1,6 +1,6 @@
 # מתחרים שמוכרים את אותו ראש מקלחת: אתרים, מודעות ומדינות
 
-תאריך: 5.12.2026. 44 מותגים שאומתו בתמונה (טבעת אובלית עם חור, ידית ישרה, בסיס מחוספס).
+תאריך: 5.12.2026. **הבעלים עבר על דפי המוצר ואישר שכולם אותו מוצר, חוץ משלושה שעדיין פתוחים: Urban Falls, ideoon, Mon Pommeau de Douche.** 44 מותגים שאומתו בתמונה (טבעת אובלית עם חור, ידית ישרה, בסיס מחוספס).
 
 ## מקורות
 - **עמוד בית, דף מוצר, מחיר:** מהקטלוג הציבורי של כל חנות.
@@ -21,7 +21,7 @@
 | 9 | Showery | https://showery.com | https://showery.com/products/showery-halo-premium-filtered-showerhead | לא נבדק | 47 (כל המוצרים שלהם) | בריטניה (בסיס), 67 מדינות: אירופה, ארה"ב, קנדה, ישראל, אוסטרליה |
 | 10 | Devailo | https://devailo.com | https://devailo.com/products/hydropure-shower-head-black | 3,200 EGP | 45 | מצרים בלבד |
 | 11 | Aquora | https://aquorawater.com.au | https://aquorawater.com.au/products/aquora-aromatic-shower-filter | 99 AUD | לא נמצא עמוד | אוסטרליה בלבד |
-| 12 | Urban Falls | https://urbanfallsco.com | https://urbanfallsco.com/products/filtered-shower-head | לא נבדק | 0 | לא הצלחתי לבדוק (האתר חסם) |
+| 12 | Urban Falls (פתוח, לא אושר על ידי הבעלים) | https://urbanfallsco.com | https://urbanfallsco.com/products/filtered-shower-head | לא נבדק | 0 | לא הצלחתי לבדוק (האתר חסם) |
 | 13 | Purify & Co. | https://purifyco.eu | https://purifyco.eu/products/purifyecoshowerfilter | €65 | לא נמצא עמוד | הולנד (בסיס), כל העולם |
 | 14 | Doodlo | https://doodlo.de | https://doodlo.de/en/products/duschkopf | €69.99 | 35 | גרמניה (שוק עיקרי), 28 מדינות: אירופה, ארה"ב, ישראל, אמירויות |
 | 15 | Purelen | https://buypurelen.com | https://buypurelen.com/products/shower-head-3-months-pkg | $53 | לא נמצא עמוד | לבנון בלבד |
@@ -41,10 +41,10 @@
 | 30 | Vera Beauty (Purea) | https://verabeauty.se | https://verabeauty.se/products/purea-arspaket | 1,495 SEK (עם 4 פילטרים) | 360 (כל המוצרים, כ-84 על ראש המקלחת) | שוודיה בלבד |
 | 31 | dripdeal (PureFlow One) | https://dripdeal.de | https://dripdeal.de/products/pureflow-one-premium-filter-duschkopf | €79.99 | לא נמצא עמוד | גרמניה, אוסטריה, שווייץ |
 | 32 | Ablua (Éclipse) | https://ablua.fr | https://ablua.fr/products/eclipse-pommeau-de-douche-filtrant-ovale | €95 | לא נמצא עמוד | צרפת, בלגיה, שווייץ, לוקסמבורג, אנדורה, בריטניה, ארה"ב |
-| 33 | ideoon | https://ideoon.ch | https://ideoon.ch/en/3-in-1-shower-head-with-2x-water-filter-wellness-shower-head-for-your-spa-experience-and-healthy-skin-ch9833.html | לא נבדק | לא נמצא עמוד | שווייץ (שאר המדינות לא נבדקו) |
+| 33 | ideoon (פתוח, לא אושר על ידי הבעלים) | https://ideoon.ch | https://ideoon.ch/en/3-in-1-shower-head-with-2x-water-filter-wellness-shower-head-for-your-spa-experience-and-healthy-skin-ch9833.html | לא נבדק | לא נמצא עמוד | שווייץ (שאר המדינות לא נבדקו) |
 | 35 | Worvane | https://worvane.com | https://worvane.com/products/the-luxury-filtered-showerhead | לא נבדק | לא נמצא עמוד | ארה"ב בלבד |
 | 36 | Purova | https://purova.fr | https://purova.fr/products/pommeau-filtrant-purova | €54.90 | לא נמצא עמוד | צרפת (בסיס), 41 מדינות כולל ישראל |
-| 37 | Mon Pommeau de Douche | https://monpommeaudedouche.com | https://monpommeaudedouche.com/products/pommeau-de-douche-anti-calcaire-premium-beaute-graphite | לא נבדק | לא נמצא עמוד | צרפת (שאר המדינות לא נבדקו, האתר חסם) |
+| 37 | Mon Pommeau de Douche (פתוח, לא אושר על ידי הבעלים) | https://monpommeaudedouche.com | https://monpommeaudedouche.com/products/pommeau-de-douche-anti-calcaire-premium-beaute-graphite | לא נבדק | לא נמצא עמוד | צרפת (שאר המדינות לא נבדקו, האתר חסם) |
 | 38 | HelloBeauty (PureFlow) | https://hellobeauty.store | https://hellobeauty.store/collections/pureflow | 899 SEK | לא נמצא עמוד | שוודיה (בסיס), 41 מדינות כולל ישראל |
 | 39 | So Good Wash | https://sogoodwash.cz | https://sogoodwash.cz/en/products/sprchova-hlavice-s-filtrem-copy | לא נבדק | לא נמצא עמוד | צ'כיה וסלובקיה |
 | 40 | Duschkompaniet (LILY) | https://duschkompaniet.se | https://duschkompaniet.se/products/lily | 1,149 SEK | 57 | שוודיה, דנמרק, פינלנד, גרמניה, צרפת, ספרד, פורטוגל, הונגריה |
@@ -100,10 +100,10 @@ Snoonu ו-Alanees ו-mzadqatar (קטאר, מוכרים את Rootier), M and M Pr
 | Elio Living | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Elio%20Living&search_type=keyword_unordered&media_type=all |
 | dripdeal | DE | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=DE&q=dripdeal&search_type=keyword_unordered&media_type=all |
 | Ablua | FR | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Ablua&search_type=keyword_unordered&media_type=all |
-| ideoon | CH | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CH&q=ideoon&search_type=keyword_unordered&media_type=all |
+| ideoon | CH (פתוח, לא אושר על ידי הבעלים) | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CH&q=ideoon&search_type=keyword_unordered&media_type=all |
 | Worvane | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Worvane&search_type=keyword_unordered&media_type=all |
 | Purova | FR | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Purova%20pommeau&search_type=keyword_unordered&media_type=all |
-| Mon Pommeau de Douche | FR | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Mon%20Pommeau%20de%20Douche&search_type=keyword_unordered&media_type=all |
+| Mon Pommeau de Douche | FR (פתוח, לא אושר על ידי הבעלים) | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Mon%20Pommeau%20de%20Douche&search_type=keyword_unordered&media_type=all |
 | HelloBeauty | SE | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=SE&q=HelloBeauty%20PureFlow&search_type=keyword_unordered&media_type=all |
 | So Good Wash | CZ | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CZ&q=so%20good%20wash&search_type=keyword_unordered&media_type=all |
 | GLOX | CZ | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CZ&q=GLOX&search_type=keyword_unordered&media_type=all |
