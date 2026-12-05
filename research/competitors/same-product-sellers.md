@@ -1,52 +1,59 @@
 # מי מוכר את אותו ראש מקלחת (הראש האובלי עם החור, פילטר בידית)
 
-תאריך: 5.12.2026. זו רשימה ראשונית. עוד לא נכנסתי לכל חנות לוודא שזה בדיוק אותו ראש.
+תאריך: 5.12.2026. סבב שני: הסתכלתי על תמונת המוצר של כל מועמד והשוויתי לראש שלנו
+(טבעת אובלית עם חור, ידית ישרה, בסיס מחוספס). צבע ולוגו לא נחשבים.
 
 ## איך מצאתי
-לקחתי את תמונות המוצר מ-Rootier ומ-SilQ וחיפשתי אותן ב-Google Lens (חיפוש לפי תמונה).
-חזרו 79 אתרים. מתוכם: 53 מותגים שנראה שמוכרים את הראש, 10 אתרי מכירה כלליים, והשאר מוצר אחר.
+חיפוש לפי תמונה ב-Google Lens על תמונות המוצר של Rootier (שחור, בז', לבן).
 
-## 4 שאתה כבר מכיר
-| מותג | מדינה | אתר |
-|---|---|---|
-| Rootier | איחוד האמירויות והמפרץ | rootier.shop |
-| Vora | לא ידוע | עוד לא מצאתי כתובת |
-| Care Filter | ישראל | carefiltershop.com |
-| SilQ | ישראל | silqisrael.com |
+## מאומתים: 27 מותגים שמוכרים את אותו ראש
+| # | מותג | מדינה / אזור | אתר |
+|---|---|---|---|
+| 1 | Care Filter | ישראל | carefiltershop.com (אישר הבעלים) |
+| 2 | SilQ | ישראל | silqisrael.com (אישר הבעלים) |
+| 3 | Rootier | איחוד האמירויות, קטאר | rootier.shop |
+| 4 | Vora | בחריין | vora.bh |
+| 5 | Klense | לא נבדק | tryklense.com |
+| 6 | Velio Care | צרפת | velio-care.com |
+| 7 | NovaMane (AquaGuard) | לא נבדק | novamane.com |
+| 8 | Showery (Halo) | לא נבדק | showery.com |
+| 9 | Devailo (HydroPure) | לא נבדק | devailo.com |
+| 10 | Aquora | אוסטרליה | aquorawater.com.au |
+| 11 | Urban Falls | לא נבדק | urbanfallsco.com |
+| 12 | Purify & Co. | אירופה | purifyco.eu |
+| 13 | Vedya (Ved-O) | לא נבדק | vedyaonline.com/products/ved-o-filtered-shower-head |
+| 14 | Doodlo (Filtersonic) | גרמניה | doodlo.de |
+| 15 | Purelen | לא נבדק | buypurelen.com |
+| 16 | DGFLIPS | לא נבדק | dgflips.com |
+| 17 | Floenzy | בריטניה | floenzy.com |
+| 18 | Purestream (Aquabliss) | שווייץ | purestream.ch |
+| 19 | Lurevis | לא נבדק | lurevis.com |
+| 20 | AquaPure | ספרד, פורטוגל | aquapurefilter.es |
+| 21 | Naturally Mooi | הודו | wearenaturally.com |
+| 22 | Velvet Home | לא נבדק | velvet-home.net |
+| 23 | Floglow | לא נבדק | floglow.co |
+| 24 | Tanzy | לא נבדק | shoptanzy.com |
+| 25 | Gonest (Aura) | לא נבדק | gonest.homes |
+| 26 | nimbeau | לא נבדק | nimbeau.com |
+| 27 | Elio Living | לא נבדק | eliolivingco.com |
 
-## 14 מועמדים חזקים (הופיעו ב-3 או 4 מתוך 4 התמונות שחיפשתי)
-1. Velio Care
-2. Klense
-3. Purestream
-4. Aquapurity
-5. NU Aqua Systems
-6. Showery (דגם Halo)
-7. Vedya (וודיה) - ישראל, אתר בעברית
-8. Devailo
-9. Urban Falls
-10. Purify & Co.
-11. ideoon - שווייץ
-12. Worvane
-13. DGFLIPS
-14. Floenzy - בריטניה, גם באמזון
+## לא בטוח: 2 (הצורה דומה, התמונה לא מספיק ברורה)
+- NU Aqua Systems: nuaquasystems.com (הידית נראית דקה יותר ובלי הבסיס המחוספס)
+- befor (Flex), דרום אפריקה: befor.co.za
 
-## 10 מועמדים בינוניים (הופיעו ב-2 תמונות)
-nimbeau, Aquora, Aeraly, Vera Beauty, dripdeal, Nordic Water, shoptanzy, Elio Living,
-Showerlabs (בריטניה), Filtersonic / doyoo (אמזון גרמניה)
+## נפסלו: מוצר אחר
+- Little Jax: ראש בצורת טיפה עם חרירים מסביב
+- The Cold Life: מוצר אחר לגמרי
+- מותג הייחוס: טבעת עגולה, העיצוב המקורי
+- Jolie, Rorra, Filterbaby, Canopy, Sans, Croix, T3, Kitsch, Sproos ועוד: ראשים רגילים
 
-## 25 מועמדים חלשים (הופיעו בתמונה אחת, הכי פחות בטוח)
-SoftPura, Mistvana, Shower Filter Oman, AquaPure, The Hydra Filter, Neded, TRNZ, TENDRA,
-Serei Skin Co, Puraloa, Care Copenhagen, Calux, Nektar, Ablua, Pureflow Solutions, Bela Aqua,
-lurevis, gonest homes, Velvet Home, Little Jax, Luxury Showers, Hydro Design, Aplomo,
-FloEasyTrip, Naturally Mooi (אמזון הודו)
+## עוד לא נבדקו: 27 שמות מהסבב הראשון (אין לי עדיין תמונה שלהם)
+Aquapurity, ideoon, Worvane, Aeraly, Vera Beauty, dripdeal, Nordic Water, Showerlabs, SoftPura,
+Mistvana, Shower Filter Oman, The Hydra Filter, Neded, TRNZ, TENDRA, Serei Skin Co, Puraloa,
+Care Copenhagen, Calux, Nektar, Ablua, Pureflow Solutions, Bela Aqua, Luxury Showers, Hydro Design,
+Aplomo, FloEasyTrip
 
-## 10 אתרי מכירה כלליים שהראש נמכר בהם
-Snoonu ו-Alanees (קטאר, מוכרים את Rootier), mzadqatar, AliExpress, Alibaba, DHgate, Temu,
-Lazada (סינגפור), Daraz, tradeKorea
-
-## לא נכנסו לרשימה (מוצר אחר)
-מותג הייחוס (העיצוב המקורי של הטבעת), Jolie, Rorra, Doulton, ורשתות גדולות
-(Leroy Merlin, B&Q, Alza, Galaxus, Bol).
-
-## השלב הבא
-להיכנס לכל מועמד, לוודא שזה אותו ראש, ולהוסיף מדינה, כתובת אתר ומחיר.
+## אתרי מכירה כלליים וספקים שהראש נמכר בהם
+AliExpress, Alibaba (כולל ספק בשם Calux), Temu, DHgate, Yami, Amazon (איחוד האמירויות, הודו, בריטניה, גרמניה),
+Snoonu ו-Alanees ו-mzadqatar (קטאר, מוכרים את Rootier),
+M and M Promotions (מפיץ מוצרי פרסום, מוכר את הראש עם הדפסת לוגו).
