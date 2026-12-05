@@ -42,7 +42,6 @@
 | 31 | dripdeal (PureFlow One) | https://dripdeal.de | https://dripdeal.de/products/pureflow-one-premium-filter-duschkopf | €79.99 | לא נמצא עמוד | גרמניה, אוסטריה, שווייץ |
 | 32 | Ablua (Éclipse) | https://ablua.fr | https://ablua.fr/products/eclipse-pommeau-de-douche-filtrant-ovale | €95 | לא נמצא עמוד | צרפת, בלגיה, שווייץ, לוקסמבורג, אנדורה, בריטניה, ארה"ב |
 | 33 | ideoon | https://ideoon.ch | https://ideoon.ch/en/3-in-1-shower-head-with-2x-water-filter-wellness-shower-head-for-your-spa-experience-and-healthy-skin-ch9833.html | לא נבדק | לא נמצא עמוד | שווייץ (שאר המדינות לא נבדקו) |
-| 34 | Showerlabs (MILO) | https://showerlabs.co.uk | https://showerlabs.co.uk/products/milo-brusehoved | £79 | 102 | בריטניה, 41 מדינות כולל ישראל |
 | 35 | Worvane | https://worvane.com | https://worvane.com/products/the-luxury-filtered-showerhead | לא נבדק | לא נמצא עמוד | ארה"ב בלבד |
 | 36 | Purova | https://purova.fr | https://purova.fr/products/pommeau-filtrant-purova | €54.90 | לא נמצא עמוד | צרפת (בסיס), 41 מדינות כולל ישראל |
 | 37 | Mon Pommeau de Douche | https://monpommeaudedouche.com | https://monpommeaudedouche.com/products/pommeau-de-douche-anti-calcaire-premium-beaute-graphite | לא נבדק | לא נמצא עמוד | צרפת (שאר המדינות לא נבדקו, האתר חסם) |
@@ -59,6 +58,7 @@
 - Leroy Merlin "Pack Infinity" (צרפת): התמונה מזווית שלא מאפשרת לקבוע.
 
 ## נפסלו אחרי בדיקה בתמונה
+- Showerlabs (דנמרק ובריטניה, דגם MILO): הבעלים קבע ב-5.12.2026 שזה לא אותו מוצר.
 - Purestream (שווייץ, דגם Aquabliss): הבעלים קבע ב-5.12.2026 שזה לא אותו מוצר. אני סיווגתי אותו בטעות לפי תמונה מזווית.
 - The Hydra Filter (אוסטרליה): טבעת עגולה, לא אובלית.
 - Serei Skin Co, Muravai: ראש רגיל.

@@ -4,26 +4,25 @@
 
 המספרים הם מודעות פעילות בפייסבוק ובאינסטגרם שמובילות לדף המוצר הזה בלבד. מודעות על מוצרים אחרים של אותה חברה לא נספרו.
 
-## תשעת המפרסמים הגדולים
+## שמונת המפרסמים הגדולים
 
 | # | מותג | מודעות על המוצר | איפה הם מפרסמים | לאן הם שולחים | מחיר | דף המוצר |
 |---|---|---|---|---|---|---|
 | 1 | Klense | 225 | הולנד (197 מודעות בהולנדית), ועוד 28 באנגלית לשוק הבינלאומי | 71 מדינות, כולל ישראל | $64.95 | https://klense.nl/products/klense-filter-douchekop , https://tryklense.com/products/klense-filter-showerhead |
-| 2 | Showerlabs (דגם MILO) | 100 | דנמרק (מודעות בדנית) | האתר הבריטי שולח ל-41 מדינות, כולל ישראל | £79 | https://showerlabs.dk/products/milo-brusehoved , https://showerlabs.co.uk/products/milo-brusehoved |
-| 3 | Duschkompaniet (דגם LILY) | 53 | שוודיה | שוודיה, דנמרק, פינלנד, גרמניה, צרפת, ספרד, פורטוגל, הונגריה | 1,149 SEK | https://duschkompaniet.se/products/lily |
-| 4 | Vera Beauty (דגם Purea) | 45 | שוודיה | שוודיה בלבד | 1,495 SEK עם 4 פילטרים | https://verabeauty.se/products/purea-duschhuvud-med-duschfilter |
-| 5 | SilQ (דגם Qhead) | 37 | ישראל | ישראל | ₪379 | https://silqisrael.com/products/q-head |
-| 6 | Devailo (דגם HydroPure) | 20 | מצרים (מודעות בערבית) | מצרים בלבד | 3,200 EGP | https://devailo.com/ar/products/hydropure-shower-head-black |
-| 7 | Doodlo (דגם Filtersonic) | 20 | גרמניה | 28 מדינות, כולל ישראל | €69.99 | https://dudloo.de/products/duschkopf , https://doodlo.de/en/products/duschkopf |
-| 8 | Lurevis | 9 | ארה"ב (מודעות באנגלית, בדולרים) | ארה"ב, קנדה, בריטניה, אוסטרליה | $184 | https://lurevis.com/products/lurevis-pure-filtered-shower-head |
-| 9 | Rootier | 6 עד 9 | קטאר ומדינות המפרץ | 30 מדינות, בעיקר המפרץ והמזרח התיכון | 299 QAR | https://rootier.shop/products/shower-filter |
+| 2 | Duschkompaniet (דגם LILY) | 53 | שוודיה | שוודיה, דנמרק, פינלנד, גרמניה, צרפת, ספרד, פורטוגל, הונגריה | 1,149 SEK | https://duschkompaniet.se/products/lily |
+| 3 | Vera Beauty (דגם Purea) | 45 | שוודיה | שוודיה בלבד | 1,495 SEK עם 4 פילטרים | https://verabeauty.se/products/purea-duschhuvud-med-duschfilter |
+| 4 | SilQ (דגם Qhead) | 37 | ישראל | ישראל | ₪379 | https://silqisrael.com/products/q-head |
+| 5 | Devailo (דגם HydroPure) | 20 | מצרים (מודעות בערבית) | מצרים בלבד | 3,200 EGP | https://devailo.com/ar/products/hydropure-shower-head-black |
+| 6 | Doodlo (דגם Filtersonic) | 20 | גרמניה | 28 מדינות, כולל ישראל | €69.99 | https://dudloo.de/products/duschkopf , https://doodlo.de/en/products/duschkopf |
+| 7 | Lurevis | 9 | ארה"ב (מודעות באנגלית, בדולרים) | ארה"ב, קנדה, בריטניה, אוסטרליה | $184 | https://lurevis.com/products/lurevis-pure-filtered-shower-head |
+| 8 | Rootier | 6 עד 9 | קטאר ומדינות המפרץ | 30 מדינות, בעיקר המפרץ והמזרח התיכון | 299 QAR | https://rootier.shop/products/shower-filter |
 
 ## מה רואים מהתמונה הכוללת
-- **המוצר מפורסם בעיקר בצפון אירופה:** הולנד, דנמרק, שוודיה וגרמניה. חמישה מתשעת המפרסמים הגדולים נמצאים שם.
+- **המוצר מפורסם בעיקר בצפון אירופה:** הולנד, שוודיה וגרמניה. ארבעה משמונת המפרסמים הגדולים נמצאים שם.
 - **Klense לבד מריץ יותר מודעות משני הבאים אחריו יחד.** רוב המודעות שלו הן אותו טקסט בגרסאות שונות (176 מתוך 197), עם מבצע של 60% הנחה, פילטר במתנה וקפסולת ריח במתנה.
 - **בישראל רק SilQ מפרסם את המוצר כרגע,** עם 37 מודעות. ל-Care Filter אין מודעות פעילות, ו-Vedya מפרסמת 116 מודעות אבל על ראשים אחרים, לא על הדגם הזה.
 - **בארה"ב כמעט אין פרסום למוצר.** Lurevis הוא היחיד, עם 9 מודעות ובמחיר הגבוה ביותר ברשימה.
-- **שלושה מהתשעה מוכנים לשלוח לישראל:** Klense, Showerlabs ו-Doodlo. אף אחד מהם לא מפרסם בעברית.
+- **שניים מהשמונה מוכנים לשלוח לישראל:** Klense ו-Doodlo. אף אחד מהם לא מפרסם בעברית.
 
 ## מוכרים את המוצר אבל לא מפרסמים אותו
 - **NovaMane** (ארה"ב): 413 מודעות, כולן על מוצרי שיער.
@@ -32,6 +31,7 @@
 - **Care Filter** (ישראל), **Vora** (בחריין), **Urban Falls**: אין מודעות פעילות.
 
 ## הוסר מהרשימה
+- Showerlabs (דנמרק): הופיע כאן במקום השני עם 100 מודעות. הבעלים קבע שזה לא אותו מוצר.
 - Purestream (שווייץ): הופיע כאן במקום השלישי עם 92 מודעות. הבעלים קבע שזה לא אותו מוצר.
 
 ## מה לא נכלל
