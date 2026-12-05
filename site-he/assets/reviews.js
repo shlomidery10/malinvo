@@ -50,11 +50,9 @@ function headMarkup({ heading, headingId }) {
     <header class="rv__head">
       <h2 class="rv__h" id="${esc(headingId)}">${esc(heading)}</h2>${s ? `
       <div class="rv__score">
-        <p class="rv__avg" aria-hidden="true">${s.avg}</p>
-        <div class="rv__meta">
-          ${stars(s.n, "rv__stars--lg").replace(/aria-label="[^"]*"/, `aria-label="דירוג ממוצע ${s.avg} מתוך 5"`)}
-          <p class="rv__count"><bdi>${s.count}</bdi> ביקורות</p>
-        </div>
+        ${stars(s.n, "rv__stars--lg").replace(/aria-label="[^"]*"/, `aria-label="דירוג ממוצע ${s.avg} מתוך 5"`)}
+        <span class="rv__avg" aria-hidden="true">${s.avg}</span>
+        <span class="rv__count">מתוך <bdi>5</bdi> · <bdi>${s.count}</bdi> ביקורות</span>
       </div>` : ""}
     </header>`;
 }

@@ -54,19 +54,21 @@
 .rv__stars--light { --rv-star-off: rgb(255 255 255 / .35); }
 
 /* ---------------- 1. header ---------------- */
-.rv__head { display: grid; gap: 18px; margin-block-end: 28px; }
+/* Centered like the other section headings on the page; the rating sits under it as one calm pill */
+.rv__head { display: grid; justify-items: center; gap: 16px; margin-block-end: 28px; text-align: center; }
 .rv .rv__h {
-  margin: 0; font-size: clamp(26px, 1.3rem + 1.4vw, 38px); font-weight: 700;
-  line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; color: var(--rv-ink);
+  margin: 0; max-inline-size: 16em; font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem); font-weight: var(--fw-heading, 400);
+  line-height: 1.15; letter-spacing: -.005em; text-wrap: balance; color: var(--rv-ink);
 }
-.rv__score { display: flex; align-items: center; gap: 14px; }
-.rv .rv__avg {
-  font-size: clamp(60px, 2.6rem + 3vw, 84px); font-weight: 700; line-height: .82;
-  letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--rv-ink);
+.rv__score {
+  display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 16px;
+  border-radius: 999px; background: var(--rv-paper); line-height: 1;
 }
-.rv__meta { display: grid; gap: 8px; }
-.rv__count { font-size: 15px; line-height: 1.2; color: var(--rv-muted); }
-.rv__count bdi { font-weight: 600; color: var(--rv-ink); font-variant-numeric: tabular-nums; }
+.rv .rv__avg { font-size: 19px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; color: var(--rv-ink); }
+.rv__count { font-size: 14px; color: var(--c-ink-2, #4f4d49); white-space: nowrap; }
+.rv__count bdi { font-variant-numeric: lining-nums tabular-nums; }
+.rv__count bdi:last-of-type { font-weight: 600; color: var(--rv-ink); }
+@media (max-width: 359px) { .rv__score { gap: 8px; padding-inline: 12px; } .rv__stars--lg { --s: 18px; } }
 .rv__chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .rv .rv__chip {
   display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding-inline: 18px;
@@ -111,8 +113,8 @@
 
 /* ---------------- 3. photo masonry ---------------- */
 /* Objection tabs above the photos: pills, the active one filled ink */
-.rv .rv__tabs-h { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--rv-ink); }
-.rv__tabs { display: flex; gap: 8px; margin-block-end: 14px; overflow-x: auto; scrollbar-width: none; padding-block: 2px; }
+.rv .rv__tabs-h { margin: 0 0 10px; text-align: center; font-size: 15px; font-weight: 600; color: var(--rv-ink); }
+.rv__tabs { display: flex; justify-content: safe center; gap: 8px; margin-block-end: 14px; overflow-x: auto; scrollbar-width: none; padding-block: 2px; }
 .rv__tabs::-webkit-scrollbar { display: none; }
 .rv .rv__tab {
   flex: none; min-block-size: 40px; padding-inline: 16px; border: 1px solid var(--rv-line); border-radius: 999px;
@@ -236,8 +238,7 @@
 /* ---------------- wider screens ---------------- */
 @media (min-width: 750px) {
   .rv { --rv-gutter: var(--gutter, 32px); --rv-gap: 12px; }
-  .rv__head { grid-template-columns: 1fr auto; align-items: end; gap: 20px 40px; margin-block-end: 36px; }
-  .rv__score { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .rv__head { gap: 20px; margin-block-end: 36px; }
   .rv__chips { grid-column: 1; }
   .rv__block + .rv__block { margin-block-start: 40px; }
   .rv__vrow { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; gap: 12px; }
