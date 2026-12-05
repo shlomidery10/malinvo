@@ -6,7 +6,7 @@
 - **עמוד בית, דף מוצר, מחיר:** מהקטלוג הציבורי של כל חנות.
 - **מדינות משלוח:** מהגדרות המשלוח הציבוריות של החנות ב-Shopify. זה אומר לאן החנות מוכנה לשלוח, לא איפה היא מפרסמת בפועל.
 - **מודעות פעילות:** ספירה מספריית המודעות של Meta, נכון ל-5.12.2026. המספר כולל את כל המודעות של העמוד, לא רק של ראש המקלחת.
-- **"לא נמצא עמוד":** לא הצלחתי לאתר את עמוד הפייסבוק של המותג, ולכן אין ספירה. זה לא אומר שאין להם מודעות.
+- **"לא נמצא עמוד":** חיפשתי את המותג בספריית המודעות לפי שם ולפי כתובת האתר, ולא עלה עמוד מפרסם. ייתכן שאין להם מודעות פעילות, וייתכן שהם מפרסמים מעמוד בשם אחר.
 
 | # | מותג | עמוד הבית | דף המוצר | מחיר | מודעות פעילות | מדינות |
 |---|---|---|---|---|---|---|
@@ -37,23 +37,23 @@
 | 25 | Gonest | https://gonest.homes | https://gonest.homes/products/aura-shower-head | $89.95 | לא נמצא עמוד | ארה"ב, קנדה, בריטניה, אירלנד, גרמניה, הולנד, שוודיה, אמירויות, אוסטרליה, ניו זילנד, סינגפור, הונג קונג |
 | 26 | nimbeau | https://nimbeau.com | https://nimbeau.com/products/shower-head | 169 NZD | לא נמצא עמוד | ניו זילנד ואוסטרליה |
 | 27 | Elio Living | https://eliolivingco.com | לא נמצא דף מוצר (רק עמוד הבית) | לא נבדק | לא נמצא עמוד | ארה"ב ו-17 מדינות באירופה |
-| 28 | NU Aqua Systems | https://nuaquasystems.com | https://nuaquasystems.com/products/nu-aqua-handheld-filtered-showerhead-black-special-offer | $54.95 | לא נבדק | ארה"ב (בסיס), כל העולם |
-| 29 | Aéraly (AQUANE) | https://aeraly.com | https://aeraly.com/en/products/aquane-home-accessory | לא נבדק | לא נבדק | צרפת (בסיס), 59 מדינות: אירופה, המפרץ, ארה"ב, קנדה |
-| 30 | Vera Beauty (Purea) | https://verabeauty.se | https://verabeauty.se/products/purea-arspaket | 1,495 SEK (עם 4 פילטרים) | לא נבדק | שוודיה בלבד |
-| 31 | dripdeal (PureFlow One) | https://dripdeal.de | https://dripdeal.de/products/pureflow-one-premium-filter-duschkopf | €79.99 | לא נבדק | גרמניה, אוסטריה, שווייץ |
-| 32 | Ablua (Éclipse) | https://ablua.fr | https://ablua.fr/products/eclipse-pommeau-de-douche-filtrant-ovale | €95 | לא נבדק | צרפת, בלגיה, שווייץ, לוקסמבורג, אנדורה, בריטניה, ארה"ב |
-| 33 | ideoon | https://ideoon.ch | https://ideoon.ch/en/3-in-1-shower-head-with-2x-water-filter-wellness-shower-head-for-your-spa-experience-and-healthy-skin-ch9833.html | לא נבדק | לא נבדק | שווייץ (שאר המדינות לא נבדקו) |
-| 34 | Showerlabs (MILO) | https://showerlabs.co.uk | https://showerlabs.co.uk/products/milo-brusehoved | £79 | לא נבדק | בריטניה, 41 מדינות כולל ישראל |
-| 35 | Worvane | https://worvane.com | https://worvane.com/products/the-luxury-filtered-showerhead | לא נבדק | לא נבדק | ארה"ב בלבד |
-| 36 | Purova | https://purova.fr | https://purova.fr/products/pommeau-filtrant-purova | €54.90 | לא נבדק | צרפת (בסיס), 41 מדינות כולל ישראל |
-| 37 | Mon Pommeau de Douche | https://monpommeaudedouche.com | https://monpommeaudedouche.com/products/pommeau-de-douche-anti-calcaire-premium-beaute-graphite | לא נבדק | לא נבדק | צרפת (שאר המדינות לא נבדקו, האתר חסם) |
-| 38 | HelloBeauty (PureFlow) | https://hellobeauty.store | https://hellobeauty.store/collections/pureflow | 899 SEK | לא נבדק | שוודיה (בסיס), 41 מדינות כולל ישראל |
-| 39 | So Good Wash | https://sogoodwash.cz | https://sogoodwash.cz/en/products/sprchova-hlavice-s-filtrem-copy | לא נבדק | לא נבדק | צ'כיה וסלובקיה |
-| 40 | Duschkompaniet (LILY) | https://duschkompaniet.se | https://duschkompaniet.se/products/lily | 1,149 SEK | לא נבדק | שוודיה, דנמרק, פינלנד, גרמניה, צרפת, ספרד, פורטוגל, הונגריה |
-| 41 | GLOX | אין אתר מותג, נמכר ברשתות | https://aplomo-koupelny.cz/filtracni-sprchova-hlavice-glox-bila/ | 1,589 CZK | לא נבדק | צ'כיה (ברשתות Alza ו-Aplomo) |
-| 42 | Kitchen & Bath Supply (AquaGlow) | https://kitchenandbathsupply.com | https://kitchenandbathsupply.com/products/purespa-filter-shower-head | לא נבדק | לא נבדק | כל העולם |
-| 43 | Index Bath | https://indexbath.com | https://indexbath.com/products/luxury-filter-for-shower-head-high-output-carbon-fiber-filter-shower-water-filter-to-remove-chlorine-fluoride-and-hard-water | לא נבדק | לא נבדק | ארה"ב (בסיס), 45 מדינות כולל ישראל |
-| 44 | Aquafy | לא נמצא אתר | https://shop.com/products/9883830583624/filtered-shower-head | לא נבדק | לא נבדק | לא נבדק |
+| 28 | NU Aqua Systems | https://nuaquasystems.com | https://nuaquasystems.com/products/nu-aqua-handheld-filtered-showerhead-black-special-offer | $54.95 | 73 (כל המוצרים שלהם) | ארה"ב (בסיס), כל העולם |
+| 29 | Aéraly (AQUANE) | https://aeraly.com | https://aeraly.com/en/products/aquane-home-accessory | לא נבדק | 1 (לא על ראש המקלחת) | צרפת (בסיס), 59 מדינות: אירופה, המפרץ, ארה"ב, קנדה |
+| 30 | Vera Beauty (Purea) | https://verabeauty.se | https://verabeauty.se/products/purea-arspaket | 1,495 SEK (עם 4 פילטרים) | 360 (כל המוצרים, כ-84 על ראש המקלחת) | שוודיה בלבד |
+| 31 | dripdeal (PureFlow One) | https://dripdeal.de | https://dripdeal.de/products/pureflow-one-premium-filter-duschkopf | €79.99 | לא נמצא עמוד | גרמניה, אוסטריה, שווייץ |
+| 32 | Ablua (Éclipse) | https://ablua.fr | https://ablua.fr/products/eclipse-pommeau-de-douche-filtrant-ovale | €95 | לא נמצא עמוד | צרפת, בלגיה, שווייץ, לוקסמבורג, אנדורה, בריטניה, ארה"ב |
+| 33 | ideoon | https://ideoon.ch | https://ideoon.ch/en/3-in-1-shower-head-with-2x-water-filter-wellness-shower-head-for-your-spa-experience-and-healthy-skin-ch9833.html | לא נבדק | לא נמצא עמוד | שווייץ (שאר המדינות לא נבדקו) |
+| 34 | Showerlabs (MILO) | https://showerlabs.co.uk | https://showerlabs.co.uk/products/milo-brusehoved | £79 | 102 | בריטניה, 41 מדינות כולל ישראל |
+| 35 | Worvane | https://worvane.com | https://worvane.com/products/the-luxury-filtered-showerhead | לא נבדק | לא נמצא עמוד | ארה"ב בלבד |
+| 36 | Purova | https://purova.fr | https://purova.fr/products/pommeau-filtrant-purova | €54.90 | לא נמצא עמוד | צרפת (בסיס), 41 מדינות כולל ישראל |
+| 37 | Mon Pommeau de Douche | https://monpommeaudedouche.com | https://monpommeaudedouche.com/products/pommeau-de-douche-anti-calcaire-premium-beaute-graphite | לא נבדק | לא נמצא עמוד | צרפת (שאר המדינות לא נבדקו, האתר חסם) |
+| 38 | HelloBeauty (PureFlow) | https://hellobeauty.store | https://hellobeauty.store/collections/pureflow | 899 SEK | לא נמצא עמוד | שוודיה (בסיס), 41 מדינות כולל ישראל |
+| 39 | So Good Wash | https://sogoodwash.cz | https://sogoodwash.cz/en/products/sprchova-hlavice-s-filtrem-copy | לא נבדק | לא נמצא עמוד | צ'כיה וסלובקיה |
+| 40 | Duschkompaniet (LILY) | https://duschkompaniet.se | https://duschkompaniet.se/products/lily | 1,149 SEK | 57 | שוודיה, דנמרק, פינלנד, גרמניה, צרפת, ספרד, פורטוגל, הונגריה |
+| 41 | GLOX | אין אתר מותג, נמכר ברשתות | https://aplomo-koupelny.cz/filtracni-sprchova-hlavice-glox-bila/ | 1,589 CZK | לא נמצא עמוד | צ'כיה (ברשתות Alza ו-Aplomo) |
+| 42 | Kitchen & Bath Supply (AquaGlow) | https://kitchenandbathsupply.com | https://kitchenandbathsupply.com/products/purespa-filter-shower-head | לא נבדק | לא נמצא עמוד | כל העולם |
+| 43 | Index Bath | https://indexbath.com | https://indexbath.com/products/luxury-filter-for-shower-head-high-output-carbon-fiber-filter-shower-water-filter-to-remove-chlorine-fluoride-and-hard-water | לא נבדק | לא נמצא עמוד | ארה"ב (בסיס), 45 מדינות כולל ישראל |
+| 44 | Aquafy | לא נמצא אתר | https://shop.com/products/9883830583624/filtered-shower-head | לא נבדק | 11 | לא נבדק |
 
 ## לא בטוח שזה אותו מוצר
 - befor (Flex): https://befor.co.za/products/flex (דרום אפריקה, 899 ZAR). התמונה קטנה מדי כדי לקבוע.
