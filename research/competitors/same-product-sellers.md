@@ -1,56 +1,52 @@
-# Same-product sellers (oval ring head, filter in handle)
+# מי מוכר את אותו ראש מקלחת (הראש האובלי עם החור, פילטר בידית)
 
-Date: 2026-12-05. Status: FIRST PASS, not verified one by one.
+תאריך: 5.12.2026. זו רשימה ראשונית. עוד לא נכנסתי לכל חנות לוודא שזה בדיוק אותו ראש.
 
-Method: Google Lens reverse image search on the product photos of two stores the owner
-named as selling the exact product (rootier.shop: black, beige, white; silqisrael.com: Qhead).
-79 sources came back. "Hits" = how many of the 4 photos matched that source (4 = strongest).
-Lens also returns look-alike products, so every row below still needs a look at the store.
+## איך מצאתי
+לקחתי את תמונות המוצר מ-Rootier ומ-SilQ וחיפשתי אותן ב-Google Lens (חיפוש לפי תמונה).
+חזרו 79 אתרים. מתוכם: 53 מותגים שנראה שמוכרים את הראש, 10 אתרי מכירה כלליים, והשאר מוצר אחר.
 
-## Confirmed by the owner
-| Brand | Country | Site |
+## 4 שאתה כבר מכיר
+| מותג | מדינה | אתר |
 |---|---|---|
-| Rootier | UAE / Gulf | rootier.shop |
-| Vora | ? | (owner: "getvora"; address not found yet) |
-| Care Filter | Israel | carefiltershop.com |
-| SilQ | Israel | silqisrael.com |
+| Rootier | איחוד האמירויות והמפרץ | rootier.shop |
+| Vora | לא ידוע | עוד לא מצאתי כתובת |
+| Care Filter | ישראל | carefiltershop.com |
+| SilQ | ישראל | silqisrael.com |
 
-## Candidates from the image search (brand names as Google shows them)
-| Hits | Brand |
-|---|---|
-| 4 | Velio Care |
-| 4 | Klense |
-| 4 | Purestream |
-| 4 | Aquapurity |
-| 4 | NU Aqua Systems |
-| 3 | Showery (Halo) |
-| 3 | Vedya (Israel, Hebrew site) |
-| 3 | Devailo |
-| 3 | Urban Falls |
-| 3 | Purify & Co. |
-| 3 | ideoon (CH) |
-| 3 | Worvane |
-| 3 | DGFLIPS |
-| 3 | Floenzy (own site + Amazon UK) |
-| 2 | nimbeau |
-| 2 | Aquora |
-| 2 | Aeraly |
-| 2 | Vera Beauty |
-| 2 | dripdeal |
-| 2 | Nordic Water |
-| 2 | shoptanzy.com |
-| 2 | Elio Living |
-| 2 | showerlabs.co.uk |
-| 2 | Filtersonic / doyoo (Amazon DE) |
-| 1 | SoftPura, Mistvana, Shower Filter Oman, AquaPure, The Hydra Filter, Neded, TRNZ, TENDRA, Serei Skin Co, Puraloa, Care Copenhagen, Calux, Nektar, Ablua, Pureflow Solutions, Bela Aqua, lurevis.com, gonest homes, Velvet Home, Little Jax, Luxury Showers, Hydro Design, Aplomo, FloEasyTrip, Naturally Mooi (Amazon IN) |
+## 14 מועמדים חזקים (הופיעו ב-3 או 4 מתוך 4 התמונות שחיפשתי)
+1. Velio Care
+2. Klense
+3. Purestream
+4. Aquapurity
+5. NU Aqua Systems
+6. Showery (דגם Halo)
+7. Vedya (וודיה) - ישראל, אתר בעברית
+8. Devailo
+9. Urban Falls
+10. Purify & Co.
+11. ideoon - שווייץ
+12. Worvane
+13. DGFLIPS
+14. Floenzy - בריטניה, גם באמזון
 
-## Resellers and marketplaces carrying it
-Snoonu and Alanees (Qatar, selling Rootier), mzadqatar.com, AliExpress (item 1005012588003499),
-Alibaba, DHgate, Temu, Lazada Singapore, Daraz, tradeKorea.
+## 10 מועמדים בינוניים (הופיעו ב-2 תמונות)
+nimbeau, Aquora, Aeraly, Vera Beauty, dripdeal, Nordic Water, shoptanzy, Elio Living,
+Showerlabs (בריטניה), Filtersonic / doyoo (אמזון גרמניה)
 
-## Returned by Lens but a different product (ignore)
-The benchmark brand (the original ring design), Jolie, Rorra, Doulton, and the big retailers
+## 25 מועמדים חלשים (הופיעו בתמונה אחת, הכי פחות בטוח)
+SoftPura, Mistvana, Shower Filter Oman, AquaPure, The Hydra Filter, Neded, TRNZ, TENDRA,
+Serei Skin Co, Puraloa, Care Copenhagen, Calux, Nektar, Ablua, Pureflow Solutions, Bela Aqua,
+lurevis, gonest homes, Velvet Home, Little Jax, Luxury Showers, Hydro Design, Aplomo,
+FloEasyTrip, Naturally Mooi (אמזון הודו)
+
+## 10 אתרי מכירה כלליים שהראש נמכר בהם
+Snoonu ו-Alanees (קטאר, מוכרים את Rootier), mzadqatar, AliExpress, Alibaba, DHgate, Temu,
+Lazada (סינגפור), Daraz, tradeKorea
+
+## לא נכנסו לרשימה (מוצר אחר)
+מותג הייחוס (העיצוב המקורי של הטבעת), Jolie, Rorra, Doulton, ורשתות גדולות
 (Leroy Merlin, B&Q, Alza, Galaxus, Bol).
 
-## Next step
-Open each candidate's store, confirm it is the same head, and add country, site address and price.
+## השלב הבא
+להיכנס לכל מועמד, לוודא שזה אותו ראש, ולהוסיף מדינה, כתובת אתר ומחיר.
