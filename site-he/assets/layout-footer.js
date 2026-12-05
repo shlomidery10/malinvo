@@ -68,15 +68,30 @@ function footerHtml() {
       </div>
     </div>
     <div class="footer__bottom">
-      <div class="footer__social">
-        <a href="#" data-soon aria-label="אינסטגרם">${ICONS.instagram}</a>
-        <a href="#" data-soon aria-label="טיקטוק">${ICONS.tiktok}</a>
-      </div>
       <div class="footer__brand">
         <a class="footer__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}</a>
-        <div class="footer__pay" data-footer-pay></div>
-        <p>© <bdi>MEYLI</bdi> · מותג ישראלי · נוסדה ב־<bdi>2017</bdi></p>
+        <p class="footer__tag">עשר הדקות הכי טובות שלכם ביום, עכשיו עם מים מסוננים.</p>
       </div>
+      <section class="footer__follow" aria-labelledby="fc-follow">
+        <h2 id="fc-follow">עקבו אחרינו</h2>
+        <div class="footer__social">
+          <a href="#" data-soon>${ICONS.instagram}<span>אינסטגרם</span></a>
+          <a href="#" data-soon>${ICONS.tiktok}<span>טיקטוק</span></a>
+        </div>
+      </section>
+      <section class="footer__payblock" aria-labelledby="fc-pay">
+        <h2 id="fc-pay">תשלום מאובטח</h2>
+        <div class="footer__pay" data-footer-pay></div>
+      </section>
+    </div>
+    <div class="footer__legal">
+      <p class="footer__copy">© <bdi>MEYLI</bdi> · מותג ישראלי · נוסדה ב־<bdi>2017</bdi></p>
+      <ul class="footer__legal-links" role="list">
+        <li><a href="policies.html#terms">תקנון</a></li>
+        <li><a href="policies.html#privacy">פרטיות</a></li>
+        <li><a href="policies.html#returns">החזרות</a></li>
+      </ul>
+      <button type="button" class="footer__top-btn" data-to-top><span>חזרה למעלה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></button>
     </div>
   </footer>`;
 }
@@ -89,6 +104,8 @@ export function mountFooter(host, toast) {
   const pay = document.querySelector("template[data-pay-icons]");
   if (pay && pay.content.querySelector(".pay-icon")) slot.append(pay.content.cloneNode(true));
   else if (!window.Shopify) slot.innerHTML = payLocalHtml();
+  $("[data-to-top]", host).addEventListener("click", () =>
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   // columns: open on desktop, accordions on mobile
   const mq = window.matchMedia("(min-width: 900px)");
   const sync = () => host.querySelectorAll("[data-fcol]").forEach((d) => { d.open = mq.matches; });
