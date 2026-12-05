@@ -118,8 +118,21 @@
           <div class="pay-trust" data-pay-trust><p class="pay-trust__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg><span>תשלום מאובטח ומוצפן</span></p><ul class="pay-trust__icons" role="list" aria-label="אמצעי תשלום"><li><img class="pay-icon" src="assets/img/pay-visa.webp" alt="Visa" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-mastercard.webp" alt="Mastercard" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-isracard.webp" alt="Isracard" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-applepay.webp" alt="Apple Pay" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-googlepay.webp" alt="Google Pay" width="44" height="28" loading="lazy" decoding="async"></li></ul></div>
           <!-- Mini guarantee seal (Moldavsky 1:16): the risk answer at the moment of the click -->
           <div class="pdp-seal">
-            <svg class="pdp-seal__mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/><text x="60" y="66" text-anchor="middle" font-size="40" font-weight="700" fill="currentColor">30</text><text x="60" y="88" text-anchor="middle" font-size="15" fill="currentColor">יום</text></svg>
-            <p class="pdp-seal__text"><strong><bdi>30</bdi> יום לנסות בבית</strong><span>לא מרגישים הבדל? מקבלים את הכסף בחזרה</span></p>
+            <svg class="pdp-seal__mark" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="sealGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d98b"/><stop offset=".5" stop-color="#d4a73c"/><stop offset="1" stop-color="#a87a1c"/></linearGradient>
+              </defs>
+              <path d="M60.0 2.0 L67.0 7.0 L75.0 4.0 L80.5 10.6 L89.0 9.8 L92.6 17.6 L101.0 19.0 L102.4 27.4 L110.2 31.0 L109.4 39.5 L116.0 45.0 L113.0 53.0 L118.0 60.0 L113.0 67.0 L116.0 75.0 L109.4 80.5 L110.2 89.0 L102.4 92.6 L101.0 101.0 L92.6 102.4 L89.0 110.2 L80.5 109.4 L75.0 116.0 L67.0 113.0 L60.0 118.0 L53.0 113.0 L45.0 116.0 L39.5 109.4 L31.0 110.2 L27.4 102.4 L19.0 101.0 L17.6 92.6 L9.8 89.0 L10.6 80.5 L4.0 75.0 L7.0 67.0 L2.0 60.0 L7.0 53.0 L4.0 45.0 L10.6 39.5 L9.8 31.0 L17.6 27.4 L19.0 19.0 L27.4 17.6 L31.0 9.8 L39.5 10.6 L45.0 4.0 L53.0 7.0 Z" fill="url(#sealGold)"/>
+              <circle cx="60" cy="60" r="44" fill="#1d1d1f"/>
+              <circle cx="60" cy="60" r="38.5" fill="none" stroke="#d4a73c" stroke-width="1.2" stroke-dasharray="2.5 3"/>
+              <text x="60" y="66" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">30</text>
+              <text x="60" y="84" text-anchor="middle" font-size="12.5" font-weight="500" fill="#f3d98b">יום</text>
+            </svg>
+            <div class="pdp-seal__text">
+              <strong><bdi>30</bdi> יום לנסות בבית</strong>
+              <span>לא מרגישים הבדל? מחזירים ומקבלים את הכסף בחזרה.</span>
+              <a class="pdp-seal__link" href="policies.html#returns">איך זה עובד</a>
+            </div>
           </div>
           <!-- One real review right under the CTA (Moldavsky 2:55: pin the strongest) -->
           <figure class="pdp-quote" data-head-only>

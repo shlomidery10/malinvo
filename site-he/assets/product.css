@@ -450,11 +450,20 @@
 .pdp-perks li { display: flex; align-items: flex-start; gap: 10px; }
 .pdp-perks svg { inline-size: 18px; block-size: 18px; margin-block-start: 1px; stroke-width: 1.5; }
 /* Mini guarantee seal right under the CTA */
-.pdp-seal { display: flex; align-items: center; justify-content: center; gap: 12px; margin-block-start: var(--s-4); }
-.pdp-seal__mark { flex: none; inline-size: 48px; block-size: 48px; color: var(--c-ink); }
+/* 30-day guarantee: a gold rosette seal on a warm card (premium, reads at a glance) */
+.pdp-seal {
+  display: flex; align-items: center; gap: 14px; margin-block-start: var(--s-4); padding: 14px 16px;
+  border-radius: 16px; border: 1px solid color-mix(in srgb, #d4a73c 35%, transparent);
+  background: linear-gradient(135deg, #fbf5e6 0%, #fffdf8 60%, var(--c-bg) 100%);
+  box-shadow: 0 10px 24px -18px rgb(168 122 28 / .55);
+}
+.pdp-seal__mark { flex: none; inline-size: 64px; block-size: 64px; filter: drop-shadow(0 3px 6px rgb(168 122 28 / .28)); }
 .pdp-seal__mark text { font-family: inherit; }
-.pdp-seal__text { display: grid; gap: 2px; margin: 0; font-size: 14px; line-height: 1.35; color: var(--c-ink); }
-.pdp-seal__text span { font-size: 13px; color: var(--c-ink-2); }
+.pdp-seal__text { display: grid; gap: 3px; min-width: 0; font-size: 14px; line-height: 1.4; color: var(--c-ink); }
+.pdp-seal__text strong { font-size: 16px; font-weight: var(--fw-bold, 700); }
+.pdp-seal__text span { font-size: 13.5px; color: var(--c-ink-2); }
+.pdp-seal__link { justify-self: start; font-size: 13px; font-weight: var(--fw-med); color: #8a6414; text-decoration: underline; text-underline-offset: 3px; }
+.pdp-seal__link::after { content: " ←"; }
 /* One pinned real review under the CTA */
 .pdp-quote { display: flex; align-items: center; gap: 12px; margin: var(--s-4) 0 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--c-bg); box-shadow: 0 0 0 1px var(--c-line); }
 .pdp-quote__img { flex: none; inline-size: 56px; block-size: 56px; border-radius: 10px; object-fit: cover; }
