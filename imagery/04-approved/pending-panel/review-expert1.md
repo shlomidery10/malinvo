@@ -3,7 +3,7 @@
 Each file is judged on two questions: is it better than the live file, and is it good enough to ship?
 
 ## 1. head-black-square.webp → **SHIP-AFTER-FREE-FIX**
-- Clearly better than live: pure white, a reflection like helloklean's, logo in place, neutral black. This is the gallery #1 the owner asked for.
+- Clearly better than live: pure white, a reflection like the benchmark brand's, logo in place, neutral black. This is the gallery #1 the owner asked for.
 - **Fix: the nozzle plate is near-white with no visible dots, so the ring reads as a glowing LED ring light** at gallery and thumbnail size. That could create a "lights up?" expectation and returns.
   - Tone the plate down to warm light grey/cream (about #E6E2DA) with a soft top-to-bottom gradient.
   - Sharpen or overlay the dot rows so it reads as nozzles.
@@ -30,7 +30,7 @@ Each file is judged on two questions: is it better than the live file, and is it
 - Replace later with a real white-sheet or window-light photo of the same action (M6).
 
 ## 6. box-contents-black-square.webp / -4x5.webp / overview-box.webp → **SHIP-AFTER-FREE-FIX**
-- Far better than live: it kills the bronze head and the olive-and-copper props, and reads like helloklean.
+- Far better than live: it kills the bronze head and the olive-and-copper props, and reads like the benchmark brand.
 - **Fixes:**
   - At 100% there's a lighter rectangular halo around the filter's top cap (the cutout edge). Re-mask or feather it and match the paper tone inside the old bounding box.
   - Then check the head's shadow and the filter's shadow fall in the same direction and softness. The filter's shadow is currently fainter.

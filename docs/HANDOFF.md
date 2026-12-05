@@ -5,7 +5,7 @@ Read this first, then `README.md` ("Working agreements") and `research/moldavsky
 ## Who and what
 - Owner: Shlomi (writes in Hebrew, answer in Hebrew, short). Store: **MEYLI**, Israel, Hebrew RTL.
 - Product: **MEYLI MAX™**, a shower head with a filter inside the handle. One product only (one head per order).
-- Repo: `C:\Users\TZ06L4\Desktop\projects\helloklean_clone`, branch `meyli-2026-12-03`.
+- Repo: `C:\Users\TZ06L4\Desktop\projects\meyli`, branch `meyli-2026-12-03`.
 - Static site in `site-he\` (HTML + `site-he\assets\*.css|js`). `scripts\build_theme.py` turns it into a Shopify theme in `theme-he\`.
 - Shopify store `fpevad-a6.myshopify.com` (→ meyli.co.il), live theme "MEYLI v1" #169523118245. Site is **pre-launch**.
 - Current focus: **the product page only** (`site-he\product.html`).

@@ -1,4 +1,4 @@
-# 05: Premium benchmark, helloklean.com vs meyli.co.il
+# 05: Premium benchmark, the benchmark brand vs meyli.co.il
 
 Design Expert 5 of 5 (premium benchmark critic). Phase A: audit only. No site code was changed.
 Date: 2026-12-03. Both sites were captured live in separate, isolated browser contexts at 1440x900 (desktop) and 390x844 (mobile, touch).
@@ -17,7 +17,7 @@ Screenshots are in `docs/design/shots/05/`:
 
 ---
 
-## 0. Scores (1-10, scored against helloklean today)
+## 0. Scores (1-10, scored against the benchmark brand today)
 
 | Page | HK today | MEYLI today | What would get MEYLI to 9+ |
 |---|---|---|---|

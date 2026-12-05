@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(__file__))
 import brand_logo as BL
 
-ROOT = 'C:/Users/TZ06L4/Desktop/projects/helloklean_clone/imagery/'
+ROOT = 'C:/Users/TZ06L4/Desktop/projects/meyli/imagery/'
 OUT = ROOT + '05-branded/'
 LOGO = OUT + 'tools/MEYLI-07C-Black@4x.png'
 SRC = ROOT + '01-source-assets/'
