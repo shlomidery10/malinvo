@@ -100,10 +100,10 @@ Snoonu ו-Alanees ו-mzadqatar (קטאר, מוכרים את Rootier), M and M Pr
 | Elio Living | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Elio%20Living&search_type=keyword_unordered&media_type=all |
 | dripdeal | DE | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=DE&q=dripdeal&search_type=keyword_unordered&media_type=all |
 | Ablua | FR | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Ablua&search_type=keyword_unordered&media_type=all |
-| ideoon | CH (פתוח, לא אושר על ידי הבעלים) | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CH&q=ideoon&search_type=keyword_unordered&media_type=all |
+| ideoon | CH | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CH&q=ideoon&search_type=keyword_unordered&media_type=all |
 | Worvane | US | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=Worvane&search_type=keyword_unordered&media_type=all |
 | Purova | FR | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Purova%20pommeau&search_type=keyword_unordered&media_type=all |
-| Mon Pommeau de Douche | FR (פתוח, לא אושר על ידי הבעלים) | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Mon%20Pommeau%20de%20Douche&search_type=keyword_unordered&media_type=all |
+| Mon Pommeau de Douche | FR | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=FR&q=Mon%20Pommeau%20de%20Douche&search_type=keyword_unordered&media_type=all |
 | HelloBeauty | SE | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=SE&q=HelloBeauty%20PureFlow&search_type=keyword_unordered&media_type=all |
 | So Good Wash | CZ | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CZ&q=so%20good%20wash&search_type=keyword_unordered&media_type=all |
 | GLOX | CZ | https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=CZ&q=GLOX&search_type=keyword_unordered&media_type=all |
