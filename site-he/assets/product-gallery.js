@@ -1,4 +1,4 @@
-﻿/* PDP gallery - square scroll-snap slider with a thumbnail strip below; round arrows over the
+/* PDP gallery - square scroll-snap slider with a thumbnail strip below; round arrows over the
    photo on desktop. RTL aware. Owned by: product agent. */
 
 import { cdnUrl, cdnSrcset } from './layout-util.js';
@@ -7,7 +7,7 @@ const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 /* Rendered slide width: the full phone width minus gutters (product.css), the gallery column on desktop. */
 const SIZES = '(max-width: 959px) 92vw, min(633px, 52vw)';
 const escA = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-const VIEWS = ['×ž×‘×˜ ×ž×œ×', '×ž×‘×˜ ×ž×”×¦×“', '×ž×” ×§×•×¨×” ×‘×ª×•×š ×”×™×“×™×ª', '×”×™×“×™×ª ×•×”×¤×™×œ×˜×¨', '×”×–×¨× ×‘×ž×§×œ×—×ª', '×‘×ž×§×œ×—×ª'];
+const VIEWS = ['מבט מלא', 'מבט מהצד', 'מה קורה בתוך הידית', 'הידית והפילטר', 'הזרם במקלחת', 'במקלחת'];
 /* Owner, 2026-12-04: the shower-head photos are being reshot per color. Until then the head shows
    6 placeholder frames per color (dark for black, light for white) with the color name inside.
    Set HEAD_PHOTOS = true to bring the real photo sets below back. */
@@ -15,11 +15,11 @@ const HEAD_PHOTOS = false;
 
 /* Real photo sets: [file in assets/img (without .webp), view label, size]. Views without a photo are skipped. */
 const SETS = {
-  black: [['head-black-square', '×ž×‘×˜ ×ž×œ×'], ['head-black-stone-shelf-square', '×ž×‘×˜ ×ž×”×¦×“'], ['head-filter-stone-square', '×”×™×“×™×ª ×•×”×¤×™×œ×˜×¨'], ['hand-stream-black-square', '×”×–×¨× ×‘×ž×§×œ×—×ª'], ['box-contents-black-square', '×ž×” ×‘×§×•×¤×¡×”'], ['head-black-detail-square', '×¤×¨×˜ ×¢×™×¦×•×‘', 600], ['stream-black-closeup-square', '×‘×ž×§×œ×—×ª']],
-  white: [['head-white-square', '×ž×‘×˜ ×ž×œ×'], ['head-white-stone-square', '×ž×‘×˜ ×ž×”×¦×“'], ['head-filter-stone-square', '×”×¤×™×œ×˜×¨ ×œ×”×—×œ×¤×”']],
-  'filters-3': [['filters-3-square', '×¤×™×œ×˜×¨×™× ×œ×”×—×œ×¤×”', 800]],
+  black: [['head-black-square', 'מבט מלא'], ['head-black-stone-shelf-square', 'מבט מהצד'], ['head-filter-stone-square', 'הידית והפילטר'], ['hand-stream-black-square', 'הזרם במקלחת'], ['box-contents-black-square', 'מה בקופסה'], ['head-black-detail-square', 'פרט עיצוב', 600], ['stream-black-closeup-square', 'במקלחת']],
+  white: [['head-white-square', 'מבט מלא'], ['head-white-stone-square', 'מבט מהצד'], ['head-filter-stone-square', 'הפילטר להחלפה']],
+  'filters-3': [['filters-3-square', 'פילטרים להחלפה', 800]],
 };
-const YEAR = { black: ['year-kit-black-square', '×¢× ×¢×¨×›×ª ×©× ×”'], white: ['year-kit-white-square', '×¢× ×¢×¨×›×ª ×©× ×”'] };
+const YEAR = { black: ['year-kit-black-square', 'עם ערכת שנה'], white: ['year-kit-white-square', 'עם ערכת שנה'] };
 
 /** Photo list for a product / color, or null when there are no photos (placeholders stay). */
 export function gallerySet(id, color, year) {
@@ -75,25 +75,25 @@ export function initGallery(root) {
     if (set && set.length) return buildPhotos(device, colorName, set);
     const dark = root.dataset.color === 'black';
     track.innerHTML = VIEWS.map((v, i) => `
-      <div class="pdp-gallery__slide" role="group" aria-roledescription="×©×§×•×¤×™×ª" aria-label="${i + 1} ×ž×ª×•×š ${VIEWS.length}">
-        <div class="ph pdp-ph${dark ? ' ph--dark' : ''}" style="--ar: 1/1" role="img" aria-label="${device}${colorName ? ` ${colorName}` : ''} - ${v}"><span><strong class="pdp-ph__color">${colorName || device}</strong><span class="pdp-ph__view">${v} Â· <bdi>${i + 1}</bdi>/<bdi>${VIEWS.length}</bdi></span></span></div>
+      <div class="pdp-gallery__slide" role="group" aria-roledescription="שקופית" aria-label="${i + 1} מתוך ${VIEWS.length}">
+        <div class="ph pdp-ph${dark ? ' ph--dark' : ''}" style="--ar: 1/1" role="img" aria-label="${device}${colorName ? ` ${colorName}` : ''} - ${v}"><span><strong class="pdp-ph__color">${colorName || device}</strong><span class="pdp-ph__view">${v} · <bdi>${i + 1}</bdi>/<bdi>${VIEWS.length}</bdi></span></span></div>
       </div>`).join('');
-    dotsWrap.innerHTML = VIEWS.map((v, i) => `<button type="button" class="pdp-dot" role="tab" aria-label="×ª×ž×•× ×” ${i + 1}: ${v}"></button>`).join('');
-    if (thumbsWrap) thumbsWrap.innerHTML = VIEWS.map((v, i) => `<button type="button" class="pdp-thumb pdp-thumb--ph${dark ? ' is-dark' : ''}" role="tab" aria-label="×ª×ž×•× ×” ${i + 1}: ${v}"><bdi>${i + 1}</bdi></button>`).join('');
+    dotsWrap.innerHTML = VIEWS.map((v, i) => `<button type="button" class="pdp-dot" role="tab" aria-label="תמונה ${i + 1}: ${v}"></button>`).join('');
+    if (thumbsWrap) thumbsWrap.innerHTML = VIEWS.map((v, i) => `<button type="button" class="pdp-thumb pdp-thumb--ph${dark ? ' is-dark' : ''}" role="tab" aria-label="תמונה ${i + 1}: ${v}"><bdi>${i + 1}</bdi></button>`).join('');
     wire();
   }
 
   function buildPhotos(device, colorName, set) {
     const name = `${device}${colorName ? `, ${colorName}` : ''}`;
     const slide = ([file, v, size = 1200], i) => `
-      <div class="pdp-gallery__slide" role="group" aria-roledescription="×©×§×•×¤×™×ª" aria-label="${i + 1} ×ž×ª×•×š ${set.length}">
+      <div class="pdp-gallery__slide" role="group" aria-roledescription="שקופית" aria-label="${i + 1} מתוך ${set.length}">
         <div class="ph has-img" style="--ar: 1/1">${slideImg(file, `${name} - ${v}`, size, i)}</div>
       </div>`;
     // product.html renders slide 1 (the LCP photo) in the HTML: keep that node, add the rest
     const ssr = track.querySelector('[data-gallery-ssr]');
     if (ssr && ssr.dataset.gallerySsr === set[0][0]) {
       ssr.removeAttribute('data-gallery-ssr');
-      ssr.setAttribute('aria-label', `1 ×ž×ª×•×š ${set.length}`);
+      ssr.setAttribute('aria-label', `1 מתוך ${set.length}`);
       const im = ssr.querySelector('img');
       if (im) im.alt = `${name} - ${set[0][1]}`;
       [...track.children].forEach((c) => { if (c !== ssr) c.remove(); });
@@ -101,8 +101,8 @@ export function initGallery(root) {
     } else {
       track.innerHTML = set.map(slide).join('');
     }
-    dotsWrap.innerHTML = set.map(([, v], i) => `<button type="button" class="pdp-dot" role="tab" aria-label="×ª×ž×•× ×” ${i + 1}: ${v}"></button>`).join('');
-    if (thumbsWrap) thumbsWrap.innerHTML = set.map(([file, v], i) => `<button type="button" class="pdp-thumb" role="tab" aria-label="×ª×ž×•× ×” ${i + 1}: ${escA(v)}"><img src="${escA(cdnUrl(`assets/img/${file}.webp`, 160))}" alt="" width="80" height="80" loading="lazy" decoding="async"></button>`).join('');
+    dotsWrap.innerHTML = set.map(([, v], i) => `<button type="button" class="pdp-dot" role="tab" aria-label="תמונה ${i + 1}: ${v}"></button>`).join('');
+    if (thumbsWrap) thumbsWrap.innerHTML = set.map(([file, v], i) => `<button type="button" class="pdp-thumb" role="tab" aria-label="תמונה ${i + 1}: ${escA(v)}"><img src="${escA(cdnUrl(`assets/img/${file}.webp`, 160))}" alt="" width="80" height="80" loading="lazy" decoding="async"></button>`).join('');
     wire();
   }
 
