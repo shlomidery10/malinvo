@@ -7,9 +7,9 @@ const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 /* Rendered slide width: the full phone width minus gutters (product.css), the gallery column on desktop. */
 const SIZES = '(max-width: 959px) 92vw, min(633px, 52vw)';
 const escA = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-const VIEWS = ['מבט מלא', 'מבט מהצד', 'מה קורה בתוך הידית', 'הידית והפילטר', 'הזרם במקלחת', 'במקלחת'];
+const VIEWS = ['מבט מלא', 'מבט מהצד', 'מה קורה בתוך הידית', 'טבלת השוואה', 'הידית והפילטר', 'הזרם במקלחת', 'במקלחת'];
 /* Owner, 2026-12-04: the shower-head photos are being reshot per color. Until then the head shows
-   6 placeholder frames per color (dark for black, light for white) with the color name inside.
+   7 placeholder frames per color (dark for black, light for white) with the color name inside.
    Set HEAD_PHOTOS = true to bring the real photo sets below back. */
 const HEAD_PHOTOS = false;
 
