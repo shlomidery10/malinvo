@@ -67,7 +67,7 @@ function variantId(key, color) {
 
 const COPY = {
   // Moldavsky AIDA (1:09): name + benefit, then pain -> curiosity -> mechanism -> life after
-  head: ['עשר הדקות הכי טובות שלכם ביום, עכשיו עם מים מסוננים', 'כל טיפה שנוגעת בכם עוברת קודם דרך פילטר שמסתתר בתוך הידית. פתחו אותו אחרי חודש ותבינו מה נשפך לכם על הראש עד היום. ואתם נשארים עם שיער שרך גם יום אחרי החפיפה, ועור שמרגיש נעים אחרי המגבת. מותקן ביד, תוך דקה.'],
+  head: ['עשר הדקות הכי טובות שלכם ביום, עכשיו עם מים מסוננים', 'כל טיפה שנוגעת בכם עוברת קודם דרך פילטר שמסתתר בתוך הידית. פתחו אותו אחרי חודש ותבינו מה נשפך לכם על הראש עד היום. וכל זה בגימור מט אלגנטי, עם זרם מלא שהופך כל מקלחת לרגע של פינוק.'],
 };
 /* The same subtitle with one emphasis: the hook strong, "הכי טובות" highlighted, the benefit quieter below */
 const LEAD_HTML = '<span class="pdp-lead__hook">עשר הדקות <mark>הכי טובות</mark> שלכם ביום,</span> <span class="pdp-lead__sub">עכשיו עם מים מסוננים</span>';
