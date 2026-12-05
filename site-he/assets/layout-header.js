@@ -32,7 +32,7 @@ const ANN_ICONS = {
 };
 export const ANNOUNCEMENTS = [
   { icon: "cal", text: "מבצע חורף", x: " · ₪349 במקום ₪449" },
-  { icon: "truck", text: "משלוח חינם", x: " לכל הארץ" },
+  { icon: "truck", text: "משלוח חינם", x: " מהמחסן באשדוד לכל הארץ" },
   { icon: "chat", text: "30 יום לנסות", x: ", בלי סיכון" },
 ];
 const ANN_COPIES = 6; // the keyframe moves the track by 1/6 of its width (one copy) per loop
