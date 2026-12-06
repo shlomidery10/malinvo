@@ -18,6 +18,8 @@ const HEAD_PHOTOS = true;
    Slot 2: real footage of the head running (owner's own video, black only). An entry with
    { video: true } plays assets/img/<file>.mp4 muted on loop, with <file>.webp as poster and thumb. */
 const WATER = { black: ['pdp-water-black', 'הזרם מכל הטבעת', 1080, { video: true }] };
+/* Temporary home (owner, 2026-12-06): moves to the install section once it is built. */
+const INSTALL = { black: ['pdp-install-black', 'התקנה: מסובבים את הישן, מבריגים את החדש', 1080, { video: true }] };
 const pdpSet = (c) => [
   [`pdp-hero-${c}`, 'הראש והפילטר'],
   ...(WATER[c] ? [WATER[c]] : []),
@@ -27,6 +29,7 @@ const pdpSet = (c) => [
   [`pdp-comparison-${c}`, 'לעומת ראש מקלחת רגיל'],
   [`pdp-year-kit-${c}`, 'ערכת שנה: עוד 3 פילטרים'],
   [`pdp-review-card-${c}`, 'מה הלקוחות אומרים'],
+  ...(INSTALL[c] ? [INSTALL[c]] : []),
 ];
 const SETS = {
   black: pdpSet('black'),
