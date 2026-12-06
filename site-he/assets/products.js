@@ -84,7 +84,7 @@ export function getKit(n) { return KITS.find((k) => k.n === Number(n)) || KITS[0
 const SOON = { comingSoon: true, teaser: true, price: null };
 
 export const ALL_PRODUCTS = [
-  { id: "head", title: "ראש המקלחת המסנן", subtitle: "פילטר בתוך הידית, מתברג לצינור הקיים", category: "filters", price: 349, colors: COLORS, defaultColor: "black", bundle: true, badge: "", url: "product.html?id=head", image: "assets/img/head-black-card.webp" },
+  { id: "head", title: "MEYLI MAX™", subtitle: "פילטר בתוך הידית, מתברג לצינור הקיים", category: "filters", price: 349, colors: COLORS, defaultColor: "black", bundle: true, badge: "", url: "product.html?id=head", image: "assets/img/head-black-card.webp" },
   { id: "filters-3", title: "ערכת פילטרים", subtitle: "פילטרים להחלפה, לראש המקלחת המסנן", category: "filters", price: 195, kits: KITS, colors: [], badge: "", url: "product.html?id=filters-3", image: "assets/img/filters-3-card.webp" },
   { id: "rain", title: "ראש מקלחת גשם מסנן", subtitle: "לראש מקלחת קבוע בקיר", category: "filters", colors: COLORS, badge: "בקרוב", url: "product.html?id=rain", image: "ראש מקלחת גשם מסנן", ...SOON },
   { id: "inline", title: "פילטר מקלחת", subtitle: "מתחבר בין הקיר לראש הקיים", category: "filters", colors: COLORS, badge: "בקרוב", url: "product.html?id=inline", image: "פילטר מקלחת בין הקיר לראש", ...SOON },
@@ -98,7 +98,7 @@ export const DEVICES = ALL_PRODUCTS.filter((p) => ["head", "rain", "inline"].inc
 export const BUYABLE = PRODUCTS.filter((p) => !p.comingSoon);
 
 export function getProduct(id) { return ALL_PRODUCTS.find((p) => p.id === id) || null; }
-export function getColor(id) { return COLORS.find((c) => c.id === id || c.title === id) || null; }
+export function getColor(id) { return COLORS.find((c) => c.id === id || c.title === id || c.display === id) || null; } // display = the Shopify variant name since 2026-12-06
 export function byCategory(cat) { return cat && cat !== "all" ? PRODUCTS.filter((p) => p.category === cat) : PRODUCTS; }
 
 /* ---------- Shopify (live store) ----------

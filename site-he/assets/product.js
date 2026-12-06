@@ -465,6 +465,7 @@ async function addToCartShopify(btn) {
     announce(`${label}, נוסף לסל`);
     document.dispatchEvent(new CustomEvent('cart:refresh'));
     ok = true;
+    track(mode === 'offer' ? (state.a === 3 ? 'add_to_cart_with_year_kit' : 'add_to_cart_head_only') : 'add_to_cart_filters');
     clearTimeout(busyT);
     ctaSuccess(btn, openCartDrawer);
   } catch {
@@ -517,15 +518,20 @@ function addToCart(btn) {
 }
 
 /* ---------- events ---------- */
+/* Microsoft Clarity custom events (live theme only; no-op when Clarity is not loaded). */
+const track = (name) => { try { window.clarity?.('event', name); } catch { /* ignore */ } };
+document.addEventListener('click', (e) => { if (e.target.closest?.('[name="checkout"], a[href*="/checkout"], [data-checkout]')) track('checkout_click'); }, true);
+
 form.addEventListener('change', (e) => {
   if (e.target.matches?.('[data-variant-id]')) return;
   if (e.target.closest?.('#bundle-up')) { readBundleQty(); return; }
   const { name, value } = e.target;
-  if (name === 'color') state.color = value;
+  if (name === 'color') { state.color = value; track(`color_${value}`); }
   if (name === 'qty') state.n = 1; // one head only (owner)
   if (name === 'addon') {
     state.a = e.target.type === 'checkbox' ? (e.target.checked ? 3 : 0) : normAddon(value);
     if (state.a === 3) showKitSlide();
+    track(state.a === 3 ? 'year_kit_selected' : 'year_kit_removed');
   }
   if (name === 'kit') state.kit = value === '6' ? 6 : 3;
   if (!chosen) { chosen = true; setFloatLabel(); }
