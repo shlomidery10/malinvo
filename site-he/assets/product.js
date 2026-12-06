@@ -35,7 +35,7 @@ const ALIAS = { 'refill-head': 'filters-3' };
 const offerPrice = (n, a) => priceFor(n, a).price;
 const offerCompare = (n, a) => priceFor(n, a).compareAt;
 /* Offer step: short labels for the step heading and the floating bar (ids match ADDONS in products.js). */
-const OFFER_LABEL = { 0: 'הראש בלבד', 3: 'עם ערכת שנה' };
+const OFFER_LABEL = { 0: 'ראש + פילטר', 3: 'ראש + 4 פילטרים' }; // owner, 2026-12-06: never "head only", the head always comes with a filter
 /* One filter lasts about three months (owner): the days one filter covers, for the per-day line. */
 const FILTER_DAYS = 90;
 
