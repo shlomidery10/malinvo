@@ -17,6 +17,9 @@ import * as SHOPLIB from './layout-shopify.js';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const fmt = (n) => (window.Store?.formatPrice ? window.Store.formatPrice(n) : `₪${Number.isInteger(n) ? n : Number(n).toFixed(2)}`);
+/* Full (struck) price of an add-on: what the same filters cost bought on their own (KITS), when that is
+   more than the add-on price. Owner, 2026-12-06: the struck total is head 449 + filters 237, not 449 + 195. */
+const addonFull = (o) => { const k = o && o.filters ? KITS.find((x) => x.n === o.filters) : null; return k && k.price > o.price ? k.price : (o ? o.price : 0); };
 const price = (n) => `<bdi dir="ltr">${fmt(n)}</bdi>`;
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -141,7 +144,7 @@ function buildYears() {
     const now = $(`[data-oprice="${o.id}"]`);
     const was = $(`[data-owas="${o.id}"]`);
     if (now) now.textContent = fmt(offerPrice(1, o.id));
-    if (was) was.textContent = fmt(HEAD_WAS + o.price);
+    if (was) was.textContent = fmt(HEAD_WAS + addonFull(o));
   });
   const per = kit.filters ? kit.price / kit.filters : 0;
   const aper = $('[data-aper]');
@@ -150,8 +153,6 @@ function buildYears() {
   const alone = KITS[0] && kit.filters === KITS[0].n ? KITS[0].price : 0;
   const save = alone > kit.price ? alone - kit.price : 0;
   if (aper && per) aper.innerHTML = `${price(Math.round(per))} לפילטר${save ? ` <s class="pdp-ocard__perwas">${price(Math.round(alone / kit.filters))}</s>` : ''}`;
-  const asave = $('[data-asave]');
-  if (asave) { asave.hidden = !save; if (save) asave.innerHTML = `חוסכים ${price(save)} כשמזמינים עם הראש`; }
   const aplus = $('[data-aplus]');
   if (aplus) aplus.textContent = fmt(kit.price);
 }
@@ -263,7 +264,7 @@ function render() {
     sumSR(`${headLabel()}${addon.price ? `, ${addon.short}` : ''}. סה״כ ${fmt(total)}`);
     setTotal(total);
     // winter sale: the struck "before" price follows the add-on (₪449 + kit)
-    $$('[data-price-was]').forEach((el) => { el.textContent = fmt(HEAD_WAS * state.n + addon.price); el.hidden = false; });
+    $$('[data-price-was]').forEach((el) => { el.textContent = fmt(HEAD_WAS * state.n + addonFull(addon)); el.hidden = false; });
   } else if (simple) {
     $$('[data-price-was]').forEach((el) => { el.hidden = true; });
     const p = simplePrice(simple);
