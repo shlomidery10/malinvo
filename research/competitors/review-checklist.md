@@ -35,7 +35,7 @@
 | 29 | ⬜ | Tanzy | [פתיחה](https://shoptanzy.com/products/hand-held-filtered-fragrance-shower-head-with-massage-bath) |
 | 30 | ⬜ | Gonest | [פתיחה](https://gonest.homes/products/aura-shower-head) |
 | 31 | ⬜ | nimbeau | [פתיחה](https://nimbeau.com/products/shower-head) |
-| 32 | ⬜ | Elio Living | לא נמצא דף מוצר (רק עמוד הבית) |
+| 32 | ⬜ | Elio Living | [פתיחה](https://eliolivingco.com) (עמוד הבית, לא מצאתי דף מוצר) |
 | 33 | ⬜ | Aéraly | [פתיחה](https://aeraly.com/en/products/aquane-home-accessory) |
 | 34 | ⬜ | Worvane | [פתיחה](https://worvane.com/products/the-luxury-filtered-showerhead) |
 | 35 | ⬜ | So Good Wash | [פתיחה](https://sogoodwash.cz/en/products/sprchova-hlavice-s-filtrem-copy) |
