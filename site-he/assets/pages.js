@@ -106,7 +106,7 @@ function initCollChoices() {
     if (!kitBtn || !r) return;
     const n = r.value === "6" ? 6 : 3;
     const kp = (Catalog.KITS || []).find((x) => x.n === n);
-    const price = kp ? money(kp.price) : n === 6 ? "₪259" : "₪149";
+    const price = kp ? money(kp.price) : n === 6 ? "₪259" : "₪195";
     kitBtn.dataset.addKit = String(n);
     $("[data-kit-price]", kitBtn).textContent = price;
     kitBtn.setAttribute("aria-label", `להוספה לסל: ${n} פילטרים, ${price}`);

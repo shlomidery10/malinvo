@@ -24,7 +24,7 @@ const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const OFFER = {
   id: 'head',
   title: 'MEYLI MAX™',
-  titleHtml: '<bdi dir="ltr">MEYLI MAX<sup class="pdp-tm">™</sup></bdi>',
+  titleHtml: '<bdi dir="ltr"><span class="pdp-name__brand">MEYLI</span> <span class="pdp-name__model">MAX</span><sup class="pdp-tm">™</sup></bdi>',
   heads: [
     { n: 1, name: 'ראש אחד', sub: 'לחדר רחצה אחד' },
     { n: 2, name: '<bdi>2</bdi> ראשים', sub: 'לשני חדרי רחצה' },
@@ -34,11 +34,10 @@ const SIMPLE_COPY = { 'filters-3': ['הפילטר הבא כבר בבית', '3 א
 const ALIAS = { 'refill-head': 'filters-3' };
 const offerPrice = (n, a) => priceFor(n, a).price;
 const offerCompare = (n, a) => priceFor(n, a).compareAt;
-/* Step 3 card copy (ids match ADDONS in products.js: filters per head). */
-const ADDON_COPY = {
-  0: { name: 'ללא', sub: 'הפילטר שבידית' },
-  3: { name: 'ערכת שנה: <bdi>3</bdi> פילטרים', sub: 'מים מסוננים כל השנה, בלי לזכור להזמין שוב' },
-};
+/* Offer step: short labels for the step heading and the floating bar (ids match ADDONS in products.js). */
+const OFFER_LABEL = { 0: 'הראש בלבד', 3: 'עם ערכת שנה' };
+/* One filter lasts about three months (owner): the days one filter covers, for the per-day line. */
+const FILTER_DAYS = 90;
 
 /* ---------- Shopify mode ----------
    On the live theme window.Shopify exists. Then: the product comes from window.__PRODUCT_HANDLE,
@@ -132,30 +131,25 @@ function buildQtys() {
 function filterThumbs(k) {
   return k ? '<i></i>'.repeat(k) : '<b></b>';
 }
-/* Step 3: the year pack as one premium card with a switch. Off by default; tapping anywhere toggles.
-   Two rows: [filter tile · name + benefit · switch] / [price · per-filter pill · reassurance chips]. */
+/* Offer step: two choice cards (the head alone / the head + year kit) are written in product.html,
+   so they paint with the page. Here their numbers are filled from products.js: card prices, the struck
+   winter price, the per-filter price, and "less than a shekel a day" only while that is true
+   (price per filter / the ~90 days one filter lasts). */
 function buildYears() {
-  const o = ADDONS.find((a) => a.id === 3);
-  $('[data-years]').innerHTML = `
-    <label class="pdp-addon__row">
-      <input type="checkbox" role="switch" name="addon" value="${o.id}" aria-label="${o.title}, ${fmt(o.price)}">
-      <span class="pdp-addon__card">
-        <span class="pdp-addon__tag">מומלץ</span>
-        <span class="pdp-addon__top">
-          <span class="pdp-addon__tile" aria-hidden="true">${filterThumbs(o.filters)}</span>
-          <span class="pdp-addon__text">
-            <span class="pdp-addon__name">${ADDON_COPY[3].name}</span>
-            <span class="pdp-addon__sub">${ADDON_COPY[3].sub}</span>
-          </span>
-          <span class="pdp-addon__switch" aria-hidden="true"><i></i></span>
-        </span>
-        <span class="pdp-addon__bottom">
-          <span class="pdp-addon__price"><bdi dir="ltr">+${fmt(o.price)}</bdi></span>
-          <span class="pdp-addon__per" data-aper></span>
-          <span class="pdp-addon__chips" aria-hidden="true"><span>באותה קופסה</span><span>בלי מנוי</span></span>
-        </span>
-      </span>
-    </label>`;
+  const kit = getAddon(3);
+  ADDONS.forEach((o) => {
+    const now = $(`[data-oprice="${o.id}"]`);
+    const was = $(`[data-owas="${o.id}"]`);
+    if (now) now.textContent = fmt(offerPrice(1, o.id));
+    if (was) was.textContent = fmt(HEAD_WAS + o.price);
+  });
+  const per = kit.filters ? kit.price / kit.filters : 0;
+  const aper = $('[data-aper]');
+  if (aper && per) aper.innerHTML = `${price(Math.round(per))} לפילטר`;
+  const aplus = $('[data-aplus]');
+  if (aplus) aplus.textContent = fmt(kit.price);
+  const aday = $('[data-aday]');
+  if (aday) aday.hidden = !(per && per / FILTER_DAYS < 1);
 }
 function buildKits() {
   $('[data-kits]').innerHTML = KITS.map((k) => `
@@ -224,7 +218,7 @@ function render() {
   // which blocks show
   form.hidden = mode === 'soon';
   $('[data-soon]').hidden = mode !== 'soon';
-  ['[data-step-device]', '[data-step-color]', '[data-step-year]'].forEach((s) => { $(s).hidden = mode !== 'offer'; });
+  ['[data-step-color]', '[data-step-year]'].forEach((s) => { $(s).hidden = mode !== 'offer'; });
   $('[data-step-qty]').hidden = true; // quantity cards removed for now (owner)
   $('[data-step-kit]').hidden = !(simple && simple.id === 'filters-3');
   $('[data-perks]').hidden = mode === 'soon';
@@ -236,9 +230,16 @@ function render() {
     const addon = getAddon(state.a);
     $$('input[name="color"]', form).forEach((i) => { i.checked = i.value === state.color; });
     $$('input[name="qty"]', form).forEach((i) => { i.checked = Number(i.value) === state.n; });
-    $$('input[name="addon"]', form).forEach((i) => { i.checked = state.a === 3; });
+    $$('input[name="addon"]', form).forEach((i) => { i.checked = normAddon(i.value) === state.a; });
     $('[data-color-label]').textContent = color.display || color.title;
     $$('[data-device-img]').forEach((im) => { im.hidden = im.dataset.deviceImg !== state.color; });
+    // what is selected: the step heading, and the floating bar (thumb with or without the kit, colour, offer)
+    const offerLabel = OFFER_LABEL[state.a] || OFFER_LABEL[0];
+    const ol = $('[data-offer-label]');
+    if (ol) ol.textContent = offerLabel;
+    $$('[data-offer-img]').forEach((el) => { el.hidden = normAddon(el.dataset.offerImg) !== state.a; });
+    const sel = $('[data-float-sel]');
+    if (sel) sel.textContent = `${color.display || color.title} · ${offerLabel}`;
     setVariantInput(variantId('head', color.id), state.n);
 
     // step 2 cards show the heads only; the add-on is its own line below
@@ -253,10 +254,6 @@ function render() {
       best.hidden = n !== BEST_VALUE.qty;
       best.textContent = BEST_VALUE.badge;
     });
-    const yp = getAddon(3);
-    const aper = $('[data-aper]');
-    if (aper) aper.innerHTML = `${price(Math.round(yp.price / yp.filters))} לפילטר`;
-
     // The CTA label carries the total; the old summary table is gone (Hallmark #6). Screen readers
     // still hear the choice and the total, politely, when it changes.
     sumSR(`${headLabel()}${addon.price ? `, ${addon.short}` : ''}. סה״כ ${fmt(total)}`);
@@ -526,7 +523,10 @@ form.addEventListener('change', (e) => {
   const { name, value } = e.target;
   if (name === 'color') state.color = value;
   if (name === 'qty') state.n = 1; // one head only (owner)
-  if (name === 'addon') state.a = e.target.type === 'checkbox' ? (e.target.checked ? 3 : 0) : normAddon(value);
+  if (name === 'addon') {
+    state.a = e.target.type === 'checkbox' ? (e.target.checked ? 3 : 0) : normAddon(value);
+    if (state.a === 3) showKitSlide();
+  }
   if (name === 'kit') state.kit = value === '6' ? 6 : 3;
   if (!chosen) { chosen = true; setFloatLabel(); }
   // the step's number turns into a check once the shopper has chosen there
@@ -534,6 +534,20 @@ form.addEventListener('change', (e) => {
   render(); syncUrl();
 });
 form.addEventListener('submit', (e) => { e.preventDefault(); addToCart($('[data-add-main]')); });
+/* The year-kit photo is one of the gallery slides: bring it up when the kit card is chosen.
+   A synthetic pointerdown on the gallery loads its lazy photos and stops its autoplay (as a real
+   touch would). scrollTo (an end position), not scrollBy: the slides use scroll-snap-stop, which
+   halts a directional scroll at the next slide. The gallery's own observer marks the active thumbnail. */
+function showKitSlide() {
+  if (mode !== 'offer') return;
+  const track = $('[data-gallery-track]', galleryRoot);
+  const set = gallerySet(state.id, state.color, false) || [];
+  const i = set.findIndex(([file]) => /year-kit/.test(file));
+  const slide = track?.children[i];
+  if (i < 0 || !slide) return;
+  galleryRoot.dispatchEvent(new Event('pointerdown'));
+  track.scrollTo({ left: track.scrollLeft + slide.getBoundingClientRect().left - track.getBoundingClientRect().left, behavior: 'instant' });
+}
 /* On Shopify, apps (BundleUp) hook the add button inside .product-form__buttons and may add their own
    selection. Catch the click first (window, capture phase), stop it there and add exactly state.n ourselves. */
 if (SHOP) {
@@ -549,7 +563,7 @@ if (SHOP) {
    (no blind add); after any choice (or a ?qty link) it adds the current selection. */
 let chosen = q.has('qty') || mode !== 'offer';
 function scrollToSteps() {
-  const target = matchMedia('(max-width: 959px)').matches ? $('[data-step-device]') : $('.pdp');
+  const target = matchMedia('(max-width: 959px)').matches ? $('[data-step-color]') : $('.pdp');
   (target || $('.pdp')).scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
 }
 // "קרא עוד" under the 2-line paragraph on phones
@@ -575,23 +589,35 @@ if (mode === 'soon') {
   if (slot) { slot.innerHTML = notifyFormHtml(state.id, getProduct(state.id)?.title || ''); mountNotify(slot); }
 }
 
-/* Floating pill: on screen whenever the main CTA is not, so the price and the
-   add button are always one tap away on a phone. Hidden while the main CTA shows, after the FAQ
+/* Floating bar: shows only after the main add-to-cart button has scrolled out of view above the
+   screen (never before the shopper has reached it), so the selection and the add button stay one tap
+   away further down the page. Hidden while another in-section CTA is on screen, after the FAQ
    (the [data-float-stop] sentinel, so it never covers the footer) and for coming-soon items. */
 const float = $('[data-float]');
-let ctaVisible = false;
+let ctaPassed = false;
 let nearEnd = false;
-let buyVisible = false;
 const otherCtas = new Set();
 function updateFloat() {
-  // hidden while the buy box, the main CTA or any other in-section CTA is on screen (02-ui-polish #2)
-  const show = !ctaVisible && !buyVisible && !otherCtas.size && !nearEnd && float.dataset.disabled !== 'true';
+  const show = ctaPassed && !otherCtas.size && !nearEnd && float.dataset.disabled !== 'true';
   float.classList.toggle('is-visible', show);
   float.setAttribute('aria-hidden', show ? 'false' : 'true');
   float.toggleAttribute('inert', !show);
 }
-new IntersectionObserver(([e]) => { ctaVisible = e.isIntersecting; updateFloat(); }).observe($('[data-add-main]'));
-if ($('.pdp-buy')) new IntersectionObserver(([e]) => { buyVisible = e.isIntersecting; updateFloat(); }, { rootMargin: '0px 0px -20% 0px' }).observe($('.pdp-buy'));
+/* "passed" = the button's bottom edge is above the sticky header line. Measured on scroll (one read
+   per frame), not with an IntersectionObserver: a jump link or a fast fling can take the button from
+   below the screen to above it without it ever intersecting, and the observer would stay silent. */
+const mainCta = $('[data-add-main]');
+let floatTick = false;
+function checkCtaPassed() {
+  floatTick = false;
+  const r = mainCta.getBoundingClientRect();
+  const passed = r.height > 0 && r.bottom < 72;
+  if (passed !== ctaPassed) { ctaPassed = passed; updateFloat(); }
+}
+const queueCtaCheck = () => { if (!floatTick) { floatTick = true; requestAnimationFrame(checkCtaPassed); } };
+window.addEventListener('scroll', queueCtaCheck, { passive: true });
+window.addEventListener('resize', queueCtaCheck, { passive: true });
+checkCtaPassed();
 const ctaIO = new IntersectionObserver((es) => {
   es.forEach((e) => { if (e.isIntersecting) otherCtas.add(e.target); else otherCtas.delete(e.target); });
   updateFloat();

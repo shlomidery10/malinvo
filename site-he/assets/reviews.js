@@ -80,7 +80,12 @@ function photoTile(r, i, hidden) {
           <button type="button" class="rv__pbtn" aria-haspopup="dialog" aria-label="הביקורת המלאה של ${esc(r.name || "לקוח")}" data-rv-pic="${i}">
             <img class="rv__pimg" src="${esc(cdnUrl(r.photo, 480))}"${srcsetAttrs(r.photo, 720, "(min-width: 1024px) 260px, (min-width: 750px) 30vw, 46vw")} alt="${esc(photoAlt(r))}" width="720" height="960" loading="lazy" decoding="async">
             <span class="rv__pcap">${stars(rating(r), "rv__stars--sm rv__stars--light")}${r.text ? `<span class="rv__pq">${esc(r.text)}</span>` : ""}<span class="rv__pnm">${esc(r.name || "")}</span></span>
-          </button>
+          </button>${r.topic && r.text ? `
+          <div class="rv__pfull" hidden data-rv-pfull>
+            ${stars(rating(r))}
+            <p class="rv__pfq">${esc(r.text)}</p>
+            <p class="rv__who">${who(r)}</p>
+          </div>` : ""}
         </li>`;
 }
 
@@ -90,10 +95,11 @@ function photoGrid(pics, uid) {
   const topics = [...new Set(pics.map((r) => r.topic).filter(Boolean))];
   const tabs = topics.length > 1 ? `
       <p class="rv__tabs-h">מה הכי חשוב לכם?</p>
-      <div class="rv__tabs" role="group" aria-label="סינון ביקורות לפי נושא">
+      <div class="rv__tabs" role="group" aria-label="סינון ביקורות לפי נושא" data-rv-tabs>
         <button type="button" class="rv__tab" aria-pressed="true" data-rv-topic="">הכול</button>${topics.map((t) => `
         <button type="button" class="rv__tab" aria-pressed="false" data-rv-topic="${esc(t)}">${esc(t)}</button>`).join("")}
-      </div>` : "";
+      </div>
+      <p class="rv__sr" role="status" data-rv-status></p>` : "";
   return `
     <section class="rv__block rv__block--pic" id="${uid}-pic" aria-label="תמונות של לקוחות">${tabs}
       <ul class="rv__pgrid" role="list" data-rv-pgrid>${pics.map((r, i) => photoTile(r, i, i >= PHOTO_FIRST)).join("")}
@@ -165,18 +171,34 @@ function lock() {
 }
 function unlock() { html.style.overflow = ""; html.style.scrollbarGutter = ""; }
 
-/* Topic tabs: show only the photo reviews that answer that worry; "הכול" restores the first page. */
+/* Topic tabs: show only the photo reviews that answer that worry, as wide cards with the full
+   text next to the photo (the grid gets .is-topic); "הכול" restores the photo grid's first page. */
 function initTopics(root) {
   const tabs = [...root.querySelectorAll("[data-rv-topic]")];
   if (!tabs.length) return;
+  const grid = root.querySelector("[data-rv-pgrid]");
+  const status = root.querySelector("[data-rv-status]");
   const items = [...root.querySelectorAll("[data-rv-pitem]")];
   const more = root.querySelector('[data-rv-more="pic"]')?.parentElement;
-  tabs.forEach((tab) => tab.addEventListener("click", () => {
+  const bar = root.querySelector("[data-rv-tabs]");
+  const apply = (tab) => {
     const t = tab.dataset.rvTopic;
     tabs.forEach((b) => b.setAttribute("aria-pressed", b === tab ? "true" : "false"));
-    items.forEach((el, i) => { el.hidden = t ? el.dataset.topic !== t : i >= PHOTO_FIRST; });
+    grid.classList.toggle("is-topic", !!t);
+    let shown = 0;
+    items.forEach((el, i) => {
+      el.hidden = t ? el.dataset.topic !== t : i >= PHOTO_FIRST;
+      if (!el.hidden) shown++;
+      const full = el.querySelector("[data-rv-pfull]");
+      if (full) full.hidden = !t;
+    });
     if (more) more.hidden = !!t || items.length <= PHOTO_FIRST;
-  }));
+    if (status) status.textContent = t ? (shown === 1 ? `מוצגת ביקורת אחת בנושא ${t}` : `מוצגות ${shown} ביקורות בנושא ${t}`) : "מוצגות כל הביקורות";
+    if (!rm() && grid.animate) grid.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.16, 1, .3, 1)" });
+    // keep the pressed pill in view when the row scrolls on a narrow phone (no page scroll)
+    if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2, behavior: rm() ? "auto" : "smooth" });
+  };
+  tabs.forEach((tab) => tab.addEventListener("click", () => apply(tab)));
 }
 
 /* "עוד תמונות": reveal the next hidden tiles, move focus to the first new one. */

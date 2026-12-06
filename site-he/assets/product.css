@@ -9,19 +9,22 @@
   max-inline-size: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; /* on the .container line (02 #6) */
   padding: var(--s-2) var(--gutter) var(--s-8);
 }
+.pdp-head { display: flex; flex-direction: column; min-width: 0; }
 @media (min-width: 960px) {
   /* Hallmark #6: the add-to-cart button inside the first 1440 x 900 screen. The head's children join
      the grid (as on phones) so the description paragraph can sit under the buy box, after the
      button and the perks; title, lead and price stay above the steps. The gallery is sticky. */
   .pdp {
     grid-template-columns: minmax(0, 633fr) minmax(0, 480fr);
-    grid-template-areas: "gallery title" "gallery proof" "gallery lead" "gallery price" "gallery buy" "gallery text";
-    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-areas: "gallery proof" "gallery title" "gallery kicker" "gallery lead" "gallery price" "gallery buy" "gallery text";
+    grid-template-rows: auto auto auto auto auto auto 1fr;
     column-gap: clamp(32px, 4.8vw, 68px); row-gap: 0; align-items: start; padding-block-start: var(--s-2);
   }
   .pdp-head { display: contents; }
-  .pdp-buy__title { grid-area: title; padding-block-start: var(--s-2); }
-  .pdp-proof { grid-area: proof; }
+  .pdp-buy__title { grid-area: title; }
+  .pdp-proof { grid-area: proof; padding-block-start: var(--s-2); }
+  .pdp-kicker { grid-area: kicker; }
+  .pdp-pricerow { grid-area: price; }
   .pdp-buy__lead { grid-area: lead; }
   .pdp-price { grid-area: price; }
   .pdp-buy__text { grid-area: text; margin-block-start: var(--s-5); }
@@ -29,7 +32,7 @@
   .pdp-gallery { grid-area: gallery; align-self: start; position: sticky; inset-block-start: calc(var(--header-h, 64px) + var(--announce-h, 36px) + var(--s-3)); }
 }
 
-.pdp-head { display: flex; flex-direction: column; min-width: 0; }
+/* (the base .pdp-head rule sits above the desktop block, so "display: contents" there wins) */
 
 /* ---------- Gallery ---------- */
 .pdp-gallery { --tone: var(--c-muted); min-width: 0; }
@@ -121,28 +124,40 @@
 /* Type roles on this page: display H1 36-52 > section H2 26-40 (product-sections.css) > card title 17
    > lead 18 > body 16 > meta 13-14 > fine 12-13. Selling numbers get weight 600 + lining tabular figures. */
 .pdp-buy__title {
-  margin: 0; font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem); /* H1 always above every section H2 (02 #8) */
-  font-weight: var(--fw-heading, 400); line-height: 1.02; letter-spacing: -.015em; text-align: center;
+  margin: 6px 0 0; font-size: clamp(2.5rem, 1.6rem + 4.2vw, 3.5rem); /* H1 always above every section H2 (02 #8) */
+  font-weight: var(--fw-heading, 400); line-height: 1; letter-spacing: -.015em; text-align: center;
 }
-.pdp-tm { font-size: .36em; font-weight: 500; vertical-align: top; position: relative; inset-block-start: .22em; margin-inline-start: .06em; letter-spacing: 0; }
-/* Social proof under the (centred) title: five gold stars + families count, ONE centred line, links to
-   the reviews. Size follows the viewport so the line never wraps on a 360px phone. */
+/* The name as a launch lockup, Heebo only: the house name light and airy, the model heavy and tight */
+.pdp-name__brand { font-weight: var(--fw-light, 300); letter-spacing: .14em; }
+.pdp-name__model { font-weight: 700; letter-spacing: .01em; margin-inline-start: -.06em; }
+.pdp-tm { font-size: .3em; font-weight: 500; vertical-align: top; position: relative; inset-block-start: .3em; margin-inline-start: .12em; letter-spacing: 0; }
+/* Rating above the name: five gold stars, the score and the review count, ONE centred line, links to the reviews */
 .pdp-proof {
   display: inline-flex; align-items: center; gap: .55em; align-self: center; justify-self: center;
-  margin-block-start: 10px; color: var(--c-ink); text-decoration: none;
-  font-size: clamp(13px, 3.5vw, 15px); line-height: 1.2; white-space: nowrap;
+  min-block-size: 28px; color: var(--c-ink); text-decoration: none;
+  font-size: 13.5px; line-height: 1.2; white-space: nowrap;
 }
 .pdp-proof__stars { display: inline-flex; gap: 2px; flex: none; }
-.pdp-proof__stars svg { inline-size: 1.15em; block-size: 1.15em; fill: #f5b301; }
-.pdp-proof__text { font-weight: var(--fw-reg); color: var(--c-ink-2); white-space: nowrap; }
-.pdp-proof__text bdi { font-weight: var(--fw-bold); color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
+.pdp-proof__stars svg { inline-size: 1.1em; block-size: 1.1em; fill: #f5b301; }
+.pdp-proof__text { font-weight: var(--fw-reg); color: var(--c-ink-2); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.pdp-proof__text b { font-weight: var(--fw-bold); color: var(--c-ink); }
 @media (hover: hover) and (pointer: fine) { .pdp-proof:hover .pdp-proof__text { text-decoration: underline; text-underline-offset: 3px; } }
 .pdp-kit .pdp-proof { display: none; }
+/* One line that says what the product is, between two thin stone rules */
+.pdp-kicker {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 0;
+  font-size: 13.5px; font-weight: var(--fw-med); line-height: 1.3; letter-spacing: .02em; color: var(--c-ink-2); white-space: nowrap;
+}
+.pdp-kicker span { flex: none; inline-size: 1px; block-size: 12px; background: var(--c-stone); }
+.pdp-kicker::before, .pdp-kicker::after { content: ""; flex: 0 1 28px; block-size: 1px; background: linear-gradient(to var(--kd, left), var(--c-stone), transparent); }
+.pdp-kicker::after { --kd: right; }
+[dir="ltr"] .pdp-kicker::before { --kd: right; }
+[dir="ltr"] .pdp-kicker::after { --kd: left; }
 .pdp-rating { display: inline-flex; align-items: center; gap: var(--s-2); align-self: flex-start; margin-block-start: var(--s-3); font-size: 13px; color: var(--c-ink); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .pdp-rating:hover span:last-child { text-decoration: underline; } }
 .pdp-stars { display: inline-flex; gap: 3px; }
 .pdp-stars i { inline-size: 14px; block-size: 14px; background: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-.pdp-buy__lead { margin: var(--s-3) 0 0; font-size: var(--fs-lg); font-weight: var(--fw-reg); line-height: 1.4; color: var(--c-ink); text-align: center; text-wrap: balance; }
+.pdp-buy__lead { margin: 10px 0 0; font-size: var(--fs-lg); font-weight: var(--fw-reg); line-height: 1.4; color: var(--c-ink); text-align: center; text-wrap: balance; }
 /* Subtitle emphasis: the hook in medium weight, a soft highlighter under "הכי טובות", the benefit quieter on its own line */
 .pdp-lead__hook { display: block; font-weight: var(--fw-med); }
 .pdp-lead__hook mark {
@@ -158,6 +173,16 @@
 .pdp-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); margin: var(--s-3) 0 0; }
 .pdp-price[hidden] { display: none; }
 .pdp-price__from { font-size: 19px; font-weight: var(--fw-med); }
+/* The head offer's price row: big price, struck winter price, the saving, then one line of proof */
+.pdp-pricerow { display: grid; gap: 4px; margin: var(--s-4) 0 0; }
+.pdp-pricerow p { margin: 0; }
+.pdp-pricerow__main { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.pdp-pricerow__now { font-size: 32px; font-weight: var(--fw-bold); line-height: 1; letter-spacing: -.015em; font-variant-numeric: lining-nums tabular-nums; }
+.pdp-pricerow__was { font-size: 17px; color: var(--c-muted); text-decoration-thickness: 1.5px; font-variant-numeric: lining-nums tabular-nums; }
+.pdp-pricerow__save { margin-inline-start: auto; padding: 4px 10px; border-radius: var(--r-pill); background: var(--c-ink); color: var(--c-bg); font-size: 12.5px; font-weight: var(--fw-med); line-height: 1.3; white-space: nowrap; }
+.pdp-pricerow__save bdi { font-weight: var(--fw-bold); }
+.pdp-pricerow__proof { font-size: 13.5px; line-height: 1.4; color: var(--c-ink-2); }
+.pdp-pricerow__proof bdi { font-weight: var(--fw-bold); color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
 
 .pdp-form { display: flex; flex-direction: column; margin-block-start: var(--s-5); }
 @media (max-width: 959px) { .pdp-form { margin-block-start: 0; } }
@@ -175,38 +200,11 @@
 .pdp-step__value { font-weight: var(--fw-reg); }
 .pdp-step__value { color: var(--c-muted); }
 
-/* step ① the device: a single, already-selected product card (Hello Klean style) */
-.pdp-device {
-  position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 14px 12px; margin-block-start: 10px;
-  border-radius: 14px; background: var(--c-paper); box-shadow: 0 0 0 2px var(--c-ink);
-}
-/* corner badge ("best seller") on the top edge, same shape as the year-kit tag */
-.pdp-device__badge {
-  position: absolute; inset-block-start: -11px; inset-inline-start: 14px; padding: 3px 10px; border-radius: var(--r-pill);
-  background: var(--c-ink); color: var(--c-bg); font-size: 12px; font-weight: var(--fw-med); line-height: 1.3; white-space: nowrap;
-}
-.pdp-device__badge::before { content: "★"; margin-inline-end: 4px; color: #f5b301; }
-.pdp-device__img { flex: none; inline-size: 64px; block-size: 64px; border-radius: 10px; overflow: hidden; background: var(--c-bg); }
-.pdp-device__img img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
-.pdp-device__img img[hidden] { display: none; }
-.pdp-device__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.pdp-device__name { font-size: var(--fs-md); font-weight: var(--fw-bold, 600); line-height: 1.2; letter-spacing: .01em; }
-.pdp-device__name bdi { display: inline-block; }
-.pdp-device__sub { font-size: 13px; color: var(--c-ink-2); line-height: 1.35; }
-/* The price is the loudest figure in the buy box; the per-day reframe sits on its baseline */
-.pdp-device__price { margin-block-start: 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
-.pdp-device__price > bdi { font-size: 26px; font-weight: var(--fw-bold); line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
-.pdp-device__day { flex-basis: 100%; font-size: 13px; font-weight: var(--fw-reg); line-height: 1.3; color: var(--c-ink-2); }
-.pdp-device__day bdi { font-weight: var(--fw-bold); color: var(--c-ink); font-variant-numeric: lining-nums; }
-/* Winter sale: struck "before" price + saving chip */
-.pdp-device__was { font-size: 16px; color: var(--c-muted); text-decoration-thickness: 1.5px; font-variant-numeric: lining-nums tabular-nums; }
-.pdp-device__save { align-self: center; padding: 3px 9px; border-radius: var(--r-pill); background: var(--c-ink); color: var(--c-bg); font-size: 12px; font-weight: var(--fw-med); line-height: 1.3; white-space: nowrap; }
-.pdp-device__save bdi { font-weight: var(--fw-bold); }
 .cta-was { margin-inline-start: 8px; font-size: .82em; font-weight: var(--fw-reg); opacity: .6; text-decoration-thickness: 1.5px; font-variant-numeric: lining-nums tabular-nums; }
 .cta-was[hidden] { display: none; }
 
 /* hidden native inputs, still focusable */
-.pdp-qcard input, .pdp-swatch input, .pdp-plan input, .pdp-rate input, .pdp-cmp__sw input, .pdp-addon input {
+.pdp-qcard input, .pdp-swatch input, .pdp-plan input, .pdp-rate input, .pdp-cmp__sw input, .pdp-ocard input {
   position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; margin: 0; pointer-events: none;
 }
 
@@ -291,65 +289,74 @@
 .pdp-acard .pdp-qcard__per:empty { visibility: hidden; }
 .pdp-step__note { margin: var(--s-2) 0 0; font-size: 13px; line-height: 1.4; color: var(--c-ink-2); }
 
-/* step ③ year pack: one premium card with a switch. Off by default; tapping anywhere toggles it.
-   Row 1: filter tile · name + benefit · switch. Row 2: price · per-filter pill · reassurance chips. */
-.pdp-addon__row { position: relative; display: flex; cursor: pointer; padding-block-start: 10px; /* room for the tag */ }
-.pdp-addon__card {
-  position: relative; isolation: isolate; display: grid; gap: 12px; inline-size: 100%;
-  padding: 16px 16px 14px; border: 1px solid var(--c-line); border-radius: 18px; background: var(--c-bg);
-  transition: border-color var(--t-fast) ease;
+/* Offer step: two choice cards with a photo each (the head alone / the head + year kit).
+   Row 1: photo · name, one line, price · radio dot in the corner. Row 2: the year as four filter
+   segments (one filter is about three months), so the difference reads without a word.
+   The kit card adds the price maths: per filter, per day, no subscription. */
+.pdp-offer { display: grid; gap: 14px; padding-block-start: 12px; /* room for the tag */ }
+.pdp-ocard { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pdp-ocard__card {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; row-gap: 12px;
+  padding: 14px 14px 13px; border: 1px solid var(--c-line); border-radius: 18px; background: var(--c-bg);
 }
-.pdp-addon__card::after {
+/* selected depth lives on a layer that only fades (opacity), so nothing repaints the card */
+.pdp-ocard__card::after {
   content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
-  background: color-mix(in srgb, var(--c-paper) 70%, var(--c-bg)); box-shadow: inset 0 0 0 2px var(--c-ink), 0 16px 34px -20px rgb(29 29 31 / .5);
+  background: color-mix(in srgb, var(--c-paper) 62%, var(--c-bg)); box-shadow: inset 0 0 0 2px var(--c-ink), 0 16px 34px -20px rgb(29 29 31 / .5);
 }
-.pdp-addon input:checked + .pdp-addon__card::after { opacity: 1; }
-.pdp-addon input:focus-visible + .pdp-addon__card { outline: 2px solid var(--c-focus); outline-offset: 3px; }
-.pdp-addon__tag {
+.pdp-ocard input:checked + .pdp-ocard__card::after { opacity: 1; }
+.pdp-ocard input:focus-visible + .pdp-ocard__card { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+.pdp-ocard__tag {
   position: absolute; inset-block-start: -11px; inset-inline-start: 14px; padding: 3px 10px; border-radius: var(--r-pill);
-  background: var(--c-ink); color: var(--c-bg); font-size: 12px; font-weight: var(--fw-med); line-height: 1.3;
+  background: var(--c-ink); color: var(--c-bg); font-size: 12px; font-weight: var(--fw-med); line-height: 1.3; white-space: nowrap;
 }
-.pdp-addon__top { display: flex; align-items: center; gap: 12px; }
-/* three filter capsules on a soft tile */
-.pdp-addon__tile {
-  display: flex; align-items: flex-end; justify-content: center; gap: 4px; flex: none;
-  inline-size: 52px; block-size: 52px; padding-block-end: 12px; border-radius: 12px; background: var(--c-paper);
+.pdp-ocard__dot {
+  position: absolute; inset-block-start: 14px; inset-inline-end: 14px; inline-size: 22px; block-size: 22px; border-radius: 50%;
+  background: var(--c-bg); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-muted) 60%, var(--c-bg));
 }
-.pdp-addon__tile i { inline-size: 9px; block-size: 26px; border-radius: 4px; background: linear-gradient(180deg, color-mix(in srgb, var(--c-muted) 30%, var(--c-bg)), color-mix(in srgb, var(--c-muted) 85%, var(--c-bg))); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05); }
-.pdp-addon__text { display: grid; gap: 3px; flex: 1 1 auto; min-inline-size: 0; }
-.pdp-addon__name { font-size: 16px; font-weight: var(--fw-bold, 600); line-height: 1.25; }
-.pdp-addon__sub { font-size: 13.5px; line-height: 1.35; color: var(--c-ink-2); }
-.pdp-addon__bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-block-start: 12px; border-block-start: 1px dashed var(--c-line); }
-.pdp-addon__price { font-size: 20px; font-weight: var(--fw-bold); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
-/* "₪65 לפילטר": the per-filter figure is the selling number of the add-on */
-.pdp-addon__per { padding: 3px 9px; border-radius: var(--r-pill); background: var(--c-paper); font-size: 12.5px; font-weight: var(--fw-med); color: var(--c-ink); white-space: nowrap; }
-.pdp-addon__chips { display: flex; gap: 10px; margin-inline-start: auto; font-size: 12.5px; color: var(--c-ink-2); white-space: nowrap; }
-.pdp-addon__chips span::before { content: "✓"; margin-inline-end: 4px; font-weight: var(--fw-bold); color: var(--c-ink); }
-.pdp-addon__switch {
-  position: relative; flex: none; inline-size: 46px; block-size: 28px; border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--c-muted) 30%, var(--c-bg)); overflow: hidden;
+.pdp-ocard__dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--c-bg);
+  box-shadow: inset 0 0 0 7px var(--c-ink); opacity: 0; transform: scale(.4);
 }
-.pdp-addon__switch::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--c-ink); opacity: 0; }
-.pdp-addon__switch i {
-  position: absolute; inset-block-start: 3px; inset-inline-start: 3px; inline-size: 22px; block-size: 22px; border-radius: 50%;
-  background: var(--c-bg); box-shadow: 0 1px 3px rgb(0 0 0 / .2);
-}
-.pdp-addon input:checked + .pdp-addon__card .pdp-addon__switch::before { opacity: 1; }
-/* RTL: "on" moves the knob toward the inline end (left) */
-.pdp-addon input:checked + .pdp-addon__card .pdp-addon__switch i { transform: translateX(-18px); }
-[dir="ltr"] .pdp-addon input:checked + .pdp-addon__card .pdp-addon__switch i { transform: translateX(18px); }
-@media (max-width: 374px) {
-  .pdp-addon__tile { display: none; }
-  .pdp-addon__chips { margin-inline-start: 0; }
-}
+.pdp-ocard input:checked + .pdp-ocard__card .pdp-ocard__dot::after { opacity: 1; transform: none; }
+.pdp-ocard__img { align-self: start; inline-size: 76px; block-size: 76px; border-radius: 12px; overflow: hidden; background: var(--c-paper); box-shadow: 0 0 0 1px rgb(29 29 31 / .05); }
+.pdp-ocard__img img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.pdp-ocard__text { display: grid; gap: 3px; min-inline-size: 0; align-content: start; }
+.pdp-ocard__name { padding-inline-end: 30px; /* clear of the radio dot */ font-size: 16px; font-weight: var(--fw-bold, 600); line-height: 1.25; }
+.pdp-ocard__name bdi { display: inline-block; letter-spacing: .01em; }
+.pdp-ocard__sub { font-size: 13px; line-height: 1.4; color: var(--c-ink-2); text-wrap: pretty; }
+.pdp-ocard__price { display: flex; align-items: baseline; gap: 8px; margin-block-start: 5px; }
+.pdp-ocard__price > bdi { font-size: 22px; font-weight: var(--fw-bold); line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+.pdp-ocard__plus { margin-inline-start: auto; font-size: 12.5px; color: var(--c-ink-2); white-space: nowrap; }
+.pdp-ocard__plus bdi { font-weight: var(--fw-bold); color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
+.pdp-ocard__price s { font-size: 14px; color: var(--c-muted); text-decoration-thickness: 1px; font-variant-numeric: lining-nums tabular-nums; }
+/* the year in four filters */
+.pdp-ocard__year { grid-column: 1 / -1; display: grid; gap: 7px; padding-block-start: 12px; border-block-start: 1px dashed var(--c-line); }
+.pdp-ocard__meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.pdp-ocard__meter i { block-size: 6px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--c-muted) 20%, var(--c-bg)); }
+.pdp-ocard__meter i.is-on { background: var(--c-ink); }
+.pdp-ocard__cap { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12.5px; line-height: 1.35; color: var(--c-ink-2); }
+.pdp-ocard__cap b { font-weight: var(--fw-med); color: var(--c-ink); }
+/* the price maths of the kit: per filter, per day, no strings */
+.pdp-ocard__math { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-block-start: -2px; font-size: 12.5px; line-height: 1.3; color: var(--c-ink-2); }
+.pdp-ocard__per { padding: 4px 10px; border-radius: var(--r-pill); background: var(--c-paper); color: var(--c-ink); font-weight: var(--fw-bold); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.pdp-ocard input:checked + .pdp-ocard__card .pdp-ocard__per { background: var(--c-bg); box-shadow: 0 0 0 1px var(--c-line); }
+.pdp-ocard__day { font-weight: var(--fw-med); color: var(--c-ink); white-space: nowrap; }
+.pdp-ocard__free { margin-inline-start: auto; white-space: nowrap; }
+.pdp-ocard__free::before { content: "✓"; margin-inline-end: 4px; font-weight: var(--fw-bold); color: var(--c-ink); }
+.pdp-offer__note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--c-muted); }
 [data-step-year] .pdp-step__label { margin-block-end: var(--s-1); }
+@media (max-width: 359px) {
+  .pdp-ocard__card { grid-template-columns: 60px minmax(0, 1fr); column-gap: 10px; padding-inline: 12px; }
+  .pdp-ocard__img { inline-size: 60px; block-size: 60px; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .pdp-opt__card::after, .pdp-addon__card::after, .pdp-addon__switch::before { transition: opacity 220ms var(--ease-out); }
-  .pdp-opt__dot::after { transition: opacity 180ms var(--ease-out), transform 240ms var(--ease-out); }
-  .pdp-addon__switch i { transition: transform 260ms var(--ease-out); }
-  .pdp-opt__card, .pdp-addon__card { transition: transform var(--t-press, 120ms) var(--ease-out); }
-  .pdp-qcard:active .pdp-opt__card, .pdp-addon__row:active .pdp-addon__card { transform: scale(.99); }
+  .pdp-opt__card::after, .pdp-ocard__card::after { transition: opacity 220ms var(--ease-out); }
+  .pdp-opt__dot::after, .pdp-ocard__dot::after { transition: opacity 180ms var(--ease-out), transform 240ms var(--ease-out); }
+  .pdp-ocard__meter i { transition: background-color 220ms var(--ease-out); }
+  .pdp-opt__card, .pdp-ocard__card { transition: transform var(--t-press, 120ms) var(--ease-out); }
+  .pdp-qcard:active .pdp-opt__card, .pdp-ocard:active .pdp-ocard__card { transform: scale(.99); }
 }
 
 /* coming soon */
@@ -585,6 +592,30 @@
 .pdp-quote__text { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--c-ink); }
 .pdp-quote__who { font-size: 12.5px; color: var(--c-ink-2); }
 .pdp-kit .pdp-quote { display: none; }
+/* Four short answers under the CTA: question at the start, the short answer at the end (readable
+   without a tap), the row opens for one more line. One open at a time (details name=). */
+.pdp-qa { margin: var(--s-4) 0 0; }
+.pdp-qa__title { margin: 0 0 8px; font-size: 13px; font-weight: var(--fw-med); letter-spacing: .02em; color: var(--c-muted); }
+.pdp-qa__list { border-radius: 16px; background: var(--c-bg); box-shadow: 0 0 0 1px var(--c-line); overflow: hidden; }
+.pdp-qa details + details { border-block-start: 1px solid var(--c-line); }
+.pdp-qa summary {
+  display: flex; align-items: center; gap: 10px; min-block-size: 50px; padding: 8px 14px; cursor: pointer; list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pdp-qa summary::-webkit-details-marker { display: none; }
+.pdp-qa summary:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; border-radius: 14px; }
+.pdp-qa summary svg { flex: none; inline-size: 18px; block-size: 18px; fill: none; stroke: var(--c-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pdp-qa__q { font-size: 14.5px; font-weight: var(--fw-med); line-height: 1.3; color: var(--c-ink); }
+.pdp-qa__a { margin-inline-start: auto; font-size: 13px; line-height: 1.3; color: var(--c-ink-2); text-align: end; }
+.pdp-qa summary::after {
+  content: ""; flex: none; inline-size: 7px; block-size: 7px; margin-inline-start: 2px; border: solid var(--c-muted); border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.pdp-qa details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.pdp-qa details p { margin: 0; padding: 0 42px 14px; font-size: 13.5px; line-height: 1.5; color: var(--c-ink-2); text-wrap: pretty; }
+@media (hover: hover) and (pointer: fine) { .pdp-qa summary:hover { background: color-mix(in srgb, var(--c-paper) 55%, var(--c-bg)); } }
+@media (prefers-reduced-motion: no-preference) { .pdp-qa summary::after { transition: transform 200ms var(--ease-out); } }
+.pdp-kit .pdp-qa { display: none; }
 /* "לרכישה עכשיו" after each persuasion block (Moldavsky 2:10) */
 .pdp-buynow { margin: var(--s-6) 0 0; text-align: center; }
 .pdp-buynow .btn, .pdp-guar__cta .btn { min-inline-size: min(100%, 300px); }
@@ -606,7 +637,11 @@
 .pdp-float.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 .pdp-float__btn { min-block-size: 44px; padding-inline: var(--s-5); font-size: 14px; white-space: nowrap; gap: 10px; }
 .pdp-float__btn .cta-tag { padding: 3px 9px; }
-.pdp-float__info { display: none; }
+/* What is selected: thumb (with or without the kit), name, colour · offer, price */
+.pdp-float { display: flex; align-items: center; gap: 12px; }
+.pdp-float__info { display: flex; align-items: center; gap: 10px; min-width: 0; padding-inline-start: 4px; }
+.pdp-float__sel { font-size: 12px; color: var(--c-ink-2); }
+.pdp-float__price { display: none; } /* desktop: the price rides in the button capsule */
 .pdp-float__thumb { flex: none; inline-size: 44px; block-size: 44px; border-radius: 10px; overflow: hidden; background: var(--c-paper); }
 .pdp-float__thumb img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .pdp-float__thumb img[hidden] { display: none; }
@@ -625,10 +660,12 @@
   }
   .pdp-float.is-visible { transform: none; }
   .pdp-float, [dir="ltr"] .pdp-float { display: flex; align-items: center; gap: 12px; background: var(--c-bg); box-shadow: 0 -1px 0 var(--c-line), 0 -12px 24px -18px rgb(29 29 31 / .35); }
-  .pdp-float__info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .pdp-float__info { padding-inline-start: 0; }
+  .pdp-float__price { display: flex; align-items: baseline; gap: 6px; }
+  .pdp-float__price .cta-was { margin-inline-start: 0; }
   .pdp-float__btn { flex: 1; min-block-size: 52px; padding-inline: var(--s-4); font-size: var(--fs-md); font-weight: var(--fw-bold); }
   .pdp-float__btn .cta-tag { display: none; } /* the price sits next to the product name here */
-  body:has(.pdp-float.is-visible) { padding-block-end: calc(84px + env(safe-area-inset-bottom)); }
+  body:has(.pdp-float.is-visible) { padding-block-end: calc(92px + env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -643,7 +680,7 @@
   .pdp-dot:hover { transform: scale(1.2); }
   .pdp-swatch:hover .pdp-swatch__dot { transform: scale(1.06); }
   .pdp-qcard:hover .pdp-qcard__card { border-color: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); }
-  .pdp-qcard:hover .pdp-opt__card, .pdp-addon__row:hover .pdp-addon__card { border-color: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); }
+  .pdp-qcard:hover .pdp-opt__card, .pdp-ocard:hover .pdp-ocard__card { border-color: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); }
   .pdp-plan:hover .pdp-plan__card { border-color: var(--c-line); }
 }
 
@@ -655,21 +692,22 @@
   .pdp-gallery__viewport { border-radius: 12px; }
   .pdp-gallery { position: relative; }
   .pdp-buy { padding-block-start: var(--s-2); }
-  /* First screen: title, subtitle and paragraph, then the photo with its thumbnails, then checks,
-     price and the steps. .pdp-head's children join the grid so they can be ordered; spacing
-     comes from margins, not the row gap. */
-  .pdp { row-gap: 0; }
-  /* Hello Klean order: title, subtitle and paragraph above the photos; checks and price below */
-  .pdp-buy__title, .pdp-proof, .pdp-buy__lead, .pdp-buy__text, .pdp-more { order: -2; }
-  .pdp-buy__text { margin-block-start: var(--s-3); }
-  /* First screen: the paragraph is clamped to 2 lines so the photo stays in view; "קרא עוד" opens it */
+  /* First screen (390 x 844): rating, name, descriptor and subtitle, the photo with its thumbnails,
+     and the price starts before the fold. The paragraph sits under the price, two lines + "קרא עוד".
+     .pdp-head's children join the grid so they can be ordered; spacing comes from margins. */
+  .pdp { row-gap: 0; padding-block-start: var(--s-3); }
+  .pdp-proof { order: -6; }
+  .pdp-buy__title { order: -5; }
+  .pdp-kicker { order: -4; }
+  .pdp-buy__lead { order: -3; }
+  .pdp-gallery { order: -1; margin-block: var(--s-4) 0; }
+  .pdp-buy__text { margin-block-start: var(--s-3); font-size: 15px; }
   .pdp-buy__text:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .pdp-more {
     display: inline-block; justify-self: start; align-self: flex-start; margin: 2px 0 0; padding: 4px 0; border: 0; background: none;
     font: inherit; font-size: 14px; font-weight: var(--fw-med); color: var(--c-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
   }
   .pdp-more[hidden] { display: none; }
-  .pdp-gallery { order: -1; margin-block: var(--s-4); }
   .pdp-head { display: contents; }
   .pdp-buy { margin-block-start: var(--s-5); }
 }
@@ -777,7 +815,6 @@
 .pdp-swatches:empty { min-block-size: 36px; }
 .pdp-qtys:empty { min-block-size: 184px; }
 .pdp-acards:empty { min-block-size: 150px; }
-.pdp-addon:empty { min-block-size: 72px; }
 .pdp-sec[id], .pdp [id], [id$="-title"] { scroll-margin-block-start: calc(var(--header-h, 64px) + var(--announce-h, 36px) + 16px); }
 
 /* BundleUp hides the theme's product form (inline display:none) and shows its own add button.

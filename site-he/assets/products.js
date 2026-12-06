@@ -31,7 +31,7 @@ export const MAX_HEADS = 2;
 
 /* Step 3 add-on: extra filters PER HEAD (add-on line quantity = heads), same box.
    id = filters per head. Default is 0 (none). The +1 filter (₪49) was retired on 2026-12-03:
-   only "none" or the year pack (+3, ₪119) remain. */
+   only "none" or the year kit (+3 filters, ₪195 = ₪65 per filter; owner, 2026-12-06) remain. */
 export const ADDONS = [
   { id: 0, filters: 0, price: 0,   title: "ללא",                  short: "",          note: "פילטר אחד, כבר בתוך הידית" },
   { id: 3, filters: 3, price: 195, title: "ערכת שנה: 3 פילטרים",  short: "ערכת שנה", note: "3 פילטרים נוספים לכל ראש, ₪65 לפילטר, באותה קופסה" },
@@ -42,7 +42,7 @@ export const BEST_VALUE = { qty: 2, addon: 3, yearPack: true, badge: "הכי מ�
 
 /** normAddon(v) -> 0 | 3. Accepts the add-on id, or a legacy boolean (true = year pack = 3).
     The retired +1 filter (id 1, e.g. old links ?addon=1 or saved carts) maps to 0 (none): we never
-    silently swap a shopper into the dearer ₪119 pack; step 3 still offers it one tap away. */
+    silently swap a shopper into the dearer year kit; step 3 still offers it one tap away. */
 export function normAddon(v) {
   if (v === true) return 3;
   return Number(v) === 3 ? 3 : 0;
@@ -73,9 +73,11 @@ export function bundleLabel(qty, addon) {
   return [n === 1 ? "ראש אחד" : `${n} ראשים`, getAddon(addon).short].filter(Boolean).join(", ");
 }
 
-/* Standalone filter kits: one Shopify product (filters-3), two variants. */
+/* Standalone filter kits: one Shopify product (filters-3), two variants.
+   3 filters cost ₪195 everywhere (owner, 2026-12-06): the same price as the year kit add-on.
+   The Shopify variant price must match (it was ₪149). */
 export const KITS = [
-  { n: 3, price: 149, title: "3 פילטרים" },
+  { n: 3, price: 195, title: "3 פילטרים" },
   { n: 6, price: 259, title: "6 פילטרים" },
 ];
 export function getKit(n) { return KITS.find((k) => k.n === Number(n)) || KITS[0]; }
@@ -84,7 +86,7 @@ const SOON = { comingSoon: true, teaser: true, price: null };
 
 export const ALL_PRODUCTS = [
   { id: "head", title: "ראש המקלחת המסנן", subtitle: "פילטר בתוך הידית, מתברג לצינור הקיים", category: "filters", price: 349, colors: COLORS, defaultColor: "black", bundle: true, badge: "", url: "product.html?id=head", image: "assets/img/head-black-card.webp" },
-  { id: "filters-3", title: "ערכת פילטרים", subtitle: "פילטרים להחלפה, לראש המקלחת המסנן", category: "filters", price: 149, kits: KITS, colors: [], badge: "", url: "product.html?id=filters-3", image: "assets/img/filters-3-card.webp" },
+  { id: "filters-3", title: "ערכת פילטרים", subtitle: "פילטרים להחלפה, לראש המקלחת המסנן", category: "filters", price: 195, kits: KITS, colors: [], badge: "", url: "product.html?id=filters-3", image: "assets/img/filters-3-card.webp" },
   { id: "rain", title: "ראש מקלחת גשם מסנן", subtitle: "לראש מקלחת קבוע בקיר", category: "filters", colors: COLORS, badge: "בקרוב", url: "product.html?id=rain", image: "ראש מקלחת גשם מסנן", ...SOON },
   { id: "inline", title: "פילטר מקלחת", subtitle: "מתחבר בין הקיר לראש הקיים", category: "filters", colors: COLORS, badge: "בקרוב", url: "product.html?id=inline", image: "פילטר מקלחת בין הקיר לראש", ...SOON },
 ].map((p) => ({ titleHtml: p.title, comingSoon: false, teaser: false, ...p }));
@@ -105,9 +107,9 @@ export function byCategory(cat) { return cat && cat !== "all" ? PRODUCTS.filter(
    window.Shopify exists (see layout-shopify.js); the static demo ignores them. */
 export const SHOPIFY_IDS = {
   head: { black: 51241994158245, white: 51241994387621 },
-  "filters-3": 51363569205413,                          /* 3 filters, ₪149 */
-  kit: { 3: 51363569205413, 6: 51393086521509 },        /* filters-3 variants: ₪149 / ₪259 */
-  addon: { 3: 51390781522085 },                         /* year-pack-addon: +3 ₪119, quantity = heads (+1 ₪49 variant 51393086488741 retired) */
+  "filters-3": 51363569205413,                          /* 3 filters, ₪195 */
+  kit: { 3: 51363569205413, 6: 51393086521509 },        /* filters-3 variants: ₪195 / ₪259 */
+  addon: { 3: 51390781522085 },                         /* year-pack-addon: +3 ₪195, quantity = heads (+1 ₪49 variant 51393086488741 retired) */
 };
 export const SHOPIFY_HANDLES = { head: "shower-head", "filters-3": "filters-3", addon: "year-pack-addon" };
 export const SHOPIFY_URLS = { head: "/products/shower-head", "filters-3": "/products/filters-3" };

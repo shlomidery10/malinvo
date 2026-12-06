@@ -240,18 +240,40 @@
 .mega__links .soon-tag { font-size: 12px; }
 .mcard.is-soon .ph { opacity: .75; }
 .cart-item__row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-block-start: var(--s-3); }
-.cart-item__remove { font-size: var(--fs-xs); color: var(--c-muted); text-decoration: underline; text-underline-offset: .25em; min-block-size: 32px; }
+.cart-item__remove { font-size: var(--fs-xs); color: var(--c-muted); text-decoration: underline; text-underline-offset: .25em; }
 .cart-item.is-new { animation: item-in var(--t-slow) var(--ease-out); }
 @keyframes item-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { @keyframes item-in { from { opacity: 0; } } }
-.cart-recs { margin-block-start: var(--s-6); }
-.cart-recs__title { font-size: var(--fs-sm); margin-block-end: var(--s-3); }
-.upsell { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: var(--s-3); padding: 10px; border-radius: var(--r-md); background: var(--c-paper); }
-.upsell + .upsell { margin-block-start: var(--s-2); }
-.upsell .ph { --ar: 1/1; --ph-radius: var(--r-sm); background: #fff; }
-.upsell__title { font-size: var(--fs-sm); line-height: 1.35; }
-.cart-sum { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--fs-md); }
-.cart-note { font-size: var(--fs-xs); color: var(--c-muted); margin-block: 4px var(--s-4); }
+/* cart: head row (one head per order, no stepper), year kit row, the one offer, delivery line */
+.cart-item__price { display: grid; justify-items: end; gap: 2px; line-height: 1.2; }
+.cart-item__was { font-size: var(--fs-xs); color: var(--c-muted); }
+.cart-item__fact { display: block; }
+.cart-one { display: inline-flex; align-items: center; min-block-size: 30px; padding-inline: 12px; border-radius: var(--r-pill); background: var(--c-paper); font-size: var(--fs-xs); color: var(--c-ink-2); }
+.cart-item__row--end { justify-content: flex-end; margin-block-start: -6px; }
+.cart-item__remove { min-block-size: 44px; padding-inline: 6px; margin-inline-end: -6px; }
+.cart-item--kit { grid-template-columns: 56px 1fr; padding-inline-start: 32px; padding-block: var(--s-3) 0; }
+.cart-item--kit .ph { --ph-radius: var(--r-sm); }
+.cart-items > .cart-item:has(+ .cart-item--kit) { border-block-end-style: dashed; }
+.cart-offer { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: var(--s-3) var(--s-4); margin-block-start: var(--s-5); padding: var(--s-4); border: 1px solid var(--c-line); border-radius: var(--r-lg); background: var(--c-paper); animation: item-in var(--t-slow) var(--ease-out); }
+.cart-offer .ph { --ar: 1/1; --ph-radius: var(--r-md); background: var(--c-bg); }
+.cart-offer__title { font-size: var(--fs-md); font-weight: var(--fw-bold, 600); line-height: 1.3; margin: 0 0 4px; }
+.cart-offer__line { margin: 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink); text-wrap: pretty; }
+.cart-offer__line--muted { color: var(--c-ink-2); font-size: var(--fs-xs); margin-block-start: 2px; }
+.cart-offer__btn { grid-column: 1 / -1; min-block-size: 48px; justify-content: space-between; }
+.cart-offer__btn:not(:hover) { --btn-bg: var(--c-bg); }
+.cart-offer__btn bdi { font-variant-numeric: tabular-nums; }
+.cart-ship { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--s-3); padding-block-end: var(--s-3); margin-block-end: var(--s-3); border-block-end: 1px solid var(--c-line); }
+.cart-ship .icon { inline-size: 1.5rem; block-size: 1.5rem; color: var(--c-ink); }
+.cart-ship p { display: grid; gap: 1px; margin: 0; font-size: var(--fs-sm); line-height: 1.4; }
+.cart-ship b { font-weight: var(--fw-bold, 600); }
+.cart-ship span { color: var(--c-ink-2); font-size: var(--fs-xs); }
+.cart-totals { display: grid; gap: 6px; margin: 0 0 var(--s-4); }
+.cart-totals > div { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--fs-sm); color: var(--c-ink-2); }
+.cart-totals dd { margin: 0; }
+.cart-totals .cart-totals__sum { font-size: var(--fs-md); color: var(--c-ink); }
+.cart-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin: var(--s-3) 0 0; font-size: var(--fs-xs); color: var(--c-ink-2); }
+.cart-note .icon { inline-size: 1rem; block-size: 1rem; flex: none; }
+.cart-empty__sub { margin-block-start: calc(var(--s-3) * -1); color: var(--c-ink-2); }
 .cart-empty { display: grid; justify-items: start; gap: var(--s-5); padding-block: 22vh var(--s-6); }
 .cart-empty__login { margin-block-start: var(--s-8); font-size: var(--fs-md); display: grid; gap: var(--s-2); }
 .cart-empty__login a { text-decoration: underline; text-underline-offset: .25em; }
@@ -553,5 +575,5 @@ body[data-page="quiz"] .chat { display: none; }
 
 /* Cartify upsell: the year-pack add-on has a retired, unavailable variant (+1 filter, 2026-12-03).
    Hide the variant dropdown whenever fewer than two variants can be bought, so the card shows
-   only the ₪119 year pack (the select still holds that value for Cartify's add button). */
+   only the year kit (the select still holds that value for Cartify's add button). */
 select.cartify-upsell__variant:not(:has(option:enabled ~ option:enabled)) { display: none !important; }

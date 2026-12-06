@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/product.css">
   <link rel="stylesheet" href="assets/product-sections.css">
+  <link rel="stylesheet" href="assets/product-proof.css">
   <link rel="stylesheet" href="assets/reviews.css">
   <link rel="stylesheet" href="assets/cutoff.css">
 </head>
@@ -32,13 +33,19 @@
     <section class="pdp" aria-labelledby="pdp-title">
       <!-- Head: above the gallery on mobile, top of the buy column on desktop -->
       <div class="pdp-head">
-        <h1 class="pdp-buy__title" id="pdp-title" data-p-title><bdi dir="ltr">MEYLI MAX<sup class="pdp-tm">™</sup></bdi></h1>
         <a class="pdp-proof" href="#reviews" data-head-only>
-          <span class="pdp-proof__stars" role="img" aria-label="5 כוכבים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg></span>
-          <span class="pdp-proof__text"><bdi>1,278</bdi> משפחות כבר מתקלחות אחרת</span>
+          <span class="pdp-proof__stars" role="img" aria-label="דירוג 4.8 מתוך 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg></span>
+          <span class="pdp-proof__text"><b><bdi>4.8</bdi></b> · <bdi>482</bdi> ביקורות</span>
         </a>
+        <h1 class="pdp-buy__title" id="pdp-title" data-p-title><bdi dir="ltr"><span class="pdp-name__brand">MEYLI</span> <span class="pdp-name__model">MAX</span><sup class="pdp-tm">™</sup></bdi></h1>
+        <p class="pdp-kicker" data-head-only>ראש מקלחת מסנן<span aria-hidden="true"></span>הפילטר בתוך הידית</p>
         <p class="pdp-buy__lead" data-p-lead><span class="pdp-lead__hook">עשר הדקות <mark>הכי טובות</mark> שלכם ביום,</span> <span class="pdp-lead__sub">עכשיו עם מים מסוננים</span></p>
         <p class="pdp-price" data-p-price hidden></p>
+        <!-- Price right under the gallery on a phone (first screen), above the steps on desktop. Follows the chosen offer. -->
+        <div class="pdp-pricerow" data-head-only>
+          <p class="pdp-pricerow__main"><bdi class="pdp-pricerow__now" dir="ltr" data-price-total>₪349</bdi><s class="pdp-pricerow__was" dir="ltr" data-price-was>₪449</s><span class="pdp-pricerow__save">מבצע חורף · חוסכים <bdi dir="ltr">₪100</bdi></span></p>
+          <p class="pdp-pricerow__proof"><bdi>1,278</bdi> משפחות כבר מתקלחות אחרת · משלוח חינם</p>
+        </div>
         <p class="pdp-buy__text" data-p-text>כל טיפה שנוגעת בכם עוברת קודם דרך פילטר שמסתתר בתוך הידית. פתחו אותו אחרי חודש ותבינו מה נשפך לכם על הראש עד היום. וכל זה בגימור מט אלגנטי, עם זרם מלא שהופך כל מקלחת לרגע של פינוק.</p>
         <button type="button" class="pdp-more" data-p-more aria-expanded="false">קרא עוד</button>
       </div>
@@ -69,23 +76,8 @@
         <form class="pdp-form" action="/cart/add" method="post" data-pdp-form novalidate>
           <input type="hidden" name="id" value="51241994158245" data-variant-id>
           <input type="hidden" name="quantity" value="1" data-qty-input>
-          <fieldset class="pdp-step" data-step-device data-head-only>
-            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">1</span>המכשיר שלכם:</legend>
-            <div class="pdp-device" aria-current="true">
-              <span class="pdp-device__badge">הנמכר ביותר שלנו</span>
-              <span class="pdp-device__img" aria-hidden="true">
-                <img src="assets/img/pdp-thumb-black.webp" alt="" width="64" height="64" loading="lazy" decoding="async" data-device-img="black">
-                <img src="assets/img/pdp-thumb-white.webp" alt="" width="64" height="64" loading="lazy" decoding="async" data-device-img="white" hidden>
-              </span>
-              <span class="pdp-device__text">
-                <span class="pdp-device__name"><bdi dir="ltr">MEYLI MAX<sup class="pdp-tm">™</sup></bdi></span>
-                <span class="pdp-device__sub">מים מסוננים מהשנייה הראשונה · מתאים לכל מקלחת</span>
-                <span class="pdp-device__price"><bdi dir="ltr">₪349</bdi><s class="pdp-device__was" dir="ltr">₪449</s><span class="pdp-device__save">מבצע חורף · חוסכים <bdi dir="ltr">₪100</bdi></span><span class="pdp-device__day">יוצא <bdi dir="ltr">₪0.96</bdi> ליום לשנה אחת</span></span>
-              </span>
-            </div>
-          </fieldset>
           <fieldset class="pdp-step" data-step-color>
-            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">2</span>בחירת צבע: <span class="pdp-step__value" data-color-label>שחור לילה</span></legend>
+            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">1</span>בחירת צבע: <span class="pdp-step__value" data-color-label>שחור לילה</span></legend>
             <div class="pdp-swatches" role="radiogroup" aria-label="בחירת צבע" data-swatches></div>
           </fieldset>
 
@@ -96,9 +88,57 @@
             <div class="pdp-qtys" role="radiogroup" aria-label="מספר ראשי מקלחת" data-qtys></div>
           </fieldset>
 
+          <!-- Offer: two choice cards (the head alone / the head + year kit). The head alone is the default;
+               the paid add-on is never pre-selected. Prices and the per-filter line are filled from products.js. -->
           <fieldset class="pdp-step" data-step-year>
-            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">3</span>להוסיף פילטרים לשנה שלמה?</legend>
-            <div class="pdp-addon" data-years></div>
+            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">2</span>בחירת ערכה: <span class="pdp-step__value" data-offer-label>הראש בלבד</span></legend>
+            <div class="pdp-offer" data-years>
+              <label class="pdp-ocard">
+                <input type="radio" name="addon" value="0" checked>
+                <span class="pdp-ocard__card">
+                  <span class="pdp-ocard__dot" aria-hidden="true"></span>
+                  <span class="pdp-ocard__img" aria-hidden="true">
+                    <img src="assets/img/pdp-thumb-black.webp" alt="" width="76" height="76" loading="lazy" decoding="async" data-device-img="black">
+                    <img src="assets/img/pdp-thumb-white.webp" alt="" width="76" height="76" loading="lazy" decoding="async" data-device-img="white" hidden>
+                  </span>
+                  <span class="pdp-ocard__text">
+                    <span class="pdp-ocard__name"><bdi dir="ltr">MEYLI MAX<sup class="pdp-tm">™</sup></bdi></span>
+                    <span class="pdp-ocard__sub">מים מסוננים מהשנייה הראשונה · מתאים לכל מקלחת</span>
+                    <span class="pdp-ocard__price"><bdi dir="ltr" data-oprice="0">₪349</bdi><s dir="ltr" data-owas="0">₪449</s></span>
+                  </span>
+                  <span class="pdp-ocard__year">
+                    <span class="pdp-ocard__meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span>
+                    <span class="pdp-ocard__cap"><b>פילטר אחד, כבר בתוך הידית</b><span>כשלושה חודשים</span></span>
+                  </span>
+                </span>
+              </label>
+              <label class="pdp-ocard pdp-ocard--kit">
+                <input type="radio" name="addon" value="3">
+                <span class="pdp-ocard__card">
+                  <span class="pdp-ocard__tag">המומלץ שלנו</span>
+                  <span class="pdp-ocard__dot" aria-hidden="true"></span>
+                  <span class="pdp-ocard__img" aria-hidden="true">
+                    <img src="assets/img/pdp-offer-kit-black.webp" alt="" width="76" height="76" loading="lazy" decoding="async" data-device-img="black">
+                    <img src="assets/img/pdp-offer-kit-white.webp" alt="" width="76" height="76" loading="lazy" decoding="async" data-device-img="white" hidden>
+                  </span>
+                  <span class="pdp-ocard__text">
+                    <span class="pdp-ocard__name"><bdi dir="ltr">MEYLI MAX<sup class="pdp-tm">™</sup></bdi> + ערכת שנה</span>
+                    <span class="pdp-ocard__sub">עוד <bdi>3</bdi> פילטרים באותה קופסה. כשמגיע הזמן להחליף, הפילטר כבר בבית.</span>
+                    <span class="pdp-ocard__price"><bdi dir="ltr" data-oprice="3">₪544</bdi><s dir="ltr" data-owas="3">₪644</s><span class="pdp-ocard__plus">תוספת של <bdi dir="ltr" data-aplus>₪195</bdi></span></span>
+                  </span>
+                  <span class="pdp-ocard__year">
+                    <span class="pdp-ocard__meter" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span>
+                    <span class="pdp-ocard__cap"><b><bdi>4</bdi> פילטרים</b><span>שנה שלמה של מים מסוננים</span></span>
+                  </span>
+                  <span class="pdp-ocard__math">
+                    <span class="pdp-ocard__per" data-aper><bdi dir="ltr">₪65</bdi> לפילטר</span>
+                    <span class="pdp-ocard__day" data-aday>פחות משקל ליום</span>
+                    <span class="pdp-ocard__free">בלי מנוי</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <p class="pdp-offer__note">מחליפים פילטר בערך כל שלושה חודשים.</p>
           </fieldset>
 
           <fieldset class="pdp-step" data-step-kit hidden>
@@ -140,6 +180,16 @@
               <span class="pdp-quote__who">תמר א׳ · קנתה <bdi dir="ltr">MEYLI MAX™</bdi></span>
             </figcaption>
           </figure>
+          <!-- Four short answers at the moment of the click: the short answer shows without a tap, the row opens for one more line -->
+          <div class="pdp-qa" data-head-only>
+            <p class="pdp-qa__title">רגע לפני שמזמינים</p>
+            <div class="pdp-qa__list">
+              <details name="pdp-qa"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="pdp-qa__q">יתאים למקלחת שלי?</span><span class="pdp-qa__a">כן, לכל מקלחת</span></summary><p>כן, מתאים לכל מקלחת. פשוט מחליפים את הראש הישן, על אותו צינור.</p></details>
+              <details name="pdp-qa"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17v3h3l5.5-5.5a4 4 0 0 0 5-5l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="pdp-qa__q">קשה להתקין?</span><span class="pdp-qa__a">לא. ביד, בלי כלים</span></summary><p>מסובבים את הראש הישן, מבריגים את החדש. בלי כלים ובלי אינסטלטור.</p></details>
+              <details name="pdp-qa"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0c0-3.400 2.500-6.400 5.500-10z"/></svg><span class="pdp-qa__q">הזרם נשאר חזק?</span><span class="pdp-qa__a">כן, זרם מלא</span></summary><p>לא סתם קוראים לו <bdi dir="ltr">MAX</bdi>. זרם מלא ועשיר, עם מים מסוננים.</p></details>
+              <details name="pdp-qa"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8.500l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.500"/></svg><span class="pdp-qa__q">מה בקופסה?</span><span class="pdp-qa__a">ראש, צינור, מתלה ופילטר</span></summary><p>ראש מקלחת, צינור, מתלה ופילטר אחד בתוך הידית. עם ערכת שנה: עוד <bdi>3</bdi> פילטרים, באותה קופסה.</p></details>
+            </div>
+          </div>
           <p class="cutoff" data-cutoff></p>
           <!-- Trust block (Moldavsky 2:18, 3:26): where the order leaves from, the date it lands, and a human to ask.
                The date is filled by product.js from the real policy (up to 7 business days, Sun-Thu). -->
@@ -234,6 +284,170 @@
       <p class="pdp-buynow"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
     </section>
 
+    <!-- ================= Proof: problem, mechanism, used filter, comparison, box (research/pdp-rebuild/build/proof-sections.html) ================= -->
+    <section class="pdp-sec pf-band pf-problem" aria-labelledby="pf-problem-title" data-head-only>
+      <div class="pf-in pf-split">
+        <div class="pf-split__head">
+          <h2 class="pdp-h2" id="pf-problem-title">המים עוברים דרך ארוכה עד שהם מגיעים אליכם</h2>
+          <p class="pf-lead">רוב הזמן לא רואים את זה. לפעמים מריחים.</p>
+        </div>
+        <div class="pf-media pf-media--tall pf-split__media">
+          <img src="assets/img/pdp-problem-wash-black.webp" alt="אישה חופפת שיער מתחת לראש המקלחת MEYLI MAX בשחור" width="967" height="1200" loading="lazy" decoding="async" data-device-img="black">
+          <img src="assets/img/pdp-problem-wash-white.webp" alt="אישה חופפת שיער מתחת לראש המקלחת MEYLI MAX בלבן" width="967" height="1200" loading="lazy" decoding="async" data-device-img="white" hidden>
+        </div>
+        <div class="pf-split__body">
+          <dl class="pf-facts">
+            <div class="pf-facts__row">
+              <dt>ריח של כלור</dt>
+              <dd>מוסיפים כלור למים כדי לחטא אותם. במקלחת חמה מריחים אותו יותר.</dd>
+            </div>
+            <div class="pf-facts__row">
+              <dt>חול ומשקעים</dt>
+              <dd>צנרת ישנה משחררת חול ומשקעים, והם יוצאים יחד עם המים.</dd>
+            </div>
+            <div class="pf-facts__row">
+              <dt>חלודה</dt>
+              <dd>אחרי הפסקת מים, המים הראשונים יוצאים לפעמים חומים. זו חלודה מהצנרת.</dd>
+            </div>
+          </dl>
+          <figure class="pf-aside">
+            <img class="pf-aside__img" src="assets/img/pdp-problem-old-head.webp" alt="ראש מקלחת ישן מכרום על קיר מקלחת" width="800" height="800" loading="lazy" decoding="async">
+            <figcaption class="pf-aside__cap">ראש מקלחת רגיל, אחרי כמה שנים של מים מהצנרת.</figcaption>
+          </figure>
+          <p class="pf-close"><span>את המים אי אפשר להחליף.</span> <span>אפשר לסנן אותם רגע לפני שהם נוגעים בכם.</span></p>
+        </div>
+      </div>
+    </section>
+    <section class="pdp-sec pf-mech" aria-labelledby="pf-mech-title" data-head-only>
+      <div class="pf-in pf-split pf-split--flip">
+        <div class="pf-split__head">
+          <h2 class="pdp-h2" id="pf-mech-title">כל טיפה עוברת קודם דרך הידית</h2>
+          <p class="pf-lead">בתוך הידית יושב פילטר עם פחם פעיל. המים עוברים דרכו, ורק אז יוצאים מהטבעת.</p>
+        </div>
+        <div class="pf-media pf-media--square pf-split__media">
+          <img src="assets/img/pdp-mechanism-open-black.webp" alt="MEYLI MAX בשחור עם הידית פתוחה, והפילטר נשלף ממנה" width="1200" height="1200" loading="lazy" decoding="async" data-device-img="black">
+          <img src="assets/img/pdp-mechanism-open-white.webp" alt="MEYLI MAX בלבן עם הידית פתוחה, והפילטר נשלף ממנה" width="1200" height="1200" loading="lazy" decoding="async" data-device-img="white" hidden>
+        </div>
+        <div class="pf-split__body">
+          <ol class="pf-path" aria-label="מסלול המים">
+            <li class="pf-path__step">
+              <strong>נכנסים מהצינור</strong>
+              <span>המים מגיעים כמו שהם, ישר מהצנרת של הבית.</span>
+            </li>
+            <li class="pf-path__step">
+              <strong>עוברים דרך הפילטר שבידית</strong>
+              <span>הוא תופס חול, חלודה ומשקעים, ומפחית טעם וריח של כלור.</span>
+            </li>
+            <li class="pf-path__step">
+              <strong>יוצאים מהטבעת, מסוננים</strong>
+              <span>בזרם מלא, מהשנייה הראשונה.</span>
+            </li>
+          </ol>
+          <div class="pf-swap">
+            <figure class="pf-swap__fig">
+              <img src="assets/img/pdp-mechanism-cutaway.webp" alt="איור של פילטר בחתך, עם שכבות הסינון שבתוכו" width="1200" height="900" loading="lazy" decoding="async">
+              <figcaption>איור להמחשה</figcaption>
+            </figure>
+            <div class="pf-swap__text">
+              <h3 class="pf-h3">מחליפים פילטר ביד</h3>
+              <p>פותחים את הידית, מוציאים את הישן, מכניסים חדש וסוגרים. בערך כל שלושה חודשים.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="pdp-sec pf-used" aria-labelledby="pf-used-title" data-head-only>
+      <div class="pf-used__in">
+        <h2 class="pdp-h2 pdp-h2--center" id="pf-used-title">פילטר חדש, ופילטר אחרי כמה חודשים במקלחת</h2>
+        <figure class="pf-used__fig">
+          <img src="assets/img/pdp-filter-used-vs-new.webp" alt="פילטר חדש ונקי מעל פילטר משומש שהפך חום" width="1200" height="1200" loading="lazy" decoding="async">
+          <figcaption class="pf-used__cap">תמונת המחשה. הצבע משתנה לפי המים בכל בית.</figcaption>
+        </figure>
+        <p class="pf-used__text">מה שנשאר בפילטר, לא הגיע אליכם.</p>
+      </div>
+    </section>
+    <section class="pdp-sec pf-band pf-cmp" aria-labelledby="pf-cmp-title" data-head-only>
+      <div class="pf-in">
+        <div class="pf-center">
+          <h2 class="pdp-h2" id="pf-cmp-title">אותו צינור, אותו ברז, מים מסוננים</h2>
+          <p class="pf-lead">ראש מקלחת רגיל מעביר את המים הלאה כמו שהם. <bdi dir="ltr">MEYLI MAX<sup class="pdp-tm">™</sup></bdi> מסנן אותם בדרך.</p>
+        </div>
+        <div class="pf-cmp__grid">
+          <div class="pf-media pf-media--tall pf-cmp__media">
+            <img src="assets/img/pdp-compare-pair-black.webp" alt="ראש מקלחת רגיל מכרום ליד MEYLI MAX בשחור, על מגבת פשתן" width="967" height="1200" loading="lazy" decoding="async" data-device-img="black">
+            <img src="assets/img/pdp-compare-pair-white.webp" alt="ראש מקלחת רגיל מכרום ליד MEYLI MAX בלבן, על מגבת פשתן" width="967" height="1200" loading="lazy" decoding="async" data-device-img="white" hidden>
+          </div>
+          <div class="pf-cmp__side">
+            <table class="pf-table" role="table">
+              <caption class="visually-hidden">השוואה בין MEYLI MAX לראש מקלחת רגיל</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col"><span class="visually-hidden">מה משווים</span></th>
+                  <th role="columnheader" scope="col" class="pf-table__us"><bdi dir="ltr">MEYLI MAX<sup class="pdp-tm">™</sup></bdi></th>
+                  <th role="columnheader" scope="col">ראש רגיל</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th role="rowheader" scope="row">מפחית טעם וריח של כלור</th>
+                  <td role="cell"><span class="pf-mark pf-mark--us" role="img" aria-label="כן"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12.4l3 3 6-6.6"/></svg></span></td>
+                  <td role="cell"><span class="pf-mark pf-mark--no" role="img" aria-label="לא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 12h7"/></svg></span></td>
+                </tr>
+                <tr role="row">
+                  <th role="rowheader" scope="row">תופס חול, חלודה ומשקעים</th>
+                  <td role="cell"><span class="pf-mark pf-mark--us" role="img" aria-label="כן"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12.4l3 3 6-6.6"/></svg></span></td>
+                  <td role="cell"><span class="pf-mark pf-mark--no" role="img" aria-label="לא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 12h7"/></svg></span></td>
+                </tr>
+                <tr role="row">
+                  <th role="rowheader" scope="row">זרם מלא</th>
+                  <td role="cell"><span class="pf-mark pf-mark--us" role="img" aria-label="כן"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12.4l3 3 6-6.6"/></svg></span></td>
+                  <td role="cell"><span class="pf-mark pf-mark--yes" role="img" aria-label="כן"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12.4l3 3 6-6.6"/></svg></span></td>
+                </tr>
+                <tr role="row">
+                  <th role="rowheader" scope="row">מתבריג ביד לצינור הקיים</th>
+                  <td role="cell"><span class="pf-mark pf-mark--us" role="img" aria-label="כן"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12.4l3 3 6-6.6"/></svg></span></td>
+                  <td role="cell"><span class="pf-mark pf-mark--yes" role="img" aria-label="כן"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12.4l3 3 6-6.6"/></svg></span></td>
+                </tr>
+                <tr role="row">
+                  <th role="rowheader" scope="row"><bdi>30</bdi> יום לנסות בבית</th>
+                  <td role="cell"><span class="pf-mark pf-mark--us" role="img" aria-label="כן"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12.4l3 3 6-6.6"/></svg></span></td>
+                  <td role="cell"><span class="pf-table__txt">תלוי בחנות</span></td>
+                </tr>
+                <tr role="row">
+                  <th role="rowheader" scope="row">מה צריך להחליף</th>
+                  <td role="cell"><span class="pf-table__txt pf-table__txt--us">פילטר, בערך כל שלושה חודשים</span></td>
+                  <td role="cell"><span class="pf-table__txt">כלום</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="pf-note">ההשוואה היא לראש מקלחת רגיל, בלי פילטר.</p>
+            <p class="pdp-buynow pf-cmp__cta"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="pdp-sec pf-box" aria-labelledby="pf-box-title" data-head-only>
+      <div class="pf-in pf-split">
+        <div class="pf-split__head">
+          <h2 class="pdp-h2" id="pf-box-title">הכול כבר בקופסה</h2>
+          <p class="pf-lead">פותחים, מסובבים את הישן, מבריגים את החדש.</p>
+        </div>
+        <div class="pf-media pf-media--square pf-split__media">
+          <img src="assets/img/pdp-box-contents-black.webp" alt="תכולת הקופסה: ראש המקלחת MEYLI MAX בשחור, צינור מקלחת ומתלה לקיר" width="1200" height="1200" loading="lazy" decoding="async" data-device-img="black">
+          <img src="assets/img/pdp-box-contents-white.webp" alt="תכולת הקופסה: ראש המקלחת MEYLI MAX בלבן, צינור מקלחת ומתלה לקיר" width="1200" height="1200" loading="lazy" decoding="async" data-device-img="white" hidden>
+        </div>
+        <div class="pf-split__body">
+          <ol class="pf-list">
+            <li><strong>ראש המקלחת <bdi dir="ltr">MEYLI MAX<sup class="pdp-tm">™</sup></bdi></strong><span>בצבע שבחרתם.</span></li>
+            <li><strong>פילטר אחד</strong><span>לשלושת החודשים הראשונים, בערך.</span></li>
+            <li><strong>צינור מקלחת</strong><span>הראש מתבריג גם לצינור שכבר יש לכם.</span></li>
+            <li><strong>מתלה לקיר</strong><span>נדבק, בלי קידוחים.</span></li>
+          </ol>
+          <p class="pf-note pf-note--start">הוספתם ערכת שנה? שלושת הפילטרים הנוספים מגיעים באותה קופסה.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= Reviews (real customers): after the mechanism, before the deeper sections ================= -->
     <section class="pdp-sec pdp-reviews" id="reviews" aria-labelledby="reviews-title" data-head-only>
       <div class="pdp-wide pdp-reviews__in">
@@ -241,6 +455,33 @@
       </div>
       <div class="mrv-host mrv-host--flush" data-reviews data-reviews-layout="grid"></div>
       <p class="pdp-buynow"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
+    </section>
+
+    <!-- ================= 30-day guarantee (large) ================= -->
+    <section class="pdp-sec pf-band pf-guar" aria-labelledby="pf-guar-title" data-head-only>
+      <div class="pf-in">
+        <div class="pf-guar__stage">
+          <picture class="pf-guar__pic">
+            <source media="(min-width: 900px)" srcset="assets/img/pdp-guarantee-wide-black.webp" width="1600" height="893">
+            <img src="assets/img/pdp-guarantee-tall-black.webp" alt="MEYLI MAX בשחור על מדף אבן, לידו מדליון זהב עם המספר 30" width="959" height="1200" loading="lazy" decoding="async" data-device-img="black">
+          </picture>
+          <picture class="pf-guar__pic">
+            <source media="(min-width: 900px)" srcset="assets/img/pdp-guarantee-wide-white.webp" width="1600" height="893">
+            <img src="assets/img/pdp-guarantee-tall-white.webp" alt="MEYLI MAX בלבן על מדף אבן, לידו מדליון זהב עם המספר 30" width="959" height="1200" loading="lazy" decoding="async" data-device-img="white" hidden>
+          </picture>
+          <div class="pf-guar__card" data-reveal>
+            <h2 class="pdp-h2" id="pf-guar-title">תתקלחו איתו חודש. ואז תחליטו.</h2>
+            <p class="pf-guar__text">קשה לדעת מתמונה איך מרגישה מקלחת. לכן יש לכם <strong><bdi>30</bdi> יום בבית</strong>, גם אחרי שהתקנתם והשתמשתם.</p>
+            <ol class="pf-guar__steps">
+              <li><strong>מתקינים ומתקלחים</strong><span><bdi>30</bdi> יום, במקלחת שלכם.</span></li>
+              <li><strong>לא בשבילכם? כותבים לנו</strong><span>במייל, עם מספר ההזמנה.</span></li>
+              <li><strong>הכסף חוזר</strong><span>תוך <bdi>14</bdi> יום, לאמצעי התשלום ששילמתם בו.</span></li>
+            </ol>
+            <p class="pdp-buynow pf-guar__cta"><a class="btn btn--primary btn--lg" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
+            <p class="pf-guar__fine">אם הראש פשוט לא מתאים לכם, משלוח ההחזרה עליכם. פילטרים נוספים אינם ניתנים להחזרה. <a href="policies.html#returns">כל התנאים</a></p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ================= FAQ (Moldavsky 1:18: 6-8 questions that answer fears, none that plant doubt) ================= -->
@@ -257,15 +498,39 @@
       <p class="pdp-faq__more"><a class="btn btn--primary btn--sm" href="faq.html">לכל השאלות</a></p>
     </section>
 
+    <!-- ================= Final call to action ================= -->
+    <section class="pdp-sec pf-band pf-final" aria-labelledby="pf-final-title" data-head-only>
+      <div class="pf-in pf-final__in">
+        <div class="pf-media pf-media--square pf-final__media">
+          <img src="assets/img/pdp-ring-macro-black.webp" alt="תקריב על טבעת המים של MEYLI MAX בשחור, מונחת על אבן" width="1200" height="1200" loading="lazy" decoding="async" data-device-img="black">
+          <img src="assets/img/pdp-ring-macro-white.webp" alt="תקריב על טבעת המים של MEYLI MAX בלבן, מונחת על אבן" width="1200" height="1200" loading="lazy" decoding="async" data-device-img="white" hidden>
+        </div>
+        <div class="pf-final__body">
+          <h2 class="pdp-h2" id="pf-final-title">תנו לעשר הדקות שלכם מים מסוננים</h2>
+          <p class="pf-final__price">
+            <bdi class="pf-final__now" dir="ltr" data-price-total>₪349</bdi>
+            <s class="pf-final__was" dir="ltr" data-price-was>₪449</s>
+            <span class="pf-final__tag">מבצע חורף</span>
+          </p>
+          <p class="pdp-buynow pf-final__cta"><a class="btn btn--primary btn--lg" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr">₪349</bdi></a></p>
+          <ul class="pf-final__terms" role="list">
+            <li>משלוח חינם מהמחסן באשדוד</li>
+            <li><bdi>30</bdi> יום לנסות בבית</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <div data-float-stop aria-hidden="true"></div>
   </main>
 
   <!-- Floating pill CTA (bottom center) -->
   <div class="pdp-float" data-float aria-hidden="true" inert>
-    <!-- Phone only: what you are buying, next to the button (thumb follows the chosen color) -->
+    <!-- What is selected, next to the button: thumb, colour, with or without the year kit, price (product.js) -->
     <div class="pdp-float__info" aria-hidden="true">
-      <span class="pdp-float__thumb"><img src="assets/img/pdp-thumb-black.webp" alt="" width="44" height="44" loading="lazy" decoding="async" data-device-img="black"><img src="assets/img/pdp-thumb-white.webp" alt="" width="44" height="44" loading="lazy" decoding="async" data-device-img="white" hidden></span>
-      <span class="pdp-float__txt"><b><bdi dir="ltr">MEYLI MAX™</bdi></b><span><bdi class="cta-price" dir="ltr" data-price-total>₪349</bdi><s class="cta-was" dir="ltr" data-price-was>₪449</s></span></span>
+      <span class="pdp-float__thumb" data-offer-img="0"><img src="assets/img/pdp-thumb-black.webp" alt="" width="44" height="44" loading="lazy" decoding="async" data-device-img="black"><img src="assets/img/pdp-thumb-white.webp" alt="" width="44" height="44" loading="lazy" decoding="async" data-device-img="white" hidden></span>
+      <span class="pdp-float__thumb" data-offer-img="3" hidden><img src="assets/img/pdp-offer-kit-black.webp" alt="" width="44" height="44" loading="lazy" decoding="async" data-device-img="black"><img src="assets/img/pdp-offer-kit-white.webp" alt="" width="44" height="44" loading="lazy" decoding="async" data-device-img="white" hidden></span>
+      <span class="pdp-float__txt"><b><bdi dir="ltr">MEYLI MAX™</bdi></b><span class="pdp-float__sel" data-float-sel>שחור לילה · הראש בלבד</span><span class="pdp-float__price"><bdi class="cta-price" dir="ltr" data-price-total>₪349</bdi><s class="cta-was" dir="ltr" data-price-was>₪449</s></span></span>
     </div>
     <button type="button" class="pdp-float__btn" data-add-float><span data-float-label>לרכישה עכשיו</span><span class="cta-tag"><bdi class="cta-price" dir="ltr" data-price-total>₪349</bdi><s class="cta-was" dir="ltr" data-price-was>₪449</s></span></button>
   </div>
