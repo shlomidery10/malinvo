@@ -42,3 +42,11 @@ docs/build/policy-backups-2026-12-03/
 # competitor ad media (large, local only)
 research/competitors/ads/videos/
 research/competitors/ads/images/
+
+# competitor page captures and reference images (local only)
+research/pdp-study/images/**/*.jpg
+research/pdp-study/images/**/*.jpeg
+research/pdp-study/images/**/*.png
+research/pdp-study/images/**/*.webp
+research/pdp-study/screenshots/
+research/pdp-study/_raw/
