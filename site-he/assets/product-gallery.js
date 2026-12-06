@@ -24,7 +24,7 @@ const pdpSet = (c) => [
   [`pdp-underwater-${c}`, 'עיצוב'],
   [`pdp-ring-macro-${c}`, 'הטבעת מקרוב'],
   [`pdp-filter-in-handle-${c}`, 'הפילטר בתוך הידית'],
-  ['pdp-filter-used-vs-new', 'פילטר חדש ופילטר אחרי שימוש (המחשה)'],
+  ['pdp-filter-used-vs-new', 'פילטר חדש ופילטר אחרי שימוש'],
   [`pdp-comparison-${c}`, 'לעומת ראש מקלחת רגיל'],
   [`pdp-year-kit-${c}`, 'ערכת שנה: עוד 3 פילטרים'],
   [`pdp-review-card-${c}`, 'מה הלקוחות אומרים'],
