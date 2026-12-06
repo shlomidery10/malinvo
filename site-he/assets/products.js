@@ -78,7 +78,6 @@ export function bundleLabel(qty, addon) {
    The Shopify variant price must match (it was ₪149). */
 export const KITS = [
   { n: 3, price: 195, title: "3 פילטרים" },
-  { n: 6, price: 259, title: "6 פילטרים" },
 ];
 export function getKit(n) { return KITS.find((k) => k.n === Number(n)) || KITS[0]; }
 

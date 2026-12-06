@@ -30,7 +30,7 @@ const OFFER = {
     { n: 2, name: '<bdi>2</bdi> ראשים', sub: 'לשני חדרי רחצה' },
   ],
 };
-const SIMPLE_COPY = { 'filters-3': ['הפילטר הבא כבר בבית', '3 או 6 פילטרים לראש המקלחת המסנן, במשלוח אחד. מחליפים כשהזרם נחלש או כשריח הכלור חוזר.'] };
+const SIMPLE_COPY = { 'filters-3': ['הפילטר הבא כבר בבית', '3 פילטרים לראש המקלחת המסנן, במשלוח אחד. מחליפים כשהזרם נחלש או כשריח הכלור חוזר.'] };
 const ALIAS = { 'refill-head': 'filters-3' };
 const offerPrice = (n, a) => priceFor(n, a).price;
 const offerCompare = (n, a) => priceFor(n, a).compareAt;
