@@ -14,10 +14,13 @@ const VIEWS = ['מבט מלא', 'מבט מהצד', 'מה קורה בתוך הי�
 const HEAD_PHOTOS = true;
 
 /* Real photo sets: [file in assets/img (without .webp), view label, size]. Views without a photo are skipped.
-   Owner-approved gallery, 2026-12-06 (research/pdp-rebuild/images/approved/). Slot 2 (in hand with water)
-   is still open: add it after the hero once the owner picks one. */
+   Owner-approved gallery, 2026-12-06 (research/pdp-rebuild/images/approved/).
+   Slot 2: real footage of the head running (owner's own video, black only). An entry with
+   { video: true } plays assets/img/<file>.mp4 muted on loop, with <file>.webp as poster and thumb. */
+const WATER = { black: ['pdp-water-black', 'הזרם מכל הטבעת', 1080, { video: true }] };
 const pdpSet = (c) => [
   [`pdp-hero-${c}`, 'הראש והפילטר'],
+  ...(WATER[c] ? [WATER[c]] : []),
   [`pdp-underwater-${c}`, 'עיצוב'],
   [`pdp-ring-macro-${c}`, 'הטבעת מקרוב'],
   [`pdp-filter-in-handle-${c}`, 'הפילטר בתוך הידית'],
@@ -80,6 +83,14 @@ export function initGallery(root) {
     return `<img class="ph__img" src="${url}"${set ? ` srcset="${set}" sizes="${SIZES}"` : ''} ${dims} ${i ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"'}>`;
   }
 
+  /* Short silent loop (real footage). It loads and plays only while its slide is the active one
+     (see setActive), so it never competes with the first photo. Reduced motion: the poster stays. */
+  function slideVideo(file, alt, size) {
+    const poster = escA(cdnUrl(`assets/img/${file}.webp`, Math.min(size, 900)));
+    const src = escA(`assets/img/${file}.mp4`);
+    return `<video class="ph__img" src="${src}" poster="${poster}" width="${size}" height="${size}" muted loop playsinline preload="none" aria-label="${escA(alt)}"></video>`;
+  }
+
   const isRtl = () => getComputedStyle(track).direction === 'rtl';
 
   function build(device, colorName, set) {
@@ -96,9 +107,9 @@ export function initGallery(root) {
 
   function buildPhotos(device, colorName, set) {
     const name = `${device}${colorName ? `, ${colorName}` : ''}`;
-    const slide = ([file, v, size = 1200], i) => `
+    const slide = ([file, v, size = 1200, opt = {}], i) => `
       <div class="pdp-gallery__slide" role="group" aria-roledescription="שקופית" aria-label="${i + 1} מתוך ${set.length}">
-        <div class="ph has-img" style="--ar: 1/1">${slideImg(file, `${name} - ${v}`, size, i)}</div>
+        <div class="ph has-img" style="--ar: 1/1">${opt.video ? slideVideo(file, `${name} - ${v}`, size) : slideImg(file, `${name} - ${v}`, size, i)}</div>
       </div>`;
     // product.html renders slide 1 (the LCP photo) in the HTML: keep that node, add the rest
     const ssr = track.querySelector('[data-gallery-ssr]');
@@ -145,6 +156,12 @@ export function initGallery(root) {
   function setActive(idx) {
     if (idx < 0) return;
     current = idx;
+    slides.forEach((sl, n) => {
+      const v = sl.querySelector('video');
+      if (!v) return;
+      if (n === idx && !reduceMotion()) v.play().catch(() => {});
+      else v.pause();
+    });
     dots.forEach((d, n) => { d.classList.toggle('is-active', n === idx); d.setAttribute('aria-selected', n === idx ? 'true' : 'false'); });
     thumbs.forEach((t, n) => { t.classList.toggle('is-active', n === idx); t.setAttribute('aria-selected', n === idx ? 'true' : 'false'); });
     // Keep the active thumbnail visible inside the strip without scrolling the page

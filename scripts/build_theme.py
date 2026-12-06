@@ -428,7 +428,7 @@ def build():
                 t = "{% raw %}" + t.replace("assets/img/", "{% endraw %}" + ASSET_BASE + "{% raw %}") + "{% endraw %}"
                 dest = dest.with_name(f.name + ".liquid")
             dest.write_text(t, encoding="utf-8")
-        elif f.suffix in (".woff2", ".woff", ".webp", ".jpg", ".png", ".svg"):
+        elif f.suffix in (".woff2", ".woff", ".webp", ".jpg", ".png", ".svg", ".mp4"):
             shutil.copy2(f, dest)  # assets are flat: assets/img/x.webp -> assets/x.webp
 
     # theme-only source files (snippets for JSON-LD etc.), copied as they are
