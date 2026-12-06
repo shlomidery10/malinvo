@@ -480,7 +480,7 @@ def build():
         html = strip_static_seo(html, name)
         # per-page SEO goes right after the charset/viewport line
         html = re.sub(r'(<meta name="viewport"[^>]*>\n)', lambda m: m.group(1) + seo_head(name), html, count=1)
-        head_extra = "  {{ content_for_header }}\n"
+        head_extra = "  {{ content_for_header }}\n  {% render 'meyli-clarity' %}\n"  # Microsoft Clarity, live theme only (theme-src/snippets/meyli-clarity.liquid)
         if name == "product":
             # Real product pages: tell the JS which product this is.
             # No stock levels in the page source (owner rule: the store always keeps selling).
