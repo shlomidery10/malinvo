@@ -343,6 +343,9 @@
 .pdp-ocard input:checked + .pdp-ocard__card .pdp-ocard__per { background: var(--c-bg); box-shadow: 0 0 0 1px var(--c-line); }
 .pdp-ocard__day { font-weight: var(--fw-med); color: var(--c-ink); white-space: nowrap; }
 .pdp-ocard__free { margin-inline-start: auto; white-space: nowrap; }
+.pdp-ocard__perwas { margin-inline-start: 4px; font-weight: var(--fw-reg, 400); color: var(--c-muted); text-decoration-thickness: 1px; }
+.pdp-ocard__save { font-weight: var(--fw-bold, 700); color: var(--c-ink); white-space: nowrap; }
+.pdp-ocard__save[hidden] { display: none; }
 .pdp-ocard__free::before { content: "✓"; margin-inline-end: 4px; font-weight: var(--fw-bold); color: var(--c-ink); }
 .pdp-offer__note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--c-muted); }
 [data-step-year] .pdp-step__label { margin-block-end: var(--s-1); }

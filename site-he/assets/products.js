@@ -74,10 +74,11 @@ export function bundleLabel(qty, addon) {
 }
 
 /* Standalone filter kits: one Shopify product (filters-3), two variants.
-   3 filters cost ₪195 everywhere (owner, 2026-12-06): the same price as the year kit add-on.
+   Owner, 2026-12-06 (later the same day): bought on their own, 3 filters cost ₪237 (₪79 each);
+   added with a head (ADDONS, the year kit) they cost ₪195 (₪65 each). That real gap is the saving the PDP shows.
    The Shopify variant price must match (it was ₪149). */
 export const KITS = [
-  { n: 3, price: 195, title: "3 פילטרים" },
+  { n: 3, price: 237, title: "3 פילטרים" },
 ];
 export function getKit(n) { return KITS.find((k) => k.n === Number(n)) || KITS[0]; }
 
@@ -85,7 +86,7 @@ const SOON = { comingSoon: true, teaser: true, price: null };
 
 export const ALL_PRODUCTS = [
   { id: "head", title: "MEYLI MAX™", subtitle: "פילטר בתוך הידית, מתברג לצינור הקיים", category: "filters", price: 349, colors: COLORS, defaultColor: "black", bundle: true, badge: "", url: "product.html?id=head", image: "assets/img/head-black-card.webp" },
-  { id: "filters-3", title: "ערכת פילטרים", subtitle: "פילטרים להחלפה, לראש המקלחת המסנן", category: "filters", price: 195, kits: KITS, colors: [], badge: "", url: "product.html?id=filters-3", image: "assets/img/filters-3-card.webp" },
+  { id: "filters-3", title: "ערכת פילטרים", subtitle: "פילטרים להחלפה, לראש המקלחת המסנן", category: "filters", price: 237, kits: KITS, colors: [], badge: "", url: "product.html?id=filters-3", image: "assets/img/filters-3-card.webp" },
   { id: "rain", title: "ראש מקלחת גשם מסנן", subtitle: "לראש מקלחת קבוע בקיר", category: "filters", colors: COLORS, badge: "בקרוב", url: "product.html?id=rain", image: "ראש מקלחת גשם מסנן", ...SOON },
   { id: "inline", title: "פילטר מקלחת", subtitle: "מתחבר בין הקיר לראש הקיים", category: "filters", colors: COLORS, badge: "בקרוב", url: "product.html?id=inline", image: "פילטר מקלחת בין הקיר לראש", ...SOON },
 ].map((p) => ({ titleHtml: p.title, comingSoon: false, teaser: false, ...p }));
@@ -106,7 +107,7 @@ export function byCategory(cat) { return cat && cat !== "all" ? PRODUCTS.filter(
    window.Shopify exists (see layout-shopify.js); the static demo ignores them. */
 export const SHOPIFY_IDS = {
   head: { black: 51241994158245, white: 51241994387621 },
-  "filters-3": 51363569205413,                          /* 3 filters, ₪195 */
+  "filters-3": 51363569205413,                          /* 3 filters, ₪237 */
   kit: { 3: 51363569205413, 6: 51393086521509 },        /* filters-3 variants: ₪195 / ₪259 */
   addon: { 3: 51390781522085 },                         /* year-pack-addon: +3 ₪195, quantity = heads (+1 ₪49 variant 51393086488741 retired) */
 };

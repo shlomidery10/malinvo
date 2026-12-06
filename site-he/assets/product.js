@@ -145,11 +145,15 @@ function buildYears() {
   });
   const per = kit.filters ? kit.price / kit.filters : 0;
   const aper = $('[data-aper]');
-  if (aper && per) aper.innerHTML = `${price(Math.round(per))} לפילטר`;
+  /* The saving is real: the same 3 filters bought later on their own cost KITS[0].price (owner, 2026-12-06).
+     No gap between the two prices -> no struck price and no saving line. */
+  const alone = KITS[0] && kit.filters === KITS[0].n ? KITS[0].price : 0;
+  const save = alone > kit.price ? alone - kit.price : 0;
+  if (aper && per) aper.innerHTML = `${price(Math.round(per))} לפילטר${save ? ` <s class="pdp-ocard__perwas">${price(Math.round(alone / kit.filters))}</s>` : ''}`;
+  const asave = $('[data-asave]');
+  if (asave) { asave.hidden = !save; if (save) asave.innerHTML = `חוסכים ${price(save)} כשמזמינים עם הראש`; }
   const aplus = $('[data-aplus]');
   if (aplus) aplus.textContent = fmt(kit.price);
-  const aday = $('[data-aday]');
-  if (aday) aday.hidden = !(per && per / FILTER_DAYS < 1);
 }
 function buildKits() {
   $('[data-kits]').innerHTML = KITS.map((k) => `
