@@ -11,12 +11,23 @@ const VIEWS = ['מבט מלא', 'מבט מהצד', 'מה קורה בתוך הי�
 /* Owner, 2026-12-04: the shower-head photos are being reshot per color. Until then the head shows
    7 placeholder frames per color (dark for black, light for white) with the color name inside.
    Set HEAD_PHOTOS = true to bring the real photo sets below back. */
-const HEAD_PHOTOS = false;
+const HEAD_PHOTOS = true;
 
-/* Real photo sets: [file in assets/img (without .webp), view label, size]. Views without a photo are skipped. */
+/* Real photo sets: [file in assets/img (without .webp), view label, size]. Views without a photo are skipped.
+   Owner-approved gallery, 2026-12-06 (research/pdp-rebuild/images/approved/). Slot 2 (in hand with water)
+   is still open: add it after the hero once the owner picks one. */
+const pdpSet = (c) => [
+  [`pdp-hero-${c}`, 'הראש והפילטר'],
+  [`pdp-underwater-${c}`, 'עיצוב'],
+  [`pdp-ring-macro-${c}`, 'הטבעת מקרוב'],
+  [`pdp-filter-in-handle-${c}`, 'הפילטר בתוך הידית'],
+  [`pdp-comparison-${c}`, 'לעומת ראש מקלחת רגיל'],
+  [`pdp-year-kit-${c}`, 'ערכת שנה: עוד 3 פילטרים'],
+  [`pdp-review-card-${c}`, 'מה הלקוחות אומרים'],
+];
 const SETS = {
-  black: [['head-black-square', 'מבט מלא'], ['head-black-stone-shelf-square', 'מבט מהצד'], ['head-filter-stone-square', 'הידית והפילטר'], ['hand-stream-black-square', 'הזרם במקלחת'], ['box-contents-black-square', 'מה בקופסה'], ['head-black-detail-square', 'פרט עיצוב', 600], ['stream-black-closeup-square', 'במקלחת']],
-  white: [['head-white-square', 'מבט מלא'], ['head-white-stone-square', 'מבט מהצד'], ['head-filter-stone-square', 'הפילטר להחלפה']],
+  black: pdpSet('black'),
+  white: pdpSet('white'),
   'filters-3': [['filters-3-square', 'פילטרים להחלפה', 800]],
 };
 const YEAR = { black: ['year-kit-black-square', 'עם ערכת שנה'], white: ['year-kit-white-square', 'עם ערכת שנה'] };
