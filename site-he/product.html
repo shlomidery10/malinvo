@@ -77,12 +77,12 @@
           <input type="hidden" name="id" value="51241994158245" data-variant-id>
           <input type="hidden" name="quantity" value="1" data-qty-input>
           <fieldset class="pdp-step" data-step-color>
-            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">1</span>בחירת צבע: <span class="pdp-step__value" data-color-label>שחור לילה</span></legend>
+            <legend class="pdp-step__label">בחירת צבע: <span class="pdp-step__value" data-color-label>שחור לילה</span></legend>
             <div class="pdp-swatches" role="radiogroup" aria-label="בחירת צבע" data-swatches></div>
           </fieldset>
 
           <fieldset class="pdp-step" data-step-qty hidden>
-            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">2</span>כמה חדרי רחצה יש בבית?</legend>
+            <legend class="pdp-step__label">כמה חדרי רחצה יש בבית?</legend>
             <div data-bundleup-slot></div>
             <template data-pack-imgs></template>
             <div class="pdp-qtys" role="radiogroup" aria-label="מספר ראשי מקלחת" data-qtys></div>
@@ -91,7 +91,7 @@
           <!-- Offer: two choice cards (the head alone / the head + year kit). The head alone is the default;
                the paid add-on is never pre-selected. Prices and the per-filter line are filled from products.js. -->
           <fieldset class="pdp-step" data-step-year>
-            <legend class="pdp-step__label"><span class="pdp-step__num" aria-hidden="true">2</span>בחירת ערכה: <span class="pdp-step__value" data-offer-label>ראש + פילטר</span></legend>
+            <legend class="pdp-step__label">בחירת ערכה: <span class="pdp-step__value" data-offer-label>ראש + פילטר</span></legend>
             <div class="pdp-offer" data-years>
               <label class="pdp-ocard">
                 <input type="radio" name="addon" value="0" checked>
@@ -153,35 +153,7 @@
           </div>
           <!-- Payment trust right under the CTA (owner): lock line + the store's real payment icons (theme-src/snippets/meyli-payment-icons.liquid; the build swaps this marker for it) -->
           <div class="pay-trust" data-pay-trust><p class="pay-trust__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg><span>תשלום מאובטח ומוצפן</span></p><ul class="pay-trust__icons" role="list" aria-label="אמצעי תשלום"><li><img class="pay-icon" src="assets/img/pay-visa.webp" alt="Visa" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-mastercard.webp" alt="Mastercard" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-isracard.webp" alt="Isracard" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-applepay.webp" alt="Apple Pay" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-googlepay.webp" alt="Google Pay" width="44" height="28" loading="lazy" decoding="async"></li></ul></div>
-          <!-- Four short answers at the moment of the click: the short answer shows without a tap, the row opens for one more line -->
-          <div class="pdp-qa" data-head-only>
-            <p class="pdp-qa__title">רגע לפני שמזמינים</p>
-            <div class="pdp-qa__list">
-              <details name="pdp-qa"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="pdp-qa__q">יתאים למקלחת שלי?</span><span class="pdp-qa__a">כן, לכל מקלחת</span></summary><p>כן, מתאים לכל מקלחת. פשוט מחליפים את הראש הישן, על אותו צינור.</p></details>
-              <details name="pdp-qa"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17v3h3l5.5-5.5a4 4 0 0 0 5-5l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="pdp-qa__q">קשה להתקין?</span><span class="pdp-qa__a">לא. ביד, בלי כלים</span></summary><p>מסובבים את הראש הישן, מבריגים את החדש. בלי כלים ובלי אינסטלטור.</p></details>
-              <details name="pdp-qa"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0c0-3.400 2.500-6.400 5.500-10z"/></svg><span class="pdp-qa__q">הזרם נשאר חזק?</span><span class="pdp-qa__a">כן, זרם מלא</span></summary><p>לא סתם קוראים לו <bdi dir="ltr">MAX</bdi>. זרם מלא ועשיר, עם מים מסוננים.</p></details>
-              <details name="pdp-qa"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8.500l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.500"/></svg><span class="pdp-qa__q">מה בקופסה?</span><span class="pdp-qa__a">ראש מקלחת ופילטר</span></summary><p>ראש מקלחת ופילטר אחד, כבר בתוך הידית. עם ערכת שנה: עוד <bdi>3</bdi> פילטרים, באותה קופסה.</p></details>
-            </div>
-          </div>
           <p class="cutoff" data-cutoff></p>
-          <!-- Trust block (Moldavsky 2:18, 3:26): where the order leaves from, the date it lands, and a human to ask.
-               The date is filled by product.js from the real policy (up to 7 business days, Sun-Thu). -->
-          <div class="pdp-trust" data-perks>
-            <div class="pdp-trust__ship">
-              <p class="pdp-trust__head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><strong>משלוח חינם</strong><span>עם מעקב ב־SMS</span></p>
-              <div class="pdp-route">
-                <span class="pdp-route__line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg></span>
-                <p class="pdp-route__end"><small>יוצא</small><b>מהמלאי שלנו בארץ</b></p>
-                <p class="pdp-route__end pdp-route__end--to"><small>אצלכם</small><b data-ship-eta>תוך <bdi>7</bdi> ימי עסקים</b></p>
-              </div>
-            </div>
-            <div class="pdp-trust__help">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.3z"/></svg>
-              <p class="pdp-trust__q"><strong>שאלה לפני שמזמינים?</strong><span>עונים בימים א׳–ה׳, בין <bdi>9:00</bdi> ל־<bdi>18:00</bdi></span><span class="pdp-trust__open" data-open-now hidden>זמינים עכשיו</span></p>
-              <p class="pdp-trust__acts"><a class="pdp-trust__btn" href="mailto:support.meyli@gmail.com">כתבו לנו</a><a class="pdp-trust__btn" href="#" data-wa hidden target="_blank" rel="noopener">וואטסאפ</a></p>
-              <a class="pdp-trust__mail" href="mailto:support.meyli@gmail.com"><bdi dir="ltr">support.meyli@gmail.com</bdi></a>
-            </div>
-          </div>
           <p class="visually-hidden" role="status" data-pdp-status></p>
         </form>
 
@@ -215,50 +187,8 @@
       </div>
     </section>
 
-    <!-- ================= How it works: three clips; drop them into assets/videos/ ================= -->
-    <section class="pdp-sec h-videos" aria-labelledby="videos-title" data-head-only>
-      <h2 class="pdp-h2 pdp-h2--center" id="videos-title">ככה זה נראה בבית שלכם</h2>
-      <ul class="h-videos__grid">
-        <li class="h-videos__item" data-reveal>
-          <figure class="h-videos__figure">
-            <div class="h-videos__frame">
-              <video controls playsinline muted preload="none" poster="assets/img/pdp-install-video.webp" aria-label="סרטון: התקנת ראש המקלחת על הצינור" src="assets/img/pdp-install-video.mp4"></video>
-            </div>
-            <figcaption class="h-videos__cap">
-              <h3 class="h-videos__title">התקנה בדקה, בלי כלים</h3>
-              <p class="h-videos__text">מבריגים ביד לצינור הקיים ותולים על המתלה.</p>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="h-videos__item" data-reveal>
-          <figure class="h-videos__figure">
-            <div class="h-videos__frame">
-              <video controls playsinline muted loop preload="none" poster="assets/img/pdp-usage-video.webp" aria-label="סרטון: המים זורמים מראש המקלחת" src="assets/img/pdp-usage-video.mp4"></video>
-            </div>
-            <figcaption class="h-videos__cap">
-              <h3 class="h-videos__title">מקלחת עם מים מסוננים</h3>
-              <p class="h-videos__text">זרם מלא ואחיד, וכל טיפה עוברת קודם דרך הפילטר.</p>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="h-videos__item" data-reveal>
-          <figure class="h-videos__figure">
-            <div class="h-videos__frame">
-              <!-- OWNER-TODO: placeholder, third-party footage with no licence (imagery/01-source-assets INDEX: "do not publish"). Replace with our own clip before the page goes live. -->
-              <video controls playsinline muted preload="none" poster="assets/img/pdp-filter-change-video.webp" aria-label="סרטון: החלפת הפילטר" src="assets/img/pdp-filter-change-video.mp4"></video>
-            </div>
-            <figcaption class="h-videos__cap">
-              <h3 class="h-videos__title">החלפת פילטר בלי כלים</h3>
-              <p class="h-videos__text">פותחים את הידית, מחליפים וסוגרים.</p>
-            </figcaption>
-          </figure>
-        </li>
-      </ul>
-      <p class="pdp-buynow"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr" data-price-total>₪349</bdi></a></p>
-    </section>
-
-    <!-- ================= Proof: problem, mechanism, used filter, comparison, box (research/pdp-rebuild/build/proof-sections.html) ================= -->
-    <section class="pdp-sec pf-mech" aria-labelledby="pf-mech-title" data-head-only>
+    <!-- ================= Mechanism: first thing after the buy box (owner) ================= -->
+    <section class="pdp-sec pf-mech" id="mechanism" aria-labelledby="pf-mech-title" data-head-only>
       <div class="pf-in pf-split pf-split--flip">
         <div class="pf-split__head">
           <h2 class="pdp-h2" id="pf-mech-title">כל טיפה עוברת קודם דרך הידית</h2>
@@ -286,15 +216,8 @@
         </div>
       </div>
     </section>
-    <section class="pdp-sec pf-used" aria-labelledby="pf-used-title" data-head-only>
-      <div class="pf-used__in">
-        <h2 class="pdp-h2 pdp-h2--center" id="pf-used-title">פילטר חדש, ופילטר אחרי כמה חודשים במקלחת</h2>
-        <figure class="pf-used__fig">
-          <img src="assets/img/pdp-filter-used-vs-new.webp" alt="פילטר חדש ונקי מעל פילטר משומש שהפך חום" width="1200" height="1200" loading="lazy" decoding="async">
-        </figure>
-        <p class="pf-used__text">מה שנשאר בפילטר, לא הגיע אליכם.</p>
-      </div>
-    </section>
+
+    <!-- ================= Comparison: right after the mechanism (owner) ================= -->
     <section class="pdp-sec pf-band pf-cmp" aria-labelledby="pf-cmp-title" data-head-only>
       <div class="pf-in">
         <div class="pf-center">
@@ -355,33 +278,59 @@
         </div>
       </div>
     </section>
-    <!-- ================= 30-day guarantee (large) ================= -->
-    <section class="pdp-sec pf-band pf-guar" aria-labelledby="pf-guar-title" data-head-only>
-      <div class="pf-in">
-        <div class="pf-guar__stage">
-          <picture class="pf-guar__pic">
-            <source media="(min-width: 900px)" srcset="assets/img/pdp-guarantee-wide-black.webp" width="1600" height="893">
-            <img src="assets/img/pdp-guarantee-tall-black.webp" alt="MEYLI MAX בשחור על מדף אבן, לידו מדליון זהב עם המספר 30" width="959" height="1200" loading="lazy" decoding="async" data-device-img="black">
-          </picture>
-          <picture class="pf-guar__pic">
-            <source media="(min-width: 900px)" srcset="assets/img/pdp-guarantee-wide-white.webp" width="1600" height="893">
-            <img src="assets/img/pdp-guarantee-tall-white.webp" alt="MEYLI MAX בלבן על מדף אבן, לידו מדליון זהב עם המספר 30" width="959" height="1200" loading="lazy" decoding="async" data-device-img="white" hidden>
-          </picture>
-          <div class="pf-guar__card" data-reveal>
-            <h2 class="pdp-h2" id="pf-guar-title">תתקלחו איתו חודש. ואז תחליטו.</h2>
-            <p class="pf-guar__text">קשה לדעת מתמונה איך מרגישה מקלחת. לכן יש לכם <strong><bdi>30</bdi> יום בבית</strong>, גם אחרי שהתקנתם והשתמשתם.</p>
-            <ol class="pf-guar__steps">
-              <li><strong>מתקינים ומתקלחים</strong><span><bdi>30</bdi> יום, במקלחת שלכם.</span></li>
-              <li><strong>לא בשבילכם? כותבים לנו</strong><span>במייל, עם מספר ההזמנה.</span></li>
-              <li><strong>הכסף חוזר</strong><span>תוך <bdi>14</bdi> יום, לאמצעי התשלום ששילמתם בו.</span></li>
-            </ol>
-            <p class="pdp-buynow pf-guar__cta"><a class="btn btn--primary btn--lg" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr" data-price-total>₪349</bdi></a></p>
-            <p class="pf-guar__fine">אם הראש פשוט לא מתאים לכם, משלוח ההחזרה עליכם. פילטרים נוספים אינם ניתנים להחזרה. <a href="policies.html#returns">כל התנאים</a></p>
-          </div>
-        </div>
-      </div>
+
+    <!-- ================= How it works: three clips; drop them into assets/videos/ ================= -->
+    <section class="pdp-sec h-videos" aria-labelledby="videos-title" data-head-only>
+      <h2 class="pdp-h2 pdp-h2--center" id="videos-title">ככה זה נראה בבית שלכם</h2>
+      <ul class="h-videos__grid">
+        <li class="h-videos__item" data-reveal>
+          <figure class="h-videos__figure">
+            <div class="h-videos__frame">
+              <video controls playsinline muted preload="none" poster="assets/img/pdp-install-video.webp" aria-label="סרטון: התקנת ראש המקלחת על הצינור" src="assets/img/pdp-install-video.mp4"></video>
+            </div>
+            <figcaption class="h-videos__cap">
+              <h3 class="h-videos__title">התקנה בדקה, בלי כלים</h3>
+              <p class="h-videos__text">מבריגים ביד לצינור הקיים ותולים על המתלה.</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="h-videos__item" data-reveal>
+          <figure class="h-videos__figure">
+            <div class="h-videos__frame">
+              <video controls playsinline muted loop preload="none" poster="assets/img/pdp-usage-video.webp" aria-label="סרטון: המים זורמים מראש המקלחת" src="assets/img/pdp-usage-video.mp4"></video>
+            </div>
+            <figcaption class="h-videos__cap">
+              <h3 class="h-videos__title">מקלחת עם מים מסוננים</h3>
+              <p class="h-videos__text">זרם מלא ואחיד, וכל טיפה עוברת קודם דרך הפילטר.</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="h-videos__item" data-reveal>
+          <figure class="h-videos__figure">
+            <div class="h-videos__frame">
+              <!-- OWNER-TODO: placeholder, third-party footage with no licence (imagery/01-source-assets INDEX: "do not publish"). Replace with our own clip before the page goes live. -->
+              <video controls playsinline muted preload="none" poster="assets/img/pdp-filter-change-video.webp" aria-label="סרטון: החלפת הפילטר" src="assets/img/pdp-filter-change-video.mp4"></video>
+            </div>
+            <figcaption class="h-videos__cap">
+              <h3 class="h-videos__title">החלפת פילטר בלי כלים</h3>
+              <p class="h-videos__text">פותחים את הידית, מחליפים וסוגרים.</p>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+      <p class="pdp-buynow"><a class="btn btn--primary" href="#pdp-buy" data-buynow>לרכישה עכשיו · <bdi dir="ltr" data-price-total>₪349</bdi></a></p>
     </section>
 
+    <!-- ================= Proof: problem, mechanism, used filter, comparison, box (research/pdp-rebuild/build/proof-sections.html) ================= -->
+    <section class="pdp-sec pf-used" aria-labelledby="pf-used-title" data-head-only>
+      <div class="pf-used__in">
+        <h2 class="pdp-h2 pdp-h2--center" id="pf-used-title">פילטר חדש, ופילטר אחרי כמה חודשים במקלחת</h2>
+        <figure class="pf-used__fig">
+          <img src="assets/img/pdp-filter-used-vs-new.webp" alt="פילטר חדש ונקי מעל פילטר משומש שהפך חום" width="1200" height="1200" loading="lazy" decoding="async">
+        </figure>
+        <p class="pf-used__text">מה שנשאר בפילטר, לא הגיע אליכם.</p>
+      </div>
+    </section>
     <!-- ================= FAQ (Moldavsky 1:18: 6-8 questions that answer fears, none that plant doubt) ================= -->
     <section class="pdp-sec" aria-labelledby="faq-title" data-head-only>
       <h2 class="pdp-h2 pdp-h2--center" id="faq-title">שאלות נפוצות</h2>
@@ -392,7 +341,7 @@
         <details><summary><span>הזרם נשאר חזק?</span></summary><div class="pdp-acc__body"><p>לא סתם קוראים לו <bdi dir="ltr">MAX</bdi>. זרם מלא ועשיר, עם מים מסוננים. חוויית ספא, בבית שלכם.</p></div></details>
         <details><summary><span>מתי מחליפים פילטר, ואיך?</span></summary><div class="pdp-acc__body"><p>כשהפילטר מלא, בערך כל שלושה חודשים. זה משתנה לפי כמות המקלחות אצלכם. פותחים, מוציאים את הישן, מכניסים חדש.</p></div></details>
         <details><summary><span>איך עובד ה־30 יום לנסות?</span></summary><div class="pdp-acc__body"><p>מזמינים, מתקינים ומתקלחים <bdi>30</bdi> יום בבית. לא מרגישים הבדל? כותבים לנו למייל עם מספר ההזמנה, מחזירים את הראש, והכסף חוזר לאמצעי התשלום תוך <bdi>14</bdi> יום. <a href="policies.html#returns">כל התנאים</a>.</p></div></details>
-        <details><summary><span>מה ההבדל בין <bdi dir="ltr">MEYLI</bdi> לראש זול מהאינטרנט?</span></summary><div class="pdp-acc__body"><p>המשלוח יוצא מהמחסן שלנו באשדוד ומגיע תוך <bdi>7</bdi> ימי עסקים, יש <bdi>30</bdi> יום לנסות בבית, השירות בעברית, ופילטרים להחלפה מזמינים אצלנו באתר.</p></div></details>
+        <details><summary><span>מה בקופסה?</span></summary><div class="pdp-acc__body"><p>ראש מקלחת ופילטר אחד, כבר בתוך הידית. עם ערכת שנה: עוד <bdi>3</bdi> פילטרים, באותה קופסה.</p></div></details>
         <details><summary><span>כמה זמן לוקח המשלוח?</span></summary><div class="pdp-acc__body"><p>משלוח חינם עד הבית, מהמחסן שלנו באשדוד, תוך <bdi>7</bdi> ימי עסקים לכל היותר. קישור למעקב נשלח אליכם ב־SMS.</p></div></details>
       </div>
       <p class="pdp-faq__more"><a class="btn btn--primary btn--sm" href="faq.html">לכל השאלות</a></p>

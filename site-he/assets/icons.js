@@ -13,11 +13,11 @@ const svg = (body, extra = "") =>
   `<svg class="icon${extra ? " " + extra : ""}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
 
 const PATHS = {
-  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>',
-  user: '<circle cx="12" cy="8.5" r="3.75"/><path d="M4.75 20c.9-3.6 3.75-5.5 7.25-5.5s6.35 1.9 7.25 5.5"/>',
-  bag: '<path d="M5.5 8.5h13l-1 11.25a1 1 0 0 1-1 .9h-9a1 1 0 0 1-1-.9z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.25"/><path d="m20 20-5.05-5.05"/>',
+  user: '<circle cx="12" cy="7.75" r="3.75"/><path d="M5.5 20.5v-.75a6.5 6.5 0 0 1 13 0v.75"/>',
+  bag: '<rect x="5.25" y="8" width="13.5" height="12.5" rx="3.25"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
-  menu: '<path d="M4 7.5h16M4 12h16M4 16.5h16"/>',
+  menu: '<path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/>',
   chevron: '<path d="m6.5 9.5 5.5 5.5 5.5-5.5"/>',
   chevronUp: '<path d="m6.5 14.5 5.5-5.5 5.5 5.5"/>',
   plus: '<path d="M12 5.5v13M5.5 12h13"/>',
@@ -40,7 +40,7 @@ const PATHS = {
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>',
   chat: '<path d="M12 4.5c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.4A6.6 6.6 0 0 1 3.5 11.5c0-3.9 3.8-7 8.5-7z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.25"/>',
   sparkSearch: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m19 19-4.1-4.1"/><path d="M10.5 8v5M8 10.5h5"/>',
-  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/>',
+  globe: '<circle cx="12" cy="12" r="8.75"/><ellipse cx="12" cy="12" rx="4" ry="8.75"/><path d="M12 3.25v17.5M3.25 12h17.5M4.75 7.5h14.5M4.75 16.5h14.5"/>',
   repeat: '<path d="M4.5 11V9.5a3 3 0 0 1 3-3h11"/><path d="m15.5 3.5 3 3-3 3"/><path d="M19.5 13v1.5a3 3 0 0 1-3 3h-11"/><path d="m8.5 20.5-3-3 3-3"/>',
   play:'<path d="M8 5.5v13l10.5-6.5z"/>',
   pause: '<path d="M8.5 5.5v13M15.5 5.5v13"/>',

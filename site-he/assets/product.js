@@ -4,7 +4,6 @@ import { PRODUCTS, COLORS, SINGLE_PRICE, HEAD_WAS, BEST_VALUE, ADDONS, KITS, pri
 import { initGallery, gallerySet } from './product-gallery.js';
 import { initSections } from './product-sections.js';
 import { renderReviews } from './reviews.js';
-import { SHIP_DAYS, HOLIDAYS } from './cutoff.js';
 import './ab-cta.js';
 import { mountNotify, notifyFormHtml } from './notify.js';
 /* Namespace imports: SHOPIFY_IDS / isShopify are added by the foundation agent. Reading them off the
@@ -226,8 +225,6 @@ function render() {
   ['[data-step-color]', '[data-step-year]'].forEach((s) => { $(s).hidden = mode !== 'offer'; });
   $('[data-step-qty]').hidden = true; // quantity cards removed for now (owner)
   $('[data-step-kit]').hidden = !(simple && simple.id === 'filters-3');
-  $('[data-perks]').hidden = mode === 'soon';
-  renderShipping();
   $('[data-float]').dataset.disabled = mode === 'soon' ? 'true' : 'false';
 
   if (mode === 'offer') {
@@ -299,30 +296,6 @@ function perLine(n) {
   return `${unit} ליחידה`;
 }
 
-/* Trust block under the CTA. The delivery date is the shipping policy said as a date: up to 7 business days
-   (Sun-Thu, minus HOLIDAYS in cutoff.js) from today in Israel. Never shows stock levels (owner rule).
-   "Available now" follows the published service hours: Sun-Thu 9:00-18:00, Israel time. */
-const SHIP_MAX_DAYS = 7;
-const SERVICE_HOURS = [9, 18];
-const IL_DAY_NAMES = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
-const IL_FMT = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit' });
-function israelNow() {
-  const p = {};
-  for (const { type, value } of IL_FMT.formatToParts(new Date())) p[type] = value;
-  return { day: new Date(Date.UTC(+p.year, +p.month - 1, +p.day)), hour: +p.hour % 24 };
-}
-const isShipDay = (d) => SHIP_DAYS.includes(d.getUTCDay()) && !HOLIDAYS.includes(d.toISOString().slice(0, 10));
-function shipEtaHtml() {
-  const d = israelNow().day;
-  for (let left = SHIP_MAX_DAYS; left > 0;) { d.setUTCDate(d.getUTCDate() + 1); if (isShipDay(d)) left--; }
-  return `עד יום ${IL_DAY_NAMES[d.getUTCDay()]}, <bdi dir="ltr">${d.getUTCDate()}.${d.getUTCMonth() + 1}</bdi>`;
-}
-function renderShipping() {
-  const eta = $('[data-ship-eta]');
-  if (eta && !eta.dataset.ready) { eta.dataset.ready = '1'; eta.innerHTML = shipEtaHtml(); }
-  const open = $('[data-open-now]');
-  if (open) { const { day, hour } = israelNow(); open.hidden = !(isShipDay(day) && hour >= SERVICE_HOURS[0] && hour < SERVICE_HOURS[1]); }
-}
 function simplePrice(p) { return p.id === 'filters-3' ? getKit(state.kit).price : p.price; }
 
 function setVariantInput(id, qty) {
@@ -540,8 +513,6 @@ form.addEventListener('change', (e) => {
   }
   if (name === 'kit') state.kit = value === '6' ? 6 : 3;
   if (!chosen) { chosen = true; setFloatLabel(); }
-  // the step's number turns into a check once the shopper has chosen there
-  e.target.closest?.('.pdp-step')?.classList.add('is-done');
   render(); syncUrl();
 });
 form.addEventListener('submit', (e) => { e.preventDefault(); addToCart($('[data-add-main]')); });
@@ -759,3 +730,11 @@ watchBundleUp();
 watchReviews();
 renderReviews(document.querySelector('[data-reviews]'), { headingId: 'reviews-title', heading: '1,278 בתים כבר עברו למקלחת מסוננת' });
 initSections({ products: PRODUCTS, colors: COLORS, fmt, fromPrice: SINGLE_PRICE.base });
+
+/* Arriving from the home hero (#mechanism): the page above settles after the browser's own jump
+   (gallery, buy box), so land on the section once more when everything has loaded. */
+if (location.hash === '#mechanism') {
+  const land = () => document.getElementById('mechanism')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  requestAnimationFrame(land);
+  window.addEventListener('load', land, { once: true });
+}

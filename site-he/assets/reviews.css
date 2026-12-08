@@ -1,7 +1,7 @@
 /* ==========================================================================
    Customer reviews section, rendered by assets/reviews.js (renderReviews).
    Mobile first, RTL. Header with the average -> 9:16 video strip -> photo
-   masonry -> text cards. Dialogs: photo review bottom sheet, video viewer.
+   carousel (photo + caption). Dialog: video viewer.
    Palette follows tokens.css (ink, paper, line); stars are gold.
    ========================================================================== */
 .rv {
@@ -111,54 +111,37 @@
 .rv .rv__vopen { position: absolute; inset: 0; z-index: 1; inline-size: 100%; block-size: 100%; border-radius: inherit; }
 .rv .rv__vopen:focus-visible { outline-offset: -3px; outline-color: #fff; }
 
-/* ---------------- 3. photo masonry ---------------- */
-/* Topic tabs above the photos: quiet pills on a hairline, the pressed one filled ink */
-.rv .rv__tabs-h { margin: 0 0 12px; text-align: center; font-size: 15px; font-weight: 500; color: var(--c-ink-2, #4f4d49); }
-.rv__tabs {
-  display: flex; justify-content: safe center; gap: 8px; margin-block-end: 20px; padding-block: 2px;
-  margin-inline: calc(var(--rv-gutter) * -1); padding-inline: var(--rv-gutter); scroll-padding-inline: var(--rv-gutter);
-  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
-}
-.rv__tabs::-webkit-scrollbar { display: none; }
-.rv .rv__tab {
-  flex: none; min-block-size: 44px; padding-inline: 18px; border: 1px solid var(--rv-line); border-radius: 999px;
-  background: #fff; font: inherit; font-size: 15px; font-weight: 500; color: var(--rv-ink); cursor: pointer; white-space: nowrap;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms var(--rv-ease);
-}
-.rv .rv__tab[aria-pressed="true"] { background: var(--rv-ink); border-color: var(--rv-ink); color: #fff; }
-.rv .rv__tab:active { transform: scale(.97); }
+/* ---------------- 3. photo carousel ---------------- */
+/* One row that swipes. Phone: one card centred, the next one peeking in. Wider: several cards. */
 .rv__sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.rv__pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rv-gap); }
-.rv__ptile[hidden] { display: none; }
-.rv__ptile { min-inline-size: 0; }
-.rv .rv__pbtn {
-  position: relative; display: block; inline-size: 100%; aspect-ratio: 4 / 5;
-  border-radius: var(--rv-r); overflow: hidden; background: var(--rv-paper); isolation: isolate;
-  text-align: start;
+.rv .rv__crow {
+  --rv-card: min(78vw, 340px);
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-inline: calc(var(--rv-gutter) * -1);
+  padding-inline: var(--rv-gutter); scroll-padding-inline: var(--rv-gutter);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
 }
+.rv__crow::-webkit-scrollbar { display: none; }
+.rv__crow:focus-visible { outline-offset: 6px; }
+.rv__cslide { flex: 0 0 var(--rv-card); min-inline-size: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.rv .rv__card { margin: 0; display: grid; gap: 14px; }
+.rv__cph { position: relative; aspect-ratio: 3 / 4; border-radius: var(--rv-r); overflow: hidden; background: var(--rv-paper); }
 .rv__pimg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; display: block; }
-.rv .rv__pbtn::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgb(0 0 0 / .7) 0%, rgb(0 0 0 / .3) 30%, rgb(0 0 0 / 0) 55%);
-}
-.rv__pcap { position: absolute; z-index: 1; inset-inline: 12px; inset-block-end: 12px; display: grid; gap: 6px; color: #fff; }
-.rv__pq {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-  font-size: 13px; line-height: 1.4; text-shadow: 0 1px 2px rgb(0 0 0 / .3);
-}
-.rv__pnm { font-size: 12px; font-weight: 600; line-height: 1.2; opacity: .9; }
+.rv__ccap { display: grid; gap: 8px; padding-inline: 2px; }
+.rv .rv__cq { font-size: 16px; line-height: 1.55; color: var(--rv-ink); overflow-wrap: anywhere; text-wrap: pretty; }
+.rv__ccap .rv__who { font-size: 14px; color: var(--c-ink-2, #4f4d49); }
 
-/* A topic tab is pressed: each matching review becomes one wide card, photo beside the full text */
-.rv__pgrid.is-topic { grid-template-columns: minmax(0, 1fr); max-inline-size: 720px; margin-inline: auto; gap: 12px; }
-.rv__pgrid.is-topic .rv__ptile:not([hidden]) {
-  display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); align-items: stretch;
-  border-radius: var(--rv-r); overflow: hidden; background: var(--rv-paper);
+.rv__cnav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-block-start: 20px; }
+.rv .rv__cbtn {
+  display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 1px solid var(--rv-line); border-radius: 50%;
+  background: #fff; color: var(--rv-ink);
+  transition: border-color 160ms ease, opacity 160ms ease, transform 160ms var(--rv-ease);
 }
-.rv__pgrid.is-topic .rv__pbtn { block-size: 100%; min-block-size: 190px; aspect-ratio: auto; border-radius: 0; }
-.rv__pgrid.is-topic .rv__pbtn::after, .rv__pgrid.is-topic .rv__pcap { display: none; }
-.rv__pfull { display: grid; align-content: center; gap: 12px; padding: 20px 18px; min-inline-size: 0; }
-.rv .rv__pfq { font-size: 16px; line-height: 1.55; color: var(--rv-ink); overflow-wrap: anywhere; text-wrap: pretty; }
-.rv__pfull .rv__who { font-size: 14px; color: var(--c-ink-2, #4f4d49); }
+.rv .rv__cbtn svg { inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rv .rv__cbtn:active { transform: scale(.94); }
+.rv .rv__cbtn:disabled { opacity: .35; cursor: default; transform: none; }
+.rv .rv__cpos { min-inline-size: 3.5em; text-align: center; font-size: 14px; color: var(--c-ink-2, #4f4d49); font-variant-numeric: lining-nums tabular-nums; direction: ltr; }
 
 /* ---------------- 4. text cards ---------------- */
 .rv__tgrid { display: grid; gap: 10px; }
@@ -170,14 +153,6 @@
 .rv__city { color: var(--rv-muted); }
 .rv__city::before { content: "·"; margin-inline-end: 8px; }
 .rv__tt { font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; max-inline-size: 65ch; }
-
-.rv__morewrap { display: flex; justify-content: center; margin-block-start: 20px; }
-.rv .rv__more {
-  min-block-size: 48px; padding-inline: 28px; border: 1px solid var(--rv-ink); border-radius: 999px;
-  font-size: 15px; font-weight: 500; color: var(--rv-ink); background: #fff;
-  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--rv-ease);
-}
-.rv .rv__more:active { transform: scale(.97); }
 
 /* ---------------- photo review: bottom sheet (phone) / centered panel (wide) ---------------- */
 .rv__sheet {
@@ -247,7 +222,7 @@
 /* ---------------- hover (fine pointers only) ---------------- */
 @media (hover: hover) and (pointer: fine) {
   .rv .rv__chip:hover { border-color: var(--rv-ink); }
-  .rv .rv__more:hover { background: var(--rv-ink); color: #fff; }
+  .rv .rv__cbtn:not(:disabled):hover { border-color: var(--rv-ink); }
   .rv .rv__x:hover, .rv .rv__vbtn:hover { background: rgb(0 0 0 / .75); }
   .rv .rv__vnav:hover { background: rgb(255 255 255 / .28); }
 }
@@ -260,12 +235,10 @@
   .rv__block + .rv__block { margin-block-start: 40px; }
   .rv__vrow { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; gap: 12px; }
   .rv__vcard { flex-basis: 200px; }
-  .rv__pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .rv__tabs { margin-inline: 0; padding-inline: 0; margin-block-end: 28px; }
-  .rv__pgrid.is-topic .rv__ptile:not([hidden]) { grid-template-columns: 300px minmax(0, 1fr); }
-  .rv__pgrid.is-topic .rv__pbtn { min-block-size: 360px; }
-  .rv__pfull { padding: 40px; gap: 16px; }
-  .rv .rv__pfq { font-size: 20px; line-height: 1.5; }
+  .rv .rv__crow { --rv-card: calc((100% - 32px) / 3); gap: 16px; margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
+  .rv__cslide { scroll-snap-stop: normal; }
+  .rv .rv__cpos { display: none; }
+  .rv__cnav { gap: 12px; margin-block-start: 28px; }
   .rv__tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .rv__tin { padding: 24px; }
   .rv__sheet { inset: 0; inline-size: min(860px, 100vw - 64px); margin: auto; }
@@ -277,24 +250,19 @@
   .rv__vinfo { padding-inline: 32px; }
 }
 @media (min-width: 1024px) {
-  .rv__pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .rv__pgrid.is-topic { grid-template-columns: minmax(0, 1fr); }
+  .rv .rv__crow { --rv-card: calc((100% - 48px) / 4); }
   .rv__tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rv__vcard { flex-basis: 220px; }
 }
 
 /* ---------------- motion (only when the visitor allows it) ---------------- */
 @media (prefers-reduced-motion: no-preference) {
-  .rv .rv__pimg { opacity: 0; transition: opacity 400ms ease, transform 600ms var(--rv-ease); }
-  .rv .rv__pbtn.is-loaded .rv__pimg { opacity: 1; }
-  .rv .rv__pbtn:active { transform: scale(.985); transition: transform 160ms var(--rv-ease); }
+  .rv .rv__pimg { opacity: 0; transition: opacity 400ms ease; }
+  .rv .rv__cph.is-loaded .rv__pimg { opacity: 1; }
   .rv .is-new { animation: rv-in 520ms var(--rv-ease) both; }
   .rv__sheet[open] .rv__sbox { animation: rv-up 380ms var(--rv-ease); }
   .rv__sheet[open]::backdrop, .rv__viewer[open] { animation: rv-fade 240ms ease; }
   @media (min-width: 750px) { .rv__sheet[open] .rv__sbox { animation: rv-pop 300ms var(--rv-ease); } }
-  @media (hover: hover) and (pointer: fine) {
-    .rv .rv__pbtn:hover .rv__pimg { transform: scale(1.04); }
-  }
 }
 @keyframes rv-in { from { opacity: 0; transform: translateY(12px); } }
 @keyframes rv-up { from { transform: translateY(100%); } }
@@ -305,9 +273,9 @@
 .mrv-host { display: block; padding-block-end: var(--section-y, 64px); }
 .mrv-host--flush { padding-block-end: 0; }
 /* Reserve the rendered height before the module runs (no layout shift). */
-.mrv-host:empty { min-block-size: calc(1580px + var(--section-y, 64px)); }
-.mrv-host--flush:empty { min-block-size: 1580px; }
+.mrv-host:empty { min-block-size: calc(760px + var(--section-y, 64px)); }
+.mrv-host--flush:empty { min-block-size: 760px; }
 @media (min-width: 750px) {
-  .mrv-host:empty { min-block-size: calc(1150px + var(--section-y, 64px)); }
-  .mrv-host--flush:empty { min-block-size: 1150px; }
+  .mrv-host:empty { min-block-size: calc(720px + var(--section-y, 64px)); }
+  .mrv-host--flush:empty { min-block-size: 720px; }
 }

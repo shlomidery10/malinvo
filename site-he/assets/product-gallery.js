@@ -15,19 +15,16 @@ const HEAD_PHOTOS = true;
 
 /* Real photo sets: [file in assets/img (without .webp), view label, size]. Views without a photo are skipped.
    Owner-approved gallery, 2026-12-06 (research/pdp-rebuild/images/approved/).
-   Slot 2: real footage of the head running (owner's own video, black only). An entry with
-   { video: true } plays assets/img/<file>.mp4 muted on loop, with <file>.webp as poster and thumb. */
-const WATER = { black: ['pdp-water-black', 'הזרם מכל הטבעת', 1080, { video: true }] };
+   Owner, 2026-12-08: a photo that already appears further down the page is not repeated here
+   (filter in the handle, used vs new filter, comparison with a regular head), and the running-water
+   video is out of the gallery. An entry with { video: true } would play assets/img/<file>.mp4. */
 const pdpSet = (c) => [
   [`pdp-hero-${c}`, 'הראש והפילטר'],
-  ...(WATER[c] ? [WATER[c]] : []),
   [`pdp-underwater-${c}`, 'עיצוב'],
   [`pdp-ring-macro-${c}`, 'הטבעת מקרוב'],
-  [`pdp-filter-in-handle-${c}`, 'הפילטר בתוך הידית'],
-  ['pdp-filter-used-vs-new', 'פילטר חדש ופילטר אחרי שימוש'],
-  [`pdp-comparison-${c}`, 'לעומת ראש מקלחת רגיל'],
   [`pdp-year-kit-${c}`, 'ערכת שנה: עוד 3 פילטרים'],
-  [`pdp-review-card-${c}`, 'מה הלקוחות אומרים'],
+  // the review card shows the black head (and its quote is about the black one), so black only
+  ...(c === 'black' ? [[`pdp-review-card-${c}`, 'מה הלקוחות אומרים']] : []),
 ];
 const SETS = {
   black: pdpSet('black'),

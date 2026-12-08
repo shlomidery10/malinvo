@@ -1,177 +1,149 @@
 /* ==========================================================================
-   Home page. Owned by: home agent. Logical properties only (RTL first).
-   Order: hero -> trust bar -> what it does -> how it works -> final action.
+   Home page. Logical properties only (RTL first). Reads tokens.css; adds no token.
+   One job: lead to the product page. Six short sections:
+   hero -> proof line -> the two colours -> filter in the handle -> reviews -> the promise.
+   Rules of this page: no text on a photo and no scrim; white throughout, with the paper
+   band on the closing promise alone; hairlines in place of boxes and icons; one ink pill
+   per screen; motion only in the hero entrance.
    ========================================================================== */
 
-
-/* Every section sits on the same line as .container (base.css) and the header:
-   one content edge per page (docs/design/02-ui-polish.md #6). */
-.h-trust, .h-values, .h-how, .h-close {
+.h-hero, .h-proof, .h-colors, .h-mech, .h-reviews, .h-close__in {
   inline-size: 100%; max-inline-size: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto; padding-inline: var(--gutter);
 }
+.h-colors, .h-mech, .h-reviews { padding-block-start: var(--section-y); }
 
+/* ---------- Shared type ---------- */
 .h-title {
   margin: 0; text-align: center; font-weight: var(--fw-heading);
   font-size: var(--fs-h2); line-height: 1.15; color: var(--c-ink); text-wrap: balance;
 }
-
-/* ---------- Buttons: the .btn--lg member of the one button family (base.css) ----------
-   Same size (52px), same hover (colour plus a 1px lift), same press (.97). */
-.h-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
-  min-block-size: 52px; padding: 0 var(--s-6); border-radius: var(--r-pill);
-  font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.2; text-decoration: none; white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-press) var(--ease-out);
+.h-title--start { text-align: start; }
+.h-head { display: grid; justify-items: center; gap: var(--s-3); margin-block-end: var(--s-6); text-align: center; }
+.h-sub { margin: 0; max-inline-size: 34em; font-size: var(--fs-md); line-height: 1.55; color: var(--c-ink-2); text-wrap: pretty; }
+.h-center { margin: var(--s-6) 0 0; text-align: center; }
+/* Secondary action: underlined ink text, never a second pill on the screen */
+.h-link {
+  display: inline-block; padding-block: 10px; font-size: var(--fs-md); font-weight: var(--fw-med); color: var(--c-ink);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  transition: text-decoration-color var(--t-fast) ease;
 }
-.h-btn:active { transform: scale(.97); transition-duration: 60ms; }
-.h-btn:focus-visible { outline-offset: 3px; }
-.h-btn--dark { background: var(--c-ink); color: #fff; }
-.h-btn--light { background: #fff; color: var(--c-ink); }
-@media (hover: hover) and (pointer: fine) {
-  .h-btn--dark:hover { background: var(--c-ink-hover); }
-  .h-btn--light:hover { background: var(--c-paper); }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .h-btn:hover:not(:active) { transform: translateY(-1px); }
-}
+@media (hover: hover) and (pointer: fine) { .h-link:hover { text-decoration-color: transparent; } }
+/* One-line statements between hairlines: the typographic replacement for an icon grid */
+.h-facts { list-style: none; margin: 0; padding: 0; border-block-end: 1px solid var(--c-line); }
+.h-facts li { padding-block: var(--s-4); border-block-start: 1px solid var(--c-line); font-size: var(--fs-lg); line-height: 1.4; color: var(--c-ink); text-wrap: pretty; }
+.h-facts--sm li { padding-block: var(--s-3); font-size: var(--fs-md); color: var(--c-ink-2); }
 
 /* ---------- 1. Hero ---------- */
-.h-hero { padding-inline: var(--gutter); } /* full-bleed frame on the page edge */
-.h-hero__card {
-  position: relative; overflow: hidden; isolation: isolate;
-  display: flex; align-items: flex-end;
-  border-radius: var(--r-md); background: var(--c-dark);
-  min-block-size: clamp(520px, calc(100svh - var(--announce-h) - var(--header-h) - 20px), 720px);
+/* One job: send the visitor to the product page. One question; the whole block is the link. */
+.h-hero { padding-block-start: var(--s-3); }
+.h-open { display: grid; gap: var(--s-5); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.h-open:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 4px; border-radius: var(--r-md); }
+.h-hero__media {
+  position: relative; display: block; overflow: hidden; border-radius: var(--r-md); background: var(--c-paper);
+  /* as tall as the screen allows while the question and the button stay on the first screen */
+  block-size: clamp(260px, calc(100svh - var(--announce-h) - var(--header-h) - 190px), calc((100vw - var(--gutter) * 2) * 1.06));
 }
-.h-hero__media.ph { position: absolute; inset: 0; block-size: 100%; aspect-ratio: auto; --ph-radius: 0; z-index: -1; }
-.h-hero__media .ph__img { object-position: 50% 30%; }
-.h-hero__media::after { /* legibility scrim under the text */
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgb(14 13 12 / .78) 0%, rgb(14 13 12 / .5) 38%, transparent 66%);
+/* The open-handle photo, held in close-up on the closed head. --z is the zoom, the origin is the ring.
+   closed -> teased (the filter peeks in at the corner) -> open (the whole photo). Transform only. */
+.h-open__layer {
+  position: absolute; inset: 0; display: block;
+  transform-origin: 8% 12%; transform: scale(var(--z, 1.95));
+  transition: transform 900ms var(--ease-in-out);
 }
-.h-hero__content {
-  display: flex; flex-direction: column; align-items: center; inline-size: 100%; text-align: center;
-  padding: var(--s-5) 20px 24px; color: #fff;
+.h-open__layer img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.h-open.is-teased .h-open__layer { --z: 1.6; }
+.h-open.is-open .h-open__layer { --z: 1; transition-duration: 520ms; view-transition-name: mech-photo; }
+/* Hotspot where the handle leaves the frame: a still dot, three slow rings, then quiet */
+.h-open__dot {
+  position: absolute; inset-block-end: 11%; inset-inline-end: auto; left: 88%;
+  inline-size: 18px; block-size: 18px; margin: -9px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .18), 0 2px 10px rgb(0 0 0 / .28);
+  transition: opacity var(--t-fast) ease;
 }
-.h-hero__title {
-  margin: 0; font-weight: var(--fw-heading); line-height: 1.08; text-wrap: balance;
-  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+.h-open__dot::after { content: ""; position: absolute; inset: -19px; border-radius: 50%; border: 1.5px solid #fff; opacity: 0; }
+.h-open.is-open .h-open__dot { opacity: 0; }
+.h-hero__content { display: grid; justify-items: center; text-align: center; }
+.h-hero__title { display: block; margin: 0; font-size: var(--fs-h1); font-weight: var(--fw-heading); line-height: 1.08; letter-spacing: -.01em; color: var(--c-ink); text-wrap: balance; }
+/* The one emphasised word: the same soft highlighter the product page uses under its hook */
+.h-hero__title mark {
+  padding: 0 .1em; color: inherit;
+  background: linear-gradient(180deg, transparent 62%, color-mix(in srgb, #f5b301 38%, transparent) 62%, color-mix(in srgb, #f5b301 38%, transparent) 92%, transparent 92%);
 }
-.h-hero__text { margin: 12px 0 0; max-inline-size: 34ch; font-size: var(--fs-md); line-height: 1.45; color: rgb(255 255 255 / .9); text-wrap: pretty; }
-.h-hero__price { margin: 16px 0 0; font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.3; }
-.h-hero__price span { display: block; }
-.h-hero__price span + span { margin-block-start: 4px; }
-.h-hero__was { margin-inline-start: 8px; color: rgb(255 255 255 / .7); text-decoration: line-through; font-weight: var(--fw-reg); }
-.h-hero__btn { margin-block-start: 18px; align-self: stretch; }
+.h-hero__btn { inline-size: 100%; margin-block-start: var(--s-4); transition: transform var(--t-press) var(--ease-out); }
+.h-open:active .h-hero__btn { transform: scale(.97); }
 
-/* one entrance on load */
 @media (prefers-reduced-motion: no-preference) {
-  .h-hero__media .ph__img { animation: h-settle 1400ms var(--ease-out) both; }
-  .h-hero__content > * { animation: h-rise 760ms var(--ease-out) both; }
-  .h-hero__content > :nth-child(2) { animation-delay: 80ms; }
-  .h-hero__content > :nth-child(3) { animation-delay: 150ms; }
-  .h-hero__content > :nth-child(4) { animation-delay: 210ms; }
+  .h-open__dot::after { animation: h-ring 1800ms var(--ease-out) 1200ms 3; }
+  .h-hero__content > * { animation: h-rise 700ms var(--ease-out) both; }
+  .h-hero__content > :nth-child(2) { animation-delay: 70ms; }
 }
-@keyframes h-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes h-settle { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
-
-@media (min-width: 990px) {
-  .h-hero__card { align-items: center; min-block-size: 0; block-size: clamp(560px, calc(100svh - var(--announce-h) - var(--header-h) - 24px), 660px); border-radius: var(--r-lg); }
-  .h-hero__media .ph__img { object-position: 50% 50%; }
-  .h-hero__media::after { background: linear-gradient(to left, rgb(14 13 12 / .62) 0%, rgb(14 13 12 / .32) 34%, transparent 58%); }
-  [dir="ltr"] .h-hero__media::after { background: linear-gradient(to right, rgb(14 13 12 / .62) 0%, rgb(14 13 12 / .32) 34%, transparent 58%); }
-  .h-hero__content { inline-size: auto; max-inline-size: 540px; padding: 0 72px; }
-  .h-hero__text { font-size: var(--fs-lg); margin-block-start: 16px; }
-  .h-hero__price { font-size: var(--fs-lg); margin-block-start: 20px; }
-  .h-hero__btn { align-self: flex-start; margin-block-start: 24px; }
-}
-
-/* ---------- 2. Trust bar ---------- */
-.h-trust { padding-block: 20px 0; }
-.h-trust__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.h-trust__item {
-  display: flex; align-items: center; gap: 12px; padding: 14px 16px;
-  border-radius: var(--r-md); background: var(--c-paper); border: 1px solid var(--c-line);
-  font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.35; color: var(--c-ink);
-}
-.h-trust__item svg { flex: none; inline-size: 24px; block-size: 24px; fill: none; stroke: var(--c-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-@media (min-width: 750px) {
-  .h-trust__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-}
-
-/* ---------- 3. What it does ---------- */
-.h-values { padding-block: 28px 0; }
-.h-values__list {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px;
-}
-.h-values__item { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: var(--fs-sm); line-height: 1.35; color: var(--c-ink); }
-.h-values__item svg { inline-size: 30px; block-size: 30px; fill: none; stroke: var(--c-ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-@media (min-width: 990px) {
-  .h-values { padding-block-start: 48px; }
-  .h-values__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-  .h-values__item { flex-direction: row; justify-content: center; gap: 12px; font-size: var(--fs-md); padding-block: 6px; }
-  .h-values__item + .h-values__item { border-inline-start: 1px solid var(--c-line); }
-}
-
-/* ---------- 4. How it works ---------- */
-.h-how { padding-block: 0; }
-.h-how__head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-.h-how__sub { margin: 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); }
-.h-how__steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
-.h-step {
-  display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-areas: "ph title" "ph text";
-  column-gap: 16px; row-gap: 4px; align-content: center; align-items: start;
-}
-.h-step__ph { grid-area: ph; --ar: 1/1; --ph-radius: var(--r-md); align-self: center; }
-.h-step__title { grid-area: title; align-self: end; margin: 0; display: flex; align-items: center; gap: 10px; font-size: var(--fs-lg); font-weight: var(--fw-reg); line-height: 1.25; }
-.h-step__n {
-  display: inline-grid; place-items: center; flex: none; inline-size: 24px; block-size: 24px; border-radius: 50%;
-  border: 1px solid var(--c-ink); font-size: var(--fs-xs); font-weight: var(--fw-med); line-height: 1;
-}
-.h-step__text { grid-area: text; margin: 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); text-wrap: pretty; }
-@media (min-width: 750px) {
-  .h-how__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-block-start: 40px; }
-  .h-step { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ph" "title" "text"; row-gap: 0; align-content: start; }
-  .h-step__ph { --ar: 4/5; }
-  .h-step__title { margin-block-start: 18px; }
-  .h-step__text { margin-block-start: 8px; padding-inline-start: 34px; }
-}
-@media (min-width: 990px) { .h-how__steps { gap: 24px; } .h-step__ph { --ph-radius: var(--r-lg); } }
-
-/* ---------- 2b. Product grid (4 slots; the section stays hidden until products exist) ---------- */
-.h-shop { inline-size: 100%; max-inline-size: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding: 40px var(--gutter) 0; }
-.h-shop__head { display: flex; justify-content: center; margin-block-end: 24px; }
-.h-shop__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.h-shop__slot { min-block-size: 240px; border-radius: var(--r-md); background: var(--c-paper); }
-@media (min-width: 990px) {
-  .h-shop { padding-block-start: 56px; }
-  .h-shop__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-  .h-shop__slot { min-block-size: 360px; border-radius: var(--r-lg); }
-}
-
-
-/* ---------- 5. Final action ---------- */
-.h-close { padding-block: var(--section-y-loose) 0; }
-.h-close__card { display: grid; overflow: hidden; border-radius: var(--r-md); background: var(--c-paper); }
-.h-close__media { --ar: 4/3; --ph-radius: 0; }
-.h-close__text { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 20px 28px; }
-.h-close__title { margin: 0; font-weight: var(--fw-heading); font-size: var(--fs-h2); line-height: 1.15; }
-.h-close__sub { margin: 6px 0 0; font-size: var(--fs-md); color: var(--c-ink-2); }
-.h-close__list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
-.h-close__list li { display: flex; align-items: center; gap: 12px; font-size: var(--fs-sm); line-height: 1.4; }
-.h-close__list svg { flex: none; inline-size: 22px; block-size: 22px; fill: none; stroke: var(--c-ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.h-close__btn { margin-block-start: 26px; align-self: stretch; }
-@media (min-width: 990px) {
-  .h-close__card { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); border-radius: var(--r-lg); }
-  .h-close__media { --ar: auto; block-size: 100%; min-block-size: 460px; }
-  .h-close__text { justify-content: center; padding: 56px 64px; }
-  .h-close__list li { font-size: var(--fs-md); }
-  .h-close__btn { align-self: flex-start; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .h-btn, .h-btn:hover { transition: none; transform: none; }
+  .h-open__layer, .h-hero__btn { transition: none; }
+}
+@keyframes h-ring { from { opacity: .9; transform: scale(.45); } to { opacity: 0; transform: scale(1); } }
+/* Home -> product page: the opened photo carries over into the mechanism section (browsers without it just navigate) */
+@view-transition { navigation: auto; }
+@keyframes h-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 2. Proof line ---------- */
+.h-proof { padding-block-start: var(--section-y-tight); }
+.h-proof__line {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px var(--s-5); margin: 0; padding-block: var(--s-4);
+  border-block: 1px solid var(--c-line); text-align: center; font-size: var(--fs-sm); line-height: 1.4; color: var(--c-ink-2);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.h-proof__line bdi { font-weight: var(--fw-med); color: var(--c-ink); }
+
+/* ---------- 3. The two colours ---------- */
+.h-colors__grid { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); max-inline-size: 864px; }
+.h-card { display: grid; gap: 2px; color: var(--c-ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.h-card__media { display: block; overflow: hidden; margin-block-end: var(--s-3); border-radius: var(--r-lg); background: var(--c-paper); aspect-ratio: 4 / 5; }
+.h-card__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
+.h-card__name { font-size: var(--fs-md); font-weight: var(--fw-med); line-height: 1.3; }
+.h-card__price { display: flex; align-items: baseline; gap: 8px; font-size: var(--fs-md); font-variant-numeric: lining-nums tabular-nums; }
+.h-card__price s { font-size: var(--fs-sm); color: var(--c-muted); text-decoration-thickness: 1px; }
+.h-card:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 4px; border-radius: var(--r-lg); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .h-card:hover .h-card__media img { transform: scale(1.03); } }
+
+/* ---------- 4. The filter in the handle ---------- */
+.h-mech { display: grid; gap: var(--s-6); }
+.h-mech__media { margin: 0; overflow: hidden; border-radius: var(--r-lg); background: var(--c-paper); aspect-ratio: 1; }
+.h-mech__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.h-mech__body { display: grid; justify-items: start; gap: var(--s-5); }
+.h-mech__body .h-facts { inline-size: 100%; }
+
+/* ---------- 5. Reviews teaser ---------- */
+/* The carousel is reviews.css (.rv); here it only drops its own gutter, the section already has one */
+.h-reviews .rv { --rv-gutter: var(--gutter); max-inline-size: none; padding-inline: 0; }
+.h-reviews__car:empty { min-block-size: 620px; }
+
+/* ---------- 6. The promise: the page's only paper band ---------- */
+.h-close { margin-block-start: var(--section-y-loose); padding-block: var(--section-y); background: var(--c-paper); }
+.h-close__in { display: grid; gap: var(--s-6); }
+.h-close__media { margin: 0; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 4 / 3; }
+.h-close__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.h-close__body { display: grid; justify-items: start; gap: var(--s-4); }
+.h-close__text { margin: 0; max-inline-size: 32em; font-size: var(--fs-md); line-height: 1.55; color: var(--c-ink-2); text-wrap: pretty; }
+.h-close__text a { color: var(--c-ink); text-underline-offset: 3px; white-space: nowrap; }
+.h-close__body .h-facts { inline-size: 100%; border-color: color-mix(in srgb, var(--c-ink) 13%, transparent); }
+.h-close__body .h-facts li { border-color: color-mix(in srgb, var(--c-ink) 13%, transparent); }
+.h-close__btn { inline-size: 100%; margin-block-start: var(--s-2); }
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 750px) {
+  .h-colors__grid { gap: var(--s-5); }
+  .h-hero__btn, .h-close__btn { inline-size: auto; min-inline-size: 280px; }
+}
+
+/* ---------- Desktop: image and text side by side ---------- */
+@media (min-width: 990px) {
+  .h-hero { padding-block-start: var(--s-5); }
+  .h-open { grid-template-columns: 5fr 7fr; align-items: center; gap: var(--s-8); }
+  .h-hero__media { order: 2; block-size: clamp(520px, calc(100svh - var(--announce-h) - var(--header-h) - 48px), 680px); border-radius: var(--r-lg); }
+  .h-hero__content { max-inline-size: 440px; justify-self: center; justify-items: start; text-align: start; }
+  .h-hero__btn { margin-block-start: var(--s-5); }
+  .h-hero__title { font-size: var(--fs-h1); }
+  .h-mech { grid-template-columns: 7fr 5fr; align-items: center; gap: var(--s-8); }
+  .h-close__in { grid-template-columns: 1.25fr 1fr; align-items: center; gap: var(--s-8); }
 }

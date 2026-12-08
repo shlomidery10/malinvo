@@ -8,6 +8,10 @@
 .pdp-sec { padding-block: var(--section-y) 0; }
 .pdp-sec:last-of-type { padding-block-end: var(--section-y); }
 .pdp-reviews, .pdp-guar { padding-block-start: var(--section-y-loose); }
+/* FAQ -> reviews is text after text on the same white: a hairline with even air on both sides marks the change.
+   Colour is kept for the paper band alone. */
+.pdp-reviews { position: relative; margin-block-start: var(--section-y-tight); padding-block-start: var(--section-y-tight); }
+.pdp-reviews::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: var(--gutter); max-inline-size: 1200px; margin-inline: auto; block-size: 1px; background: var(--c-line); }
 .pdp-compare { padding-block-start: var(--section-y-tight); }
 .pdp-sec--tight { padding-block: var(--s-5); }
 .pdp-sec--flush { padding-block: var(--section-y-tight) 0; }
@@ -238,7 +242,7 @@
    Mobile: one swipeable row, each clip about 70% of the width. Desktop: three columns.
    Until a clip file exists the frame shows a dark placeholder with a play mark; the
    video sits above it, so a loaded clip covers it without any change to the markup. */
-.h-videos { inline-size: 100%; max-inline-size: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding: 40px var(--gutter) 0; }
+.h-videos { inline-size: 100%; max-inline-size: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding: var(--section-y) var(--gutter) 0; }
 .h-videos__grid {
   list-style: none; margin: 24px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 4px;
   display: grid; grid-auto-flow: column; grid-auto-columns: 70%; gap: 12px;
@@ -268,9 +272,6 @@
 }
 @media (min-width: 750px) {
   .h-videos__grid { margin-inline: 0; padding-inline: 0; }
-}
-@media (min-width: 990px) {
-  .h-videos { padding-block-start: 56px; }
 }
 
 /* Reviews band heading joins the section-H2 role (same size, weight and tracking as .pdp-h2) */

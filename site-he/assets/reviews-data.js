@@ -10,15 +10,19 @@
      city:   optional
      topic:  optional tab the review answers (Moldavsky "objection tabs"), e.g. "התקנה".
              Tabs appear above the photos once two or more topics are in use.
+   Source of names, texts and photo order: research/usage-photos/choosen/reviews.json
    Example:
      { name: "דנה ל׳", text: "התקנתי לבד תוך דקה", photo: "https://cdn.shopify.com/s/files/.../dana.jpg", topic: "התקנה" },
    ========================================================================== */
 export const REVIEWS = [
-  { name: "תמר א׳", text: "התקנתי לבד בלי שום בעיה. באמת עניין של דקה.", photo: "assets/img/review-photo-tamar.webp", topic: "התקנה" },
-  { name: "מאיה ר׳", text: "החלפתי עכשיו פילטר בפעם הראשונה אחרי שלושה חודשים. ממש פשוט, לא צריך להחליף את כל הראש שזה נחמד.", photo: "assets/img/review-photo-maya.webp", topic: "החלפת פילטר" },
-  { name: "מיכל א׳", text: "נראה אפילו יותר טוב מבתמונות. השחור ממש יפה באמבטיה שלנו", photo: "assets/img/review-photo-michal.webp", topic: "עיצוב" },
-  { name: "יעל י'", text: "ליאנה ולצוות מיילי, תודה רבה! כיף לראות אנשים שבאמת אכפת להם מהמוצר שהם מוכרים. מאחלת לכם המון הצלחה ❤️", photo: "assets/img/review-photo-yael.webp", topic: "שירות" },
-  { name: "נועה ל׳", photo: "assets/img/review-photo-noa.webp" },
-  { name: "אור ב׳", photo: "assets/img/review-photo-or.webp" },
-  { name: "רועי ב׳", photo: "assets/img/review-photo-roi.webp" },
+  { name: "תמר א׳", text: "התקנתי לבד בלי שום בעיה. באמת עניין של דקה.", photo: "assets/img/review-01.webp", topic: "התקנה" },
+  { name: "מאיה ר׳", text: "החלפתי עכשיו פילטר בפעם הראשונה אחרי שלושה חודשים. ממש פשוט, לא צריך להחליף את כל הראש שזה נחמד.", photo: "assets/img/review-03.webp", topic: "החלפת פילטר" },
+  { name: "מיכל א׳", text: "נראה אפילו יותר טוב מבתמונות. השחור ממש יפה באמבטיה שלנו", photo: "assets/img/review-04.webp", topic: "עיצוב" },
+  { name: "איתי כ׳", text: "יש לי ילדים קטנים ורציתי שיהיה לנו פילטר במקלחת. בינתיים ממש מרוצים, גם הזרם מעולה.", photo: "assets/img/review-05.webp" },
+  { name: "בר ב'", text: "ממליץ בחום, קנייה חשובה וטובה לשמירה על העור", photo: "assets/img/review-06.webp" },
+  { name: "תומר א׳", text: "אחלה מוצר", photo: "assets/img/review-07.webp" },
+  { name: "יעל י'", text: "ליאנה ולצוות מיילי, תודה רבה! כיף לראות אנשים שבאמת אכפת להם מהמוצר שהם מוכרים. מאחלת לכם המון הצלחה ❤️", photo: "assets/img/review-08.webp", topic: "שירות" },
+  { name: "שירה פ׳", text: "שווה לגמרי", photo: "assets/img/review-09.webp" },
+  { name: "משה ד", text: "יפה מאוד", photo: "assets/img/review-10.webp" },
+  { name: "מעיין ש׳", text: "אהבנו את הראשון אז הזמנתי עוד אחד להורים שלי :)", photo: "assets/img/review-02.webp" },
 ];

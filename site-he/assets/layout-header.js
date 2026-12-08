@@ -83,6 +83,7 @@ function headerHtml(page) {
       <div class="header__start">
         <button class="icon-btn header__mob" type="button" data-open-menu aria-label="פתיחת התפריט" aria-expanded="false" aria-controls="mobile-menu">${ICONS.menu}</button>
         <button class="icon-btn header__mob" type="button" data-open-search aria-label="חיפוש" aria-expanded="false" aria-controls="site-search">${ICONS.search}</button>
+        <span class="icon-btn header__idle header__mob" aria-hidden="true">${ICONS.globe}</span>
         <nav class="header__nav" aria-label="ניווט ראשי">
           <ul class="nav__list">
             ${NAV.map((n) => `<li><a class="nav__link" href="${n.href}"${cur(n)}>${n.title}</a></li>`).join("")}
@@ -92,7 +93,9 @@ function headerHtml(page) {
       <a class="header__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}</a>
       <div class="header__end">
         <a class="btn btn--secondary btn--sm quiz-btn header__desk" href="quiz.html">לשאלון ההתאמה</a>
+        <span class="icon-btn header__idle header__desk" aria-hidden="true">${ICONS.globe}</span>
         <button class="icon-btn header__desk" type="button" data-open-search aria-label="חיפוש" aria-expanded="false" aria-controls="site-search">${ICONS.search}</button>
+        <span class="icon-btn header__idle" aria-hidden="true">${ICONS.heart}</span>
         <a class="icon-btn header__account" href="track.html" aria-label="מעקב הזמנה">${ICONS.account}</a>
         <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="סל הקניות, ריק" aria-expanded="false" aria-controls="cart-drawer">
           ${ICONS.bag}<span class="cart-btn__count" data-cart-count aria-hidden="true">0</span>

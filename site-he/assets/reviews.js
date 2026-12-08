@@ -1,6 +1,6 @@
 /* ==========================================================================
    Customer reviews section (product page, host [data-reviews]).
-   Top to bottom: rating header -> video strip -> photo masonry -> text cards.
+   Top to bottom: rating header -> video strip -> photo carousel (photo + caption).
    Every block renders only when the data for it exists, so the section grows
    by itself as reviews, photos and videos are added to reviews-data.js.
    CONTENT INTEGRITY: names, texts and photos are printed exactly as given.
@@ -15,8 +15,6 @@ export { REVIEWS };
    4.8 stars from 1,300 reviews. Set to null to hide the average and the count. */
 export const REVIEW_SUMMARY = { average: 4.8, count: 482 };
 
-const PHOTO_FIRST = 8;   /* photo tiles before "עוד תמונות" */
-const PHOTO_STEP = 8;
 let seq = 0;
 
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -29,7 +27,7 @@ const summary = () => {
 };
 const stars = (n, cls = "") => `<span class="rv__stars${cls ? ` ${cls}` : ""}" style="--n:${n}" role="img" aria-label="${n} מתוך 5 כוכבים"></span>`;
 const who = (r) => `${r.name ? `<span class="rv__nm">${esc(r.name)}</span>` : ""}${r.city ? `<span class="rv__city">${esc(r.city)}</span>` : ""}`;
-const photoAlt = (r) => r.alt || (r.name ? `תמונה ששיתף/ה ${r.name}` : "תמונת לקוח");
+const photoAlt = (r) => r.alt || "ראש המקלחת של מיילי";
 
 const ICON = {
   x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -74,48 +72,37 @@ function videoStrip(vids, uid) {
     </section>`;
 }
 
-function photoTile(r, i, hidden) {
+/* Photo reviews: one swipeable row. A phone shows one card with the next one peeking in;
+   wider screens show several. Each card is the photo with its caption under it (owner, 2026-12-08:
+   no topic tabs, no "more" button, just photos and text). */
+function photoSlide(r, i, total) {
   return `
-        <li class="rv__ptile"${hidden ? " hidden" : ""} data-rv-pitem${r.topic ? ` data-topic="${esc(r.topic)}"` : ""}>
-          <button type="button" class="rv__pbtn" aria-haspopup="dialog" aria-label="הביקורת המלאה של ${esc(r.name || "לקוח")}" data-rv-pic="${i}">
-            <img class="rv__pimg" src="${esc(cdnUrl(r.photo, 480))}"${srcsetAttrs(r.photo, 720, "(min-width: 1024px) 260px, (min-width: 750px) 30vw, 46vw")} alt="${esc(photoAlt(r))}" width="720" height="960" loading="lazy" decoding="async">
-            <span class="rv__pcap">${stars(rating(r), "rv__stars--sm rv__stars--light")}${r.text ? `<span class="rv__pq">${esc(r.text)}</span>` : ""}<span class="rv__pnm">${esc(r.name || "")}</span></span>
-          </button>${r.topic && r.text ? `
-          <div class="rv__pfull" hidden data-rv-pfull>
-            ${stars(rating(r))}
-            <p class="rv__pfq">${esc(r.text)}</p>
-            <p class="rv__who">${who(r)}</p>
-          </div>` : ""}
+        <li class="rv__cslide" data-rv-slide aria-label="ביקורת ${i + 1} מתוך ${total}">
+          <figure class="rv__card">
+            <div class="rv__cph"><img class="rv__pimg" src="${esc(cdnUrl(r.photo, 480))}"${srcsetAttrs(r.photo, 720, "(min-width: 750px) 280px, 78vw")} alt="${esc(photoAlt(r))}" width="720" height="960" loading="lazy" decoding="async"></div>
+            <figcaption class="rv__ccap">
+              ${stars(rating(r), "rv__stars--sm")}${r.text ? `
+              <p class="rv__cq">${esc(r.text)}</p>` : ""}
+              <p class="rv__who">${who(r)}</p>
+            </figcaption>
+          </figure>
         </li>`;
 }
 
 function photoGrid(pics, uid) {
   if (!pics.length) return "";
-  // Objection tabs (Moldavsky 2:56): one tab per worry, filled by each review's `topic`
-  const topics = [...new Set(pics.map((r) => r.topic).filter(Boolean))];
-  const tabs = topics.length > 1 ? `
-      <p class="rv__tabs-h">מה הכי חשוב לכם?</p>
-      <div class="rv__tabs" role="group" aria-label="סינון ביקורות לפי נושא" data-rv-tabs>
-        <button type="button" class="rv__tab" aria-pressed="true" data-rv-topic="">הכול</button>${topics.map((t) => `
-        <button type="button" class="rv__tab" aria-pressed="false" data-rv-topic="${esc(t)}">${esc(t)}</button>`).join("")}
-      </div>
-      <p class="rv__sr" role="status" data-rv-status></p>` : "";
+  const n = pics.length;
   return `
-    <section class="rv__block rv__block--pic" id="${uid}-pic" aria-label="תמונות של לקוחות">${tabs}
-      <ul class="rv__pgrid" role="list" data-rv-pgrid>${pics.map((r, i) => photoTile(r, i, i >= PHOTO_FIRST)).join("")}
-      </ul>${pics.length > PHOTO_FIRST ? `
-      <div class="rv__morewrap"><button type="button" class="rv__more" data-rv-more="pic">עוד תמונות</button></div>` : ""}
+    <section class="rv__block rv__block--pic" id="${uid}-pic" aria-label="ביקורות עם תמונות" aria-roledescription="קרוסלה">
+      <ul class="rv__crow" role="list" tabindex="0" aria-label="ביקורות לקוחות, אפשר לגלול לצדדים" data-rv-crow>${pics.map((r, i) => photoSlide(r, i, n)).join("")}
+      </ul>${n > 1 ? `
+      <div class="rv__cnav" data-rv-cnav>
+        <button type="button" class="rv__cbtn" aria-label="הביקורת הקודמת" data-rv-cprev>${ICON.prev}</button>
+        <p class="rv__cpos" aria-hidden="true" data-rv-cpos><bdi>1</bdi> / <bdi>${n}</bdi></p>
+        <button type="button" class="rv__cbtn" aria-label="הביקורת הבאה" data-rv-cnext>${ICON.next}</button>
+      </div>` : ""}
     </section>`;
 }
-
-const sheetMarkup = () => `
-    <dialog class="rv__sheet" aria-label="ביקורת של לקוח" data-rv-sheet>
-      <div class="rv__sbox">
-        <button type="button" class="rv__x" aria-label="סגירה" data-rv-close>${ICON.x}</button>
-        <div class="rv__sph"><img class="rv__simg" alt="" width="720" height="960" decoding="async" data-rv-simg></div>
-        <div class="rv__sinfo" data-rv-sinfo></div>
-      </div>
-    </dialog>`;
 
 const viewerMarkup = () => `
     <dialog class="rv__viewer" aria-label="סרטון של לקוח" data-rv-viewer>
@@ -135,12 +122,12 @@ const viewerMarkup = () => `
 
 /**
  * Render the reviews section into `container` (its contents are replaced).
- * opts: { reviews, heading, headingId }
+ * opts: { reviews, heading, headingId, head }  (head: false = no heading and rating, the page has its own)
  */
 export function renderReviews(container, opts = {}) {
   if (!container || container.__rv) return;
   container.__rv = true;
-  const { reviews = REVIEWS, heading = "מה הלקוחות אומרים", headingId = `rv-h-${++seq}` } = opts;
+  const { reviews = REVIEWS, heading = "מה הלקוחות אומרים", headingId = `rv-h-${++seq}`, head = true } = opts;
   const list = reviews.filter((r) => r && (r.photo || r.video));
   if (!list.length && !summary()) { container.hidden = true; return; }
   const uid = `rv${seq}${Math.random().toString(36).slice(2, 6)}`;
@@ -148,16 +135,14 @@ export function renderReviews(container, opts = {}) {
   const pics = list.filter((r) => r.photo);
 
   container.innerHTML = `
-  <div class="rv" dir="rtl">${headMarkup({ heading, headingId, nVid: vids.length, nPic: pics.length, uid })}${videoStrip(vids, uid)}${photoGrid(pics, uid)}${pics.length ? sheetMarkup() : ""}${vids.length ? viewerMarkup() : ""}
+  <div class="rv" dir="rtl">${head ? headMarkup({ heading, headingId, nVid: vids.length, nPic: pics.length, uid }) : ""}${videoStrip(vids, uid)}${photoGrid(pics, uid)}${vids.length ? viewerMarkup() : ""}
   </div>`;
-  if (container.tagName === "SECTION" && !container.hasAttribute("aria-labelledby")) container.setAttribute("aria-labelledby", headingId);
+  if (head && container.tagName === "SECTION" && !container.hasAttribute("aria-labelledby")) container.setAttribute("aria-labelledby", headingId);
 
   const root = container.querySelector(".rv");
   root.classList.add("is-js");
-  initMore(root);
-  initTopics(root);
+  initCarousel(root);
   initPhotoLoad(root);
-  initSheet(root, pics);
   initVideos(root, vids);
 }
 
@@ -171,53 +156,48 @@ function lock() {
 }
 function unlock() { html.style.overflow = ""; html.style.scrollbarGutter = ""; }
 
-/* Topic tabs: show only the photo reviews that answer that worry, as wide cards with the full
-   text next to the photo (the grid gets .is-topic); "הכול" restores the photo grid's first page. */
-function initTopics(root) {
-  const tabs = [...root.querySelectorAll("[data-rv-topic]")];
-  if (!tabs.length) return;
-  const grid = root.querySelector("[data-rv-pgrid]");
-  const status = root.querySelector("[data-rv-status]");
-  const items = [...root.querySelectorAll("[data-rv-pitem]")];
-  const more = root.querySelector('[data-rv-more="pic"]')?.parentElement;
-  const bar = root.querySelector("[data-rv-tabs]");
-  const apply = (tab) => {
-    const t = tab.dataset.rvTopic;
-    tabs.forEach((b) => b.setAttribute("aria-pressed", b === tab ? "true" : "false"));
-    grid.classList.toggle("is-topic", !!t);
-    let shown = 0;
-    items.forEach((el, i) => {
-      el.hidden = t ? el.dataset.topic !== t : i >= PHOTO_FIRST;
-      if (!el.hidden) shown++;
-      const full = el.querySelector("[data-rv-pfull]");
-      if (full) full.hidden = !t;
+/* Carousel: native scroll-snap does the swiping; the arrows step one card, the counter and the
+   disabled states follow the scroll position. RTL: "next" scrolls toward the left. */
+function initCarousel(root) {
+  const row = root.querySelector("[data-rv-crow]");
+  const nav = root.querySelector("[data-rv-cnav]");
+  if (!row || !nav) return;
+  const slides = [...row.querySelectorAll("[data-rv-slide]")];
+  const prev = nav.querySelector("[data-rv-cprev]");
+  const next = nav.querySelector("[data-rv-cnext]");
+  const pos = nav.querySelector("[data-rv-cpos] bdi");
+  const current = () => {
+    const box = row.getBoundingClientRect();
+    const edge = box.right - parseFloat(getComputedStyle(row).paddingInlineStart || 0);
+    let best = 0, d = Infinity;
+    // the current card is the one whose start (right) edge sits closest to the row's start edge
+    slides.forEach((el, i) => {
+      const dist = Math.abs(el.getBoundingClientRect().right - edge);
+      if (dist < d) { d = dist; best = i; }
     });
-    if (more) more.hidden = !!t || items.length <= PHOTO_FIRST;
-    if (status) status.textContent = t ? (shown === 1 ? `מוצגת ביקורת אחת בנושא ${t}` : `מוצגות ${shown} ביקורות בנושא ${t}`) : "מוצגות כל הביקורות";
-    if (!rm() && grid.animate) grid.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.16, 1, .3, 1)" });
-    // keep the pressed pill in view when the row scrolls on a narrow phone (no page scroll)
-    if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2, behavior: rm() ? "auto" : "smooth" });
+    return best;
   };
-  tabs.forEach((tab) => tab.addEventListener("click", () => apply(tab)));
-}
-
-/* "עוד תמונות": reveal the next hidden tiles, move focus to the first new one. */
-function initMore(root) {
-  root.querySelectorAll("[data-rv-more]").forEach((btn) => {
-    const items = [...root.querySelectorAll("[data-rv-pitem]")];
-    const step = PHOTO_STEP;
-    btn.addEventListener("click", () => {
-      const next = items.filter((el) => el.hidden).slice(0, step);
-      next.forEach((el) => { el.hidden = false; el.classList.add("is-new"); });
-      if (!items.some((el) => el.hidden)) btn.parentElement.hidden = true;
-      const first = next[0];
-      if (first) {
-        const target = first.querySelector("button") || first.querySelector("article");
-        if (!target.matches("button")) target.tabIndex = -1;
-        target.focus({ preventScroll: true });
-      }
-    });
+  const sync = () => {
+    const max = row.scrollWidth - row.clientWidth;
+    const x = Math.abs(row.scrollLeft);
+    nav.hidden = max < 8;
+    prev.disabled = x < 8;
+    next.disabled = x > max - 8;
+    if (pos) pos.textContent = String(current() + 1);
+  };
+  const go = (dir) => {
+    const i = Math.max(0, Math.min(slides.length - 1, current() + dir));
+    slides[i].scrollIntoView({ behavior: rm() ? "auto" : "smooth", block: "nearest", inline: "start" });
+  };
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+  row.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); go(-1); }
   });
+  row.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
 }
 
 function initPhotoLoad(root) {
@@ -235,35 +215,6 @@ function backdropClose(dlg) {
   dlg.addEventListener("pointerdown", (e) => { down = e.target; });
   dlg.addEventListener("click", (e) => {
     if ((e.target === dlg && down === dlg) || e.target.closest("[data-rv-close]")) dlg.close();
-  });
-}
-
-/* ---- photo tile -> bottom sheet with the full review ---- */
-function initSheet(root, pics) {
-  const dlg = root.querySelector("[data-rv-sheet]");
-  if (!dlg || !dlg.showModal) return;
-  const img = dlg.querySelector("[data-rv-simg]");
-  const info = dlg.querySelector("[data-rv-sinfo]");
-  let opener = null;
-  root.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-rv-pic]");
-    if (!b || dlg.open) return;
-    const r = pics[Number(b.dataset.rvPic)];
-    if (!r) return;
-    opener = b;
-    info.innerHTML = `<p class="rv__who">${who(r)}</p>${stars(rating(r), "rv__stars--sm")}${r.text ? `<p class="rv__st">${esc(r.text)}</p>` : ""}`;
-    img.alt = photoAlt(r);
-    img.src = r.photoFull || cdnUrl(r.photo, 900);
-    lock();
-    dlg.showModal();
-    dlg.querySelector("[data-rv-close]").focus();
-  });
-  backdropClose(dlg);
-  dlg.addEventListener("close", () => {
-    unlock();
-    img.removeAttribute("src");
-    if (opener) opener.focus({ preventScroll: true });
-    opener = null;
   });
 }
 
