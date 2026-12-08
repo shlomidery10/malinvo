@@ -53,7 +53,7 @@
 }
 .h-open__layer img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .h-open.is-teased .h-open__layer { --z: 1.6; }
-.h-open.is-open .h-open__layer { --z: 1; transition-duration: 520ms; view-transition-name: mech-photo; }
+.h-open.is-open .h-open__layer { --z: 1; transition-duration: 520ms; }
 /* Hotspot where the handle leaves the frame: a still dot, three slow rings, then quiet */
 .h-open__dot {
   position: absolute; inset-block-end: 11%; inset-inline-end: auto; left: 88%;
@@ -82,7 +82,7 @@
   .h-open__layer, .h-hero__btn { transition: none; }
 }
 @keyframes h-ring { from { opacity: .9; transform: scale(.45); } to { opacity: 0; transform: scale(1); } }
-/* Home -> product page: the opened photo carries over into the mechanism section (browsers without it just navigate) */
+/* Home -> product page: a soft cross-fade between the two pages (browsers without it just navigate) */
 @view-transition { navigation: auto; }
 @keyframes h-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 

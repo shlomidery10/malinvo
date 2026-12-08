@@ -13,24 +13,31 @@ const VIEWS = ['מבט מלא', 'מבט מהצד', 'מה קורה בתוך הי�
    Set HEAD_PHOTOS = true to bring the real photo sets below back. */
 const HEAD_PHOTOS = true;
 
-/* Real photo sets: [file in assets/img (without .webp), view label, size]. Views without a photo are skipped.
-   Owner-approved gallery, 2026-12-06 (research/pdp-rebuild/images/approved/).
-   Owner, 2026-12-08: a photo that already appears further down the page is not repeated here
-   (filter in the handle, used vs new filter, comparison with a regular head), and the running-water
-   video is out of the gallery. An entry with { video: true } would play assets/img/<file>.mp4. */
-const pdpSet = (c) => [
-  [`pdp-hero-${c}`, 'הראש והפילטר'],
-  [`pdp-underwater-${c}`, 'עיצוב'],
-  [`pdp-ring-macro-${c}`, 'הטבעת מקרוב'],
-  [`pdp-year-kit-${c}`, 'ערכת שנה: עוד 3 פילטרים'],
-  // the review card shows the black head (and its quote is about the black one), so black only
-  ...(c === 'black' ? [[`pdp-review-card-${c}`, 'מה הלקוחות אומרים']] : []),
+/* Photo sets: [file in assets/img (without .webp), view label, size].
+   Owner, 2026-12-08: ONE gallery for the shower head, shared by both colours. Every photo of both
+   colours sits in the same strip; choosing a colour does not replace the photos, it moves the
+   gallery to that colour's first photo (colorSlide below). A photo that already appears further
+   down the page is not repeated here, and the running-water video is out of the gallery. */
+const HEAD_SET = [
+  ['pdp-hero-black', 'שחור מט, עם הפילטר'],
+  ['pdp-in-hand-black', 'שחור מט, ביד'],
+  ['pdp-hero-white', 'לבן מט, עם הפילטר'],
+  ['pdp-in-hand-white', 'לבן מט, אחרי המקלחת'],
+  ['pdp-ring-macro-white', 'לבן מט, הטבעת מקרוב'],
+  ['pdp-ring-macro-black', 'שחור מט, הטבעת מקרוב'],
+  ['pdp-year-kit-black', 'ערכת שנה בשחור: עוד 3 פילטרים'],
+  ['pdp-year-kit-white', 'ערכת שנה בלבן: עוד 3 פילטרים'],
 ];
 const SETS = {
-  black: pdpSet('black'),
-  white: pdpSet('white'),
+  black: HEAD_SET,
+  white: HEAD_SET,
   'filters-3': [['filters-3-square', 'פילטרים להחלפה', 800]],
 };
+/** Index of the first photo of a colour in the shared head gallery (kind: "hero" or "year-kit"). */
+export function colorSlide(color, kind = 'hero') {
+  const i = HEAD_SET.findIndex(([file]) => file === `pdp-${kind}-${color}`);
+  return i < 0 ? 0 : i;
+}
 const YEAR = { black: ['year-kit-black-square', 'עם ערכת שנה'], white: ['year-kit-white-square', 'עם ערכת שנה'] };
 
 /** Photo list for a product / color, or null when there are no photos (placeholders stay). */
@@ -142,12 +149,13 @@ export function initGallery(root) {
   }
 
   // Align the slide's start edge with the track's start edge.
-  function goTo(i) {
+  function goTo(i, instant = false) {
     prime();
     const idx = Math.max(0, Math.min(slides.length - 1, i));
     const s = slides[idx].getBoundingClientRect();
     const t = track.getBoundingClientRect();
-    track.scrollBy({ left: isRtl() ? s.right - t.right : s.left - t.left, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    // scrollTo (an end position), not scrollBy: scroll-snap-stop halts a directional scroll at the next slide
+    track.scrollTo({ left: track.scrollLeft + (isRtl() ? s.right - t.right : s.left - t.left), behavior: instant ? 'instant' : reduceMotion() ? 'auto' : 'smooth' });
     setActive(idx);
   }
 

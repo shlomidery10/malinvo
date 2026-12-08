@@ -1,7 +1,7 @@
 /* Product page (PDP) - offer: color → number of heads → extra filters per head (none / +3 year pack).
    Owned by: product agent. Data: products.js (foundation). Cart: window.Store (layout.js). */
 import { PRODUCTS, COLORS, SINGLE_PRICE, HEAD_WAS, BEST_VALUE, ADDONS, KITS, priceFor, bundleLabel, getProduct, getColor, getAddon, getKit, normAddon, addonFromQuery } from './products.js';
-import { initGallery, gallerySet } from './product-gallery.js';
+import { initGallery, gallerySet, colorSlide } from './product-gallery.js';
 import { initSections } from './product-sections.js';
 import { renderReviews } from './reviews.js';
 import './ab-cta.js';
@@ -272,17 +272,26 @@ function render() {
     setTotal(p);
   }
 
-  // gallery: only the product and color change the photos; the year-kit switch is a plain yes/no (owner)
-  const gKey = `${state.id}|${state.color}|${mode}`;
+  // gallery: one shared set for the shower head (owner, 2026-12-08). The product or the mode
+  // rebuilds it; a colour change only moves it to that colour's first photo.
+  const gKey = `${state.id}|${mode}`;
   galleryRoot.style.setProperty('--tone', mode === 'offer' ? color.swatch : 'var(--c-muted)');
+  gallery.setTone(mode === 'offer' ? state.color : '');
+  const shared = state.id === 'head' && mode !== 'soon';
   if (render.gKey !== gKey) {
     const first = !render.gKey;
     render.gKey = gKey;
-    const label = mode === 'offer' ? (color.display || color.title) : '';
+    render.gColor = state.color;
+    const label = shared ? '' : mode === 'offer' ? (color.display || color.title) : '';
     const set = mode === 'soon' ? null : gallerySet(state.id, state.color, false);
-    gallery.setTone(mode === 'offer' ? state.color : '');
     // first paint builds directly (the LCP photo never fades); later changes crossfade
     if (first || !gallery.swap) gallery.build(title, label, set); else gallery.swap(title, label, set);
+    // arriving with a colour already chosen (?color=white): open on that colour's photo
+    if (shared && set && colorSlide(state.color) > 0) requestAnimationFrame(() => gallery.goTo(colorSlide(state.color), true));
+  } else if (shared && render.gColor !== state.color) {
+    render.gColor = state.color;
+    galleryRoot.dispatchEvent(new Event('pointerdown')); // a choice was made: load the lazy photos, stop the autoplay
+    gallery.goTo(colorSlide(state.color), true);
   }
   syncBundleUp();
   updateFloat();
@@ -524,7 +533,7 @@ function showKitSlide() {
   if (mode !== 'offer') return;
   const track = $('[data-gallery-track]', galleryRoot);
   const set = gallerySet(state.id, state.color, false) || [];
-  const i = set.findIndex(([file]) => /year-kit/.test(file));
+  const i = set.findIndex(([file]) => file === `pdp-year-kit-${state.color}`);
   const slide = track?.children[i];
   if (i < 0 || !slide) return;
   galleryRoot.dispatchEvent(new Event('pointerdown'));
