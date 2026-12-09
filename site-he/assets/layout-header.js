@@ -135,7 +135,7 @@ function headerHtml(page) {
         <a class="btn btn--primary btn--lg btn--block" href="quiz.html">לשאלון ההתאמה</a>
       </div>
       <ul class="mmenu__facts" aria-label="בקצרה">
-        <li>${ICONS.truck}<span>משלוח חינם, עד 7 ימי עסקים</span></li>
+        <li>${ICONS.truck}<span>משלוח חינם לכל הארץ</span></li>
         <li>${ICONS.return}<span>30 יום להחליט, גם אחרי התקנה</span></li>
         <li>${ICONS.mail}<span>מענה בעברית במייל, א׳-ה׳</span></li>
       </ul>

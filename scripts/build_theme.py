@@ -57,17 +57,17 @@ SEO = {
     "index": {"title": "ראש מקלחת עם פילטר בידית - פחות ריח כלור | MEYLI",
               "desc": "ראש מקלחת (ראש דוש) עם פילטר בתוך הידית, לזרם מלא ונעים ופחות ריח כלור. הפילטר תופס חול, חלודה ומשקעים מהצנרת. מתקינים בדקה, משלוח חינם ממלאי בארץ."},
     "collection": {"title": "ראש מקלחת עם פילטר ופילטרים להחלפה | MEYLI", "crumb": "המוצרים שלנו",
-                   "desc": "ראש המקלחת המסנן של MEYLI בשחור או לבן מט, ופילטרים להחלפה. משלוח חינם ממלאי בארץ, עד 7 ימי עסקים."},
+                   "desc": "ראש המקלחת המסנן של MEYLI בשחור או לבן מט, ופילטרים להחלפה. משלוח חינם ממלאי בארץ."},
     "faq": {"title": "שאלות נפוצות: התקנה, פילטרים ומשלוח | MEYLI", "crumb": "שאלות נפוצות",
-            "desc": "יתאים למקלחת שלי? צריך אינסטלטור? מתי מחליפים פילטר? תשובות קצרות על ראש המקלחת המסנן, משלוח חינם עד 7 ימי עסקים ו-30 יום להחליט."},
+            "desc": "יתאים למקלחת שלי? צריך אינסטלטור? מתי מחליפים פילטר? תשובות קצרות על ראש המקלחת המסנן, משלוח חינם ו-30 יום להחליט."},
     "learn": {"title": "מדריכים: ריח כלור, חלודה וצנרת במקלחת | MEYLI", "crumb": "מדריכים",
               "desc": "מדריכים קצרים על המים במקלחת: למה יש ריח כלור, מאיפה מגיעים חול וחלודה, איך מחליפים ראש דוש בדקה ומתי מחליפים פילטר."},
     "about": {"title": "עלינו - מותג ישראלי, מלאי בארץ | MEYLI", "crumb": "עלינו",
-              "desc": "MEYLI הוא מותג ישראלי לראש מקלחת עם פילטר בתוך הידית. מלאי בארץ, משלוח חינם עד 7 ימי עסקים, ו-30 יום להחליט גם אחרי ההתקנה."},
+              "desc": "MEYLI הוא מותג ישראלי לראש מקלחת עם פילטר בתוך הידית. מלאי בארץ, משלוח חינם, ו-30 יום להחליט גם אחרי ההתקנה."},
     "policies": {"title": "משלוחים, החזרות ותקנון | MEYLI", "crumb": "תקנון ומדיניות",
-                 "desc": "משלוח חינם לכל הארץ עד 7 ימי עסקים, 30 יום להחליט, ביטול עסקה, תקנון, פרטיות ונגישות באתר MEYLI."},
+                 "desc": "משלוח חינם לכל הארץ, 30 יום להחליט, ביטול עסקה, תקנון, פרטיות ונגישות באתר MEYLI."},
     "track": {"title": "מעקב הזמנה | MEYLI", "crumb": "מעקב הזמנה",
-              "desc": "איפה ההזמנה שלי? קישור למעקב נשלח ב-SMS ובמייל כשההזמנה יוצאת, ואפשר לראות את סטטוס ההזמנה באתר. משלוח חינם ממלאי בארץ, עד 7 ימי עסקים."},
+              "desc": "איפה ההזמנה שלי? קישור למעקב נשלח ב-SMS ובמייל כשההזמנה יוצאת, ואפשר לראות את סטטוס ההזמנה באתר. משלוח חינם ממלאי בארץ."},
     "quiz": {"title": "כמה ראשי מקלחת להזמין? | MEYLI", "crumb": "שאלון התאמה", "robots": "noindex,follow",
              "desc": "כמה שאלות קצרות והמלצה: כמה ראשי מקלחת להזמין, והאם להוסיף פילטרים לכל ראש."},
 }
@@ -536,17 +536,9 @@ def build():
     # filters-3 is assigned the old theme's template suffix "refill" in Admin: same template.
     (OUT / "templates" / "product.refill.json").write_text(product_tpl, encoding="utf-8")
 
-    # Fallback cart page (Cartify normally shows the cart as a drawer).
-    (OUT / "templates" / "cart.liquid").write_text(
-        '<main dir="rtl" style="max-width:640px;margin:40px auto;padding:0 16px;font-family:Heebo,Arial,sans-serif">'
-        '<h1 style="font-weight:400">הסל שלכם</h1>'
-        '{%- if cart.item_count == 0 -%}<p>הסל ריק. <a href="/products/shower-head">לראש המקלחת</a></p>{%- else -%}'
-        '<form action="/cart" method="post">{%- for item in cart.items -%}'
-        '<p>{{ item.product.title }}{% unless item.variant.title contains "Default" %} · {{ item.variant.title }}{% endunless %}'
-        ' × {{ item.quantity }} · {{ item.final_line_price | money }}</p>{%- endfor -%}'
-        '<p><strong>סה״כ: {{ cart.total_price | money }}</strong></p>'
-        '<button type="submit" name="checkout" style="padding:12px 28px;border-radius:999px;border:0;background:#1d1d1f;color:#fff;font:inherit">לתשלום</button>'
-        '</form>{%- endif -%}</main>\n', encoding="utf-8")
+    # The cart page (Cartify normally shows the cart as a drawer) is a theme-only file:
+    # theme-src/templates/cart.liquid, copied as it is above.
+    assert (OUT / "templates" / "cart.liquid").exists(), "theme-src/templates/cart.liquid is missing"
     (OUT / "locales" / "he.default.json").write_text("{}", encoding="utf-8")
     print(f"built {OUT} with {len(PAGES)} pages")
 

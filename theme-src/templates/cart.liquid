@@ -1,0 +1,86 @@
+{%- comment -%}
+  The cart page. Cartify normally shows the cart as a drawer, so shoppers reach this page only by a
+  direct link, from the bag icon in checkout, or when the drawer does not open (layout-shopify.js
+  sends them here then). It has to stand on its own: logo, the items with quantity and remove,
+  the total, the two promises and the way to checkout. Quantity and remove are plain links
+  (/cart/change), so the page works without any script. No delivery time here (owner, 9.12.2026:
+  delivery time is stated only in the shipping policy).
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 'tokens.css' | asset_url }}">
+<style>
+  .mc { --ink: var(--c-ink, #1d1d1f); --ink2: var(--c-ink-2, #4f4d49); --line: var(--c-line, #e6e4df); --paper: var(--c-paper, #f5f4f1);
+    margin: 0; color: var(--ink); font-family: "Heebo", system-ui, Arial, sans-serif; line-height: 1.5; text-align: start; }
+  body { margin: 0; background: #fff; }
+  .mc *, .mc *::before, .mc *::after { box-sizing: border-box; }
+  .mc a { color: inherit; }
+  .mc :focus-visible { outline: 2px solid var(--c-focus, #2f6fde); outline-offset: 3px; }
+  .mc__head { display: flex; justify-content: center; padding: 18px 16px; border-block-end: 1px solid var(--line); }
+  .mc__head img { display: block; block-size: 26px; inline-size: auto; }
+  .mc__main { max-inline-size: 640px; margin-inline: auto; padding: 28px 16px 56px; }
+  .mc h1 { margin: 0 0 20px; font-size: 28px; font-weight: 400; line-height: 1.15; }
+  .mc__list { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--line); }
+  .mc__item { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding-block: 16px; border-block-end: 1px solid var(--line); }
+  .mc__img { display: block; inline-size: 88px; block-size: 88px; border-radius: 12px; object-fit: cover; background: var(--paper); }
+  .mc__name { margin: 0; font-size: 16px; font-weight: 500; }
+  .mc__var { margin: 2px 0 0; font-size: 14px; color: var(--ink2); }
+  .mc__qty { display: inline-flex; align-items: center; margin-block-start: 10px; border: 1px solid var(--line); border-radius: 999px; }
+  .mc__qty a { display: grid; place-items: center; inline-size: 44px; block-size: 44px; font-size: 20px; text-decoration: none; }
+  .mc__qty span { min-inline-size: 24px; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .mc__price { display: grid; justify-items: end; gap: 2px; font-variant-numeric: lining-nums tabular-nums; }
+  .mc__price s { font-size: 13px; color: var(--ink2); }
+  .mc__price strong { font-size: 16px; font-weight: 500; }
+  .mc__rm { margin-block-start: 8px; padding-block: 8px; font-size: 13px; color: var(--ink2); text-underline-offset: 3px; }
+  .mc__sum { display: flex; justify-content: space-between; align-items: baseline; padding-block: 18px 6px; font-size: 18px; font-variant-numeric: lining-nums tabular-nums; }
+  .mc__sum strong { font-weight: 500; }
+  .mc__note { margin: 0 0 18px; font-size: 14px; color: var(--ink2); }
+  .mc__btn { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-block-size: 54px; padding-inline: 24px; border: 0; border-radius: 999px;
+    background: var(--ink); color: #fff; font: inherit; font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; }
+  .mc a.mc__btn { color: #fff; }
+  .mc__back { margin: 16px 0 0; text-align: center; font-size: 15px; }
+  .mc__back a { text-underline-offset: 4px; }
+  .mc__empty { margin: 0 0 20px; font-size: 17px; color: var(--ink2); }
+</style>
+<div class="mc" dir="rtl" lang="he">
+  <header class="mc__head">
+    <a href="{{ routes.root_url }}" aria-label="MEYLI, לדף הבית"><img src="{{ 'meyli-logo-dark.svg' | asset_url }}" alt="MEYLI" width="120" height="26"></a>
+  </header>
+  <main class="mc__main">
+    <h1>הסל שלכם</h1>
+    {%- if cart.item_count == 0 -%}
+      <p class="mc__empty">הסל שלכם ריק.</p>
+      <a class="mc__btn" href="/products/shower-head">לבחירת ראש המקלחת</a>
+    {%- else -%}
+      <ul class="mc__list">
+        {%- for item in cart.items -%}
+          <li class="mc__item">
+            {%- if item.image -%}
+              <img class="mc__img" src="{{ item.image | image_url: width: 240 }}" alt="" width="88" height="88" loading="lazy">
+            {%- else -%}
+              <span class="mc__img" aria-hidden="true"></span>
+            {%- endif -%}
+            <div>
+              <p class="mc__name"><bdi>{{ item.product.title | escape }}</bdi></p>
+              {%- unless item.variant.title contains 'Default' -%}<p class="mc__var"><bdi>{{ item.variant.title | escape }}</bdi></p>{%- endunless -%}
+              <div class="mc__qty" role="group" aria-label="כמות">
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ item.quantity | minus: 1 }}" rel="nofollow" aria-label="הפחתת כמות">−</a>
+                <span>{{ item.quantity }}</span>
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ item.quantity | plus: 1 }}" rel="nofollow" aria-label="הוספת כמות">+</a>
+              </div>
+            </div>
+            <div class="mc__price">
+              {%- if item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money_without_trailing_zeros }}</s>{%- endif -%}
+              <strong>{{ item.final_line_price | money_without_trailing_zeros }}</strong>
+              <a class="mc__rm" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity=0" rel="nofollow">הסרה</a>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="mc__sum"><span>סה״כ</span><strong>{{ cart.total_price | money_without_trailing_zeros }}</strong></div>
+      <p class="mc__note">משלוח חינם לכל הארץ · 30 יום להחליט, גם אחרי התקנה</p>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button class="mc__btn" type="submit" name="checkout">לתשלום מאובטח · {{ cart.total_price | money_without_trailing_zeros }}</button>
+      </form>
+      <p class="mc__back"><a href="/products/shower-head">חזרה לעמוד המוצר</a></p>
+    {%- endif -%}
+  </main>
+</div>

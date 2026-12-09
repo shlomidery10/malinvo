@@ -21,7 +21,6 @@
   <link rel="stylesheet" href="assets/product-sections.css">
   <link rel="stylesheet" href="assets/product-proof.css">
   <link rel="stylesheet" href="assets/reviews.css">
-  <link rel="stylesheet" href="assets/cutoff.css">
 </head>
 <body data-page="product">
   <!-- Filter-kit page: hide the head-only blocks before first paint (no layout shift when product.js runs) -->
@@ -43,7 +42,7 @@
         <p class="pdp-price" data-p-price hidden></p>
         <!-- Price right under the gallery on a phone (first screen), above the steps on desktop. Follows the chosen offer. -->
         <div class="pdp-pricerow" data-head-only>
-          <p class="pdp-pricerow__main"><bdi class="pdp-pricerow__now" dir="ltr" data-price-total>₪349</bdi><s class="pdp-pricerow__was" dir="ltr" data-price-was>₪449</s><span class="pdp-pricerow__save">מבצע חורף · חוסכים <bdi dir="ltr">₪100</bdi></span></p>
+          <p class="pdp-pricerow__main"><bdi class="pdp-pricerow__now" dir="ltr" data-price-total>₪349</bdi><s class="pdp-pricerow__was" dir="ltr" data-price-was>₪449</s><span class="pdp-pricerow__save" data-price-savewrap>מבצע חורף · חוסכים <bdi dir="ltr" data-price-save>₪100</bdi></span></p>
           <p class="pdp-pricerow__proof"><bdi>1,278</bdi> משפחות כבר מתקלחות אחרת · משלוח חינם</p>
         </div>
         <p class="pdp-buy__text" data-p-text>כל טיפה שנוגעת בכם עוברת קודם דרך פילטר שמסתתר בתוך הידית. פתחו אותו אחרי חודש ותבינו מה נשפך לכם על הראש עד היום. וכל זה בגימור מט אלגנטי, עם זרם מלא שהופך כל מקלחת לרגע של פינוק.</p>
@@ -153,7 +152,6 @@
           </div>
           <!-- Payment trust right under the CTA (owner): lock line + the store's real payment icons (theme-src/snippets/meyli-payment-icons.liquid; the build swaps this marker for it) -->
           <div class="pay-trust" data-pay-trust><p class="pay-trust__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg><span>תשלום מאובטח ומוצפן</span></p><ul class="pay-trust__icons" role="list" aria-label="אמצעי תשלום"><li><img class="pay-icon" src="assets/img/pay-visa.webp" alt="Visa" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-mastercard.webp" alt="Mastercard" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-isracard.webp" alt="Isracard" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-applepay.webp" alt="Apple Pay" width="44" height="28" loading="lazy" decoding="async"></li><li><img class="pay-icon" src="assets/img/pay-googlepay.webp" alt="Google Pay" width="44" height="28" loading="lazy" decoding="async"></li></ul></div>
-          <p class="cutoff" data-cutoff></p>
           <p class="visually-hidden" role="status" data-pdp-status></p>
         </form>
 
@@ -182,7 +180,7 @@
         </details>
         <details>
           <summary><span>משלוח</span></summary>
-          <div class="pdp-acc__body"><p>משלוח חינם ממלאי בארץ, עד 7 ימי עסקים.</p></div>
+          <div class="pdp-acc__body"><p>משלוח חינם ממלאי בארץ, עד הבית.</p></div>
         </details>
       </div>
     </section>
@@ -342,7 +340,7 @@
         <details><summary><span>מתי מחליפים פילטר, ואיך?</span></summary><div class="pdp-acc__body"><p>כשהפילטר מלא, בערך כל שלושה חודשים. זה משתנה לפי כמות המקלחות אצלכם. פותחים, מוציאים את הישן, מכניסים חדש.</p></div></details>
         <details><summary><span>איך עובד ה־30 יום לנסות?</span></summary><div class="pdp-acc__body"><p>מזמינים, מתקינים ומתקלחים <bdi>30</bdi> יום בבית. לא מרגישים הבדל? כותבים לנו למייל עם מספר ההזמנה, מחזירים את הראש, והכסף חוזר לאמצעי התשלום תוך <bdi>14</bdi> יום. <a href="policies.html#returns">כל התנאים</a>.</p></div></details>
         <details><summary><span>מה בקופסה?</span></summary><div class="pdp-acc__body"><p>ראש מקלחת ופילטר אחד, כבר בתוך הידית. עם ערכת שנה: עוד <bdi>3</bdi> פילטרים, באותה קופסה.</p></div></details>
-        <details><summary><span>כמה זמן לוקח המשלוח?</span></summary><div class="pdp-acc__body"><p>משלוח חינם עד הבית, מהמחסן שלנו באשדוד, תוך <bdi>7</bdi> ימי עסקים לכל היותר. קישור למעקב נשלח אליכם ב־SMS.</p></div></details>
+        <details><summary><span>כמה זמן לוקח המשלוח?</span></summary><div class="pdp-acc__body"><p>משלוח חינם עד הבית, מהמחסן שלנו באשדוד. קישור למעקב נשלח אליכם ב־SMS. כל הפרטים על המשלוח נמצאים ב<a href="policies.html#shipping">מדיניות המשלוחים</a>.</p></div></details>
       </div>
       <p class="pdp-faq__more"><a class="btn btn--primary btn--sm" href="faq.html">לכל השאלות</a></p>
     </section>

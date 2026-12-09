@@ -82,8 +82,6 @@
   .h-open__layer, .h-hero__btn { transition: none; }
 }
 @keyframes h-ring { from { opacity: .9; transform: scale(.45); } to { opacity: 0; transform: scale(1); } }
-/* Home -> product page: a soft cross-fade between the two pages (browsers without it just navigate) */
-@view-transition { navigation: auto; }
 @keyframes h-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* ---------- 2. Proof line ---------- */

@@ -87,7 +87,29 @@ export function openShopifyCart() {
     const ev = new MouseEvent("click", { bubbles: true, cancelable: true, view: window });
     handled = !trigger.dispatchEvent(ev) || ev.defaultPrevented;
   }
-  if (!handled && !cartifyPresent()) window.location.href = url("cart");
+  if (!handled && !cartifyPresent()) { window.location.href = url("cart"); return; }
+  cartPageUnlessDrawer();
+}
+
+/* Cartify's script tag can be on the page without the drawer ever opening (blocked script, app
+   outage). The shopper would see "added" and then nothing. So after asking for the drawer, look:
+   if no cart drawer is open a moment later, go to the cart page, which always works. */
+function drawerIsOpen() {
+  return document.documentElement.classList.contains("cartify-drawer-open") ||
+    Boolean(document.querySelector('dialog[class*="cartify" i][open], [class*="cartify-drawer" i][aria-hidden="false"]'));
+}
+let drawerCheck = 0;
+function cartPageUnlessDrawer() {
+  if (/\/cart\/?$/.test(window.location.pathname)) return; // already on the cart page
+  clearTimeout(drawerCheck);
+  // look every 300ms for 1.5s; once the drawer has been seen open we are done (closing it quickly must not navigate)
+  let tries = 0;
+  const look = () => {
+    if (drawerIsOpen()) return;
+    if (++tries >= 5) { window.location.href = url("cart"); return; }
+    drawerCheck = setTimeout(look, 300);
+  };
+  drawerCheck = setTimeout(look, 300);
 }
 
 /* ---------- Add ---------- */
@@ -179,7 +201,7 @@ export function mountShopifyCart(toast) {
   // drawer by now (window listeners run last), so cancel the /cart navigation.
   window.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[data-open-cart]");
-    if (a && cartifyPresent()) e.preventDefault();
+    if (a && cartifyPresent()) { e.preventDefault(); cartPageUnlessDrawer(); }
   });
   window.addEventListener("pageshow", () => refreshCart());
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshCart(); });

@@ -61,13 +61,7 @@ Copied into the theme by scripts/build_theme.py.
         "shippingDetails": {
           "@type": "OfferShippingDetails",
           "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "ILS" },
-          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "IL" },
-          "deliveryTime": {
-            "@type": "ShippingDeliveryTime",
-            "businessDays": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["https://schema.org/Sunday", "https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday"] },
-            "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
-            "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 6, "unitCode": "DAY" }
-          }
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "IL" }
         }
 {%- endcapture -%}
 <script type="application/ld+json">

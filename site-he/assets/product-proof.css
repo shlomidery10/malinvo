@@ -160,8 +160,5 @@
 .pf-used__cap { margin-block-start: 10px; font-size: var(--fs-xs, 12px); color: var(--c-ink-2); }
 .pf-used__text { margin: 18px 0 0; font-size: var(--fs-lg); line-height: 1.4; color: var(--c-ink); }
 
-/* Arriving from the home hero: its opened photo carries over into this section (cross-document view transition) */
-@view-transition { navigation: auto; }
-.pf-mech .pf-media img:not([hidden]) { view-transition-name: mech-photo; }
 /* Landing from the home hero: the section title sits right under the sticky header */
 #mechanism { scroll-margin-block-start: 0; }

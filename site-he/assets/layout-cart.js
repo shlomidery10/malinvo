@@ -8,7 +8,6 @@
    ========================================================================== */
 import { ICONS } from "./icons.js";
 import { getProduct, getColor, priceFor, getAddon, normAddon, getKit, HEAD_WAS } from "./products.js";
-import { SHIP_DAYS, HOLIDAYS } from "./cutoff.js";
 import { $, esc, formatPrice, openOverlay, closeOverlay, currentOverlay, initHidden, phImg, isShopify } from "./layout-util.js";
 import { shopifyCart, shopifyAdd, openShopifyCart, mountShopifyCart, refreshCart } from "./layout-shopify.js";
 
@@ -72,21 +71,6 @@ function emit() {
   save();
   render();
   document.dispatchEvent(new CustomEvent("cart:change", { detail: detail() }));
-}
-
-/* ---------- Delivery date ----------
-   The shipping policy said as a date, same rule as the product page (product.js shipEtaHtml):
-   up to 7 business days (Sun-Thu, minus HOLIDAYS in cutoff.js) from today in Israel. */
-const SHIP_MAX_DAYS = 7;
-const IL_DAY_NAMES = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
-function shipBy() {
-  const p = {};
-  const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit", day: "2-digit" });
-  for (const { type, value } of fmt.formatToParts(new Date())) p[type] = value;
-  const d = new Date(Date.UTC(+p.year, +p.month - 1, +p.day));
-  const shipDay = (x) => SHIP_DAYS.includes(x.getUTCDay()) && !HOLIDAYS.includes(x.toISOString().slice(0, 10));
-  for (let left = SHIP_MAX_DAYS; left > 0;) { d.setUTCDate(d.getUTCDate() + 1); if (shipDay(d)) left--; }
-  return `יום ${IL_DAY_NAMES[d.getUTCDay()]}, <bdi dir="ltr">${d.getUTCDate()}.${d.getUTCMonth() + 1}</bdi>`;
 }
 
 /* ---------- Drawer markup ---------- */
@@ -232,7 +216,7 @@ function render() {
   foot.innerHTML = `
     <div class="cart-ship">
       ${icon("truck")}
-      <p><b>משלוח חינם מהמחסן באשדוד</b><span>צפוי להגיע עד ${shipBy()}</span></p>
+      <p><b>משלוח חינם מהמחסן באשדוד</b></p>
     </div>
     <dl class="cart-totals">
       <div><dt>משלוח</dt><dd>חינם</dd></div>

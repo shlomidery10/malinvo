@@ -82,6 +82,12 @@ const gallery = initGallery(galleryRoot);
 const q = new URLSearchParams(location.search);
 let rawId = (SHOP && HANDLE_TO_ID[window.__PRODUCT_HANDLE]) || q.get('id') || q.get('device') || 'head';
 rawId = ALIAS[rawId] || rawId;
+// Coming-soon products (rain head, inline filter) have no page of their own for now (owner, 9.12.2026):
+// their address shows the shower head, the product that can be bought.
+if (getProduct(rawId)?.comingSoon) {
+  rawId = 'head';
+  if (!SHOP) { q.set('id', 'head'); history.replaceState(null, '', `${location.pathname}?${q}${location.hash}`); }
+}
 const found = getProduct(rawId);
 const mode = rawId === 'head' || !found ? 'offer' : found.comingSoon ? 'soon' : 'simple';
 const state = {
@@ -261,9 +267,14 @@ function render() {
     sumSR(`${headLabel()}${addon.price ? `, ${addon.short}` : ''}. סה״כ ${fmt(total)}`);
     setTotal(total);
     // winter sale: the struck "before" price follows the add-on (₪449 + kit)
-    $$('[data-price-was]').forEach((el) => { el.textContent = fmt(HEAD_WAS * state.n + addonFull(addon)); el.hidden = false; });
+    const was = HEAD_WAS * state.n + addonFull(addon);
+    $$('[data-price-was]').forEach((el) => { el.textContent = fmt(was); el.hidden = false; });
+    // the badge says what the two prices next to it say: struck price minus the price (100 for the head, 142 with the year kit)
+    $$('[data-price-save]').forEach((el) => { el.textContent = fmt(was - total); });
+    $$('[data-price-savewrap]').forEach((el) => { el.hidden = was <= total; });
   } else if (simple) {
     $$('[data-price-was]').forEach((el) => { el.hidden = true; });
+    $$('[data-price-savewrap]').forEach((el) => { el.hidden = true; }); // no struck price here, so no saving badge
     const p = simplePrice(simple);
     const kit = simple.id === 'filters-3' ? getKit(state.kit) : null;
     $$('input[name="kit"]', form).forEach((i) => { i.checked = Number(i.value) === state.kit; });
@@ -598,12 +609,16 @@ function updateFloat() {
    per frame), not with an IntersectionObserver: a jump link or a fast fling can take the button from
    below the screen to above it without it ever intersecting, and the observer would stay silent. */
 const mainCta = $('[data-add-main]');
+const stop = $('[data-float-stop]') || $('[data-site-footer]');
 let floatTick = false;
 function checkCtaPassed() {
   floatTick = false;
   const r = mainCta.getBoundingClientRect();
   const passed = r.height > 0 && r.bottom < 72;
-  if (passed !== ctaPassed) { ctaPassed = passed; updateFloat(); }
+  // "near the end" is measured here too, for the same reason: an instant jump from the footer back
+  // up takes the sentinel from above the screen to below it without it ever intersecting.
+  const end = stop ? stop.getBoundingClientRect().top < window.innerHeight : false;
+  if (passed !== ctaPassed || end !== nearEnd) { ctaPassed = passed; nearEnd = end; updateFloat(); }
 }
 const queueCtaCheck = () => { if (!floatTick) { floatTick = true; requestAnimationFrame(checkCtaPassed); } };
 window.addEventListener('scroll', queueCtaCheck, { passive: true });
@@ -614,8 +629,6 @@ const ctaIO = new IntersectionObserver((es) => {
   updateFloat();
 });
 $$('.pdp-sec a.btn, .pdp-sec .pdp-cta, .pdp-sec [data-cta], .pdp-sec .h-btn').forEach((el) => ctaIO.observe(el));
-const stop = $('[data-float-stop]') || $('[data-site-footer]');
-if (stop) new IntersectionObserver(([e]) => { nearEnd = e.isIntersecting || e.boundingClientRect.top < 0; updateFloat(); }).observe(stop);
 
 /* From the comparison table: jump back to the buy box (on a phone, straight to step 1). */
 document.addEventListener('pdp:select-device', (e) => {
