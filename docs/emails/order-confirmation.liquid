@@ -73,16 +73,6 @@
   </td></tr>
   {%- endif -%}
 
-  <tr><td class="px" style="padding:36px 40px 0;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="rtl" style="direction:rtl;border-collapse:collapse;">
-      <tr><td style="padding:0 0 10px;font-size:16px;line-height:24px;font-weight:bold;color:#1d1d1f;text-align:right;">עד שהחבילה מגיעה</td></tr>
-      <tr><td style="padding:12px 0;border-top:1px solid #e3e3e0;font-size:15px;line-height:22px;color:#1d1d1f;text-align:right;"><b>ההתקנה</b><span style="color:#6e6e73;"> · מבריגים ביד לצינור הקיים, בלי כלים, בערך דקה. <a href="https://meyli.co.il/products/meyli-max#install" style="color:#1d1d1f;text-decoration:underline;">איך זה נראה</a></span></td></tr>
-      <tr><td style="padding:12px 0;border-top:1px solid #e3e3e0;font-size:15px;line-height:22px;color:#1d1d1f;text-align:right;"><b>בקופסה</b><span style="color:#6e6e73;"> · ראש המקלחת ופילטר אחד</span></td></tr>
-      <tr><td style="padding:12px 0;border-top:1px solid #e3e3e0;font-size:15px;line-height:22px;color:#1d1d1f;text-align:right;"><b>30 יום להחליט</b><span style="color:#6e6e73;"> · גם אחרי ההתקנה</span></td></tr>
-      <tr><td style="padding:12px 0;border-top:1px solid #e3e3e0;border-bottom:1px solid #e3e3e0;font-size:15px;line-height:22px;color:#1d1d1f;text-align:right;"><b>שאלה?</b><span style="color:#6e6e73;"> · משיבים למייל הזה</span></td></tr>
-    </table>
-  </td></tr>
-
   {%- if shipping_address -%}
   <tr><td class="px" style="padding:24px 40px 0;font-size:14px;line-height:22px;color:#6e6e73;text-align:right;">
     <b style="color:#1d1d1f;">נשלח אל</b> · {{ shipping_address.name }}, {{ shipping_address.address1 }}{% if shipping_address.address2 != blank %} {{ shipping_address.address2 }}{% endif %}, {{ shipping_address.city }}
