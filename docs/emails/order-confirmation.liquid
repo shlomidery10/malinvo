@@ -1,0 +1,100 @@
+{%- capture email_title -%}תודה{% if customer.first_name %} {{ customer.first_name }}{% endif %}, ההזמנה התקבלה{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width">
+<title>{{ email_title }}</title>
+<style>
+  a { color: #1d1d1f; }
+  @media (max-width: 600px) { .px { padding-left: 24px !important; padding-right: 24px !important; } .h1 { font-size: 26px !important; line-height: 34px !important; } }
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#ffffff;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="rtl" style="direction:rtl;width:100%;background-color:#ffffff;border-collapse:collapse;">
+<tr><td align="center" style="padding:0;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" dir="rtl" style="direction:rtl;width:100%;max-width:600px;margin:0 auto;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">
+
+  <tr><td align="center" style="padding:32px 24px 8px;text-align:center;">
+    <a href="{{ shop.url }}" style="text-decoration:none;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:6px;color:#1d1d1f;">MEYLI</a>
+  </td></tr>
+
+  <tr><td class="px" align="center" style="padding:28px 40px 0;text-align:center;">
+    <h1 class="h1" style="margin:0;font-size:30px;line-height:38px;font-weight:bold;color:#1d1d1f;">{{ email_title }}</h1>
+  </td></tr>
+  <tr><td class="px" align="center" style="padding:12px 40px 0;text-align:center;font-size:16px;line-height:26px;color:#6e6e73;">
+    {%- if has_pending_payment -%}
+      התשלום עדיין בעיבוד. נשלח מייל ברגע שהוא יאושר.
+    {%- else -%}
+      אנחנו כבר מכינים אותה למשלוח. כשהחבילה יוצאת לדרך נשלח מייל עם מספר מעקב.
+    {%- endif -%}
+    <br><span style="font-size:14px;">הזמנה <span dir="ltr">{{ order_name }}</span></span>
+  </td></tr>
+
+  <tr><td class="px" style="padding:32px 40px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="rtl" style="direction:rtl;border-collapse:collapse;">
+    {%- for line in line_items -%}
+      <tr>
+        <td width="96" style="padding:12px 0;border-top:1px solid #e3e3e0;vertical-align:middle;">
+          {%- if line.image -%}<img src="{{ line | img_url: '192x192', crop: 'center' }}" width="80" height="80" alt="" style="display:block;width:80px;height:80px;border:0;border-radius:12px;background:#f5f5f7;">{%- endif -%}
+        </td>
+        <td style="padding:12px 16px;border-top:1px solid #e3e3e0;vertical-align:middle;text-align:right;font-size:15px;line-height:22px;color:#1d1d1f;">
+          <b>{% if line.product.title %}{{ line.product.title }}{% else %}{{ line.title }}{% endif %}</b>
+          {%- if line.variant.title and line.variant.title != 'Default Title' -%}<br><span style="color:#6e6e73;">{{ line.variant.title }}</span>{%- endif -%}
+          {%- if line.quantity > 1 -%}<br><span style="color:#6e6e73;">כמות: {{ line.quantity }}</span>{%- endif -%}
+        </td>
+        <td style="padding:12px 0;border-top:1px solid #e3e3e0;vertical-align:middle;text-align:left;font-size:15px;line-height:22px;color:#1d1d1f;white-space:nowrap;">{{ line.final_line_price | money }}</td>
+      </tr>
+    {%- endfor -%}
+      <tr>
+        <td colspan="2" style="padding:6px 0;border-top:1px solid #e3e3e0;font-size:14px;line-height:22px;color:#6e6e73;text-align:right;">משלוח</td>
+        <td style="padding:6px 0;border-top:1px solid #e3e3e0;font-size:14px;line-height:22px;color:#6e6e73;text-align:left;white-space:nowrap;">{% if shipping_price > 0 %}{{ shipping_price | money }}{% else %}חינם{% endif %}</td>
+      </tr>
+      {%- if discounts_amount > 0 -%}
+      <tr>
+        <td colspan="2" style="padding:6px 0;font-size:14px;line-height:22px;color:#6e6e73;text-align:right;">הנחה</td>
+        <td style="padding:6px 0;font-size:14px;line-height:22px;color:#6e6e73;text-align:left;white-space:nowrap;">-{{ discounts_amount | money }}</td>
+      </tr>
+      {%- endif -%}
+      <tr>
+        <td colspan="2" style="padding:10px 0 12px;border-bottom:1px solid #e3e3e0;font-size:16px;line-height:24px;font-weight:bold;color:#1d1d1f;text-align:right;">סה"כ שולם</td>
+        <td style="padding:10px 0 12px;border-bottom:1px solid #e3e3e0;font-size:16px;line-height:24px;font-weight:bold;color:#1d1d1f;text-align:left;white-space:nowrap;">{{ total_price | money }}</td>
+      </tr>
+    </table>
+  </td></tr>
+
+  {%- if order_status_url -%}
+  <tr><td align="center" style="padding:28px 24px 0;text-align:center;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr>
+      <td align="center" bgcolor="#1d1d1f" style="background-color:#1d1d1f;border-radius:999px;">
+        <a href="{{ order_status_url }}" style="display:inline-block;padding:15px 36px;font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px;">צפייה בהזמנה</a>
+      </td>
+    </tr></table>
+  </td></tr>
+  {%- endif -%}
+
+  <tr><td class="px" style="padding:36px 40px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" dir="rtl" style="direction:rtl;border-collapse:collapse;">
+      <tr><td style="padding:0 0 10px;font-size:16px;line-height:24px;font-weight:bold;color:#1d1d1f;text-align:right;">עד שהחבילה מגיעה</td></tr>
+      <tr><td style="padding:12px 0;border-top:1px solid #e3e3e0;font-size:15px;line-height:22px;color:#1d1d1f;text-align:right;"><b>ההתקנה</b><span style="color:#6e6e73;"> · מבריגים ביד לצינור הקיים, בלי כלים, בערך דקה. <a href="https://meyli.co.il/products/meyli-max#install" style="color:#1d1d1f;text-decoration:underline;">איך זה נראה</a></span></td></tr>
+      <tr><td style="padding:12px 0;border-top:1px solid #e3e3e0;font-size:15px;line-height:22px;color:#1d1d1f;text-align:right;"><b>בקופסה</b><span style="color:#6e6e73;"> · ראש המקלחת ופילטר אחד</span></td></tr>
+      <tr><td style="padding:12px 0;border-top:1px solid #e3e3e0;font-size:15px;line-height:22px;color:#1d1d1f;text-align:right;"><b>30 יום להחליט</b><span style="color:#6e6e73;"> · גם אחרי ההתקנה</span></td></tr>
+      <tr><td style="padding:12px 0;border-top:1px solid #e3e3e0;border-bottom:1px solid #e3e3e0;font-size:15px;line-height:22px;color:#1d1d1f;text-align:right;"><b>שאלה?</b><span style="color:#6e6e73;"> · משיבים למייל הזה</span></td></tr>
+    </table>
+  </td></tr>
+
+  {%- if shipping_address -%}
+  <tr><td class="px" style="padding:24px 40px 0;font-size:14px;line-height:22px;color:#6e6e73;text-align:right;">
+    <b style="color:#1d1d1f;">נשלח אל</b> · {{ shipping_address.name }}, {{ shipping_address.address1 }}{% if shipping_address.address2 != blank %} {{ shipping_address.address2 }}{% endif %}, {{ shipping_address.city }}
+  </td></tr>
+  {%- endif -%}
+
+  <tr><td align="center" style="padding:40px 24px 36px;text-align:center;font-size:13px;line-height:20px;color:#6e6e73;">
+    <a href="{{ shop.url }}" style="color:#6e6e73;text-decoration:none;">meyli.co.il</a>
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>
