@@ -49,16 +49,19 @@ function announceHtml() {
 function initAnnounce() { /* CSS-only marquee (v22): nothing to start */ }
 
 /* Main nav: only what is for sale, plus the FAQ (owner round 6). */
+/* The product's name as the brand lockup (light MEYLI, bold MAX, small ™), same as the product page */
+const LOCK = `<span class="brand-lock" dir="ltr"><span class="brand-lock__brand">MEYLI</span> <span class="brand-lock__model">MAX</span><sup class="brand-lock__tm">™</sup></span>`;
 const NAV = [
-  { key: "head", title: "ראש המקלחת", href: "product.html?id=head" },
+  { key: "head", title: LOCK, href: "product.html?id=head" },
   { key: "filters", title: "פילטרים", href: "product.html?id=filters-3" },
   { key: "faq", title: "שאלות נפוצות", href: "product.html?id=head#faq" }, /* owner 10.12.2026: the FAQ at the bottom of the product page, not the FAQ page */
 ];
-/* secondary links in the mobile sheet (smaller, under the main three) */
+/* secondary links in the mobile sheet (smaller, under the main three). Owner 10.12.2026: they lead to
+   sections of the product page, not to separate pages. Order tracking stays its own page (it is a form). */
 const MENU_MORE = [
-  ["עלינו", "about.html"],
-  ["התקנה", "faq.html#install"],
-  ["משלוחים והחזרות", "policies.html#shipping"],
+  ["עלינו", "product.html?id=head#mechanism"],
+  ["התקנה", "product.html?id=head#install"],
+  ["משלוחים והחזרות", "product.html?id=head#faq"],
   ["מעקב הזמנה", "track.html"],
 ];
 function activeKey(page) {
@@ -131,7 +134,7 @@ function headerHtml(page) {
         ${MENU_MORE.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}
       </ul>
       <div class="mmenu__cta">
-        <a class="btn btn--primary btn--lg btn--block" href="product.html?id=head">לבחירת ראש המקלחת</a>
+        <a class="btn btn--primary btn--lg btn--block" href="product.html?id=head">לבחירת ${LOCK}</a>
       </div>
       <ul class="mmenu__facts" aria-label="בקצרה">
         <li>${ICONS.truck}<span>משלוח חינם לכל הארץ</span></li>

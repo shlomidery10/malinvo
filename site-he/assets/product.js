@@ -755,7 +755,7 @@ initSections({ products: PRODUCTS, colors: COLORS, fmt, fromPrice: SINGLE_PRICE.
 
 /* Arriving from the home hero (#mechanism): the page above settles after the browser's own jump
    (gallery, buy box), so land on the section once more when everything has loaded. */
-if (location.hash === '#mechanism' || location.hash === '#faq') {
+if (['#mechanism', '#faq', '#install'].includes(location.hash)) {
   const id = location.hash.slice(1);
   const land = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
   requestAnimationFrame(land);
@@ -763,5 +763,6 @@ if (location.hash === '#mechanism' || location.hash === '#faq') {
 }
 /* The header's FAQ link while already on this page: the hash alone does not change the page, so scroll to it */
 window.addEventListener('hashchange', () => {
-  if (location.hash === '#faq') document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const id = location.hash.slice(1);
+  if (['mechanism', 'faq', 'install'].includes(id)) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });

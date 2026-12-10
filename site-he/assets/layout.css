@@ -215,6 +215,12 @@
 }
 .mnav a .icon { inline-size: 1.25rem; block-size: 1.25rem; color: var(--c-muted); }
 .mnav a:active { opacity: .55; }
+/* MEYLI MAX lockup in the header nav, the mobile menu and its button (same as the product page title) */
+.brand-lock { display: inline-block; white-space: nowrap; unicode-bidi: isolate; }
+.brand-lock__brand { font-weight: var(--fw-light, 300); letter-spacing: .12em; }
+.brand-lock__model { font-weight: 700; letter-spacing: .01em; margin-inline-start: -.06em; }
+.brand-lock__tm { font-size: .5em; font-weight: 500; vertical-align: top; position: relative; inset-block-start: .1em; margin-inline-start: .12em; letter-spacing: 0; }
+.mnav a[aria-current="page"] > span .brand-lock, .mnav a[aria-current="page"] > span:has(.brand-lock) { text-decoration: none; }
 .mnav a[aria-current="page"] > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 .mnav2 { list-style: none; padding: 0; display: grid; }
 .mnav2 a { display: flex; align-items: center; min-block-size: 44px; font-size: var(--fs-md); color: var(--c-ink-2); text-decoration: none; }
