@@ -28,6 +28,7 @@ const HEAD_SET = [
   ['pdp-filter-used-pair', 'פילטר אחרי כמה חודשים, ליד פילטר חדש'],
   ['pdp-year-kit-black', 'ערכת שנה בשחור: עוד 3 פילטרים'],
   ['pdp-year-kit-white', 'ערכת שנה בלבן: עוד 3 פילטרים'],
+  ['pdp-filter-layers-card', 'מה יש בתוך הפילטר: שכבת כסף, בד סינון כפול, פחם פעיל ושכבת ליטוש'],
 ];
 const SETS = {
   black: HEAD_SET,
