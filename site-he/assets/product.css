@@ -316,6 +316,14 @@
 .pdp-ocard__text { display: grid; gap: 3px; min-inline-size: 0; align-content: start; }
 .pdp-ocard__name { padding-inline-end: 30px; /* clear of the radio dot */ font-size: 16px; font-weight: var(--fw-bold, 600); line-height: 1.25; }
 .pdp-ocard__name bdi { display: inline-block; letter-spacing: .01em; }
+/* The name in the kit cards is the same lockup as the page title (light, airy MEYLI + heavy MAX), set at card size */
+.pdp-ocard__lock { font-size: 17px; line-height: 1; }
+.pdp-ocard__lock .pdp-name__brand { letter-spacing: .12em; }
+.pdp-ocard__lock .pdp-tm { font-size: .5em; inset-block-start: .1em; }
+/* Same lockup in the floating bar and the comparison table head, at their own text size */
+.pdp-lock { white-space: nowrap; }
+.pdp-lock .pdp-name__brand { letter-spacing: .12em; }
+.pdp-lock .pdp-tm { font-size: .5em; inset-block-start: .1em; }
 .pdp-ocard__sub { font-size: 13px; line-height: 1.4; color: var(--c-ink-2); text-wrap: pretty; }
 .pdp-ocard__price { display: flex; align-items: baseline; gap: 8px; margin-block-start: 5px; }
 .pdp-ocard__price > bdi { font-size: 22px; font-weight: var(--fw-bold); line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
