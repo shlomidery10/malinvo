@@ -111,8 +111,8 @@ export const SHOPIFY_IDS = {
   kit: { 3: 51363569205413, 6: 51393086521509 },        /* filters-3 variants: ₪195 / ₪259 */
   addon: { 3: 51390781522085 },                         /* year-pack-addon: +3 ₪195, quantity = heads (+1 ₪49 variant 51393086488741 retired) */
 };
-export const SHOPIFY_HANDLES = { head: "meyli-max", "filters-3": "filters-3", addon: "year-pack-addon" };
-export const SHOPIFY_URLS = { head: "/products/meyli-max", "filters-3": "/products/filters-3" };
+export const SHOPIFY_HANDLES = { head: "meyli-max", "filters-3": "meyli-max-filters", addon: "year-pack-addon" };
+export const SHOPIFY_URLS = { head: "/products/meyli-max", "filters-3": "/products/meyli-max-filters" };
 /** shopifyUrl("head", "?qty=2&addon=3") -> "/products/meyli-max?qty=2&addon=3" */
 export function shopifyUrl(id, query = "") { return (SHOPIFY_URLS[id] || "/collections/all") + (query || ""); }
 /** shopifyVariantId("head", "white") -> 51241994387621 (color id or Hebrew title); ("filters-3", 6) -> 6-pack. */

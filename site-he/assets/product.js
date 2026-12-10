@@ -49,7 +49,7 @@ const onShopify = () => {
   try { const f = UTIL.isShopify || CATALOG.isShopify; return typeof f === 'function' ? !!f() : !!window.Shopify; } catch { return !!window.Shopify; }
 };
 const SHOP = onShopify();
-const HANDLE_TO_ID = { 'meyli-max': 'head', 'shower-head': 'head', 'filters-3': 'filters-3' }; // shower-head: the handle until 10.12.2026
+const HANDLE_TO_ID = { 'meyli-max': 'head', 'shower-head': 'head', 'meyli-max-filters': 'filters-3', 'filters-3': 'filters-3' }; // shower-head and filters-3: the handles until 10.12.2026
 /* Variant IDs from docs/build/SHOPIFY-INTEGRATION.md, used only when products.js has no SHOPIFY_IDS yet. */
 const FALLBACK_IDS = { head: { black: '51241994158245', white: '51241994387621' }, 'filters-3': '51363569205413', kit: { 3: '51363569205413', 6: '51393086521509' }, addon: { 3: '51390781522085' } };
 function variantId(key, color) {

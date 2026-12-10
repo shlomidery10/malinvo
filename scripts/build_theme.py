@@ -74,7 +74,7 @@ SEO = {
 PRODUCT_SEO = {
     "meyli-max": {"title": "ראש דוש עם פילטר, שחור או לבן מט | MEYLI",
                     "desc": "ראש מקלחת ידני עם פילטר מתחלף בידית, לזרם מלא ונעים ופחות ריח כלור. הברגה ½ אינץ׳. ₪349, משלוח חינם ו-30 יום להחליט."},
-    "filters-3": {"title": "פילטרים להחלפה לראש המקלחת המסנן | MEYLI",
+    "meyli-max-filters": {"title": "פילטרים להחלפה לראש המקלחת המסנן | MEYLI",
                   "desc": "3 פילטרים להחלפה לראש המקלחת של MEYLI, פילטר עם פחם פעיל. פותחים את הידית, מחליפים וסוגרים, בלי כלים. ₪237, משלוח חינם ממלאי בארץ."},
 }
 
@@ -86,7 +86,7 @@ def page_url(name: str) -> str:
 
 
 # Real Shopify product pages (handles in the store). product.html?id=<key> links go there.
-PRODUCT_HANDLES = {"head": "meyli-max", "filters-3": "filters-3"}  # head handle was shower-head until 10.12.2026 (Shopify redirects it)
+PRODUCT_HANDLES = {"head": "meyli-max", "filters-3": "meyli-max-filters"}  # were shower-head and filters-3 until 10.12.2026 (Shopify redirects them)
 
 # Store apps, enabled as app embeds (same block types as on the old live theme v22).
 APP_EMBEDS = {
