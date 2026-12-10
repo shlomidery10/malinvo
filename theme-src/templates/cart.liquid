@@ -48,7 +48,7 @@
     <h1>הסל שלכם</h1>
     {%- if cart.item_count == 0 -%}
       <p class="mc__empty">הסל שלכם ריק.</p>
-      <a class="mc__btn" href="/products/shower-head">לבחירת ראש המקלחת</a>
+      <a class="mc__btn" href="/products/meyli-max">לבחירת ראש המקלחת</a>
     {%- else -%}
       <ul class="mc__list">
         {%- for item in cart.items -%}
@@ -80,7 +80,7 @@
       <form action="{{ routes.cart_url }}" method="post">
         <button class="mc__btn" type="submit" name="checkout">לתשלום מאובטח · {{ cart.total_price | money_without_trailing_zeros }}</button>
       </form>
-      <p class="mc__back"><a href="/products/shower-head">חזרה לעמוד המוצר</a></p>
+      <p class="mc__back"><a href="/products/meyli-max">חזרה לעמוד המוצר</a></p>
     {%- endif -%}
   </main>
 </div>

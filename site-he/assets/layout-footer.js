@@ -20,7 +20,6 @@ const COLS = [
     ["עלינו", "about.html"],
     ["שאלות נפוצות", "faq.html"],
     ["התקנה", "faq.html#install"],
-    ["שאלון ההתאמה", "quiz.html"],
   ] },
 ];
 

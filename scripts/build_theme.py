@@ -35,7 +35,7 @@ PAGES = ["index", "product", "collection", "quiz", "learn", "about", "faq", "pol
 
 # Real Shopify URLs of the static pages. /pages/* and /blogs/guides only resolve once
 # the page/blog exists in the store with the matching template (see PAGE_TEMPLATES).
-PAGE_URLS = {"index": "/", "product": "/products/shower-head", "collection": "/collections/all",
+PAGE_URLS = {"index": "/", "product": "/products/meyli-max", "collection": "/collections/all",
              "faq": "/pages/faq", "about": "/pages/about", "policies": "/pages/policies",
              "quiz": "/pages/quiz", "learn": "/blogs/guides", "track": "/pages/track"}
 VIEW_URLS = "--view-urls" in sys.argv
@@ -72,7 +72,7 @@ SEO = {
              "desc": "כמה שאלות קצרות והמלצה: כמה ראשי מקלחת להזמין, והאם להוסיף פילטרים לכל ראש."},
 }
 PRODUCT_SEO = {
-    "shower-head": {"title": "ראש דוש עם פילטר, שחור או לבן מט | MEYLI",
+    "meyli-max": {"title": "ראש דוש עם פילטר, שחור או לבן מט | MEYLI",
                     "desc": "ראש מקלחת ידני עם פילטר מתחלף בידית, לזרם מלא ונעים ופחות ריח כלור. הברגה ½ אינץ׳. ₪349, משלוח חינם ו-30 יום להחליט."},
     "filters-3": {"title": "פילטרים להחלפה לראש המקלחת המסנן | MEYLI",
                   "desc": "3 פילטרים להחלפה לראש המקלחת של MEYLI, פילטר עם פחם פעיל. פותחים את הידית, מחליפים וסוגרים, בלי כלים. ₪237, משלוח חינם ממלאי בארץ."},
@@ -86,7 +86,7 @@ def page_url(name: str) -> str:
 
 
 # Real Shopify product pages (handles in the store). product.html?id=<key> links go there.
-PRODUCT_HANDLES = {"head": "shower-head", "filters-3": "filters-3"}
+PRODUCT_HANDLES = {"head": "meyli-max", "filters-3": "filters-3"}  # head handle was shower-head until 10.12.2026 (Shopify redirects it)
 
 # Store apps, enabled as app embeds (same block types as on the old live theme v22).
 APP_EMBEDS = {
@@ -152,7 +152,7 @@ def view_redirect_js(name: str) -> str:
     if name == "product":
         handles = json.dumps(PRODUCT_HANDLES)
         return ("<script>(function(){var p=new URLSearchParams(location.search);p.delete('view');"
-                f"var h={handles}[p.get('id')||'head']||'shower-head';p.delete('id');var q=p.toString();"
+                f"var h={handles}[p.get('id')||'head']||'meyli-max';p.delete('id');var q=p.toString();"
                 "location.replace('/products/'+h+(q?'?'+q:'')+location.hash);})();</script>")
     url = PAGE_URLS[name]
     return ("<script>(function(){var p=new URLSearchParams(location.search);p.delete('view');var q=p.toString();"

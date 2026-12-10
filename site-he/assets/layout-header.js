@@ -92,7 +92,6 @@ function headerHtml(page) {
       </div>
       <a class="header__logo" href="index.html" aria-label="MEYLI, לדף הבית">${logoSvg()}</a>
       <div class="header__end">
-        <a class="btn btn--secondary btn--sm quiz-btn header__desk" href="quiz.html">לשאלון ההתאמה</a>
         <span class="icon-btn header__idle header__desk" aria-hidden="true">${ICONS.globe}</span>
         <button class="icon-btn header__desk" type="button" data-open-search aria-label="חיפוש" aria-expanded="false" aria-controls="site-search">${ICONS.search}</button>
         <span class="icon-btn header__idle" aria-hidden="true">${ICONS.heart}</span>
@@ -132,7 +131,7 @@ function headerHtml(page) {
         ${MENU_MORE.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}
       </ul>
       <div class="mmenu__cta">
-        <a class="btn btn--primary btn--lg btn--block" href="quiz.html">לשאלון ההתאמה</a>
+        <a class="btn btn--primary btn--lg btn--block" href="product.html?id=head">לבחירת ראש המקלחת</a>
       </div>
       <ul class="mmenu__facts" aria-label="בקצרה">
         <li>${ICONS.truck}<span>משלוח חינם לכל הארץ</span></li>
