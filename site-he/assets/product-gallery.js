@@ -25,6 +25,7 @@ const HEAD_SET = [
   ['pdp-in-hand-white', 'לבן מט, אחרי המקלחת'],
   ['pdp-ring-macro-white', 'לבן מט, הטבעת מקרוב'],
   ['pdp-ring-macro-black', 'שחור מט, הטבעת מקרוב'],
+  ['pdp-filter-used-pair', 'פילטר אחרי כמה חודשים, ליד פילטר חדש'],
   ['pdp-year-kit-black', 'ערכת שנה בשחור: עוד 3 פילטרים'],
   ['pdp-year-kit-white', 'ערכת שנה בלבן: עוד 3 פילטרים'],
 ];
