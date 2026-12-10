@@ -755,8 +755,13 @@ initSections({ products: PRODUCTS, colors: COLORS, fmt, fromPrice: SINGLE_PRICE.
 
 /* Arriving from the home hero (#mechanism): the page above settles after the browser's own jump
    (gallery, buy box), so land on the section once more when everything has loaded. */
-if (location.hash === '#mechanism') {
-  const land = () => document.getElementById('mechanism')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+if (location.hash === '#mechanism' || location.hash === '#faq') {
+  const id = location.hash.slice(1);
+  const land = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
   requestAnimationFrame(land);
   window.addEventListener('load', land, { once: true });
 }
+/* The header's FAQ link while already on this page: the hash alone does not change the page, so scroll to it */
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#faq') document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});

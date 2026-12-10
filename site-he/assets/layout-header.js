@@ -52,7 +52,7 @@ function initAnnounce() { /* CSS-only marquee (v22): nothing to start */ }
 const NAV = [
   { key: "head", title: "ראש המקלחת", href: "product.html?id=head" },
   { key: "filters", title: "פילטרים", href: "product.html?id=filters-3" },
-  { key: "faq", title: "שאלות נפוצות", href: "faq.html" },
+  { key: "faq", title: "שאלות נפוצות", href: "product.html?id=head#faq" }, /* owner 10.12.2026: the FAQ at the bottom of the product page, not the FAQ page */
 ];
 /* secondary links in the mobile sheet (smaller, under the main three) */
 const MENU_MORE = [
