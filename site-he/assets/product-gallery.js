@@ -26,6 +26,7 @@ const HEAD_SET = [
   ['pdp-ring-macro-white', 'לבן מט, הטבעת מקרוב'],
   ['pdp-ring-macro-black', 'שחור מט, הטבעת מקרוב'],
   ['pdp-filter-used-pair', 'פילטר אחרי כמה חודשים, ליד פילטר חדש'],
+  ['pdp-install-steps-white', 'התקנה בשלושה צעדים: מסירים את הישן, מבריגים את MEYLI MAX, מוכן בלי כלים'],
   ['pdp-year-kit-black', 'ערכת שנה בשחור: עוד 3 פילטרים'],
   ['pdp-year-kit-white', 'ערכת שנה בלבן: עוד 3 פילטרים'],
   ['pdp-filter-layers-card', 'מה יש בתוך הפילטר: שכבת כסף, בד סינון כפול, פחם פעיל ושכבת ליטוש'],
