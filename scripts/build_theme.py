@@ -539,7 +539,11 @@ def build():
     # The cart page (Cartify normally shows the cart as a drawer) is a theme-only file:
     # theme-src/templates/cart.liquid, copied as it is above.
     assert (OUT / "templates" / "cart.liquid").exists(), "theme-src/templates/cart.liquid is missing"
-    (OUT / "locales" / "he.default.json").write_text("{}", encoding="utf-8")
+    # Checkout and system texts edited in Admin (Settings > Checkout > Edit checkout content) live in
+    # theme-src/locales/he.default.json, copied above. Write an empty file only if there is none,
+    # or a push would wipe the owner's checkout texts.
+    if not (OUT / "locales" / "he.default.json").exists():
+        (OUT / "locales" / "he.default.json").write_text("{}", encoding="utf-8")
     print(f"built {OUT} with {len(PAGES)} pages")
 
 

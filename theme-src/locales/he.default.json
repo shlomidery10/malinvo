@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "card_security_notice": "התשלום מתבצע בעמוד מאובטח ומוצפן.",
+        "same_billing_address_label": "זהה לכתובת המשלוח",
+        "different_billing_address_label": "כתובת חיוב אחרת",
+        "offsite_gateway_redirect_hint": "בשלב הבא עוברים לעמוד תשלום מאובטח להשלמת הרכישה",
+        "offsite_gateway_review_page_redirect_hint": "אחרי בדיקת ההזמנה עוברים לעמוד תשלום מאובטח להשלמת הרכישה"
+      },
+      "contact": {
+        "address2_label": "דירה, קומה, כניסה",
+        "optional_address2_label": "דירה, קומה, כניסה (לא חובה)",
+        "phone_tooltip": "לתיאום המסירה עם השליח",
+        "field_tooltip_helper_text": "לכאן נשלח את אישור ההזמנה ואת עדכוני המשלוח",
+        "contact_method_title": "פרטי התקשרות"
+      },
+      "shipping": {
+        "shipping_method_title": "משלוח"
+      },
+      "customer_account": {
+        "save_my_information_label": "לשמור את הפרטים לרכישה הבאה"
+      },
+      "marketing": {
+        "accept_email_marketing_checkbox_label": "אשמח לקבל עדכונים והטבות מ-MEYLI במייל"
+      }
+    }
+  }
+}
