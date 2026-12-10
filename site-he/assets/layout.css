@@ -68,7 +68,7 @@
 .header__end { justify-content: flex-end; }
 /* header icons read as the main tools, as on the benchmark brand: 28px glyphs in 44px tap targets */
 .header__bar .icon-btn { display: inline-grid; place-items: center; color: var(--c-ink); }
-.header__bar .icon-btn .icon { inline-size: 28px; block-size: 28px; }
+.header__bar .icon-btn .icon { inline-size: 30px; block-size: 30px; } /* owner 10.12.2026: a little larger */
 /* Header icons are drawn lighter than the 1.5px set: thin lines beside the thin serif logo. */
 .header__bar .icon-btn .icon { stroke-width: 1.25; }
 /* Heart and globe are placeholders for now (owner): drawn, but not controls. No pointer, no hover, hidden from assistive tech. */
@@ -76,8 +76,8 @@
 /* Three icons on each side of the logo must fit a 360px phone: narrower targets (still 44px tall), 24px glyphs, no gap. */
 @media (max-width: 1023px) {
   .header__start, .header__end { gap: 0; }
-  .header__bar .icon-btn { inline-size: 34px; }
-  .header__bar .icon-btn .icon { inline-size: 24px; block-size: 24px; }
+  .header__bar .icon-btn { inline-size: 36px; }
+  .header__bar .icon-btn .icon { inline-size: 26px; block-size: 26px; }
 }
 /* Wordmark: inline SVG (fill: currentColor). Height drives size; the
    aspect-ratio reserves the width before paint, so there is no layout shift.
