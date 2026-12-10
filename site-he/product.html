@@ -15,6 +15,8 @@
   <meta property="og:image" content="assets/img/og-meyli.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- LCP: gallery slide 1 starts downloading before the CSS and scripts (PageSpeed, 10.12.2026) -->
+  <link rel="preload" as="image" href="assets/img/pdp-hero-black.webp" fetchpriority="high" data-lcp-preload>
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/product.css">
@@ -51,7 +53,7 @@
 
       <!-- Gallery: start side (right in RTL) -->
       <div class="pdp-gallery" data-gallery>
-        <div class="pdp-gallery__viewport" data-gallery-track tabindex="0" role="region" aria-roledescription="גלריה" aria-label="תמונות המוצר"><div class="pdp-gallery__slide" role="group" aria-roledescription="שקופית" aria-label="1"><div class="ph pdp-ph ph--dark" style="--ar: 1/1"><span><strong class="pdp-ph__color">שחור לילה</strong><span class="pdp-ph__view">מבט מלא · <bdi>1</bdi>/<bdi>7</bdi></span></span></div></div></div>
+        <div class="pdp-gallery__viewport" data-gallery-track tabindex="0" role="region" aria-roledescription="גלריה" aria-label="תמונות המוצר"><div class="pdp-gallery__slide" role="group" aria-roledescription="שקופית" aria-label="1" data-gallery-ssr="pdp-hero-black"><div class="ph has-img" style="--ar: 1/1"><img class="ph__img" src="assets/img/pdp-hero-black.webp" sizes="(max-width: 959px) 92vw, min(633px, 52vw)" alt="MEYLI MAX, שחור מט - עם הפילטר" width="1200" height="1200" decoding="async" loading="eager" fetchpriority="high"></div></div></div>
         <script>(function(){try{if(/[?&]color=(?!black\b)/.test(location.search)){var s=document.querySelector('[data-gallery-ssr]');if(s)s.remove();} }catch(e){ } })();</script>
         <div class="pdp-thumbs-row">
           <button class="pdp-thumbs__arrow" type="button" data-thumbs-prev aria-label="לתמונה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>

@@ -64,27 +64,35 @@ export function initGallery(root) {
   let thumbs = [];
   let current = 0;
   let io = null;
-  /* Slides 3+ get no src until the first swipe / arrow / dot / focus (perf doc #3): side by side
-     in a scroller they sit inside the browser's lazy-load distance, so loading="lazy" alone
-     downloads every photo at once and they compete with the LCP photo. */
+  /* Slides 2+ get no src up front (perf doc #3): side by side in a scroller they sit inside the
+     browser's lazy-load distance, so loading="lazy" alone downloads every photo at once and they
+     compete with the LCP photo. After page load only the shown slide and the next one load
+     (autoplay included, PageSpeed 10.12.2026); a touch, key or focus on the gallery loads the rest. */
   let primed = false;
+  const loadImg = (im) => {
+    if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+    im.src = im.dataset.src;
+    im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
+  };
   function prime() {
     if (primed) return;
     primed = true;
-    track.querySelectorAll('img[data-src]').forEach((im) => {
-      if (im.dataset.srcset) im.srcset = im.dataset.srcset;
-      im.src = im.dataset.src;
-      im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
-    });
+    track.querySelectorAll('img[data-src]').forEach(loadImg);
   }
-  ['scroll', 'pointerdown', 'focusin', 'keydown'].forEach((ev) => (ev === 'scroll' ? track : root).addEventListener(ev, prime, { passive: true }));
+  let loaded = document.readyState === 'complete';
+  if (!loaded) window.addEventListener('load', () => { loaded = true; loadAround(current); }, { once: true });
+  function loadAround(idx) {
+    if (!loaded) return;
+    [idx, idx + 1].forEach((n) => slides[n]?.querySelectorAll('img[data-src]').forEach(loadImg));
+  }
+  ['pointerdown', 'focusin', 'keydown'].forEach((ev) => root.addEventListener(ev, prime, { passive: true }));
 
   function slideImg(file, alt, size, i) {
     const src = `assets/img/${file}.webp`;
     const url = escA(cdnUrl(src, Math.min(size, 900)));
     const set = escA(cdnSrcset(src, size));
     const dims = `alt="${escA(alt)}" width="${size}" height="${size}" decoding="async"`;
-    if (i >= 2 && !primed) return `<img class="ph__img" data-src="${url}"${set ? ` data-srcset="${set}" sizes="${SIZES}"` : ''} ${dims} loading="lazy">`;
+    if (i >= 1 && !primed) return `<img class="ph__img" data-src="${url}"${set ? ` data-srcset="${set}" sizes="${SIZES}"` : ''} ${dims} loading="lazy">`;
     return `<img class="ph__img" src="${url}"${set ? ` srcset="${set}" sizes="${SIZES}"` : ''} ${dims} ${i ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"'}>`;
   }
 
@@ -150,7 +158,6 @@ export function initGallery(root) {
 
   // Align the slide's start edge with the track's start edge.
   function goTo(i, instant = false) {
-    prime();
     const idx = Math.max(0, Math.min(slides.length - 1, i));
     const s = slides[idx].getBoundingClientRect();
     const t = track.getBoundingClientRect();
@@ -162,6 +169,7 @@ export function initGallery(root) {
   function setActive(idx) {
     if (idx < 0) return;
     current = idx;
+    loadAround(idx);
     slides.forEach((sl, n) => {
       const v = sl.querySelector('video');
       if (!v) return;

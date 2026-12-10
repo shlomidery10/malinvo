@@ -467,9 +467,14 @@ def build():
         if name == "product":
             # The server-rendered gallery slide 1 is the shower head's photo; the filter kit
             # page keeps the JS-built gallery.
+            not_filters = "{%- unless product.handle == 'meyli-max-filters' or product.handle == 'filters-3' -%}"
             html = re.sub(r'(<div class="pdp-gallery__slide"[^>]*data-gallery-ssr="[^"]*">.*?</div></div>)',
-                          lambda m: "{%- unless product.handle == 'filters-3' -%}" + m.group(1) + "{%- endunless -%}",
+                          lambda m: not_filters + m.group(1) + "{%- endunless -%}",
                           html, count=1, flags=re.S)
+            # ...and so does the head's preload of that photo (the LCP image)
+            html = re.sub(r'(<link rel="preload" as="image"[^>]*data-lcp-preload[^>]*>)',
+                          lambda m: not_filters + m.group(1) + "{%- endunless -%}", html, count=1)
+            assert html.count("data-lcp-preload") == 1 and "data-gallery-ssr=" in html
         html = bundle_css(html, name)   # ~2 render-blocking CSS files per page + font preload (perf doc #9)
         html = version_images(html)  # ?v=<content hash> on every image URL (swapped files bust the CDN)
         html = html.replace("assets/img/", ASSET_BASE)  # images (src, srcset, inline styles)
